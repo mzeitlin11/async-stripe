@@ -95,32 +95,27 @@ const _: () = {
         }
 
         fn take_out(&mut self) -> Option<Self::Out> {
-            let (
-                Some(amount),
-                Some(jurisdiction),
-                Some(sourcing),
-                Some(tax_rate_details),
-                Some(taxability_reason),
-                Some(taxable_amount),
-            ) = (
-                self.amount,
-                self.jurisdiction.take(),
-                self.sourcing.take(),
-                self.tax_rate_details.take(),
-                self.taxability_reason.take(),
-                self.taxable_amount,
-            )
-            else {
-                return None;
-            };
-            Some(Self::Out {
-                amount,
-                jurisdiction,
-                sourcing,
-                tax_rate_details,
-                taxability_reason,
-                taxable_amount,
-            })
+            match core::mem::replace(self, Self::deser_default()) {
+                Self {
+                    amount: Some(amount),
+                    jurisdiction: Some(jurisdiction),
+                    sourcing: Some(sourcing),
+                    tax_rate_details: Some(tax_rate_details),
+                    taxability_reason: Some(taxability_reason),
+                    taxable_amount: Some(taxable_amount),
+                } => Some(Self::Out {
+                    amount,
+                    jurisdiction,
+                    sourcing,
+                    tax_rate_details,
+                    taxability_reason,
+                    taxable_amount,
+                }),
+                builder => {
+                    *self = builder;
+                    None
+                }
+            }
         }
     }
 
@@ -130,7 +125,7 @@ const _: () = {
         }
 
         fn finish(&mut self) -> Result<()> {
-            *self.out = self.builder.take_out();
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
     }
@@ -141,22 +136,7 @@ const _: () = {
 
     impl FromValueOpt for TaxProductResourceLineItemTaxBreakdown {
         fn from_value(v: Value) -> Option<Self> {
-            let Value::Object(obj) = v else {
-                return None;
-            };
-            let mut b = TaxProductResourceLineItemTaxBreakdownBuilder::deser_default();
-            for (k, v) in obj {
-                match k.as_str() {
-                    "amount" => b.amount = FromValueOpt::from_value(v),
-                    "jurisdiction" => b.jurisdiction = FromValueOpt::from_value(v),
-                    "sourcing" => b.sourcing = FromValueOpt::from_value(v),
-                    "tax_rate_details" => b.tax_rate_details = FromValueOpt::from_value(v),
-                    "taxability_reason" => b.taxability_reason = FromValueOpt::from_value(v),
-                    "taxable_amount" => b.taxable_amount = FromValueOpt::from_value(v),
-                    _ => {}
-                }
-            }
-            b.take_out()
+            stripe_types::miniserde_helpers::from_value_via_deserialize(v)
         }
     }
 };
@@ -166,6 +146,7 @@ const _: () = {
 pub enum TaxProductResourceLineItemTaxBreakdownSourcing {
     Destination,
     Origin,
+    Performance,
     /// An unrecognized value from Stripe. Should not be used as a request parameter.
     Unknown(String),
 }
@@ -175,6 +156,7 @@ impl TaxProductResourceLineItemTaxBreakdownSourcing {
         match self {
             Destination => "destination",
             Origin => "origin",
+            Performance => "performance",
             Unknown(v) => v,
         }
     }
@@ -187,6 +169,7 @@ impl std::str::FromStr for TaxProductResourceLineItemTaxBreakdownSourcing {
         match s {
             "destination" => Ok(Destination),
             "origin" => Ok(Origin),
+            "performance" => Ok(Performance),
             v => {
                 tracing::warn!(
                     "Unknown value '{}' for enum '{}'",

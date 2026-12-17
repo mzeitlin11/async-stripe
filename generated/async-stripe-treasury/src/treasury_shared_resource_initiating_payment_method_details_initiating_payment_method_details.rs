@@ -10,7 +10,7 @@ pub struct TreasurySharedResourceInitiatingPaymentMethodDetailsInitiatingPayment
     pub billing_details: stripe_treasury::TreasurySharedResourceBillingDetails,
     pub financial_account: Option<stripe_treasury::ReceivedPaymentMethodDetailsFinancialAccount>,
     /// Set when `type` is `issuing_card`.
-    /// This is an [Issuing Card](https://api.stripe.com#issuing_cards) ID.
+    /// This is an [Issuing Card](https://docs.stripe.com/api#issuing_cards) ID.
     pub issuing_card: Option<String>,
     /// Polymorphic type matching the originating money movement's source.
     /// This can be an external account, a Stripe balance, or a FinancialAccount.
@@ -109,22 +109,19 @@ us_bank_account: Some(None),
     }
 
     fn take_out(&mut self) -> Option<Self::Out> {
-        let (Some(balance),
-Some(billing_details),
-Some(financial_account),
-Some(issuing_card),
-Some(type_),
-Some(us_bank_account),
-) = (self.balance.take(),
-self.billing_details.take(),
-self.financial_account.take(),
-self.issuing_card.take(),
-self.type_.take(),
-self.us_bank_account.take(),
-) else {
-            return None;
-        };
-        Some(Self::Out { balance,billing_details,financial_account,issuing_card,type_,us_bank_account })
+        match core::mem::replace(self, Self::deser_default()) {
+                Self { balance: Some(balance),
+billing_details: Some(billing_details),
+financial_account: Some(financial_account),
+issuing_card: Some(issuing_card),
+type_: Some(type_),
+us_bank_account: Some(us_bank_account),
+ } => Some(Self::Out { balance,billing_details,financial_account,issuing_card,type_,us_bank_account }),
+                builder => {
+                    *self = builder;
+                    None
+                }
+            }
     }
 }
 
@@ -134,7 +131,7 @@ self.us_bank_account.take(),
         }
 
         fn finish(&mut self) -> Result<()> {
-            *self.out = self.builder.take_out();
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
     }
@@ -149,22 +146,7 @@ self.us_bank_account.take(),
         for TreasurySharedResourceInitiatingPaymentMethodDetailsInitiatingPaymentMethodDetails
     {
         fn from_value(v: Value) -> Option<Self> {
-            let Value::Object(obj) = v else {
-                return None;
-            };
-            let mut b = TreasurySharedResourceInitiatingPaymentMethodDetailsInitiatingPaymentMethodDetailsBuilder::deser_default();
-            for (k, v) in obj {
-                match k.as_str() {
-                    "balance" => b.balance = FromValueOpt::from_value(v),
-                    "billing_details" => b.billing_details = FromValueOpt::from_value(v),
-                    "financial_account" => b.financial_account = FromValueOpt::from_value(v),
-                    "issuing_card" => b.issuing_card = FromValueOpt::from_value(v),
-                    "type" => b.type_ = FromValueOpt::from_value(v),
-                    "us_bank_account" => b.us_bank_account = FromValueOpt::from_value(v),
-                    _ => {}
-                }
-            }
-            b.take_out()
+            stripe_types::miniserde_helpers::from_value_via_deserialize(v)
         }
     }
 };

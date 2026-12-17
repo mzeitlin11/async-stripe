@@ -16,6 +16,8 @@ pub struct SubscriptionItem {
     pub current_period_end: stripe_types::Timestamp,
     /// The start time of this subscription item's current billing period.
     pub current_period_start: stripe_types::Timestamp,
+    /// The current trial that is applied to this subscription item.
+    pub current_trial: Option<stripe_shared::SubscriptionsTrialsResourceCurrentTrial>,
     /// The discounts applied to the subscription item.
     /// Subscription item discounts are applied before subscription discounts.
     /// Use `expand[]=discounts` to expand each discount.
@@ -48,6 +50,7 @@ pub struct SubscriptionItemBuilder {
     created: Option<i64>,
     current_period_end: Option<stripe_types::Timestamp>,
     current_period_start: Option<stripe_types::Timestamp>,
+    current_trial: Option<Option<stripe_shared::SubscriptionsTrialsResourceCurrentTrial>>,
     discounts: Option<Vec<stripe_types::Expandable<stripe_shared::Discount>>>,
     id: Option<stripe_shared::SubscriptionItemId>,
     metadata: Option<std::collections::HashMap<String, String>>,
@@ -103,6 +106,7 @@ const _: () = {
                 "created" => Deserialize::begin(&mut self.created),
                 "current_period_end" => Deserialize::begin(&mut self.current_period_end),
                 "current_period_start" => Deserialize::begin(&mut self.current_period_start),
+                "current_trial" => Deserialize::begin(&mut self.current_trial),
                 "discounts" => Deserialize::begin(&mut self.discounts),
                 "id" => Deserialize::begin(&mut self.id),
                 "metadata" => Deserialize::begin(&mut self.metadata),
@@ -122,6 +126,7 @@ const _: () = {
                 created: None,
                 current_period_end: None,
                 current_period_start: None,
+                current_trial: Some(None),
                 discounts: None,
                 id: None,
                 metadata: None,
@@ -134,53 +139,43 @@ const _: () = {
         }
 
         fn take_out(&mut self) -> Option<Self::Out> {
-            let (
-                Some(billed_until),
-                Some(billing_thresholds),
-                Some(created),
-                Some(current_period_end),
-                Some(current_period_start),
-                Some(discounts),
-                Some(id),
-                Some(metadata),
-                Some(plan),
-                Some(price),
-                Some(quantity),
-                Some(subscription),
-                Some(tax_rates),
-            ) = (
-                self.billed_until,
-                self.billing_thresholds,
-                self.created,
-                self.current_period_end,
-                self.current_period_start,
-                self.discounts.take(),
-                self.id.take(),
-                self.metadata.take(),
-                self.plan.take(),
-                self.price.take(),
-                self.quantity,
-                self.subscription.take(),
-                self.tax_rates.take(),
-            )
-            else {
-                return None;
-            };
-            Some(Self::Out {
-                billed_until,
-                billing_thresholds,
-                created,
-                current_period_end,
-                current_period_start,
-                discounts,
-                id,
-                metadata,
-                plan,
-                price,
-                quantity,
-                subscription,
-                tax_rates,
-            })
+            match core::mem::replace(self, Self::deser_default()) {
+                Self {
+                    billed_until: Some(billed_until),
+                    billing_thresholds: Some(billing_thresholds),
+                    created: Some(created),
+                    current_period_end: Some(current_period_end),
+                    current_period_start: Some(current_period_start),
+                    current_trial: Some(current_trial),
+                    discounts: Some(discounts),
+                    id: Some(id),
+                    metadata: Some(metadata),
+                    plan: Some(plan),
+                    price: Some(price),
+                    quantity: Some(quantity),
+                    subscription: Some(subscription),
+                    tax_rates: Some(tax_rates),
+                } => Some(Self::Out {
+                    billed_until,
+                    billing_thresholds,
+                    created,
+                    current_period_end,
+                    current_period_start,
+                    current_trial,
+                    discounts,
+                    id,
+                    metadata,
+                    plan,
+                    price,
+                    quantity,
+                    subscription,
+                    tax_rates,
+                }),
+                builder => {
+                    *self = builder;
+                    None
+                }
+            }
         }
     }
 
@@ -190,7 +185,7 @@ const _: () = {
         }
 
         fn finish(&mut self) -> Result<()> {
-            *self.out = self.builder.take_out();
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
     }
@@ -201,29 +196,7 @@ const _: () = {
 
     impl FromValueOpt for SubscriptionItem {
         fn from_value(v: Value) -> Option<Self> {
-            let Value::Object(obj) = v else {
-                return None;
-            };
-            let mut b = SubscriptionItemBuilder::deser_default();
-            for (k, v) in obj {
-                match k.as_str() {
-                    "billed_until" => b.billed_until = FromValueOpt::from_value(v),
-                    "billing_thresholds" => b.billing_thresholds = FromValueOpt::from_value(v),
-                    "created" => b.created = FromValueOpt::from_value(v),
-                    "current_period_end" => b.current_period_end = FromValueOpt::from_value(v),
-                    "current_period_start" => b.current_period_start = FromValueOpt::from_value(v),
-                    "discounts" => b.discounts = FromValueOpt::from_value(v),
-                    "id" => b.id = FromValueOpt::from_value(v),
-                    "metadata" => b.metadata = FromValueOpt::from_value(v),
-                    "plan" => b.plan = FromValueOpt::from_value(v),
-                    "price" => b.price = FromValueOpt::from_value(v),
-                    "quantity" => b.quantity = FromValueOpt::from_value(v),
-                    "subscription" => b.subscription = FromValueOpt::from_value(v),
-                    "tax_rates" => b.tax_rates = FromValueOpt::from_value(v),
-                    _ => {}
-                }
-            }
-            b.take_out()
+            stripe_types::miniserde_helpers::from_value_via_deserialize(v)
         }
     }
 };
@@ -231,12 +204,13 @@ const _: () = {
 impl serde::Serialize for SubscriptionItem {
     fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
         use serde::ser::SerializeStruct;
-        let mut s = s.serialize_struct("SubscriptionItem", 14)?;
+        let mut s = s.serialize_struct("SubscriptionItem", 15)?;
         s.serialize_field("billed_until", &self.billed_until)?;
         s.serialize_field("billing_thresholds", &self.billing_thresholds)?;
         s.serialize_field("created", &self.created)?;
         s.serialize_field("current_period_end", &self.current_period_end)?;
         s.serialize_field("current_period_start", &self.current_period_start)?;
+        s.serialize_field("current_trial", &self.current_trial)?;
         s.serialize_field("discounts", &self.discounts)?;
         s.serialize_field("id", &self.id)?;
         s.serialize_field("metadata", &self.metadata)?;

@@ -4,9 +4,9 @@
 #[cfg_attr(feature = "serialize", derive(serde::Serialize))]
 #[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
 pub struct InsightsResourcesPaymentEvaluationMoneyMovementDetails {
-    /// Describes card money movement details for the payment evaluation.
+    /// Describes card money movement details.
     pub card: Option<stripe_fraud::InsightsResourcesPaymentEvaluationMoneyMovementCard>,
-    /// Describes the type of money movement. Currently only `card` is supported.
+    /// Describes the type of money movement.
     pub money_movement_type:
         InsightsResourcesPaymentEvaluationMoneyMovementDetailsMoneyMovementType,
 }
@@ -76,12 +76,15 @@ const _: () = {
         }
 
         fn take_out(&mut self) -> Option<Self::Out> {
-            let (Some(card), Some(money_movement_type)) =
-                (self.card.take(), self.money_movement_type.take())
-            else {
-                return None;
-            };
-            Some(Self::Out { card, money_movement_type })
+            match core::mem::replace(self, Self::deser_default()) {
+                Self { card: Some(card), money_movement_type: Some(money_movement_type) } => {
+                    Some(Self::Out { card, money_movement_type })
+                }
+                builder => {
+                    *self = builder;
+                    None
+                }
+            }
         }
     }
 
@@ -91,7 +94,7 @@ const _: () = {
         }
 
         fn finish(&mut self) -> Result<()> {
-            *self.out = self.builder.take_out();
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
     }
@@ -102,23 +105,11 @@ const _: () = {
 
     impl FromValueOpt for InsightsResourcesPaymentEvaluationMoneyMovementDetails {
         fn from_value(v: Value) -> Option<Self> {
-            let Value::Object(obj) = v else {
-                return None;
-            };
-            let mut b =
-                InsightsResourcesPaymentEvaluationMoneyMovementDetailsBuilder::deser_default();
-            for (k, v) in obj {
-                match k.as_str() {
-                    "card" => b.card = FromValueOpt::from_value(v),
-                    "money_movement_type" => b.money_movement_type = FromValueOpt::from_value(v),
-                    _ => {}
-                }
-            }
-            b.take_out()
+            stripe_types::miniserde_helpers::from_value_via_deserialize(v)
         }
     }
 };
-/// Describes the type of money movement. Currently only `card` is supported.
+/// Describes the type of money movement.
 #[derive(Clone, Eq, PartialEq)]
 #[non_exhaustive]
 pub enum InsightsResourcesPaymentEvaluationMoneyMovementDetailsMoneyMovementType {

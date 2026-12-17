@@ -29,6 +29,8 @@ pub struct AccountCapabilities {
     pub bizum_payments: Option<stripe_shared::AccountCapabilitiesStatus>,
     /// The status of the blik payments capability of the account, or whether the account can directly process blik charges.
     pub blik_payments: Option<stripe_shared::AccountCapabilitiesStatus>,
+    /// The status of the BLIK recurring payments capability of the account, or whether the account can accept recurring and subscription BLIK payments.
+    pub blik_recurring_payments: Option<stripe_shared::AccountCapabilitiesStatus>,
     /// The status of the boleto payments capability of the account, or whether the account can directly process boleto charges.
     pub boleto_payments: Option<stripe_shared::AccountCapabilitiesStatus>,
     /// The status of the card issuing capability of the account, or whether you can use Issuing to distribute funds on cards.
@@ -93,6 +95,8 @@ pub struct AccountCapabilities {
     pub payco_payments: Option<stripe_shared::AccountCapabilitiesStatus>,
     /// The status of the paynow payments capability of the account, or whether the account can directly process paynow charges.
     pub paynow_payments: Option<stripe_shared::AccountCapabilitiesStatus>,
+    /// The status of the Paypay capability of the account, or whether the account can directly process Paypay payments.
+    pub paypay_payments: Option<stripe_shared::AccountCapabilitiesStatus>,
     /// The status of the PayTo capability of the account, or whether the account can directly process PayTo charges.
     pub payto_payments: Option<stripe_shared::AccountCapabilitiesStatus>,
     /// The status of the pix payments capability of the account, or whether the account can directly process pix charges.
@@ -111,6 +115,8 @@ pub struct AccountCapabilities {
     pub sepa_bank_transfer_payments: Option<stripe_shared::AccountCapabilitiesStatus>,
     /// The status of the SEPA Direct Debits payments capability of the account, or whether the account can directly process SEPA Direct Debits charges.
     pub sepa_debit_payments: Option<stripe_shared::AccountCapabilitiesStatus>,
+    /// The status of the SeQura capability of the account, or whether the account can directly process SeQura payments.
+    pub sequra_payments: Option<stripe_shared::AccountCapabilitiesStatus>,
     /// The status of the Sofort payments capability of the account, or whether the account can directly process Sofort charges.
     pub sofort_payments: Option<stripe_shared::AccountCapabilitiesStatus>,
     /// The status of the Sunbit capability of the account, or whether the account can directly process Sunbit payments.
@@ -133,6 +139,8 @@ pub struct AccountCapabilities {
     pub us_bank_account_ach_payments: Option<stripe_shared::AccountCapabilitiesStatus>,
     /// The status of the US customer_balance payments (USD currency) capability of the account, or whether the account can directly process US customer_balance charges.
     pub us_bank_transfer_payments: Option<stripe_shared::AccountCapabilitiesStatus>,
+    /// The status of the Wero capability of the account, or whether the account can directly process Wero payments.
+    pub wero_payments: Option<stripe_shared::AccountCapabilitiesStatus>,
     /// The status of the Zip capability of the account, or whether the account can directly process Zip charges.
     pub zip_payments: Option<stripe_shared::AccountCapabilitiesStatus>,
 }
@@ -157,6 +165,7 @@ pub struct AccountCapabilitiesBuilder {
     billie_payments: Option<Option<stripe_shared::AccountCapabilitiesStatus>>,
     bizum_payments: Option<Option<stripe_shared::AccountCapabilitiesStatus>>,
     blik_payments: Option<Option<stripe_shared::AccountCapabilitiesStatus>>,
+    blik_recurring_payments: Option<Option<stripe_shared::AccountCapabilitiesStatus>>,
     boleto_payments: Option<Option<stripe_shared::AccountCapabilitiesStatus>>,
     card_issuing: Option<Option<stripe_shared::AccountCapabilitiesStatus>>,
     card_payments: Option<Option<stripe_shared::AccountCapabilitiesStatus>>,
@@ -189,6 +198,7 @@ pub struct AccountCapabilitiesBuilder {
     pay_by_bank_payments: Option<Option<stripe_shared::AccountCapabilitiesStatus>>,
     payco_payments: Option<Option<stripe_shared::AccountCapabilitiesStatus>>,
     paynow_payments: Option<Option<stripe_shared::AccountCapabilitiesStatus>>,
+    paypay_payments: Option<Option<stripe_shared::AccountCapabilitiesStatus>>,
     payto_payments: Option<Option<stripe_shared::AccountCapabilitiesStatus>>,
     pix_payments: Option<Option<stripe_shared::AccountCapabilitiesStatus>>,
     promptpay_payments: Option<Option<stripe_shared::AccountCapabilitiesStatus>>,
@@ -198,6 +208,7 @@ pub struct AccountCapabilitiesBuilder {
     scalapay_payments: Option<Option<stripe_shared::AccountCapabilitiesStatus>>,
     sepa_bank_transfer_payments: Option<Option<stripe_shared::AccountCapabilitiesStatus>>,
     sepa_debit_payments: Option<Option<stripe_shared::AccountCapabilitiesStatus>>,
+    sequra_payments: Option<Option<stripe_shared::AccountCapabilitiesStatus>>,
     sofort_payments: Option<Option<stripe_shared::AccountCapabilitiesStatus>>,
     sunbit_payments: Option<Option<stripe_shared::AccountCapabilitiesStatus>>,
     swish_payments: Option<Option<stripe_shared::AccountCapabilitiesStatus>>,
@@ -209,6 +220,7 @@ pub struct AccountCapabilitiesBuilder {
     upi_payments: Option<Option<stripe_shared::AccountCapabilitiesStatus>>,
     us_bank_account_ach_payments: Option<Option<stripe_shared::AccountCapabilitiesStatus>>,
     us_bank_transfer_payments: Option<Option<stripe_shared::AccountCapabilitiesStatus>>,
+    wero_payments: Option<Option<stripe_shared::AccountCapabilitiesStatus>>,
     zip_payments: Option<Option<stripe_shared::AccountCapabilitiesStatus>>,
 }
 
@@ -267,6 +279,7 @@ const _: () = {
                 "billie_payments" => Deserialize::begin(&mut self.billie_payments),
                 "bizum_payments" => Deserialize::begin(&mut self.bizum_payments),
                 "blik_payments" => Deserialize::begin(&mut self.blik_payments),
+                "blik_recurring_payments" => Deserialize::begin(&mut self.blik_recurring_payments),
                 "boleto_payments" => Deserialize::begin(&mut self.boleto_payments),
                 "card_issuing" => Deserialize::begin(&mut self.card_issuing),
                 "card_payments" => Deserialize::begin(&mut self.card_payments),
@@ -311,6 +324,7 @@ const _: () = {
                 "pay_by_bank_payments" => Deserialize::begin(&mut self.pay_by_bank_payments),
                 "payco_payments" => Deserialize::begin(&mut self.payco_payments),
                 "paynow_payments" => Deserialize::begin(&mut self.paynow_payments),
+                "paypay_payments" => Deserialize::begin(&mut self.paypay_payments),
                 "payto_payments" => Deserialize::begin(&mut self.payto_payments),
                 "pix_payments" => Deserialize::begin(&mut self.pix_payments),
                 "promptpay_payments" => Deserialize::begin(&mut self.promptpay_payments),
@@ -322,6 +336,7 @@ const _: () = {
                     Deserialize::begin(&mut self.sepa_bank_transfer_payments)
                 }
                 "sepa_debit_payments" => Deserialize::begin(&mut self.sepa_debit_payments),
+                "sequra_payments" => Deserialize::begin(&mut self.sequra_payments),
                 "sofort_payments" => Deserialize::begin(&mut self.sofort_payments),
                 "sunbit_payments" => Deserialize::begin(&mut self.sunbit_payments),
                 "swish_payments" => Deserialize::begin(&mut self.swish_payments),
@@ -339,6 +354,7 @@ const _: () = {
                 "us_bank_transfer_payments" => {
                     Deserialize::begin(&mut self.us_bank_transfer_payments)
                 }
+                "wero_payments" => Deserialize::begin(&mut self.wero_payments),
                 "zip_payments" => Deserialize::begin(&mut self.zip_payments),
                 _ => <dyn Visitor>::ignore(),
             })
@@ -359,6 +375,7 @@ const _: () = {
                 billie_payments: Some(None),
                 bizum_payments: Some(None),
                 blik_payments: Some(None),
+                blik_recurring_payments: Some(None),
                 boleto_payments: Some(None),
                 card_issuing: Some(None),
                 card_payments: Some(None),
@@ -391,6 +408,7 @@ const _: () = {
                 pay_by_bank_payments: Some(None),
                 payco_payments: Some(None),
                 paynow_payments: Some(None),
+                paypay_payments: Some(None),
                 payto_payments: Some(None),
                 pix_payments: Some(None),
                 promptpay_payments: Some(None),
@@ -400,6 +418,7 @@ const _: () = {
                 scalapay_payments: Some(None),
                 sepa_bank_transfer_payments: Some(None),
                 sepa_debit_payments: Some(None),
+                sequra_payments: Some(None),
                 sofort_payments: Some(None),
                 sunbit_payments: Some(None),
                 swish_payments: Some(None),
@@ -411,217 +430,161 @@ const _: () = {
                 upi_payments: Some(None),
                 us_bank_account_ach_payments: Some(None),
                 us_bank_transfer_payments: Some(None),
+                wero_payments: Some(None),
                 zip_payments: Some(None),
             }
         }
 
         fn take_out(&mut self) -> Option<Self::Out> {
-            let (
-                Some(acss_debit_payments),
-                Some(affirm_payments),
-                Some(afterpay_clearpay_payments),
-                Some(alma_payments),
-                Some(amazon_pay_payments),
-                Some(app_distribution),
-                Some(au_becs_debit_payments),
-                Some(bacs_debit_payments),
-                Some(bancontact_payments),
-                Some(bank_transfer_payments),
-                Some(billie_payments),
-                Some(bizum_payments),
-                Some(blik_payments),
-                Some(boleto_payments),
-                Some(card_issuing),
-                Some(card_payments),
-                Some(cartes_bancaires_payments),
-                Some(cashapp_payments),
-                Some(crypto_payments),
-                Some(eps_payments),
-                Some(fpx_payments),
-                Some(gb_bank_transfer_payments),
-                Some(giropay_payments),
-                Some(grabpay_payments),
-                Some(ideal_payments),
-                Some(india_international_payments),
-                Some(jcb_payments),
-                Some(jp_bank_transfer_payments),
-                Some(kakao_pay_payments),
-                Some(klarna_payments),
-                Some(konbini_payments),
-                Some(kr_card_payments),
-                Some(legacy_payments),
-                Some(link_payments),
-                Some(mb_way_payments),
-                Some(mobilepay_payments),
-                Some(multibanco_payments),
-                Some(mx_bank_transfer_payments),
-                Some(naver_pay_payments),
-                Some(nz_bank_account_becs_debit_payments),
-                Some(oxxo_payments),
-                Some(p24_payments),
-                Some(pay_by_bank_payments),
-                Some(payco_payments),
-                Some(paynow_payments),
-                Some(payto_payments),
-                Some(pix_payments),
-                Some(promptpay_payments),
-                Some(revolut_pay_payments),
-                Some(samsung_pay_payments),
-                Some(satispay_payments),
-                Some(scalapay_payments),
-                Some(sepa_bank_transfer_payments),
-                Some(sepa_debit_payments),
-                Some(sofort_payments),
-                Some(sunbit_payments),
-                Some(swish_payments),
-                Some(tax_reporting_us_1099_k),
-                Some(tax_reporting_us_1099_misc),
-                Some(transfers),
-                Some(treasury),
-                Some(twint_payments),
-                Some(upi_payments),
-                Some(us_bank_account_ach_payments),
-                Some(us_bank_transfer_payments),
-                Some(zip_payments),
-            ) = (
-                self.acss_debit_payments.take(),
-                self.affirm_payments.take(),
-                self.afterpay_clearpay_payments.take(),
-                self.alma_payments.take(),
-                self.amazon_pay_payments.take(),
-                self.app_distribution.take(),
-                self.au_becs_debit_payments.take(),
-                self.bacs_debit_payments.take(),
-                self.bancontact_payments.take(),
-                self.bank_transfer_payments.take(),
-                self.billie_payments.take(),
-                self.bizum_payments.take(),
-                self.blik_payments.take(),
-                self.boleto_payments.take(),
-                self.card_issuing.take(),
-                self.card_payments.take(),
-                self.cartes_bancaires_payments.take(),
-                self.cashapp_payments.take(),
-                self.crypto_payments.take(),
-                self.eps_payments.take(),
-                self.fpx_payments.take(),
-                self.gb_bank_transfer_payments.take(),
-                self.giropay_payments.take(),
-                self.grabpay_payments.take(),
-                self.ideal_payments.take(),
-                self.india_international_payments.take(),
-                self.jcb_payments.take(),
-                self.jp_bank_transfer_payments.take(),
-                self.kakao_pay_payments.take(),
-                self.klarna_payments.take(),
-                self.konbini_payments.take(),
-                self.kr_card_payments.take(),
-                self.legacy_payments.take(),
-                self.link_payments.take(),
-                self.mb_way_payments.take(),
-                self.mobilepay_payments.take(),
-                self.multibanco_payments.take(),
-                self.mx_bank_transfer_payments.take(),
-                self.naver_pay_payments.take(),
-                self.nz_bank_account_becs_debit_payments.take(),
-                self.oxxo_payments.take(),
-                self.p24_payments.take(),
-                self.pay_by_bank_payments.take(),
-                self.payco_payments.take(),
-                self.paynow_payments.take(),
-                self.payto_payments.take(),
-                self.pix_payments.take(),
-                self.promptpay_payments.take(),
-                self.revolut_pay_payments.take(),
-                self.samsung_pay_payments.take(),
-                self.satispay_payments.take(),
-                self.scalapay_payments.take(),
-                self.sepa_bank_transfer_payments.take(),
-                self.sepa_debit_payments.take(),
-                self.sofort_payments.take(),
-                self.sunbit_payments.take(),
-                self.swish_payments.take(),
-                self.tax_reporting_us_1099_k.take(),
-                self.tax_reporting_us_1099_misc.take(),
-                self.transfers.take(),
-                self.treasury.take(),
-                self.twint_payments.take(),
-                self.upi_payments.take(),
-                self.us_bank_account_ach_payments.take(),
-                self.us_bank_transfer_payments.take(),
-                self.zip_payments.take(),
-            )
-            else {
-                return None;
-            };
-            Some(Self::Out {
-                acss_debit_payments,
-                affirm_payments,
-                afterpay_clearpay_payments,
-                alma_payments,
-                amazon_pay_payments,
-                app_distribution,
-                au_becs_debit_payments,
-                bacs_debit_payments,
-                bancontact_payments,
-                bank_transfer_payments,
-                billie_payments,
-                bizum_payments,
-                blik_payments,
-                boleto_payments,
-                card_issuing,
-                card_payments,
-                cartes_bancaires_payments,
-                cashapp_payments,
-                crypto_payments,
-                eps_payments,
-                fpx_payments,
-                gb_bank_transfer_payments,
-                giropay_payments,
-                grabpay_payments,
-                ideal_payments,
-                india_international_payments,
-                jcb_payments,
-                jp_bank_transfer_payments,
-                kakao_pay_payments,
-                klarna_payments,
-                konbini_payments,
-                kr_card_payments,
-                legacy_payments,
-                link_payments,
-                mb_way_payments,
-                mobilepay_payments,
-                multibanco_payments,
-                mx_bank_transfer_payments,
-                naver_pay_payments,
-                nz_bank_account_becs_debit_payments,
-                oxxo_payments,
-                p24_payments,
-                pay_by_bank_payments,
-                payco_payments,
-                paynow_payments,
-                payto_payments,
-                pix_payments,
-                promptpay_payments,
-                revolut_pay_payments,
-                samsung_pay_payments,
-                satispay_payments,
-                scalapay_payments,
-                sepa_bank_transfer_payments,
-                sepa_debit_payments,
-                sofort_payments,
-                sunbit_payments,
-                swish_payments,
-                tax_reporting_us_1099_k,
-                tax_reporting_us_1099_misc,
-                transfers,
-                treasury,
-                twint_payments,
-                upi_payments,
-                us_bank_account_ach_payments,
-                us_bank_transfer_payments,
-                zip_payments,
-            })
+            match core::mem::replace(self, Self::deser_default()) {
+                Self {
+                    acss_debit_payments: Some(acss_debit_payments),
+                    affirm_payments: Some(affirm_payments),
+                    afterpay_clearpay_payments: Some(afterpay_clearpay_payments),
+                    alma_payments: Some(alma_payments),
+                    amazon_pay_payments: Some(amazon_pay_payments),
+                    app_distribution: Some(app_distribution),
+                    au_becs_debit_payments: Some(au_becs_debit_payments),
+                    bacs_debit_payments: Some(bacs_debit_payments),
+                    bancontact_payments: Some(bancontact_payments),
+                    bank_transfer_payments: Some(bank_transfer_payments),
+                    billie_payments: Some(billie_payments),
+                    bizum_payments: Some(bizum_payments),
+                    blik_payments: Some(blik_payments),
+                    blik_recurring_payments: Some(blik_recurring_payments),
+                    boleto_payments: Some(boleto_payments),
+                    card_issuing: Some(card_issuing),
+                    card_payments: Some(card_payments),
+                    cartes_bancaires_payments: Some(cartes_bancaires_payments),
+                    cashapp_payments: Some(cashapp_payments),
+                    crypto_payments: Some(crypto_payments),
+                    eps_payments: Some(eps_payments),
+                    fpx_payments: Some(fpx_payments),
+                    gb_bank_transfer_payments: Some(gb_bank_transfer_payments),
+                    giropay_payments: Some(giropay_payments),
+                    grabpay_payments: Some(grabpay_payments),
+                    ideal_payments: Some(ideal_payments),
+                    india_international_payments: Some(india_international_payments),
+                    jcb_payments: Some(jcb_payments),
+                    jp_bank_transfer_payments: Some(jp_bank_transfer_payments),
+                    kakao_pay_payments: Some(kakao_pay_payments),
+                    klarna_payments: Some(klarna_payments),
+                    konbini_payments: Some(konbini_payments),
+                    kr_card_payments: Some(kr_card_payments),
+                    legacy_payments: Some(legacy_payments),
+                    link_payments: Some(link_payments),
+                    mb_way_payments: Some(mb_way_payments),
+                    mobilepay_payments: Some(mobilepay_payments),
+                    multibanco_payments: Some(multibanco_payments),
+                    mx_bank_transfer_payments: Some(mx_bank_transfer_payments),
+                    naver_pay_payments: Some(naver_pay_payments),
+                    nz_bank_account_becs_debit_payments: Some(nz_bank_account_becs_debit_payments),
+                    oxxo_payments: Some(oxxo_payments),
+                    p24_payments: Some(p24_payments),
+                    pay_by_bank_payments: Some(pay_by_bank_payments),
+                    payco_payments: Some(payco_payments),
+                    paynow_payments: Some(paynow_payments),
+                    paypay_payments: Some(paypay_payments),
+                    payto_payments: Some(payto_payments),
+                    pix_payments: Some(pix_payments),
+                    promptpay_payments: Some(promptpay_payments),
+                    revolut_pay_payments: Some(revolut_pay_payments),
+                    samsung_pay_payments: Some(samsung_pay_payments),
+                    satispay_payments: Some(satispay_payments),
+                    scalapay_payments: Some(scalapay_payments),
+                    sepa_bank_transfer_payments: Some(sepa_bank_transfer_payments),
+                    sepa_debit_payments: Some(sepa_debit_payments),
+                    sequra_payments: Some(sequra_payments),
+                    sofort_payments: Some(sofort_payments),
+                    sunbit_payments: Some(sunbit_payments),
+                    swish_payments: Some(swish_payments),
+                    tax_reporting_us_1099_k: Some(tax_reporting_us_1099_k),
+                    tax_reporting_us_1099_misc: Some(tax_reporting_us_1099_misc),
+                    transfers: Some(transfers),
+                    treasury: Some(treasury),
+                    twint_payments: Some(twint_payments),
+                    upi_payments: Some(upi_payments),
+                    us_bank_account_ach_payments: Some(us_bank_account_ach_payments),
+                    us_bank_transfer_payments: Some(us_bank_transfer_payments),
+                    wero_payments: Some(wero_payments),
+                    zip_payments: Some(zip_payments),
+                } => Some(Self::Out {
+                    acss_debit_payments,
+                    affirm_payments,
+                    afterpay_clearpay_payments,
+                    alma_payments,
+                    amazon_pay_payments,
+                    app_distribution,
+                    au_becs_debit_payments,
+                    bacs_debit_payments,
+                    bancontact_payments,
+                    bank_transfer_payments,
+                    billie_payments,
+                    bizum_payments,
+                    blik_payments,
+                    blik_recurring_payments,
+                    boleto_payments,
+                    card_issuing,
+                    card_payments,
+                    cartes_bancaires_payments,
+                    cashapp_payments,
+                    crypto_payments,
+                    eps_payments,
+                    fpx_payments,
+                    gb_bank_transfer_payments,
+                    giropay_payments,
+                    grabpay_payments,
+                    ideal_payments,
+                    india_international_payments,
+                    jcb_payments,
+                    jp_bank_transfer_payments,
+                    kakao_pay_payments,
+                    klarna_payments,
+                    konbini_payments,
+                    kr_card_payments,
+                    legacy_payments,
+                    link_payments,
+                    mb_way_payments,
+                    mobilepay_payments,
+                    multibanco_payments,
+                    mx_bank_transfer_payments,
+                    naver_pay_payments,
+                    nz_bank_account_becs_debit_payments,
+                    oxxo_payments,
+                    p24_payments,
+                    pay_by_bank_payments,
+                    payco_payments,
+                    paynow_payments,
+                    paypay_payments,
+                    payto_payments,
+                    pix_payments,
+                    promptpay_payments,
+                    revolut_pay_payments,
+                    samsung_pay_payments,
+                    satispay_payments,
+                    scalapay_payments,
+                    sepa_bank_transfer_payments,
+                    sepa_debit_payments,
+                    sequra_payments,
+                    sofort_payments,
+                    sunbit_payments,
+                    swish_payments,
+                    tax_reporting_us_1099_k,
+                    tax_reporting_us_1099_misc,
+                    transfers,
+                    treasury,
+                    twint_payments,
+                    upi_payments,
+                    us_bank_account_ach_payments,
+                    us_bank_transfer_payments,
+                    wero_payments,
+                    zip_payments,
+                }),
+                builder => {
+                    *self = builder;
+                    None
+                }
+            }
         }
     }
 
@@ -631,7 +594,7 @@ const _: () = {
         }
 
         fn finish(&mut self) -> Result<()> {
-            *self.out = self.builder.take_out();
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
     }
@@ -642,110 +605,7 @@ const _: () = {
 
     impl FromValueOpt for AccountCapabilities {
         fn from_value(v: Value) -> Option<Self> {
-            let Value::Object(obj) = v else {
-                return None;
-            };
-            let mut b = AccountCapabilitiesBuilder::deser_default();
-            for (k, v) in obj {
-                match k.as_str() {
-                    "acss_debit_payments" => b.acss_debit_payments = FromValueOpt::from_value(v),
-                    "affirm_payments" => b.affirm_payments = FromValueOpt::from_value(v),
-                    "afterpay_clearpay_payments" => {
-                        b.afterpay_clearpay_payments = FromValueOpt::from_value(v)
-                    }
-                    "alma_payments" => b.alma_payments = FromValueOpt::from_value(v),
-                    "amazon_pay_payments" => b.amazon_pay_payments = FromValueOpt::from_value(v),
-                    "app_distribution" => b.app_distribution = FromValueOpt::from_value(v),
-                    "au_becs_debit_payments" => {
-                        b.au_becs_debit_payments = FromValueOpt::from_value(v)
-                    }
-                    "bacs_debit_payments" => b.bacs_debit_payments = FromValueOpt::from_value(v),
-                    "bancontact_payments" => b.bancontact_payments = FromValueOpt::from_value(v),
-                    "bank_transfer_payments" => {
-                        b.bank_transfer_payments = FromValueOpt::from_value(v)
-                    }
-                    "billie_payments" => b.billie_payments = FromValueOpt::from_value(v),
-                    "bizum_payments" => b.bizum_payments = FromValueOpt::from_value(v),
-                    "blik_payments" => b.blik_payments = FromValueOpt::from_value(v),
-                    "boleto_payments" => b.boleto_payments = FromValueOpt::from_value(v),
-                    "card_issuing" => b.card_issuing = FromValueOpt::from_value(v),
-                    "card_payments" => b.card_payments = FromValueOpt::from_value(v),
-                    "cartes_bancaires_payments" => {
-                        b.cartes_bancaires_payments = FromValueOpt::from_value(v)
-                    }
-                    "cashapp_payments" => b.cashapp_payments = FromValueOpt::from_value(v),
-                    "crypto_payments" => b.crypto_payments = FromValueOpt::from_value(v),
-                    "eps_payments" => b.eps_payments = FromValueOpt::from_value(v),
-                    "fpx_payments" => b.fpx_payments = FromValueOpt::from_value(v),
-                    "gb_bank_transfer_payments" => {
-                        b.gb_bank_transfer_payments = FromValueOpt::from_value(v)
-                    }
-                    "giropay_payments" => b.giropay_payments = FromValueOpt::from_value(v),
-                    "grabpay_payments" => b.grabpay_payments = FromValueOpt::from_value(v),
-                    "ideal_payments" => b.ideal_payments = FromValueOpt::from_value(v),
-                    "india_international_payments" => {
-                        b.india_international_payments = FromValueOpt::from_value(v)
-                    }
-                    "jcb_payments" => b.jcb_payments = FromValueOpt::from_value(v),
-                    "jp_bank_transfer_payments" => {
-                        b.jp_bank_transfer_payments = FromValueOpt::from_value(v)
-                    }
-                    "kakao_pay_payments" => b.kakao_pay_payments = FromValueOpt::from_value(v),
-                    "klarna_payments" => b.klarna_payments = FromValueOpt::from_value(v),
-                    "konbini_payments" => b.konbini_payments = FromValueOpt::from_value(v),
-                    "kr_card_payments" => b.kr_card_payments = FromValueOpt::from_value(v),
-                    "legacy_payments" => b.legacy_payments = FromValueOpt::from_value(v),
-                    "link_payments" => b.link_payments = FromValueOpt::from_value(v),
-                    "mb_way_payments" => b.mb_way_payments = FromValueOpt::from_value(v),
-                    "mobilepay_payments" => b.mobilepay_payments = FromValueOpt::from_value(v),
-                    "multibanco_payments" => b.multibanco_payments = FromValueOpt::from_value(v),
-                    "mx_bank_transfer_payments" => {
-                        b.mx_bank_transfer_payments = FromValueOpt::from_value(v)
-                    }
-                    "naver_pay_payments" => b.naver_pay_payments = FromValueOpt::from_value(v),
-                    "nz_bank_account_becs_debit_payments" => {
-                        b.nz_bank_account_becs_debit_payments = FromValueOpt::from_value(v)
-                    }
-                    "oxxo_payments" => b.oxxo_payments = FromValueOpt::from_value(v),
-                    "p24_payments" => b.p24_payments = FromValueOpt::from_value(v),
-                    "pay_by_bank_payments" => b.pay_by_bank_payments = FromValueOpt::from_value(v),
-                    "payco_payments" => b.payco_payments = FromValueOpt::from_value(v),
-                    "paynow_payments" => b.paynow_payments = FromValueOpt::from_value(v),
-                    "payto_payments" => b.payto_payments = FromValueOpt::from_value(v),
-                    "pix_payments" => b.pix_payments = FromValueOpt::from_value(v),
-                    "promptpay_payments" => b.promptpay_payments = FromValueOpt::from_value(v),
-                    "revolut_pay_payments" => b.revolut_pay_payments = FromValueOpt::from_value(v),
-                    "samsung_pay_payments" => b.samsung_pay_payments = FromValueOpt::from_value(v),
-                    "satispay_payments" => b.satispay_payments = FromValueOpt::from_value(v),
-                    "scalapay_payments" => b.scalapay_payments = FromValueOpt::from_value(v),
-                    "sepa_bank_transfer_payments" => {
-                        b.sepa_bank_transfer_payments = FromValueOpt::from_value(v)
-                    }
-                    "sepa_debit_payments" => b.sepa_debit_payments = FromValueOpt::from_value(v),
-                    "sofort_payments" => b.sofort_payments = FromValueOpt::from_value(v),
-                    "sunbit_payments" => b.sunbit_payments = FromValueOpt::from_value(v),
-                    "swish_payments" => b.swish_payments = FromValueOpt::from_value(v),
-                    "tax_reporting_us_1099_k" => {
-                        b.tax_reporting_us_1099_k = FromValueOpt::from_value(v)
-                    }
-                    "tax_reporting_us_1099_misc" => {
-                        b.tax_reporting_us_1099_misc = FromValueOpt::from_value(v)
-                    }
-                    "transfers" => b.transfers = FromValueOpt::from_value(v),
-                    "treasury" => b.treasury = FromValueOpt::from_value(v),
-                    "twint_payments" => b.twint_payments = FromValueOpt::from_value(v),
-                    "upi_payments" => b.upi_payments = FromValueOpt::from_value(v),
-                    "us_bank_account_ach_payments" => {
-                        b.us_bank_account_ach_payments = FromValueOpt::from_value(v)
-                    }
-                    "us_bank_transfer_payments" => {
-                        b.us_bank_transfer_payments = FromValueOpt::from_value(v)
-                    }
-                    "zip_payments" => b.zip_payments = FromValueOpt::from_value(v),
-                    _ => {}
-                }
-            }
-            b.take_out()
+            stripe_types::miniserde_helpers::from_value_via_deserialize(v)
         }
     }
 };

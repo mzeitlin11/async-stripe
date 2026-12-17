@@ -3,6 +3,7 @@
 #[cfg_attr(feature = "serialize", derive(serde::Serialize))]
 #[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
 pub struct PaymentIntentPaymentMethodOptionsBlik {
+    pub mandate_options: Option<stripe_shared::PaymentIntentPaymentMethodOptionsMandateOptionsBlik>,
     /// Indicates that you intend to make future payments with this PaymentIntent's payment method.
     ///
     /// If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions.
@@ -21,6 +22,8 @@ impl std::fmt::Debug for PaymentIntentPaymentMethodOptionsBlik {
 }
 #[doc(hidden)]
 pub struct PaymentIntentPaymentMethodOptionsBlikBuilder {
+    mandate_options:
+        Option<Option<stripe_shared::PaymentIntentPaymentMethodOptionsMandateOptionsBlik>>,
     setup_future_usage: Option<Option<PaymentIntentPaymentMethodOptionsBlikSetupFutureUsage>>,
 }
 
@@ -64,20 +67,27 @@ const _: () = {
         type Out = PaymentIntentPaymentMethodOptionsBlik;
         fn key(&mut self, k: &str) -> Result<&mut dyn Visitor> {
             Ok(match k {
+                "mandate_options" => Deserialize::begin(&mut self.mandate_options),
                 "setup_future_usage" => Deserialize::begin(&mut self.setup_future_usage),
                 _ => <dyn Visitor>::ignore(),
             })
         }
 
         fn deser_default() -> Self {
-            Self { setup_future_usage: Some(None) }
+            Self { mandate_options: Some(None), setup_future_usage: Some(None) }
         }
 
         fn take_out(&mut self) -> Option<Self::Out> {
-            let (Some(setup_future_usage),) = (self.setup_future_usage.take(),) else {
-                return None;
-            };
-            Some(Self::Out { setup_future_usage })
+            match core::mem::replace(self, Self::deser_default()) {
+                Self {
+                    mandate_options: Some(mandate_options),
+                    setup_future_usage: Some(setup_future_usage),
+                } => Some(Self::Out { mandate_options, setup_future_usage }),
+                builder => {
+                    *self = builder;
+                    None
+                }
+            }
         }
     }
 
@@ -87,7 +97,7 @@ const _: () = {
         }
 
         fn finish(&mut self) -> Result<()> {
-            *self.out = self.builder.take_out();
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
     }
@@ -98,17 +108,7 @@ const _: () = {
 
     impl FromValueOpt for PaymentIntentPaymentMethodOptionsBlik {
         fn from_value(v: Value) -> Option<Self> {
-            let Value::Object(obj) = v else {
-                return None;
-            };
-            let mut b = PaymentIntentPaymentMethodOptionsBlikBuilder::deser_default();
-            for (k, v) in obj {
-                match k.as_str() {
-                    "setup_future_usage" => b.setup_future_usage = FromValueOpt::from_value(v),
-                    _ => {}
-                }
-            }
-            b.take_out()
+            stripe_types::miniserde_helpers::from_value_via_deserialize(v)
         }
     }
 };
@@ -124,6 +124,7 @@ const _: () = {
 #[non_exhaustive]
 pub enum PaymentIntentPaymentMethodOptionsBlikSetupFutureUsage {
     None,
+    OffSession,
     /// An unrecognized value from Stripe. Should not be used as a request parameter.
     Unknown(String),
 }
@@ -132,6 +133,7 @@ impl PaymentIntentPaymentMethodOptionsBlikSetupFutureUsage {
         use PaymentIntentPaymentMethodOptionsBlikSetupFutureUsage::*;
         match self {
             None => "none",
+            OffSession => "off_session",
             Unknown(v) => v,
         }
     }
@@ -143,6 +145,7 @@ impl std::str::FromStr for PaymentIntentPaymentMethodOptionsBlikSetupFutureUsage
         use PaymentIntentPaymentMethodOptionsBlikSetupFutureUsage::*;
         match s {
             "none" => Ok(None),
+            "off_session" => Ok(OffSession),
             v => {
                 tracing::warn!(
                     "Unknown value '{}' for enum '{}'",

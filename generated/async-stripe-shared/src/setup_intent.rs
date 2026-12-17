@@ -1,6 +1,6 @@
 /// A SetupIntent guides you through the process of setting up and saving a customer's payment credentials for future payments.
 /// For example, you can use a SetupIntent to set up and save your customer's card without immediately collecting a payment.
-/// Later, you can use [PaymentIntents](https://api.stripe.com#payment_intents) to drive the payment flow.
+/// Later, you can use [PaymentIntents](https://docs.stripe.com/api#payment_intents) to drive the payment flow.
 ///
 /// Create a SetupIntent when you're ready to collect your customer's payment credentials.
 /// Don't maintain long-lived, unconfirmed SetupIntents because they might not be valid.
@@ -11,9 +11,9 @@
 /// For example, cardholders in [certain regions](https://stripe.com/guides/strong-customer-authentication) might need to be run through.
 /// [Strong Customer Authentication](https://docs.stripe.com/strong-customer-authentication) during payment method collection.
 /// to streamline later [off-session payments](https://docs.stripe.com/payments/setup-intents).
-/// If you use the SetupIntent with a [Customer](https://api.stripe.com#setup_intent_object-customer),
+/// If you use the SetupIntent with a [Customer](https://docs.stripe.com/api#setup_intent_object-customer),.
 /// it automatically attaches the resulting payment method to that Customer after successful setup.
-/// We recommend using SetupIntents or [setup_future_usage](https://api.stripe.com#payment_intent_object-setup_future_usage) on.
+/// We recommend using SetupIntents or [setup_future_usage](https://docs.stripe.com/api#payment_intent_object-setup_future_usage) on.
 /// PaymentIntents to save payment methods to prevent saving invalid or unoptimized payment methods.
 ///
 /// By using SetupIntents, you can reduce friction for your customers, even as regulations change over time.
@@ -268,98 +268,71 @@ const _: () = {
         }
 
         fn take_out(&mut self) -> Option<Self::Out> {
-            let (
-                Some(allowed_payment_method_types),
-                Some(application),
-                Some(attach_to_self),
-                Some(automatic_payment_methods),
-                Some(cancellation_reason),
-                Some(client_secret),
-                Some(created),
-                Some(customer),
-                Some(customer_account),
-                Some(description),
-                Some(excluded_payment_method_types),
-                Some(flow_directions),
-                Some(id),
-                Some(last_setup_error),
-                Some(latest_attempt),
-                Some(livemode),
-                Some(managed_payments),
-                Some(mandate),
-                Some(metadata),
-                Some(next_action),
-                Some(on_behalf_of),
-                Some(payment_method),
-                Some(payment_method_configuration_details),
-                Some(payment_method_options),
-                Some(payment_method_types),
-                Some(single_use_mandate),
-                Some(status),
-                Some(usage),
-            ) = (
-                self.allowed_payment_method_types.take(),
-                self.application.take(),
-                self.attach_to_self,
-                self.automatic_payment_methods.take(),
-                self.cancellation_reason.take(),
-                self.client_secret.take(),
-                self.created,
-                self.customer.take(),
-                self.customer_account.take(),
-                self.description.take(),
-                self.excluded_payment_method_types.take(),
-                self.flow_directions.take(),
-                self.id.take(),
-                self.last_setup_error.take(),
-                self.latest_attempt.take(),
-                self.livemode,
-                self.managed_payments,
-                self.mandate.take(),
-                self.metadata.take(),
-                self.next_action.take(),
-                self.on_behalf_of.take(),
-                self.payment_method.take(),
-                self.payment_method_configuration_details.take(),
-                self.payment_method_options.take(),
-                self.payment_method_types.take(),
-                self.single_use_mandate.take(),
-                self.status.take(),
-                self.usage.take(),
-            )
-            else {
-                return None;
-            };
-            Some(Self::Out {
-                allowed_payment_method_types,
-                application,
-                attach_to_self,
-                automatic_payment_methods,
-                cancellation_reason,
-                client_secret,
-                created,
-                customer,
-                customer_account,
-                description,
-                excluded_payment_method_types,
-                flow_directions,
-                id,
-                last_setup_error,
-                latest_attempt,
-                livemode,
-                managed_payments,
-                mandate,
-                metadata,
-                next_action,
-                on_behalf_of,
-                payment_method,
-                payment_method_configuration_details,
-                payment_method_options,
-                payment_method_types,
-                single_use_mandate,
-                status,
-                usage,
-            })
+            match core::mem::replace(self, Self::deser_default()) {
+                Self {
+                    allowed_payment_method_types: Some(allowed_payment_method_types),
+                    application: Some(application),
+                    attach_to_self: Some(attach_to_self),
+                    automatic_payment_methods: Some(automatic_payment_methods),
+                    cancellation_reason: Some(cancellation_reason),
+                    client_secret: Some(client_secret),
+                    created: Some(created),
+                    customer: Some(customer),
+                    customer_account: Some(customer_account),
+                    description: Some(description),
+                    excluded_payment_method_types: Some(excluded_payment_method_types),
+                    flow_directions: Some(flow_directions),
+                    id: Some(id),
+                    last_setup_error: Some(last_setup_error),
+                    latest_attempt: Some(latest_attempt),
+                    livemode: Some(livemode),
+                    managed_payments: Some(managed_payments),
+                    mandate: Some(mandate),
+                    metadata: Some(metadata),
+                    next_action: Some(next_action),
+                    on_behalf_of: Some(on_behalf_of),
+                    payment_method: Some(payment_method),
+                    payment_method_configuration_details: Some(payment_method_configuration_details),
+                    payment_method_options: Some(payment_method_options),
+                    payment_method_types: Some(payment_method_types),
+                    single_use_mandate: Some(single_use_mandate),
+                    status: Some(status),
+                    usage: Some(usage),
+                } => Some(Self::Out {
+                    allowed_payment_method_types,
+                    application,
+                    attach_to_self,
+                    automatic_payment_methods,
+                    cancellation_reason,
+                    client_secret,
+                    created,
+                    customer,
+                    customer_account,
+                    description,
+                    excluded_payment_method_types,
+                    flow_directions,
+                    id,
+                    last_setup_error,
+                    latest_attempt,
+                    livemode,
+                    managed_payments,
+                    mandate,
+                    metadata,
+                    next_action,
+                    on_behalf_of,
+                    payment_method,
+                    payment_method_configuration_details,
+                    payment_method_options,
+                    payment_method_types,
+                    single_use_mandate,
+                    status,
+                    usage,
+                }),
+                builder => {
+                    *self = builder;
+                    None
+                }
+            }
         }
     }
 
@@ -369,7 +342,7 @@ const _: () = {
         }
 
         fn finish(&mut self) -> Result<()> {
-            *self.out = self.builder.take_out();
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
     }
@@ -380,54 +353,7 @@ const _: () = {
 
     impl FromValueOpt for SetupIntent {
         fn from_value(v: Value) -> Option<Self> {
-            let Value::Object(obj) = v else {
-                return None;
-            };
-            let mut b = SetupIntentBuilder::deser_default();
-            for (k, v) in obj {
-                match k.as_str() {
-                    "allowed_payment_method_types" => {
-                        b.allowed_payment_method_types = FromValueOpt::from_value(v)
-                    }
-                    "application" => b.application = FromValueOpt::from_value(v),
-                    "attach_to_self" => b.attach_to_self = FromValueOpt::from_value(v),
-                    "automatic_payment_methods" => {
-                        b.automatic_payment_methods = FromValueOpt::from_value(v)
-                    }
-                    "cancellation_reason" => b.cancellation_reason = FromValueOpt::from_value(v),
-                    "client_secret" => b.client_secret = FromValueOpt::from_value(v),
-                    "created" => b.created = FromValueOpt::from_value(v),
-                    "customer" => b.customer = FromValueOpt::from_value(v),
-                    "customer_account" => b.customer_account = FromValueOpt::from_value(v),
-                    "description" => b.description = FromValueOpt::from_value(v),
-                    "excluded_payment_method_types" => {
-                        b.excluded_payment_method_types = FromValueOpt::from_value(v)
-                    }
-                    "flow_directions" => b.flow_directions = FromValueOpt::from_value(v),
-                    "id" => b.id = FromValueOpt::from_value(v),
-                    "last_setup_error" => b.last_setup_error = FromValueOpt::from_value(v),
-                    "latest_attempt" => b.latest_attempt = FromValueOpt::from_value(v),
-                    "livemode" => b.livemode = FromValueOpt::from_value(v),
-                    "managed_payments" => b.managed_payments = FromValueOpt::from_value(v),
-                    "mandate" => b.mandate = FromValueOpt::from_value(v),
-                    "metadata" => b.metadata = FromValueOpt::from_value(v),
-                    "next_action" => b.next_action = FromValueOpt::from_value(v),
-                    "on_behalf_of" => b.on_behalf_of = FromValueOpt::from_value(v),
-                    "payment_method" => b.payment_method = FromValueOpt::from_value(v),
-                    "payment_method_configuration_details" => {
-                        b.payment_method_configuration_details = FromValueOpt::from_value(v)
-                    }
-                    "payment_method_options" => {
-                        b.payment_method_options = FromValueOpt::from_value(v)
-                    }
-                    "payment_method_types" => b.payment_method_types = FromValueOpt::from_value(v),
-                    "single_use_mandate" => b.single_use_mandate = FromValueOpt::from_value(v),
-                    "status" => b.status = FromValueOpt::from_value(v),
-                    "usage" => b.usage = FromValueOpt::from_value(v),
-                    _ => {}
-                }
-            }
-            b.take_out()
+            stripe_types::miniserde_helpers::from_value_via_deserialize(v)
         }
     }
 };
@@ -598,6 +524,7 @@ pub enum SetupIntentAllowedPaymentMethodTypes {
     Boleto,
     CapchasePay,
     Card,
+    CardPresent,
     Cashapp,
     CheckScan,
     ClickToPay,
@@ -618,6 +545,7 @@ pub enum SetupIntentAllowedPaymentMethodTypes {
     Grabpay,
     IdBankTransfer,
     Ideal,
+    InteracPresent,
     KakaoPay,
     Klarna,
     Knet,
@@ -702,6 +630,7 @@ impl SetupIntentAllowedPaymentMethodTypes {
             Boleto => "boleto",
             CapchasePay => "capchase_pay",
             Card => "card",
+            CardPresent => "card_present",
             Cashapp => "cashapp",
             CheckScan => "check_scan",
             ClickToPay => "click_to_pay",
@@ -722,6 +651,7 @@ impl SetupIntentAllowedPaymentMethodTypes {
             Grabpay => "grabpay",
             IdBankTransfer => "id_bank_transfer",
             Ideal => "ideal",
+            InteracPresent => "interac_present",
             KakaoPay => "kakao_pay",
             Klarna => "klarna",
             Knet => "knet",
@@ -809,6 +739,7 @@ impl std::str::FromStr for SetupIntentAllowedPaymentMethodTypes {
             "boleto" => Ok(Boleto),
             "capchase_pay" => Ok(CapchasePay),
             "card" => Ok(Card),
+            "card_present" => Ok(CardPresent),
             "cashapp" => Ok(Cashapp),
             "check_scan" => Ok(CheckScan),
             "click_to_pay" => Ok(ClickToPay),
@@ -829,6 +760,7 @@ impl std::str::FromStr for SetupIntentAllowedPaymentMethodTypes {
             "grabpay" => Ok(Grabpay),
             "id_bank_transfer" => Ok(IdBankTransfer),
             "ideal" => Ok(Ideal),
+            "interac_present" => Ok(InteracPresent),
             "kakao_pay" => Ok(KakaoPay),
             "klarna" => Ok(Klarna),
             "knet" => Ok(Knet),
@@ -1079,6 +1011,7 @@ pub enum SetupIntentExcludedPaymentMethodTypes {
     Payco,
     Paynow,
     Paypal,
+    Paypay,
     Payto,
     Pix,
     Promptpay,
@@ -1087,6 +1020,7 @@ pub enum SetupIntentExcludedPaymentMethodTypes {
     Satispay,
     Scalapay,
     SepaDebit,
+    Sequra,
     Sofort,
     Sunbit,
     Swish,
@@ -1139,6 +1073,7 @@ impl SetupIntentExcludedPaymentMethodTypes {
             Payco => "payco",
             Paynow => "paynow",
             Paypal => "paypal",
+            Paypay => "paypay",
             Payto => "payto",
             Pix => "pix",
             Promptpay => "promptpay",
@@ -1147,6 +1082,7 @@ impl SetupIntentExcludedPaymentMethodTypes {
             Satispay => "satispay",
             Scalapay => "scalapay",
             SepaDebit => "sepa_debit",
+            Sequra => "sequra",
             Sofort => "sofort",
             Sunbit => "sunbit",
             Swish => "swish",
@@ -1202,6 +1138,7 @@ impl std::str::FromStr for SetupIntentExcludedPaymentMethodTypes {
             "payco" => Ok(Payco),
             "paynow" => Ok(Paynow),
             "paypal" => Ok(Paypal),
+            "paypay" => Ok(Paypay),
             "payto" => Ok(Payto),
             "pix" => Ok(Pix),
             "promptpay" => Ok(Promptpay),
@@ -1210,6 +1147,7 @@ impl std::str::FromStr for SetupIntentExcludedPaymentMethodTypes {
             "satispay" => Ok(Satispay),
             "scalapay" => Ok(Scalapay),
             "sepa_debit" => Ok(SepaDebit),
+            "sequra" => Ok(Sequra),
             "sofort" => Ok(Sofort),
             "sunbit" => Ok(Sunbit),
             "swish" => Ok(Swish),

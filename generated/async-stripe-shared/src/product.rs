@@ -1,6 +1,6 @@
 /// Products describe the specific goods or services you offer to your customers.
 /// For example, you might offer a Standard and Premium version of your goods or service; each version would be a separate Product.
-/// They can be used in conjunction with [Prices](https://api.stripe.com#prices) to configure pricing in Payment Links, Checkout, and Subscriptions.
+/// They can be used in conjunction with [Prices](https://docs.stripe.com/api#prices) to configure pricing in Payment Links, Checkout, and Subscriptions.
 ///
 /// Related guides: [Set up a subscription](https://docs.stripe.com/billing/subscriptions/set-up-subscription),.
 /// [share a Payment Link](https://docs.stripe.com/payment-links),
@@ -46,6 +46,8 @@ pub struct Product {
     pub statement_descriptor: Option<String>,
     /// A [tax code](https://docs.stripe.com/tax/tax-categories) ID.
     pub tax_code: Option<stripe_types::Expandable<stripe_shared::TaxCode>>,
+    /// Tax details for this product, including the [tax code](/tax/tax-codes) and an optional performance location.
+    pub tax_details: Option<stripe_shared::TaxProductTaxDetailsResourceTaxDetails>,
     /// The type of the product.
     /// The product is either of type `good`, which is eligible for use with Orders and SKUs, or `service`, which is eligible for use with Subscriptions and Plans.
     #[cfg_attr(feature = "deserialize", serde(rename = "type"))]
@@ -80,6 +82,7 @@ pub struct ProductBuilder {
     shippable: Option<Option<bool>>,
     statement_descriptor: Option<Option<String>>,
     tax_code: Option<Option<stripe_types::Expandable<stripe_shared::TaxCode>>>,
+    tax_details: Option<Option<stripe_shared::TaxProductTaxDetailsResourceTaxDetails>>,
     type_: Option<stripe_shared::ProductType>,
     unit_label: Option<Option<String>>,
     updated: Option<stripe_types::Timestamp>,
@@ -137,6 +140,7 @@ const _: () = {
                 "shippable" => Deserialize::begin(&mut self.shippable),
                 "statement_descriptor" => Deserialize::begin(&mut self.statement_descriptor),
                 "tax_code" => Deserialize::begin(&mut self.tax_code),
+                "tax_details" => Deserialize::begin(&mut self.tax_details),
                 "type" => Deserialize::begin(&mut self.type_),
                 "unit_label" => Deserialize::begin(&mut self.unit_label),
                 "updated" => Deserialize::begin(&mut self.updated),
@@ -161,6 +165,7 @@ const _: () = {
                 shippable: Some(None),
                 statement_descriptor: Some(None),
                 tax_code: Some(None),
+                tax_details: Some(None),
                 type_: None,
                 unit_label: Some(None),
                 updated: None,
@@ -169,68 +174,53 @@ const _: () = {
         }
 
         fn take_out(&mut self) -> Option<Self::Out> {
-            let (
-                Some(active),
-                Some(created),
-                Some(default_price),
-                Some(description),
-                Some(id),
-                Some(images),
-                Some(livemode),
-                Some(marketing_features),
-                Some(metadata),
-                Some(name),
-                Some(package_dimensions),
-                Some(shippable),
-                Some(statement_descriptor),
-                Some(tax_code),
-                Some(type_),
-                Some(unit_label),
-                Some(updated),
-                Some(url),
-            ) = (
-                self.active,
-                self.created,
-                self.default_price.take(),
-                self.description.take(),
-                self.id.take(),
-                self.images.take(),
-                self.livemode,
-                self.marketing_features.take(),
-                self.metadata.take(),
-                self.name.take(),
-                self.package_dimensions,
-                self.shippable,
-                self.statement_descriptor.take(),
-                self.tax_code.take(),
-                self.type_.take(),
-                self.unit_label.take(),
-                self.updated,
-                self.url.take(),
-            )
-            else {
-                return None;
-            };
-            Some(Self::Out {
-                active,
-                created,
-                default_price,
-                description,
-                id,
-                images,
-                livemode,
-                marketing_features,
-                metadata,
-                name,
-                package_dimensions,
-                shippable,
-                statement_descriptor,
-                tax_code,
-                type_,
-                unit_label,
-                updated,
-                url,
-            })
+            match core::mem::replace(self, Self::deser_default()) {
+                Self {
+                    active: Some(active),
+                    created: Some(created),
+                    default_price: Some(default_price),
+                    description: Some(description),
+                    id: Some(id),
+                    images: Some(images),
+                    livemode: Some(livemode),
+                    marketing_features: Some(marketing_features),
+                    metadata: Some(metadata),
+                    name: Some(name),
+                    package_dimensions: Some(package_dimensions),
+                    shippable: Some(shippable),
+                    statement_descriptor: Some(statement_descriptor),
+                    tax_code: Some(tax_code),
+                    tax_details: Some(tax_details),
+                    type_: Some(type_),
+                    unit_label: Some(unit_label),
+                    updated: Some(updated),
+                    url: Some(url),
+                } => Some(Self::Out {
+                    active,
+                    created,
+                    default_price,
+                    description,
+                    id,
+                    images,
+                    livemode,
+                    marketing_features,
+                    metadata,
+                    name,
+                    package_dimensions,
+                    shippable,
+                    statement_descriptor,
+                    tax_code,
+                    tax_details,
+                    type_,
+                    unit_label,
+                    updated,
+                    url,
+                }),
+                builder => {
+                    *self = builder;
+                    None
+                }
+            }
         }
     }
 
@@ -240,7 +230,7 @@ const _: () = {
         }
 
         fn finish(&mut self) -> Result<()> {
-            *self.out = self.builder.take_out();
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
     }
@@ -251,34 +241,7 @@ const _: () = {
 
     impl FromValueOpt for Product {
         fn from_value(v: Value) -> Option<Self> {
-            let Value::Object(obj) = v else {
-                return None;
-            };
-            let mut b = ProductBuilder::deser_default();
-            for (k, v) in obj {
-                match k.as_str() {
-                    "active" => b.active = FromValueOpt::from_value(v),
-                    "created" => b.created = FromValueOpt::from_value(v),
-                    "default_price" => b.default_price = FromValueOpt::from_value(v),
-                    "description" => b.description = FromValueOpt::from_value(v),
-                    "id" => b.id = FromValueOpt::from_value(v),
-                    "images" => b.images = FromValueOpt::from_value(v),
-                    "livemode" => b.livemode = FromValueOpt::from_value(v),
-                    "marketing_features" => b.marketing_features = FromValueOpt::from_value(v),
-                    "metadata" => b.metadata = FromValueOpt::from_value(v),
-                    "name" => b.name = FromValueOpt::from_value(v),
-                    "package_dimensions" => b.package_dimensions = FromValueOpt::from_value(v),
-                    "shippable" => b.shippable = FromValueOpt::from_value(v),
-                    "statement_descriptor" => b.statement_descriptor = FromValueOpt::from_value(v),
-                    "tax_code" => b.tax_code = FromValueOpt::from_value(v),
-                    "type" => b.type_ = FromValueOpt::from_value(v),
-                    "unit_label" => b.unit_label = FromValueOpt::from_value(v),
-                    "updated" => b.updated = FromValueOpt::from_value(v),
-                    "url" => b.url = FromValueOpt::from_value(v),
-                    _ => {}
-                }
-            }
-            b.take_out()
+            stripe_types::miniserde_helpers::from_value_via_deserialize(v)
         }
     }
 };
@@ -286,7 +249,7 @@ const _: () = {
 impl serde::Serialize for Product {
     fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
         use serde::ser::SerializeStruct;
-        let mut s = s.serialize_struct("Product", 19)?;
+        let mut s = s.serialize_struct("Product", 20)?;
         s.serialize_field("active", &self.active)?;
         s.serialize_field("created", &self.created)?;
         s.serialize_field("default_price", &self.default_price)?;
@@ -301,6 +264,7 @@ impl serde::Serialize for Product {
         s.serialize_field("shippable", &self.shippable)?;
         s.serialize_field("statement_descriptor", &self.statement_descriptor)?;
         s.serialize_field("tax_code", &self.tax_code)?;
+        s.serialize_field("tax_details", &self.tax_details)?;
         s.serialize_field("type", &self.type_)?;
         s.serialize_field("unit_label", &self.unit_label)?;
         s.serialize_field("updated", &self.updated)?;

@@ -348,7 +348,7 @@ const _: () = {
         }
 
         fn finish(&mut self) -> Result<()> {
-            *self.out = self.builder.take_out();
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
     }
@@ -676,6 +676,7 @@ pub enum ListPaymentMethodsCustomerType {
     Payco,
     Paynow,
     Paypal,
+    Paypay,
     Payto,
     Pix,
     Promptpay,
@@ -684,6 +685,7 @@ pub enum ListPaymentMethodsCustomerType {
     Satispay,
     Scalapay,
     SepaDebit,
+    Sequra,
     Sofort,
     Sunbit,
     Swish,
@@ -738,6 +740,7 @@ impl ListPaymentMethodsCustomerType {
             Payco => "payco",
             Paynow => "paynow",
             Paypal => "paypal",
+            Paypay => "paypay",
             Payto => "payto",
             Pix => "pix",
             Promptpay => "promptpay",
@@ -746,6 +749,7 @@ impl ListPaymentMethodsCustomerType {
             Satispay => "satispay",
             Scalapay => "scalapay",
             SepaDebit => "sepa_debit",
+            Sequra => "sequra",
             Sofort => "sofort",
             Sunbit => "sunbit",
             Swish => "swish",
@@ -803,6 +807,7 @@ impl std::str::FromStr for ListPaymentMethodsCustomerType {
             "payco" => Ok(Payco),
             "paynow" => Ok(Paynow),
             "paypal" => Ok(Paypal),
+            "paypay" => Ok(Paypay),
             "payto" => Ok(Payto),
             "pix" => Ok(Pix),
             "promptpay" => Ok(Promptpay),
@@ -811,6 +816,7 @@ impl std::str::FromStr for ListPaymentMethodsCustomerType {
             "satispay" => Ok(Satispay),
             "scalapay" => Ok(Scalapay),
             "sepa_debit" => Ok(SepaDebit),
+            "sequra" => Ok(Sequra),
             "sofort" => Ok(Sofort),
             "sunbit" => Ok(Sunbit),
             "swish" => Ok(Swish),
@@ -1617,7 +1623,7 @@ impl<'de> serde::Deserialize<'de> for CreateCustomerTaxValidateLocation {
 #[cfg_attr(not(feature = "redact-generated-debug"), derive(Debug))]
 #[derive(serde::Serialize)]
 pub struct CreateCustomerTaxIdData {
-    /// Type of the tax ID, one of `ad_nrt`, `ae_trn`, `al_tin`, `am_tin`, `ao_tin`, `ar_cuit`, `au_abn`, `au_arn`, `aw_tin`, `az_tin`, `ba_tin`, `bb_tin`, `bd_bin`, `bf_ifu`, `bg_uic`, `bh_vat`, `bj_ifu`, `bo_tin`, `br_cnpj`, `br_cpf`, `bs_tin`, `by_tin`, `ca_bn`, `ca_gst_hst`, `ca_pst_bc`, `ca_pst_mb`, `ca_pst_sk`, `ca_qst`, `cd_nif`, `ch_uid`, `ch_vat`, `cl_tin`, `cm_niu`, `cn_tin`, `co_nit`, `cr_tin`, `cv_nif`, `de_stn`, `do_rcn`, `ec_ruc`, `eg_tin`, `es_cif`, `et_tin`, `eu_oss_vat`, `eu_vat`, `fo_vat`, `gb_vat`, `ge_vat`, `gi_tin`, `gn_nif`, `hk_br`, `hr_oib`, `hu_tin`, `ic_nif`, `id_npwp`, `il_vat`, `in_gst`, `is_vat`, `it_cf`, `jp_cn`, `jp_rn`, `jp_trn`, `ke_pin`, `kg_tin`, `kh_tin`, `kr_brn`, `kz_bin`, `la_tin`, `li_uid`, `li_vat`, `lk_vat`, `ma_vat`, `md_vat`, `me_pib`, `mk_vat`, `mr_nif`, `mx_rfc`, `my_frp`, `my_itn`, `my_sst`, `ng_tin`, `no_vat`, `no_voec`, `np_pan`, `nz_gst`, `om_vat`, `pe_ruc`, `ph_tin`, `pl_nip`, `py_ruc`, `ro_tin`, `rs_pib`, `ru_inn`, `ru_kpp`, `sa_vat`, `sg_gst`, `sg_uen`, `si_tin`, `sn_ninea`, `sr_fin`, `sv_nit`, `th_vat`, `tj_tin`, `tr_tin`, `tw_vat`, `tz_vat`, `ua_vat`, `ug_tin`, `us_ein`, `uy_ruc`, `uz_tin`, `uz_vat`, `ve_rif`, `vn_tin`, `za_vat`, `zm_tin`, or `zw_tin`.
+    /// Type of the tax ID, one of `ad_nrt`, `ae_trn`, `al_tin`, `am_tin`, `ao_tin`, `ar_cuit`, `au_abn`, `au_acn`, `au_arn`, `au_wpn`, `aw_tin`, `az_tin`, `ba_tin`, `bb_tin`, `bd_bin`, `bf_ifu`, `bg_uic`, `bh_vat`, `bj_ifu`, `bo_tin`, `br_cnpj`, `br_cpf`, `bs_tin`, `bw_vat`, `by_tin`, `ca_bn`, `ca_gst_hst`, `ca_pst_bc`, `ca_pst_mb`, `ca_pst_sk`, `ca_qst`, `cd_nif`, `ch_uid`, `ch_vat`, `ci_vat`, `cl_tin`, `cm_niu`, `cn_tin`, `co_nit`, `cr_tin`, `cv_nif`, `cz_dic`, `de_stn`, `do_rcn`, `ec_ruc`, `eg_tin`, `es_cif`, `et_tin`, `eu_oss_vat`, `eu_vat`, `fo_vat`, `fr_siren`, `fr_siret`, `fr_spi`, `gb_vat`, `ge_vat`, `gh_tin`, `gi_tin`, `gn_nif`, `hk_br`, `hr_oib`, `hu_tin`, `ic_nif`, `id_npwp`, `il_vat`, `in_gst`, `is_kt`, `is_vat`, `it_cf`, `jp_cn`, `jp_rn`, `jp_trn`, `ke_pin`, `kg_tin`, `kh_tin`, `kr_brn`, `kz_bin`, `la_tin`, `li_uid`, `li_vat`, `lk_vat`, `ma_vat`, `md_cf`, `md_vat`, `me_pib`, `mk_vat`, `mr_nif`, `mu_vat`, `mx_rfc`, `my_frp`, `my_itn`, `my_sst`, `mz_nuit`, `ng_tin`, `no_vat`, `no_voec`, `np_pan`, `nz_bn`, `nz_gst`, `om_vat`, `pe_ruc`, `ph_tin`, `pl_nip`, `pt_nif`, `py_ruc`, `ro_tin`, `rs_pib`, `ru_inn`, `ru_kpp`, `sa_vat`, `sg_gst`, `sg_uen`, `si_tin`, `sm_coe`, `sn_ninea`, `sr_fin`, `sv_nit`, `th_vat`, `tj_tin`, `tr_tin`, `tt_bir`, `tt_vat`, `tw_vat`, `tz_vat`, `ua_vat`, `ug_tin`, `us_ein`, `uy_ruc`, `uz_tin`, `uz_vat`, `ve_rif`, `vn_tin`, `za_vat`, `zm_tin`, or `zw_tin`.
     #[serde(rename = "type")]
     pub type_: CreateCustomerTaxIdDataType,
     /// Value of the tax ID.
@@ -1634,7 +1640,7 @@ impl CreateCustomerTaxIdData {
         Self { type_: type_.into(), value: value.into() }
     }
 }
-/// Type of the tax ID, one of `ad_nrt`, `ae_trn`, `al_tin`, `am_tin`, `ao_tin`, `ar_cuit`, `au_abn`, `au_arn`, `aw_tin`, `az_tin`, `ba_tin`, `bb_tin`, `bd_bin`, `bf_ifu`, `bg_uic`, `bh_vat`, `bj_ifu`, `bo_tin`, `br_cnpj`, `br_cpf`, `bs_tin`, `by_tin`, `ca_bn`, `ca_gst_hst`, `ca_pst_bc`, `ca_pst_mb`, `ca_pst_sk`, `ca_qst`, `cd_nif`, `ch_uid`, `ch_vat`, `cl_tin`, `cm_niu`, `cn_tin`, `co_nit`, `cr_tin`, `cv_nif`, `de_stn`, `do_rcn`, `ec_ruc`, `eg_tin`, `es_cif`, `et_tin`, `eu_oss_vat`, `eu_vat`, `fo_vat`, `gb_vat`, `ge_vat`, `gi_tin`, `gn_nif`, `hk_br`, `hr_oib`, `hu_tin`, `ic_nif`, `id_npwp`, `il_vat`, `in_gst`, `is_vat`, `it_cf`, `jp_cn`, `jp_rn`, `jp_trn`, `ke_pin`, `kg_tin`, `kh_tin`, `kr_brn`, `kz_bin`, `la_tin`, `li_uid`, `li_vat`, `lk_vat`, `ma_vat`, `md_vat`, `me_pib`, `mk_vat`, `mr_nif`, `mx_rfc`, `my_frp`, `my_itn`, `my_sst`, `ng_tin`, `no_vat`, `no_voec`, `np_pan`, `nz_gst`, `om_vat`, `pe_ruc`, `ph_tin`, `pl_nip`, `py_ruc`, `ro_tin`, `rs_pib`, `ru_inn`, `ru_kpp`, `sa_vat`, `sg_gst`, `sg_uen`, `si_tin`, `sn_ninea`, `sr_fin`, `sv_nit`, `th_vat`, `tj_tin`, `tr_tin`, `tw_vat`, `tz_vat`, `ua_vat`, `ug_tin`, `us_ein`, `uy_ruc`, `uz_tin`, `uz_vat`, `ve_rif`, `vn_tin`, `za_vat`, `zm_tin`, or `zw_tin`.
+/// Type of the tax ID, one of `ad_nrt`, `ae_trn`, `al_tin`, `am_tin`, `ao_tin`, `ar_cuit`, `au_abn`, `au_acn`, `au_arn`, `au_wpn`, `aw_tin`, `az_tin`, `ba_tin`, `bb_tin`, `bd_bin`, `bf_ifu`, `bg_uic`, `bh_vat`, `bj_ifu`, `bo_tin`, `br_cnpj`, `br_cpf`, `bs_tin`, `bw_vat`, `by_tin`, `ca_bn`, `ca_gst_hst`, `ca_pst_bc`, `ca_pst_mb`, `ca_pst_sk`, `ca_qst`, `cd_nif`, `ch_uid`, `ch_vat`, `ci_vat`, `cl_tin`, `cm_niu`, `cn_tin`, `co_nit`, `cr_tin`, `cv_nif`, `cz_dic`, `de_stn`, `do_rcn`, `ec_ruc`, `eg_tin`, `es_cif`, `et_tin`, `eu_oss_vat`, `eu_vat`, `fo_vat`, `fr_siren`, `fr_siret`, `fr_spi`, `gb_vat`, `ge_vat`, `gh_tin`, `gi_tin`, `gn_nif`, `hk_br`, `hr_oib`, `hu_tin`, `ic_nif`, `id_npwp`, `il_vat`, `in_gst`, `is_kt`, `is_vat`, `it_cf`, `jp_cn`, `jp_rn`, `jp_trn`, `ke_pin`, `kg_tin`, `kh_tin`, `kr_brn`, `kz_bin`, `la_tin`, `li_uid`, `li_vat`, `lk_vat`, `ma_vat`, `md_cf`, `md_vat`, `me_pib`, `mk_vat`, `mr_nif`, `mu_vat`, `mx_rfc`, `my_frp`, `my_itn`, `my_sst`, `mz_nuit`, `ng_tin`, `no_vat`, `no_voec`, `np_pan`, `nz_bn`, `nz_gst`, `om_vat`, `pe_ruc`, `ph_tin`, `pl_nip`, `pt_nif`, `py_ruc`, `ro_tin`, `rs_pib`, `ru_inn`, `ru_kpp`, `sa_vat`, `sg_gst`, `sg_uen`, `si_tin`, `sm_coe`, `sn_ninea`, `sr_fin`, `sv_nit`, `th_vat`, `tj_tin`, `tr_tin`, `tt_bir`, `tt_vat`, `tw_vat`, `tz_vat`, `ua_vat`, `ug_tin`, `us_ein`, `uy_ruc`, `uz_tin`, `uz_vat`, `ve_rif`, `vn_tin`, `za_vat`, `zm_tin`, or `zw_tin`.
 #[derive(Clone, Eq, PartialEq)]
 #[non_exhaustive]
 pub enum CreateCustomerTaxIdDataType {
@@ -1645,7 +1651,9 @@ pub enum CreateCustomerTaxIdDataType {
     AoTin,
     ArCuit,
     AuAbn,
+    AuAcn,
     AuArn,
+    AuWpn,
     AwTin,
     AzTin,
     BaTin,
@@ -1659,6 +1667,7 @@ pub enum CreateCustomerTaxIdDataType {
     BrCnpj,
     BrCpf,
     BsTin,
+    BwVat,
     ByTin,
     CaBn,
     CaGstHst,
@@ -1669,12 +1678,14 @@ pub enum CreateCustomerTaxIdDataType {
     CdNif,
     ChUid,
     ChVat,
+    CiVat,
     ClTin,
     CmNiu,
     CnTin,
     CoNit,
     CrTin,
     CvNif,
+    CzDic,
     DeStn,
     DoRcn,
     EcRuc,
@@ -1684,8 +1695,12 @@ pub enum CreateCustomerTaxIdDataType {
     EuOssVat,
     EuVat,
     FoVat,
+    FrSiren,
+    FrSiret,
+    FrSpi,
     GbVat,
     GeVat,
+    GhTin,
     GiTin,
     GnNif,
     HkBr,
@@ -1695,6 +1710,7 @@ pub enum CreateCustomerTaxIdDataType {
     IdNpwp,
     IlVat,
     InGst,
+    IsKt,
     IsVat,
     ItCf,
     JpCn,
@@ -1710,23 +1726,28 @@ pub enum CreateCustomerTaxIdDataType {
     LiVat,
     LkVat,
     MaVat,
+    MdCf,
     MdVat,
     MePib,
     MkVat,
     MrNif,
+    MuVat,
     MxRfc,
     MyFrp,
     MyItn,
     MySst,
+    MzNuit,
     NgTin,
     NoVat,
     NoVoec,
     NpPan,
+    NzBn,
     NzGst,
     OmVat,
     PeRuc,
     PhTin,
     PlNip,
+    PtNif,
     PyRuc,
     RoTin,
     RsPib,
@@ -1736,12 +1757,15 @@ pub enum CreateCustomerTaxIdDataType {
     SgGst,
     SgUen,
     SiTin,
+    SmCoe,
     SnNinea,
     SrFin,
     SvNit,
     ThVat,
     TjTin,
     TrTin,
+    TtBir,
+    TtVat,
     TwVat,
     TzVat,
     UaVat,
@@ -1769,7 +1793,9 @@ impl CreateCustomerTaxIdDataType {
             AoTin => "ao_tin",
             ArCuit => "ar_cuit",
             AuAbn => "au_abn",
+            AuAcn => "au_acn",
             AuArn => "au_arn",
+            AuWpn => "au_wpn",
             AwTin => "aw_tin",
             AzTin => "az_tin",
             BaTin => "ba_tin",
@@ -1783,6 +1809,7 @@ impl CreateCustomerTaxIdDataType {
             BrCnpj => "br_cnpj",
             BrCpf => "br_cpf",
             BsTin => "bs_tin",
+            BwVat => "bw_vat",
             ByTin => "by_tin",
             CaBn => "ca_bn",
             CaGstHst => "ca_gst_hst",
@@ -1793,12 +1820,14 @@ impl CreateCustomerTaxIdDataType {
             CdNif => "cd_nif",
             ChUid => "ch_uid",
             ChVat => "ch_vat",
+            CiVat => "ci_vat",
             ClTin => "cl_tin",
             CmNiu => "cm_niu",
             CnTin => "cn_tin",
             CoNit => "co_nit",
             CrTin => "cr_tin",
             CvNif => "cv_nif",
+            CzDic => "cz_dic",
             DeStn => "de_stn",
             DoRcn => "do_rcn",
             EcRuc => "ec_ruc",
@@ -1808,8 +1837,12 @@ impl CreateCustomerTaxIdDataType {
             EuOssVat => "eu_oss_vat",
             EuVat => "eu_vat",
             FoVat => "fo_vat",
+            FrSiren => "fr_siren",
+            FrSiret => "fr_siret",
+            FrSpi => "fr_spi",
             GbVat => "gb_vat",
             GeVat => "ge_vat",
+            GhTin => "gh_tin",
             GiTin => "gi_tin",
             GnNif => "gn_nif",
             HkBr => "hk_br",
@@ -1819,6 +1852,7 @@ impl CreateCustomerTaxIdDataType {
             IdNpwp => "id_npwp",
             IlVat => "il_vat",
             InGst => "in_gst",
+            IsKt => "is_kt",
             IsVat => "is_vat",
             ItCf => "it_cf",
             JpCn => "jp_cn",
@@ -1834,23 +1868,28 @@ impl CreateCustomerTaxIdDataType {
             LiVat => "li_vat",
             LkVat => "lk_vat",
             MaVat => "ma_vat",
+            MdCf => "md_cf",
             MdVat => "md_vat",
             MePib => "me_pib",
             MkVat => "mk_vat",
             MrNif => "mr_nif",
+            MuVat => "mu_vat",
             MxRfc => "mx_rfc",
             MyFrp => "my_frp",
             MyItn => "my_itn",
             MySst => "my_sst",
+            MzNuit => "mz_nuit",
             NgTin => "ng_tin",
             NoVat => "no_vat",
             NoVoec => "no_voec",
             NpPan => "np_pan",
+            NzBn => "nz_bn",
             NzGst => "nz_gst",
             OmVat => "om_vat",
             PeRuc => "pe_ruc",
             PhTin => "ph_tin",
             PlNip => "pl_nip",
+            PtNif => "pt_nif",
             PyRuc => "py_ruc",
             RoTin => "ro_tin",
             RsPib => "rs_pib",
@@ -1860,12 +1899,15 @@ impl CreateCustomerTaxIdDataType {
             SgGst => "sg_gst",
             SgUen => "sg_uen",
             SiTin => "si_tin",
+            SmCoe => "sm_coe",
             SnNinea => "sn_ninea",
             SrFin => "sr_fin",
             SvNit => "sv_nit",
             ThVat => "th_vat",
             TjTin => "tj_tin",
             TrTin => "tr_tin",
+            TtBir => "tt_bir",
+            TtVat => "tt_vat",
             TwVat => "tw_vat",
             TzVat => "tz_vat",
             UaVat => "ua_vat",
@@ -1896,7 +1938,9 @@ impl std::str::FromStr for CreateCustomerTaxIdDataType {
             "ao_tin" => Ok(AoTin),
             "ar_cuit" => Ok(ArCuit),
             "au_abn" => Ok(AuAbn),
+            "au_acn" => Ok(AuAcn),
             "au_arn" => Ok(AuArn),
+            "au_wpn" => Ok(AuWpn),
             "aw_tin" => Ok(AwTin),
             "az_tin" => Ok(AzTin),
             "ba_tin" => Ok(BaTin),
@@ -1910,6 +1954,7 @@ impl std::str::FromStr for CreateCustomerTaxIdDataType {
             "br_cnpj" => Ok(BrCnpj),
             "br_cpf" => Ok(BrCpf),
             "bs_tin" => Ok(BsTin),
+            "bw_vat" => Ok(BwVat),
             "by_tin" => Ok(ByTin),
             "ca_bn" => Ok(CaBn),
             "ca_gst_hst" => Ok(CaGstHst),
@@ -1920,12 +1965,14 @@ impl std::str::FromStr for CreateCustomerTaxIdDataType {
             "cd_nif" => Ok(CdNif),
             "ch_uid" => Ok(ChUid),
             "ch_vat" => Ok(ChVat),
+            "ci_vat" => Ok(CiVat),
             "cl_tin" => Ok(ClTin),
             "cm_niu" => Ok(CmNiu),
             "cn_tin" => Ok(CnTin),
             "co_nit" => Ok(CoNit),
             "cr_tin" => Ok(CrTin),
             "cv_nif" => Ok(CvNif),
+            "cz_dic" => Ok(CzDic),
             "de_stn" => Ok(DeStn),
             "do_rcn" => Ok(DoRcn),
             "ec_ruc" => Ok(EcRuc),
@@ -1935,8 +1982,12 @@ impl std::str::FromStr for CreateCustomerTaxIdDataType {
             "eu_oss_vat" => Ok(EuOssVat),
             "eu_vat" => Ok(EuVat),
             "fo_vat" => Ok(FoVat),
+            "fr_siren" => Ok(FrSiren),
+            "fr_siret" => Ok(FrSiret),
+            "fr_spi" => Ok(FrSpi),
             "gb_vat" => Ok(GbVat),
             "ge_vat" => Ok(GeVat),
+            "gh_tin" => Ok(GhTin),
             "gi_tin" => Ok(GiTin),
             "gn_nif" => Ok(GnNif),
             "hk_br" => Ok(HkBr),
@@ -1946,6 +1997,7 @@ impl std::str::FromStr for CreateCustomerTaxIdDataType {
             "id_npwp" => Ok(IdNpwp),
             "il_vat" => Ok(IlVat),
             "in_gst" => Ok(InGst),
+            "is_kt" => Ok(IsKt),
             "is_vat" => Ok(IsVat),
             "it_cf" => Ok(ItCf),
             "jp_cn" => Ok(JpCn),
@@ -1961,23 +2013,28 @@ impl std::str::FromStr for CreateCustomerTaxIdDataType {
             "li_vat" => Ok(LiVat),
             "lk_vat" => Ok(LkVat),
             "ma_vat" => Ok(MaVat),
+            "md_cf" => Ok(MdCf),
             "md_vat" => Ok(MdVat),
             "me_pib" => Ok(MePib),
             "mk_vat" => Ok(MkVat),
             "mr_nif" => Ok(MrNif),
+            "mu_vat" => Ok(MuVat),
             "mx_rfc" => Ok(MxRfc),
             "my_frp" => Ok(MyFrp),
             "my_itn" => Ok(MyItn),
             "my_sst" => Ok(MySst),
+            "mz_nuit" => Ok(MzNuit),
             "ng_tin" => Ok(NgTin),
             "no_vat" => Ok(NoVat),
             "no_voec" => Ok(NoVoec),
             "np_pan" => Ok(NpPan),
+            "nz_bn" => Ok(NzBn),
             "nz_gst" => Ok(NzGst),
             "om_vat" => Ok(OmVat),
             "pe_ruc" => Ok(PeRuc),
             "ph_tin" => Ok(PhTin),
             "pl_nip" => Ok(PlNip),
+            "pt_nif" => Ok(PtNif),
             "py_ruc" => Ok(PyRuc),
             "ro_tin" => Ok(RoTin),
             "rs_pib" => Ok(RsPib),
@@ -1987,12 +2044,15 @@ impl std::str::FromStr for CreateCustomerTaxIdDataType {
             "sg_gst" => Ok(SgGst),
             "sg_uen" => Ok(SgUen),
             "si_tin" => Ok(SiTin),
+            "sm_coe" => Ok(SmCoe),
             "sn_ninea" => Ok(SnNinea),
             "sr_fin" => Ok(SrFin),
             "sv_nit" => Ok(SvNit),
             "th_vat" => Ok(ThVat),
             "tj_tin" => Ok(TjTin),
             "tr_tin" => Ok(TrTin),
+            "tt_bir" => Ok(TtBir),
+            "tt_vat" => Ok(TtVat),
             "tw_vat" => Ok(TwVat),
             "tz_vat" => Ok(TzVat),
             "ua_vat" => Ok(UaVat),
@@ -2115,7 +2175,7 @@ impl CreateCustomer {
         self
     }
     /// The prefix for the customer used to generate unique invoice numbers.
-    /// Must be 3–12 uppercase letters or numbers.
+    /// Must be 1–12 uppercase letters or numbers.
     pub fn invoice_prefix(mut self, invoice_prefix: impl Into<String>) -> Self {
         self.inner.invoice_prefix = Some(invoice_prefix.into());
         self
@@ -2774,7 +2834,7 @@ impl UpdateCustomer {
         self
     }
     /// The prefix for the customer used to generate unique invoice numbers.
-    /// Must be 3–12 uppercase letters or numbers.
+    /// Must be 1–12 uppercase letters or numbers.
     pub fn invoice_prefix(mut self, invoice_prefix: impl Into<String>) -> Self {
         self.inner.invoice_prefix = Some(invoice_prefix.into());
         self
@@ -3281,7 +3341,7 @@ impl FundCashBalanceCustomerBuilder {
         Self { amount: amount.into(), currency: currency.into(), expand: None, reference: None }
     }
 }
-/// Create an incoming testmode bank transfer
+/// Create a test incoming bank transfer
 #[derive(Clone)]
 #[cfg_attr(not(feature = "redact-generated-debug"), derive(Debug))]
 #[derive(serde::Serialize)]

@@ -299,6 +299,9 @@ pub struct UpdateInvoiceLineItemPriceDataProductData {
     /// A [tax code](https://docs.stripe.com/tax/tax-categories) ID.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub tax_code: Option<String>,
+    /// Tax details for this product, including the [tax code](/tax/tax-codes) and an optional performance location.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tax_details: Option<UpdateInvoiceLineItemPriceDataProductDataTaxDetails>,
     /// A label that represents units of this product.
     /// When set, this will be included in customers' receipts, invoices, Checkout, and the customer portal.
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -318,8 +321,39 @@ impl UpdateInvoiceLineItemPriceDataProductData {
             metadata: None,
             name: name.into(),
             tax_code: None,
+            tax_details: None,
             unit_label: None,
         }
+    }
+}
+/// Tax details for this product, including the [tax code](/tax/tax-codes) and an optional performance location.
+#[derive(Clone, Eq, PartialEq)]
+#[cfg_attr(not(feature = "redact-generated-debug"), derive(Debug))]
+#[derive(serde::Serialize)]
+pub struct UpdateInvoiceLineItemPriceDataProductDataTaxDetails {
+    /// A tax location ID.
+    /// Depending on the [tax code](/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub performance_location: Option<String>,
+    /// A [tax code](https://docs.stripe.com/tax/tax-categories) ID.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tax_code: Option<String>,
+}
+#[cfg(feature = "redact-generated-debug")]
+impl std::fmt::Debug for UpdateInvoiceLineItemPriceDataProductDataTaxDetails {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.debug_struct("UpdateInvoiceLineItemPriceDataProductDataTaxDetails")
+            .finish_non_exhaustive()
+    }
+}
+impl UpdateInvoiceLineItemPriceDataProductDataTaxDetails {
+    pub fn new() -> Self {
+        Self { performance_location: None, tax_code: None }
+    }
+}
+impl Default for UpdateInvoiceLineItemPriceDataProductDataTaxDetails {
+    fn default() -> Self {
+        Self::new()
     }
 }
 /// Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings.
@@ -623,21 +657,33 @@ impl<'de> serde::Deserialize<'de> for UpdateInvoiceLineItemTaxAmountsTaxRateData
 #[derive(Clone, Eq, PartialEq)]
 #[non_exhaustive]
 pub enum UpdateInvoiceLineItemTaxAmountsTaxRateDataTaxType {
+    AdmissionsTax,
     AmusementTax,
+    AttendanceTax,
     CommunicationsTax,
+    DigitalExciseTax,
+    EntertainmentTax,
+    GetFund,
+    GrossReceiptsTax,
     Gst,
+    HospitalityTax,
     Hst,
     Igst,
     Jct,
     LeaseTax,
+    LuxuryTax,
     MassTransitParkingTax,
+    Nhil,
     ParkingTax,
     Pst,
     Qst,
+    ResortTax,
     RetailDeliveryFee,
     Rst,
     SalesTax,
     ServiceTax,
+    TourismTax,
+    UtilityUsersTax,
     Vat,
     /// An unrecognized value from Stripe. Should not be used as a request parameter.
     Unknown(String),
@@ -646,21 +692,33 @@ impl UpdateInvoiceLineItemTaxAmountsTaxRateDataTaxType {
     pub fn as_str(&self) -> &str {
         use UpdateInvoiceLineItemTaxAmountsTaxRateDataTaxType::*;
         match self {
+            AdmissionsTax => "admissions_tax",
             AmusementTax => "amusement_tax",
+            AttendanceTax => "attendance_tax",
             CommunicationsTax => "communications_tax",
+            DigitalExciseTax => "digital_excise_tax",
+            EntertainmentTax => "entertainment_tax",
+            GetFund => "get_fund",
+            GrossReceiptsTax => "gross_receipts_tax",
             Gst => "gst",
+            HospitalityTax => "hospitality_tax",
             Hst => "hst",
             Igst => "igst",
             Jct => "jct",
             LeaseTax => "lease_tax",
+            LuxuryTax => "luxury_tax",
             MassTransitParkingTax => "mass_transit_parking_tax",
+            Nhil => "nhil",
             ParkingTax => "parking_tax",
             Pst => "pst",
             Qst => "qst",
+            ResortTax => "resort_tax",
             RetailDeliveryFee => "retail_delivery_fee",
             Rst => "rst",
             SalesTax => "sales_tax",
             ServiceTax => "service_tax",
+            TourismTax => "tourism_tax",
+            UtilityUsersTax => "utility_users_tax",
             Vat => "vat",
             Unknown(v) => v,
         }
@@ -672,21 +730,33 @@ impl std::str::FromStr for UpdateInvoiceLineItemTaxAmountsTaxRateDataTaxType {
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         use UpdateInvoiceLineItemTaxAmountsTaxRateDataTaxType::*;
         match s {
+            "admissions_tax" => Ok(AdmissionsTax),
             "amusement_tax" => Ok(AmusementTax),
+            "attendance_tax" => Ok(AttendanceTax),
             "communications_tax" => Ok(CommunicationsTax),
+            "digital_excise_tax" => Ok(DigitalExciseTax),
+            "entertainment_tax" => Ok(EntertainmentTax),
+            "get_fund" => Ok(GetFund),
+            "gross_receipts_tax" => Ok(GrossReceiptsTax),
             "gst" => Ok(Gst),
+            "hospitality_tax" => Ok(HospitalityTax),
             "hst" => Ok(Hst),
             "igst" => Ok(Igst),
             "jct" => Ok(Jct),
             "lease_tax" => Ok(LeaseTax),
+            "luxury_tax" => Ok(LuxuryTax),
             "mass_transit_parking_tax" => Ok(MassTransitParkingTax),
+            "nhil" => Ok(Nhil),
             "parking_tax" => Ok(ParkingTax),
             "pst" => Ok(Pst),
             "qst" => Ok(Qst),
+            "resort_tax" => Ok(ResortTax),
             "retail_delivery_fee" => Ok(RetailDeliveryFee),
             "rst" => Ok(Rst),
             "sales_tax" => Ok(SalesTax),
             "service_tax" => Ok(ServiceTax),
+            "tourism_tax" => Ok(TourismTax),
+            "utility_users_tax" => Ok(UtilityUsersTax),
             "vat" => Ok(Vat),
             v => {
                 tracing::warn!(

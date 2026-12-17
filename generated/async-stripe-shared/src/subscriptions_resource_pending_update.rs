@@ -8,6 +8,8 @@ pub struct SubscriptionsResourcePendingUpdate {
     /// If the update is applied, determines the date of the first full invoice, and, for plans with `month` or `year` intervals, the day of the month for subsequent invoices.
     /// The timestamp is in UTC format.
     pub billing_cycle_anchor: Option<stripe_types::Timestamp>,
+    /// Indicates whether this subscription should cancel at the end of the current period if the update is applied.
+    pub cancel_at_period_end: Option<bool>,
     /// The pending subscription-level discount that will be applied when the pending update is applied.
     pub discount: Option<stripe_shared::Discount>,
     /// The discounts that will be applied to the subscription when the pending update is applied.
@@ -25,7 +27,7 @@ pub struct SubscriptionsResourcePendingUpdate {
     /// Indicates if a plan's `trial_period_days` should be applied to the subscription.
     /// Setting `trial_end` per subscription is preferred, and this defaults to `false`.
     /// Setting this flag to `true` together with `trial_end` is not allowed.
-    /// See [Using trial periods on subscriptions](https://docs.stripe.com/billing/subscriptions/trials) to learn more.
+    /// See [Using trial periods on subscriptions](https://docs.stripe.com/billing/subscriptions/trials/free-trials) to learn more.
     pub trial_from_plan: Option<bool>,
 }
 #[cfg(feature = "redact-generated-debug")]
@@ -37,6 +39,7 @@ impl std::fmt::Debug for SubscriptionsResourcePendingUpdate {
 #[doc(hidden)]
 pub struct SubscriptionsResourcePendingUpdateBuilder {
     billing_cycle_anchor: Option<Option<stripe_types::Timestamp>>,
+    cancel_at_period_end: Option<Option<bool>>,
     discount: Option<Option<stripe_shared::Discount>>,
     discounts: Option<Option<Vec<stripe_types::Expandable<stripe_shared::Discount>>>>,
     expires_at: Option<stripe_types::Timestamp>,
@@ -87,6 +90,7 @@ const _: () = {
         fn key(&mut self, k: &str) -> Result<&mut dyn Visitor> {
             Ok(match k {
                 "billing_cycle_anchor" => Deserialize::begin(&mut self.billing_cycle_anchor),
+                "cancel_at_period_end" => Deserialize::begin(&mut self.cancel_at_period_end),
                 "discount" => Deserialize::begin(&mut self.discount),
                 "discounts" => Deserialize::begin(&mut self.discounts),
                 "expires_at" => Deserialize::begin(&mut self.expires_at),
@@ -101,6 +105,7 @@ const _: () = {
         fn deser_default() -> Self {
             Self {
                 billing_cycle_anchor: Some(None),
+                cancel_at_period_end: Some(None),
                 discount: Some(None),
                 discounts: Some(None),
                 expires_at: None,
@@ -112,38 +117,33 @@ const _: () = {
         }
 
         fn take_out(&mut self) -> Option<Self::Out> {
-            let (
-                Some(billing_cycle_anchor),
-                Some(discount),
-                Some(discounts),
-                Some(expires_at),
-                Some(metadata),
-                Some(subscription_items),
-                Some(trial_end),
-                Some(trial_from_plan),
-            ) = (
-                self.billing_cycle_anchor,
-                self.discount.take(),
-                self.discounts.take(),
-                self.expires_at,
-                self.metadata.take(),
-                self.subscription_items.take(),
-                self.trial_end,
-                self.trial_from_plan,
-            )
-            else {
-                return None;
-            };
-            Some(Self::Out {
-                billing_cycle_anchor,
-                discount,
-                discounts,
-                expires_at,
-                metadata,
-                subscription_items,
-                trial_end,
-                trial_from_plan,
-            })
+            match core::mem::replace(self, Self::deser_default()) {
+                Self {
+                    billing_cycle_anchor: Some(billing_cycle_anchor),
+                    cancel_at_period_end: Some(cancel_at_period_end),
+                    discount: Some(discount),
+                    discounts: Some(discounts),
+                    expires_at: Some(expires_at),
+                    metadata: Some(metadata),
+                    subscription_items: Some(subscription_items),
+                    trial_end: Some(trial_end),
+                    trial_from_plan: Some(trial_from_plan),
+                } => Some(Self::Out {
+                    billing_cycle_anchor,
+                    cancel_at_period_end,
+                    discount,
+                    discounts,
+                    expires_at,
+                    metadata,
+                    subscription_items,
+                    trial_end,
+                    trial_from_plan,
+                }),
+                builder => {
+                    *self = builder;
+                    None
+                }
+            }
         }
     }
 
@@ -153,7 +153,7 @@ const _: () = {
         }
 
         fn finish(&mut self) -> Result<()> {
-            *self.out = self.builder.take_out();
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
     }
@@ -164,24 +164,7 @@ const _: () = {
 
     impl FromValueOpt for SubscriptionsResourcePendingUpdate {
         fn from_value(v: Value) -> Option<Self> {
-            let Value::Object(obj) = v else {
-                return None;
-            };
-            let mut b = SubscriptionsResourcePendingUpdateBuilder::deser_default();
-            for (k, v) in obj {
-                match k.as_str() {
-                    "billing_cycle_anchor" => b.billing_cycle_anchor = FromValueOpt::from_value(v),
-                    "discount" => b.discount = FromValueOpt::from_value(v),
-                    "discounts" => b.discounts = FromValueOpt::from_value(v),
-                    "expires_at" => b.expires_at = FromValueOpt::from_value(v),
-                    "metadata" => b.metadata = FromValueOpt::from_value(v),
-                    "subscription_items" => b.subscription_items = FromValueOpt::from_value(v),
-                    "trial_end" => b.trial_end = FromValueOpt::from_value(v),
-                    "trial_from_plan" => b.trial_from_plan = FromValueOpt::from_value(v),
-                    _ => {}
-                }
-            }
-            b.take_out()
+            stripe_types::miniserde_helpers::from_value_via_deserialize(v)
         }
     }
 };

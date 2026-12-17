@@ -7,13 +7,13 @@ pub struct TreasuryReceivedDebitsResourceLinkedFlows {
     pub debit_reversal: Option<String>,
     /// Set if the ReceivedDebit is associated with an InboundTransfer's return of funds.
     pub inbound_transfer: Option<String>,
-    /// Set if the ReceivedDebit was created due to an [Issuing Authorization](https://api.stripe.com#issuing_authorizations) object.
+    /// Set if the ReceivedDebit was created due to an [Issuing Authorization](https://docs.stripe.com/api#issuing_authorizations) object.
     pub issuing_authorization: Option<String>,
-    /// Set if the ReceivedDebit is also viewable as an [Issuing Dispute](https://api.stripe.com#issuing_disputes) object.
+    /// Set if the ReceivedDebit is also viewable as an [Issuing Dispute](https://docs.stripe.com/api#issuing_disputes) object.
     pub issuing_transaction: Option<String>,
-    /// Set if the ReceivedDebit was created due to a [Payout](https://api.stripe.com#payouts) object.
+    /// Set if the ReceivedDebit was created due to a [Payout](https://docs.stripe.com/api#payouts) object.
     pub payout: Option<String>,
-    /// Set if the ReceivedDebit was created due to a [Topup](https://api.stripe.com#topups) object.
+    /// Set if the ReceivedDebit was created due to a [Topup](https://docs.stripe.com/api#topups) object.
     pub topup: Option<String>,
 }
 #[cfg(feature = "redact-generated-debug")]
@@ -94,32 +94,27 @@ const _: () = {
         }
 
         fn take_out(&mut self) -> Option<Self::Out> {
-            let (
-                Some(debit_reversal),
-                Some(inbound_transfer),
-                Some(issuing_authorization),
-                Some(issuing_transaction),
-                Some(payout),
-                Some(topup),
-            ) = (
-                self.debit_reversal.take(),
-                self.inbound_transfer.take(),
-                self.issuing_authorization.take(),
-                self.issuing_transaction.take(),
-                self.payout.take(),
-                self.topup.take(),
-            )
-            else {
-                return None;
-            };
-            Some(Self::Out {
-                debit_reversal,
-                inbound_transfer,
-                issuing_authorization,
-                issuing_transaction,
-                payout,
-                topup,
-            })
+            match core::mem::replace(self, Self::deser_default()) {
+                Self {
+                    debit_reversal: Some(debit_reversal),
+                    inbound_transfer: Some(inbound_transfer),
+                    issuing_authorization: Some(issuing_authorization),
+                    issuing_transaction: Some(issuing_transaction),
+                    payout: Some(payout),
+                    topup: Some(topup),
+                } => Some(Self::Out {
+                    debit_reversal,
+                    inbound_transfer,
+                    issuing_authorization,
+                    issuing_transaction,
+                    payout,
+                    topup,
+                }),
+                builder => {
+                    *self = builder;
+                    None
+                }
+            }
         }
     }
 
@@ -129,7 +124,7 @@ const _: () = {
         }
 
         fn finish(&mut self) -> Result<()> {
-            *self.out = self.builder.take_out();
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
     }
@@ -140,24 +135,7 @@ const _: () = {
 
     impl FromValueOpt for TreasuryReceivedDebitsResourceLinkedFlows {
         fn from_value(v: Value) -> Option<Self> {
-            let Value::Object(obj) = v else {
-                return None;
-            };
-            let mut b = TreasuryReceivedDebitsResourceLinkedFlowsBuilder::deser_default();
-            for (k, v) in obj {
-                match k.as_str() {
-                    "debit_reversal" => b.debit_reversal = FromValueOpt::from_value(v),
-                    "inbound_transfer" => b.inbound_transfer = FromValueOpt::from_value(v),
-                    "issuing_authorization" => {
-                        b.issuing_authorization = FromValueOpt::from_value(v)
-                    }
-                    "issuing_transaction" => b.issuing_transaction = FromValueOpt::from_value(v),
-                    "payout" => b.payout = FromValueOpt::from_value(v),
-                    "topup" => b.topup = FromValueOpt::from_value(v),
-                    _ => {}
-                }
-            }
-            b.take_out()
+            stripe_types::miniserde_helpers::from_value_via_deserialize(v)
         }
     }
 };

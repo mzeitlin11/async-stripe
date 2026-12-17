@@ -84,21 +84,23 @@ const _: () = {
         }
 
         fn take_out(&mut self) -> Option<Self::Out> {
-            let (
-                Some(expected_expiry_date),
-                Some(identifier_type),
-                Some(status),
-                Some(supported_networks),
-            ) = (
-                self.expected_expiry_date,
-                self.identifier_type.take(),
-                self.status.take(),
-                self.supported_networks.take(),
-            )
-            else {
-                return None;
-            };
-            Some(Self::Out { expected_expiry_date, identifier_type, status, supported_networks })
+            match core::mem::replace(self, Self::deser_default()) {
+                Self {
+                    expected_expiry_date: Some(expected_expiry_date),
+                    identifier_type: Some(identifier_type),
+                    status: Some(status),
+                    supported_networks: Some(supported_networks),
+                } => Some(Self::Out {
+                    expected_expiry_date,
+                    identifier_type,
+                    status,
+                    supported_networks,
+                }),
+                builder => {
+                    *self = builder;
+                    None
+                }
+            }
         }
     }
 
@@ -108,7 +110,7 @@ const _: () = {
         }
 
         fn finish(&mut self) -> Result<()> {
-            *self.out = self.builder.take_out();
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
     }
@@ -119,20 +121,7 @@ const _: () = {
 
     impl FromValueOpt for BankConnectionsResourceAccountNumberDetails {
         fn from_value(v: Value) -> Option<Self> {
-            let Value::Object(obj) = v else {
-                return None;
-            };
-            let mut b = BankConnectionsResourceAccountNumberDetailsBuilder::deser_default();
-            for (k, v) in obj {
-                match k.as_str() {
-                    "expected_expiry_date" => b.expected_expiry_date = FromValueOpt::from_value(v),
-                    "identifier_type" => b.identifier_type = FromValueOpt::from_value(v),
-                    "status" => b.status = FromValueOpt::from_value(v),
-                    "supported_networks" => b.supported_networks = FromValueOpt::from_value(v),
-                    _ => {}
-                }
-            }
-            b.take_out()
+            stripe_types::miniserde_helpers::from_value_via_deserialize(v)
         }
     }
 };
@@ -237,6 +226,8 @@ impl<'de> serde::Deserialize<'de> for BankConnectionsResourceAccountNumberDetail
 #[non_exhaustive]
 pub enum BankConnectionsResourceAccountNumberDetailsStatus {
     Deactivated,
+    Expired,
+    Pending,
     Transactable,
     /// An unrecognized value from Stripe. Should not be used as a request parameter.
     Unknown(String),
@@ -246,6 +237,8 @@ impl BankConnectionsResourceAccountNumberDetailsStatus {
         use BankConnectionsResourceAccountNumberDetailsStatus::*;
         match self {
             Deactivated => "deactivated",
+            Expired => "expired",
+            Pending => "pending",
             Transactable => "transactable",
             Unknown(v) => v,
         }
@@ -258,6 +251,8 @@ impl std::str::FromStr for BankConnectionsResourceAccountNumberDetailsStatus {
         use BankConnectionsResourceAccountNumberDetailsStatus::*;
         match s {
             "deactivated" => Ok(Deactivated),
+            "expired" => Ok(Expired),
+            "pending" => Ok(Pending),
             "transactable" => Ok(Transactable),
             v => {
                 tracing::warn!(

@@ -3,11 +3,11 @@
 #[cfg_attr(feature = "serialize", derive(serde::Serialize))]
 #[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
 pub struct PaymentFlowsAmountDetailsResourceLineItemsListResourceLineItemResourceTax {
-    /// The total amount of tax on the transaction represented in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).
-    /// Required for L2 rates.
+    /// The total amount of tax on a single line item represented in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).
+    /// Required for L3 rates.
     /// An integer greater than or equal to 0.
     ///
-    /// This field is mutually exclusive with the `amount_details[line_items][#][tax][total_tax_amount]` field.
+    /// This field is mutually exclusive with the `amount_details[tax][total_tax_amount]` field.
     pub total_tax_amount: i64,
 }
 #[cfg(feature = "redact-generated-debug")]
@@ -76,10 +76,15 @@ const _: () = {
         }
 
         fn take_out(&mut self) -> Option<Self::Out> {
-            let (Some(total_tax_amount),) = (self.total_tax_amount,) else {
-                return None;
-            };
-            Some(Self::Out { total_tax_amount })
+            match core::mem::replace(self, Self::deser_default()) {
+                Self { total_tax_amount: Some(total_tax_amount) } => {
+                    Some(Self::Out { total_tax_amount })
+                }
+                builder => {
+                    *self = builder;
+                    None
+                }
+            }
         }
     }
 
@@ -89,7 +94,7 @@ const _: () = {
         }
 
         fn finish(&mut self) -> Result<()> {
-            *self.out = self.builder.take_out();
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
     }
@@ -101,17 +106,7 @@ const _: () = {
 
     impl FromValueOpt for PaymentFlowsAmountDetailsResourceLineItemsListResourceLineItemResourceTax {
         fn from_value(v: Value) -> Option<Self> {
-            let Value::Object(obj) = v else {
-                return None;
-            };
-            let mut b = PaymentFlowsAmountDetailsResourceLineItemsListResourceLineItemResourceTaxBuilder::deser_default();
-            for (k, v) in obj {
-                match k.as_str() {
-                    "total_tax_amount" => b.total_tax_amount = FromValueOpt::from_value(v),
-                    _ => {}
-                }
-            }
-            b.take_out()
+            stripe_types::miniserde_helpers::from_value_via_deserialize(v)
         }
     }
 };

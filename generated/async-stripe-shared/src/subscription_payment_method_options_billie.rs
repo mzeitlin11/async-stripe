@@ -1,8 +1,11 @@
-#[derive(Copy, Clone, Eq, PartialEq)]
+#[derive(Clone, Eq, PartialEq)]
 #[cfg_attr(not(feature = "redact-generated-debug"), derive(Debug))]
 #[cfg_attr(feature = "serialize", derive(serde::Serialize))]
 #[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
-pub struct SubscriptionPaymentMethodOptionsBillie {}
+pub struct SubscriptionPaymentMethodOptionsBillie {
+    pub company_details:
+        Option<stripe_shared::SubscriptionPaymentMethodOptionsBillieCompanyDetails>,
+}
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for SubscriptionPaymentMethodOptionsBillie {
     fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
@@ -10,7 +13,10 @@ impl std::fmt::Debug for SubscriptionPaymentMethodOptionsBillie {
     }
 }
 #[doc(hidden)]
-pub struct SubscriptionPaymentMethodOptionsBillieBuilder {}
+pub struct SubscriptionPaymentMethodOptionsBillieBuilder {
+    company_details:
+        Option<Option<stripe_shared::SubscriptionPaymentMethodOptionsBillieCompanyDetails>>,
+}
 
 #[allow(
     unused_variables,
@@ -52,19 +58,25 @@ const _: () = {
         type Out = SubscriptionPaymentMethodOptionsBillie;
         fn key(&mut self, k: &str) -> Result<&mut dyn Visitor> {
             Ok(match k {
+                "company_details" => Deserialize::begin(&mut self.company_details),
                 _ => <dyn Visitor>::ignore(),
             })
         }
 
         fn deser_default() -> Self {
-            Self {}
+            Self { company_details: Some(None) }
         }
 
         fn take_out(&mut self) -> Option<Self::Out> {
-            let () = () else {
-                return None;
-            };
-            Some(Self::Out {})
+            match core::mem::replace(self, Self::deser_default()) {
+                Self { company_details: Some(company_details) } => {
+                    Some(Self::Out { company_details })
+                }
+                builder => {
+                    *self = builder;
+                    None
+                }
+            }
         }
     }
 
@@ -74,7 +86,7 @@ const _: () = {
         }
 
         fn finish(&mut self) -> Result<()> {
-            *self.out = self.builder.take_out();
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
     }
@@ -85,16 +97,7 @@ const _: () = {
 
     impl FromValueOpt for SubscriptionPaymentMethodOptionsBillie {
         fn from_value(v: Value) -> Option<Self> {
-            let Value::Object(obj) = v else {
-                return None;
-            };
-            let mut b = SubscriptionPaymentMethodOptionsBillieBuilder::deser_default();
-            for (k, v) in obj {
-                match k.as_str() {
-                    _ => {}
-                }
-            }
-            b.take_out()
+            stripe_types::miniserde_helpers::from_value_via_deserialize(v)
         }
     }
 };

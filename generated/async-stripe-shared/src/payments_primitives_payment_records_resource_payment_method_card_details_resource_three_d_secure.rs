@@ -113,24 +113,20 @@ version: Some(None),
     }
 
     fn take_out(&mut self) -> Option<Self::Out> {
-        let (Some(authentication_flow),
-Some(electronic_commerce_indicator),
-Some(exemption_indicator),
-Some(exemption_indicator_applied),
-Some(result),
-Some(result_reason),
-Some(version),
-) = (self.authentication_flow.take(),
-self.electronic_commerce_indicator.take(),
-self.exemption_indicator.take(),
-self.exemption_indicator_applied,
-self.result.take(),
-self.result_reason.take(),
-self.version.take(),
-) else {
-            return None;
-        };
-        Some(Self::Out { authentication_flow,electronic_commerce_indicator,exemption_indicator,exemption_indicator_applied,result,result_reason,version })
+        match core::mem::replace(self, Self::deser_default()) {
+                Self { authentication_flow: Some(authentication_flow),
+electronic_commerce_indicator: Some(electronic_commerce_indicator),
+exemption_indicator: Some(exemption_indicator),
+exemption_indicator_applied: Some(exemption_indicator_applied),
+result: Some(result),
+result_reason: Some(result_reason),
+version: Some(version),
+ } => Some(Self::Out { authentication_flow,electronic_commerce_indicator,exemption_indicator,exemption_indicator_applied,result,result_reason,version }),
+                builder => {
+                    *self = builder;
+                    None
+                }
+            }
     }
 }
 
@@ -140,7 +136,7 @@ self.version.take(),
         }
 
         fn finish(&mut self) -> Result<()> {
-            *self.out = self.builder.take_out();
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
     }
@@ -155,27 +151,7 @@ self.version.take(),
         for PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetailsResourceThreeDSecure
     {
         fn from_value(v: Value) -> Option<Self> {
-            let Value::Object(obj) = v else {
-                return None;
-            };
-            let mut b = PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetailsResourceThreeDSecureBuilder::deser_default();
-            for (k, v) in obj {
-                match k.as_str() {
-                    "authentication_flow" => b.authentication_flow = FromValueOpt::from_value(v),
-                    "electronic_commerce_indicator" => {
-                        b.electronic_commerce_indicator = FromValueOpt::from_value(v)
-                    }
-                    "exemption_indicator" => b.exemption_indicator = FromValueOpt::from_value(v),
-                    "exemption_indicator_applied" => {
-                        b.exemption_indicator_applied = FromValueOpt::from_value(v)
-                    }
-                    "result" => b.result = FromValueOpt::from_value(v),
-                    "result_reason" => b.result_reason = FromValueOpt::from_value(v),
-                    "version" => b.version = FromValueOpt::from_value(v),
-                    _ => {}
-                }
-            }
-            b.take_out()
+            stripe_types::miniserde_helpers::from_value_via_deserialize(v)
         }
     }
 };
@@ -667,6 +643,8 @@ pub enum PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetailsResourc
     V1_0_2,
     V2_1_0,
     V2_2_0,
+    V2_3_0,
+    V2_3_1,
     /// An unrecognized value from Stripe. Should not be used as a request parameter.
     Unknown(String),
 }
@@ -677,6 +655,8 @@ impl PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCardDetailsResourceThr
             V1_0_2 => "1.0.2",
             V2_1_0 => "2.1.0",
             V2_2_0 => "2.2.0",
+            V2_3_0 => "2.3.0",
+            V2_3_1 => "2.3.1",
             Unknown(v) => v,
         }
     }
@@ -692,6 +672,8 @@ impl std::str::FromStr
             "1.0.2" => Ok(V1_0_2),
             "2.1.0" => Ok(V2_1_0),
             "2.2.0" => Ok(V2_2_0),
+            "2.3.0" => Ok(V2_3_0),
+            "2.3.1" => Ok(V2_3_1),
             v => {
                 tracing::warn!(
                     "Unknown value '{}' for enum '{}'",

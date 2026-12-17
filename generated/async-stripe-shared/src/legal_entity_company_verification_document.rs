@@ -3,7 +3,7 @@
 #[cfg_attr(feature = "serialize", derive(serde::Serialize))]
 #[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
 pub struct LegalEntityCompanyVerificationDocument {
-    /// The back of a document returned by a [file upload](https://api.stripe.com#create_file) with a `purpose` value of `additional_verification`.
+    /// The back of a document returned by a [file upload](https://docs.stripe.com/api#create_file) with a `purpose` value of `additional_verification`.
     /// Note that `additional_verification` files are [not downloadable](/file-upload#uploading-a-file).
     pub back: Option<stripe_types::Expandable<stripe_shared::File>>,
     /// A user-displayable string describing the verification state of this document.
@@ -11,7 +11,7 @@ pub struct LegalEntityCompanyVerificationDocument {
     /// One of `document_corrupt`, `document_expired`, `document_failed_copy`, `document_failed_greyscale`, `document_failed_other`, `document_failed_test_mode`, `document_fraudulent`, `document_incomplete`, `document_invalid`, `document_manipulated`, `document_not_readable`, `document_not_uploaded`, `document_type_not_supported`, or `document_too_large`.
     /// A machine-readable code specifying the verification state for this document.
     pub details_code: Option<String>,
-    /// The front of a document returned by a [file upload](https://api.stripe.com#create_file) with a `purpose` value of `additional_verification`.
+    /// The front of a document returned by a [file upload](https://docs.stripe.com/api#create_file) with a `purpose` value of `additional_verification`.
     /// Note that `additional_verification` files are [not downloadable](/file-upload#uploading-a-file).
     pub front: Option<stripe_types::Expandable<stripe_shared::File>>,
 }
@@ -87,15 +87,18 @@ const _: () = {
         }
 
         fn take_out(&mut self) -> Option<Self::Out> {
-            let (Some(back), Some(details), Some(details_code), Some(front)) = (
-                self.back.take(),
-                self.details.take(),
-                self.details_code.take(),
-                self.front.take(),
-            ) else {
-                return None;
-            };
-            Some(Self::Out { back, details, details_code, front })
+            match core::mem::replace(self, Self::deser_default()) {
+                Self {
+                    back: Some(back),
+                    details: Some(details),
+                    details_code: Some(details_code),
+                    front: Some(front),
+                } => Some(Self::Out { back, details, details_code, front }),
+                builder => {
+                    *self = builder;
+                    None
+                }
+            }
         }
     }
 
@@ -105,7 +108,7 @@ const _: () = {
         }
 
         fn finish(&mut self) -> Result<()> {
-            *self.out = self.builder.take_out();
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
     }
@@ -116,20 +119,7 @@ const _: () = {
 
     impl FromValueOpt for LegalEntityCompanyVerificationDocument {
         fn from_value(v: Value) -> Option<Self> {
-            let Value::Object(obj) = v else {
-                return None;
-            };
-            let mut b = LegalEntityCompanyVerificationDocumentBuilder::deser_default();
-            for (k, v) in obj {
-                match k.as_str() {
-                    "back" => b.back = FromValueOpt::from_value(v),
-                    "details" => b.details = FromValueOpt::from_value(v),
-                    "details_code" => b.details_code = FromValueOpt::from_value(v),
-                    "front" => b.front = FromValueOpt::from_value(v),
-                    _ => {}
-                }
-            }
-            b.take_out()
+            stripe_types::miniserde_helpers::from_value_via_deserialize(v)
         }
     }
 };

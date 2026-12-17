@@ -1,5 +1,5 @@
 /// This object represents files hosted on Stripe's servers. You can upload
-/// files with the [create file](https://api.stripe.com#create_file) request
+/// files with the [create file](https://docs.stripe.com/api#create_file) request
 /// (for example, when uploading dispute evidence). Stripe also
 /// creates files independently (for example, the results of a [Sigma scheduled
 /// query](#scheduled_queries)).
@@ -19,7 +19,7 @@ pub struct File {
     pub filename: Option<String>,
     /// Unique identifier for the object.
     pub id: stripe_shared::FileId,
-    /// A list of [file links](https://api.stripe.com#file_links) that point at this file.
+    /// A list of [file links](https://docs.stripe.com/api#file_links) that point at this file.
     pub links: Option<stripe_types::List<stripe_shared::FileLink>>,
     /// The [purpose](https://docs.stripe.com/file-upload#uploading-a-file) of the uploaded file.
     pub purpose: stripe_shared::FilePurpose,
@@ -120,44 +120,35 @@ const _: () = {
         }
 
         fn take_out(&mut self) -> Option<Self::Out> {
-            let (
-                Some(created),
-                Some(expires_at),
-                Some(filename),
-                Some(id),
-                Some(links),
-                Some(purpose),
-                Some(size),
-                Some(title),
-                Some(type_),
-                Some(url),
-            ) = (
-                self.created,
-                self.expires_at,
-                self.filename.take(),
-                self.id.take(),
-                self.links.take(),
-                self.purpose.take(),
-                self.size,
-                self.title.take(),
-                self.type_.take(),
-                self.url.take(),
-            )
-            else {
-                return None;
-            };
-            Some(Self::Out {
-                created,
-                expires_at,
-                filename,
-                id,
-                links,
-                purpose,
-                size,
-                title,
-                type_,
-                url,
-            })
+            match core::mem::replace(self, Self::deser_default()) {
+                Self {
+                    created: Some(created),
+                    expires_at: Some(expires_at),
+                    filename: Some(filename),
+                    id: Some(id),
+                    links: Some(links),
+                    purpose: Some(purpose),
+                    size: Some(size),
+                    title: Some(title),
+                    type_: Some(type_),
+                    url: Some(url),
+                } => Some(Self::Out {
+                    created,
+                    expires_at,
+                    filename,
+                    id,
+                    links,
+                    purpose,
+                    size,
+                    title,
+                    type_,
+                    url,
+                }),
+                builder => {
+                    *self = builder;
+                    None
+                }
+            }
         }
     }
 
@@ -167,7 +158,7 @@ const _: () = {
         }
 
         fn finish(&mut self) -> Result<()> {
-            *self.out = self.builder.take_out();
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
     }
@@ -178,26 +169,7 @@ const _: () = {
 
     impl FromValueOpt for File {
         fn from_value(v: Value) -> Option<Self> {
-            let Value::Object(obj) = v else {
-                return None;
-            };
-            let mut b = FileBuilder::deser_default();
-            for (k, v) in obj {
-                match k.as_str() {
-                    "created" => b.created = FromValueOpt::from_value(v),
-                    "expires_at" => b.expires_at = FromValueOpt::from_value(v),
-                    "filename" => b.filename = FromValueOpt::from_value(v),
-                    "id" => b.id = FromValueOpt::from_value(v),
-                    "links" => b.links = FromValueOpt::from_value(v),
-                    "purpose" => b.purpose = FromValueOpt::from_value(v),
-                    "size" => b.size = FromValueOpt::from_value(v),
-                    "title" => b.title = FromValueOpt::from_value(v),
-                    "type" => b.type_ = FromValueOpt::from_value(v),
-                    "url" => b.url = FromValueOpt::from_value(v),
-                    _ => {}
-                }
-            }
-            b.take_out()
+            stripe_types::miniserde_helpers::from_value_via_deserialize(v)
         }
     }
 };

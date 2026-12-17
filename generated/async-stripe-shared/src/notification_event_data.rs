@@ -4,7 +4,7 @@
 #[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
 pub struct NotificationEventData {
     /// Object containing the API resource relevant to the event.
-    /// For example, an `invoice.created` event will have a full [invoice object](https://api.stripe.com#invoice_object) as the value of the object key.
+    /// For example, an `invoice.created` event will have a full [invoice object](https://docs.stripe.com/api#invoice_object) as the value of the object key.
     #[cfg_attr(
         any(feature = "deserialize", feature = "serialize"),
         serde(with = "stripe_types::with_serde_json")
@@ -15,7 +15,7 @@ pub struct NotificationEventData {
     /// In Stripe API versions 2017-04-06 or earlier, an updated array attribute in this object includes only the updated array elements.
     #[cfg_attr(
         any(feature = "deserialize", feature = "serialize"),
-        serde(with = "stripe_types::with_serde_json_opt")
+        serde(default, with = "stripe_types::with_serde_json_opt")
     )]
     pub previous_attributes: Option<miniserde::json::Value>,
 }
@@ -82,12 +82,15 @@ const _: () = {
         }
 
         fn take_out(&mut self) -> Option<Self::Out> {
-            let (Some(object), Some(previous_attributes)) =
-                (self.object.take(), self.previous_attributes.take())
-            else {
-                return None;
-            };
-            Some(Self::Out { object, previous_attributes })
+            match core::mem::replace(self, Self::deser_default()) {
+                Self { object: Some(object), previous_attributes: Some(previous_attributes) } => {
+                    Some(Self::Out { object, previous_attributes })
+                }
+                builder => {
+                    *self = builder;
+                    None
+                }
+            }
         }
     }
 
@@ -97,7 +100,7 @@ const _: () = {
         }
 
         fn finish(&mut self) -> Result<()> {
-            *self.out = self.builder.take_out();
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
     }
@@ -108,18 +111,7 @@ const _: () = {
 
     impl FromValueOpt for NotificationEventData {
         fn from_value(v: Value) -> Option<Self> {
-            let Value::Object(obj) = v else {
-                return None;
-            };
-            let mut b = NotificationEventDataBuilder::deser_default();
-            for (k, v) in obj {
-                match k.as_str() {
-                    "object" => b.object = FromValueOpt::from_value(v),
-                    "previous_attributes" => b.previous_attributes = FromValueOpt::from_value(v),
-                    _ => {}
-                }
-            }
-            b.take_out()
+            stripe_types::miniserde_helpers::from_value_via_deserialize(v)
         }
     }
 };

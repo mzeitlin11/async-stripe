@@ -3,9 +3,9 @@
 #[cfg_attr(feature = "serialize", derive(serde::Serialize))]
 #[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
 pub struct IssuingCardholderIdDocument {
-    /// The back of a document returned by a [file upload](https://api.stripe.com#create_file) with a `purpose` value of `identity_document`.
+    /// The back of a document returned by a [file upload](https://docs.stripe.com/api#create_file) with a `purpose` value of `identity_document`.
     pub back: Option<stripe_types::Expandable<stripe_shared::File>>,
-    /// The front of a document returned by a [file upload](https://api.stripe.com#create_file) with a `purpose` value of `identity_document`.
+    /// The front of a document returned by a [file upload](https://docs.stripe.com/api#create_file) with a `purpose` value of `identity_document`.
     pub front: Option<stripe_types::Expandable<stripe_shared::File>>,
 }
 #[cfg(feature = "redact-generated-debug")]
@@ -71,10 +71,13 @@ const _: () = {
         }
 
         fn take_out(&mut self) -> Option<Self::Out> {
-            let (Some(back), Some(front)) = (self.back.take(), self.front.take()) else {
-                return None;
-            };
-            Some(Self::Out { back, front })
+            match core::mem::replace(self, Self::deser_default()) {
+                Self { back: Some(back), front: Some(front) } => Some(Self::Out { back, front }),
+                builder => {
+                    *self = builder;
+                    None
+                }
+            }
         }
     }
 
@@ -84,7 +87,7 @@ const _: () = {
         }
 
         fn finish(&mut self) -> Result<()> {
-            *self.out = self.builder.take_out();
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
     }
@@ -95,18 +98,7 @@ const _: () = {
 
     impl FromValueOpt for IssuingCardholderIdDocument {
         fn from_value(v: Value) -> Option<Self> {
-            let Value::Object(obj) = v else {
-                return None;
-            };
-            let mut b = IssuingCardholderIdDocumentBuilder::deser_default();
-            for (k, v) in obj {
-                match k.as_str() {
-                    "back" => b.back = FromValueOpt::from_value(v),
-                    "front" => b.front = FromValueOpt::from_value(v),
-                    _ => {}
-                }
-            }
-            b.take_out()
+            stripe_types::miniserde_helpers::from_value_via_deserialize(v)
         }
     }
 };

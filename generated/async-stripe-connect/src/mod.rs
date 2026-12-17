@@ -33,6 +33,11 @@ pub use account_session::types::*;
 pub use stripe_shared::account_monthly_estimated_revenue::*;
 pub use stripe_shared::account_payments_settings::*;
 pub use stripe_shared::account_payout_settings::*;
+pub use stripe_shared::account_paypay_payments_settings::*;
+pub use stripe_shared::account_paypay_site_accessible_settings::*;
+pub use stripe_shared::account_paypay_site_in_development_settings::*;
+pub use stripe_shared::account_paypay_site_restricted_settings::*;
+pub use stripe_shared::account_paypay_site_settings::*;
 pub use stripe_shared::account_requirements::*;
 pub use stripe_shared::account_requirements_alternative::*;
 pub use stripe_shared::account_requirements_error::*;
@@ -46,10 +51,16 @@ pub use stripe_shared::account_unification_account_controller::*;
 pub use stripe_shared::account_unification_account_controller_fees::*;
 pub use stripe_shared::account_unification_account_controller_losses::*;
 pub use stripe_shared::account_unification_account_controller_stripe_dashboard::*;
+#[doc(hidden)]
+pub mod app_service_resource_install_content_security_policy;
+#[doc(inline)]
+pub use app_service_resource_install_content_security_policy::*;
 pub use stripe_shared::application::*;
 pub mod application_fee;
-pub use apps_secret::types::*;
+pub use apps_install::types::*;
 pub use stripe_shared::application_fee::*;
+pub mod apps_install;
+pub use apps_secret::types::*;
 pub mod apps_secret;
 pub mod capability;
 pub use stripe_shared::capability::*;
@@ -66,6 +77,10 @@ pub use connect_embedded_account_features_claim::*;
 pub mod connect_embedded_account_session_create_components;
 #[doc(inline)]
 pub use connect_embedded_account_session_create_components::*;
+#[doc(hidden)]
+pub mod connect_embedded_base_config;
+#[doc(inline)]
+pub use connect_embedded_base_config::*;
 #[doc(hidden)]
 pub mod connect_embedded_base_config_claim;
 #[doc(inline)]
@@ -122,6 +137,14 @@ pub use connect_embedded_issuing_cards_list_config_claim::*;
 pub mod connect_embedded_issuing_cards_list_features;
 #[doc(inline)]
 pub use connect_embedded_issuing_cards_list_features::*;
+#[doc(hidden)]
+pub mod connect_embedded_notification_banner_config;
+#[doc(inline)]
+pub use connect_embedded_notification_banner_config::*;
+#[doc(hidden)]
+pub mod connect_embedded_notification_banner_features;
+#[doc(inline)]
+pub use connect_embedded_notification_banner_features::*;
 #[doc(hidden)]
 pub mod connect_embedded_payment_disputes_config;
 #[doc(inline)]

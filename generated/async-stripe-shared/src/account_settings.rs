@@ -11,6 +11,7 @@ pub struct AccountSettings {
     pub invoices: Option<stripe_shared::AccountInvoicesSettings>,
     pub payments: stripe_shared::AccountPaymentsSettings,
     pub payouts: Option<stripe_shared::AccountPayoutSettings>,
+    pub paypay_payments: Option<stripe_shared::AccountPaypayPaymentsSettings>,
     pub sepa_debit_payments: Option<stripe_shared::AccountSepaDebitPaymentsSettings>,
     pub treasury: Option<stripe_shared::AccountTreasurySettings>,
 }
@@ -30,6 +31,7 @@ pub struct AccountSettingsBuilder {
     invoices: Option<Option<stripe_shared::AccountInvoicesSettings>>,
     payments: Option<stripe_shared::AccountPaymentsSettings>,
     payouts: Option<Option<stripe_shared::AccountPayoutSettings>>,
+    paypay_payments: Option<Option<stripe_shared::AccountPaypayPaymentsSettings>>,
     sepa_debit_payments: Option<Option<stripe_shared::AccountSepaDebitPaymentsSettings>>,
     treasury: Option<Option<stripe_shared::AccountTreasurySettings>>,
 }
@@ -82,6 +84,7 @@ const _: () = {
                 "invoices" => Deserialize::begin(&mut self.invoices),
                 "payments" => Deserialize::begin(&mut self.payments),
                 "payouts" => Deserialize::begin(&mut self.payouts),
+                "paypay_payments" => Deserialize::begin(&mut self.paypay_payments),
                 "sepa_debit_payments" => Deserialize::begin(&mut self.sepa_debit_payments),
                 "treasury" => Deserialize::begin(&mut self.treasury),
                 _ => <dyn Visitor>::ignore(),
@@ -98,50 +101,44 @@ const _: () = {
                 invoices: Some(None),
                 payments: None,
                 payouts: Some(None),
+                paypay_payments: Some(None),
                 sepa_debit_payments: Some(None),
                 treasury: Some(None),
             }
         }
 
         fn take_out(&mut self) -> Option<Self::Out> {
-            let (
-                Some(bacs_debit_payments),
-                Some(branding),
-                Some(card_issuing),
-                Some(card_payments),
-                Some(dashboard),
-                Some(invoices),
-                Some(payments),
-                Some(payouts),
-                Some(sepa_debit_payments),
-                Some(treasury),
-            ) = (
-                self.bacs_debit_payments.take(),
-                self.branding.take(),
-                self.card_issuing.take(),
-                self.card_payments.take(),
-                self.dashboard.take(),
-                self.invoices.take(),
-                self.payments.take(),
-                self.payouts.take(),
-                self.sepa_debit_payments.take(),
-                self.treasury.take(),
-            )
-            else {
-                return None;
-            };
-            Some(Self::Out {
-                bacs_debit_payments,
-                branding,
-                card_issuing,
-                card_payments,
-                dashboard,
-                invoices,
-                payments,
-                payouts,
-                sepa_debit_payments,
-                treasury,
-            })
+            match core::mem::replace(self, Self::deser_default()) {
+                Self {
+                    bacs_debit_payments: Some(bacs_debit_payments),
+                    branding: Some(branding),
+                    card_issuing: Some(card_issuing),
+                    card_payments: Some(card_payments),
+                    dashboard: Some(dashboard),
+                    invoices: Some(invoices),
+                    payments: Some(payments),
+                    payouts: Some(payouts),
+                    paypay_payments: Some(paypay_payments),
+                    sepa_debit_payments: Some(sepa_debit_payments),
+                    treasury: Some(treasury),
+                } => Some(Self::Out {
+                    bacs_debit_payments,
+                    branding,
+                    card_issuing,
+                    card_payments,
+                    dashboard,
+                    invoices,
+                    payments,
+                    payouts,
+                    paypay_payments,
+                    sepa_debit_payments,
+                    treasury,
+                }),
+                builder => {
+                    *self = builder;
+                    None
+                }
+            }
         }
     }
 
@@ -151,7 +148,7 @@ const _: () = {
         }
 
         fn finish(&mut self) -> Result<()> {
-            *self.out = self.builder.take_out();
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
     }
@@ -162,26 +159,7 @@ const _: () = {
 
     impl FromValueOpt for AccountSettings {
         fn from_value(v: Value) -> Option<Self> {
-            let Value::Object(obj) = v else {
-                return None;
-            };
-            let mut b = AccountSettingsBuilder::deser_default();
-            for (k, v) in obj {
-                match k.as_str() {
-                    "bacs_debit_payments" => b.bacs_debit_payments = FromValueOpt::from_value(v),
-                    "branding" => b.branding = FromValueOpt::from_value(v),
-                    "card_issuing" => b.card_issuing = FromValueOpt::from_value(v),
-                    "card_payments" => b.card_payments = FromValueOpt::from_value(v),
-                    "dashboard" => b.dashboard = FromValueOpt::from_value(v),
-                    "invoices" => b.invoices = FromValueOpt::from_value(v),
-                    "payments" => b.payments = FromValueOpt::from_value(v),
-                    "payouts" => b.payouts = FromValueOpt::from_value(v),
-                    "sepa_debit_payments" => b.sepa_debit_payments = FromValueOpt::from_value(v),
-                    "treasury" => b.treasury = FromValueOpt::from_value(v),
-                    _ => {}
-                }
-            }
-            b.take_out()
+            stripe_types::miniserde_helpers::from_value_via_deserialize(v)
         }
     }
 };

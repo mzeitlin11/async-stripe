@@ -22,10 +22,11 @@ pub struct BalanceTransaction {
     pub currency: stripe_types::Currency,
     /// An arbitrary string attached to the object. Often useful for displaying to users.
     pub description: Option<String>,
-    /// If applicable, this transaction uses an exchange rate.
-    /// If money converts from currency A to currency B, then the `amount` in currency A, multiplied by the `exchange_rate`, equals the `amount` in currency B.
-    /// For example, if you charge a customer 10.00 EUR, the PaymentIntent's `amount` is `1000` and `currency` is `eur`.
-    /// If this converts to 12.34 USD in your Stripe account, the BalanceTransaction's `amount` is `1234`, its `currency` is `usd`, and the `exchange_rate` is `1.234`.
+    /// The exchange rate used for this transaction, if applicable.
+    /// Multiplying the source `amount` by the `exchange_rate` gives the destination `amount`, both in their currencies' smallest units.
+    /// For example, `1000` EUR cents converts to `1234` USD cents at `1.234`.
+    /// For a zero-decimal currency such as JPY, `1000` JPY converts to `640` USD cents (6.40 USD) at `0.64`, equivalent to `0.0064` USD per JPY.
+    /// For JPY to USD, the API multiplier is 100 times the whole-unit rate because JPY amounts use yen and USD amounts use cents.
     pub exchange_rate: Option<f64>,
     /// Fees (in cents (or local equivalent)) paid for this transaction.
     /// Represented as a positive integer when assessed.
@@ -44,7 +45,7 @@ pub struct BalanceTransaction {
     pub source: Option<stripe_types::Expandable<stripe_shared::BalanceTransactionSource>>,
     /// The transaction's net funds status in the Stripe balance, which are either `available` or `pending`.
     pub status: String,
-    /// Transaction type: `tax_fund`, `adjustment`, `advance`, `advance_funding`, `anticipation_repayment`, `application_fee`, `application_fee_refund`, `charge`, `climate_order_purchase`, `climate_order_refund`, `connect_collection_transfer`, `contribution`, `inbound_transfer`, `inbound_transfer_reversal`, `issuing_authorization_hold`, `issuing_authorization_release`, `issuing_dispute`, `issuing_transaction`, `obligation_outbound`, `obligation_reversal_inbound`, `payment`, `payment_failure_refund`, `payment_network_reserve_hold`, `payment_network_reserve_release`, `payment_refund`, `payment_reversal`, `payment_unreconciled`, `payout`, `payout_cancel`, `payout_failure`, `payout_minimum_balance_hold`, `payout_minimum_balance_release`, `refund`, `refund_failure`, `reserve_transaction`, `reserved_funds`, `reserve_hold`, `reserve_release`, `stripe_fee`, `stripe_fx_fee`, `stripe_balance_payment_debit`, `stripe_balance_payment_debit_reversal`, `tax_fee`, `topup`, `topup_reversal`, `transfer`, `transfer_cancel`, `transfer_failure`, `transfer_refund`, or `fee_credit_funding`.
+    /// Transaction type: `tax_fund`, `adjustment`, `advance`, `advance_funding`, `anticipation_repayment`, `application_fee`, `application_fee_refund`, `charge`, `climate_order_purchase`, `climate_order_refund`, `connect_collection_transfer`, `contribution`, `inbound_transfer`, `inbound_transfer_reversal`, `issuing_authorization_hold`, `issuing_authorization_release`, `issuing_dispute`, `issuing_dispute_provisional_credit`, `issuing_dispute_provisional_credit_reversal`, `issuing_transaction`, `obligation_outbound`, `obligation_reversal_inbound`, `payment`, `payment_failure_refund`, `payment_network_reserve_hold`, `payment_network_reserve_release`, `payment_refund`, `payment_reversal`, `payment_unreconciled`, `payout`, `payout_cancel`, `payout_failure`, `payout_minimum_balance_hold`, `payout_minimum_balance_release`, `refund`, `refund_failure`, `reserve_transaction`, `reserved_funds`, `reserve_hold`, `reserve_release`, `stripe_fee`, `stripe_fx_fee`, `stripe_balance_payment_debit`, `stripe_balance_payment_debit_reversal`, `tax_fee`, `topup`, `topup_reversal`, `transfer`, `transfer_cancel`, `transfer_failure`, `transfer_refund`, or `fee_credit_funding`.
     /// Learn more about [balance transaction types and what they represent](https://stripe.com/docs/reports/balance-transaction-types).
     /// To classify transactions for accounting purposes, consider `reporting_category` instead.
     #[cfg_attr(feature = "deserialize", serde(rename = "type"))]
@@ -155,59 +156,45 @@ const _: () = {
         }
 
         fn take_out(&mut self) -> Option<Self::Out> {
-            let (
-                Some(amount),
-                Some(available_on),
-                Some(balance_type),
-                Some(created),
-                Some(currency),
-                Some(description),
-                Some(exchange_rate),
-                Some(fee),
-                Some(fee_details),
-                Some(id),
-                Some(net),
-                Some(reporting_category),
-                Some(source),
-                Some(status),
-                Some(type_),
-            ) = (
-                self.amount,
-                self.available_on,
-                self.balance_type.take(),
-                self.created,
-                self.currency.take(),
-                self.description.take(),
-                self.exchange_rate,
-                self.fee,
-                self.fee_details.take(),
-                self.id.take(),
-                self.net,
-                self.reporting_category.take(),
-                self.source.take(),
-                self.status.take(),
-                self.type_.take(),
-            )
-            else {
-                return None;
-            };
-            Some(Self::Out {
-                amount,
-                available_on,
-                balance_type,
-                created,
-                currency,
-                description,
-                exchange_rate,
-                fee,
-                fee_details,
-                id,
-                net,
-                reporting_category,
-                source,
-                status,
-                type_,
-            })
+            match core::mem::replace(self, Self::deser_default()) {
+                Self {
+                    amount: Some(amount),
+                    available_on: Some(available_on),
+                    balance_type: Some(balance_type),
+                    created: Some(created),
+                    currency: Some(currency),
+                    description: Some(description),
+                    exchange_rate: Some(exchange_rate),
+                    fee: Some(fee),
+                    fee_details: Some(fee_details),
+                    id: Some(id),
+                    net: Some(net),
+                    reporting_category: Some(reporting_category),
+                    source: Some(source),
+                    status: Some(status),
+                    type_: Some(type_),
+                } => Some(Self::Out {
+                    amount,
+                    available_on,
+                    balance_type,
+                    created,
+                    currency,
+                    description,
+                    exchange_rate,
+                    fee,
+                    fee_details,
+                    id,
+                    net,
+                    reporting_category,
+                    source,
+                    status,
+                    type_,
+                }),
+                builder => {
+                    *self = builder;
+                    None
+                }
+            }
         }
     }
 
@@ -217,7 +204,7 @@ const _: () = {
         }
 
         fn finish(&mut self) -> Result<()> {
-            *self.out = self.builder.take_out();
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
     }
@@ -228,31 +215,7 @@ const _: () = {
 
     impl FromValueOpt for BalanceTransaction {
         fn from_value(v: Value) -> Option<Self> {
-            let Value::Object(obj) = v else {
-                return None;
-            };
-            let mut b = BalanceTransactionBuilder::deser_default();
-            for (k, v) in obj {
-                match k.as_str() {
-                    "amount" => b.amount = FromValueOpt::from_value(v),
-                    "available_on" => b.available_on = FromValueOpt::from_value(v),
-                    "balance_type" => b.balance_type = FromValueOpt::from_value(v),
-                    "created" => b.created = FromValueOpt::from_value(v),
-                    "currency" => b.currency = FromValueOpt::from_value(v),
-                    "description" => b.description = FromValueOpt::from_value(v),
-                    "exchange_rate" => b.exchange_rate = FromValueOpt::from_value(v),
-                    "fee" => b.fee = FromValueOpt::from_value(v),
-                    "fee_details" => b.fee_details = FromValueOpt::from_value(v),
-                    "id" => b.id = FromValueOpt::from_value(v),
-                    "net" => b.net = FromValueOpt::from_value(v),
-                    "reporting_category" => b.reporting_category = FromValueOpt::from_value(v),
-                    "source" => b.source = FromValueOpt::from_value(v),
-                    "status" => b.status = FromValueOpt::from_value(v),
-                    "type" => b.type_ = FromValueOpt::from_value(v),
-                    _ => {}
-                }
-            }
-            b.take_out()
+            stripe_types::miniserde_helpers::from_value_via_deserialize(v)
         }
     }
 };
@@ -375,7 +338,7 @@ impl<'de> serde::Deserialize<'de> for BalanceTransactionBalanceType {
         Ok(Self::from_str(&s).expect("infallible"))
     }
 }
-/// Transaction type: `tax_fund`, `adjustment`, `advance`, `advance_funding`, `anticipation_repayment`, `application_fee`, `application_fee_refund`, `charge`, `climate_order_purchase`, `climate_order_refund`, `connect_collection_transfer`, `contribution`, `inbound_transfer`, `inbound_transfer_reversal`, `issuing_authorization_hold`, `issuing_authorization_release`, `issuing_dispute`, `issuing_transaction`, `obligation_outbound`, `obligation_reversal_inbound`, `payment`, `payment_failure_refund`, `payment_network_reserve_hold`, `payment_network_reserve_release`, `payment_refund`, `payment_reversal`, `payment_unreconciled`, `payout`, `payout_cancel`, `payout_failure`, `payout_minimum_balance_hold`, `payout_minimum_balance_release`, `refund`, `refund_failure`, `reserve_transaction`, `reserved_funds`, `reserve_hold`, `reserve_release`, `stripe_fee`, `stripe_fx_fee`, `stripe_balance_payment_debit`, `stripe_balance_payment_debit_reversal`, `tax_fee`, `topup`, `topup_reversal`, `transfer`, `transfer_cancel`, `transfer_failure`, `transfer_refund`, or `fee_credit_funding`.
+/// Transaction type: `tax_fund`, `adjustment`, `advance`, `advance_funding`, `anticipation_repayment`, `application_fee`, `application_fee_refund`, `charge`, `climate_order_purchase`, `climate_order_refund`, `connect_collection_transfer`, `contribution`, `inbound_transfer`, `inbound_transfer_reversal`, `issuing_authorization_hold`, `issuing_authorization_release`, `issuing_dispute`, `issuing_dispute_provisional_credit`, `issuing_dispute_provisional_credit_reversal`, `issuing_transaction`, `obligation_outbound`, `obligation_reversal_inbound`, `payment`, `payment_failure_refund`, `payment_network_reserve_hold`, `payment_network_reserve_release`, `payment_refund`, `payment_reversal`, `payment_unreconciled`, `payout`, `payout_cancel`, `payout_failure`, `payout_minimum_balance_hold`, `payout_minimum_balance_release`, `refund`, `refund_failure`, `reserve_transaction`, `reserved_funds`, `reserve_hold`, `reserve_release`, `stripe_fee`, `stripe_fx_fee`, `stripe_balance_payment_debit`, `stripe_balance_payment_debit_reversal`, `tax_fee`, `topup`, `topup_reversal`, `transfer`, `transfer_cancel`, `transfer_failure`, `transfer_refund`, or `fee_credit_funding`.
 /// Learn more about [balance transaction types and what they represent](https://stripe.com/docs/reports/balance-transaction-types).
 /// To classify transactions for accounting purposes, consider `reporting_category` instead.
 #[derive(Clone, Eq, PartialEq)]
@@ -398,6 +361,8 @@ pub enum BalanceTransactionType {
     IssuingAuthorizationHold,
     IssuingAuthorizationRelease,
     IssuingDispute,
+    IssuingDisputeProvisionalCredit,
+    IssuingDisputeProvisionalCreditReversal,
     IssuingTransaction,
     ObligationOutbound,
     ObligationReversalInbound,
@@ -455,6 +420,10 @@ impl BalanceTransactionType {
             IssuingAuthorizationHold => "issuing_authorization_hold",
             IssuingAuthorizationRelease => "issuing_authorization_release",
             IssuingDispute => "issuing_dispute",
+            IssuingDisputeProvisionalCredit => "issuing_dispute_provisional_credit",
+            IssuingDisputeProvisionalCreditReversal => {
+                "issuing_dispute_provisional_credit_reversal"
+            }
             IssuingTransaction => "issuing_transaction",
             ObligationOutbound => "obligation_outbound",
             ObligationReversalInbound => "obligation_reversal_inbound",
@@ -515,6 +484,10 @@ impl std::str::FromStr for BalanceTransactionType {
             "issuing_authorization_hold" => Ok(IssuingAuthorizationHold),
             "issuing_authorization_release" => Ok(IssuingAuthorizationRelease),
             "issuing_dispute" => Ok(IssuingDispute),
+            "issuing_dispute_provisional_credit" => Ok(IssuingDisputeProvisionalCredit),
+            "issuing_dispute_provisional_credit_reversal" => {
+                Ok(IssuingDisputeProvisionalCreditReversal)
+            }
             "issuing_transaction" => Ok(IssuingTransaction),
             "obligation_outbound" => Ok(ObligationOutbound),
             "obligation_reversal_inbound" => Ok(ObligationReversalInbound),

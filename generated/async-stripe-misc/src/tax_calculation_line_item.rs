@@ -1,3 +1,4 @@
+/// A Tax Calculation Line Item represents a single item in a tax calculation.
 #[derive(Clone)]
 #[cfg_attr(not(feature = "redact-generated-debug"), derive(Debug))]
 #[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
@@ -16,6 +17,10 @@ pub struct TaxCalculationLineItem {
     /// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object.
     /// This can be useful for storing additional information about the object in a structured format.
     pub metadata: Option<std::collections::HashMap<String, String>>,
+    /// Indicates the line item represents a performance where the venue location might determine the tax, not the customer address.
+    /// Leave empty if the tax code doesn't require a tax location.
+    /// If you provide this value for tax codes with an `optional` location requirement, it overrides the customer address.
+    pub performance_location: Option<String>,
     /// The ID of an existing [Product](https://docs.stripe.com/api/products/object).
     pub product: Option<String>,
     /// The number of units of the item being purchased. For reversals, this is the quantity reversed.
@@ -43,6 +48,7 @@ pub struct TaxCalculationLineItemBuilder {
     id: Option<stripe_misc::TaxCalculationLineItemId>,
     livemode: Option<bool>,
     metadata: Option<Option<std::collections::HashMap<String, String>>>,
+    performance_location: Option<Option<String>>,
     product: Option<Option<String>>,
     quantity: Option<u64>,
     reference: Option<String>,
@@ -96,6 +102,7 @@ const _: () = {
                 "id" => Deserialize::begin(&mut self.id),
                 "livemode" => Deserialize::begin(&mut self.livemode),
                 "metadata" => Deserialize::begin(&mut self.metadata),
+                "performance_location" => Deserialize::begin(&mut self.performance_location),
                 "product" => Deserialize::begin(&mut self.product),
                 "quantity" => Deserialize::begin(&mut self.quantity),
                 "reference" => Deserialize::begin(&mut self.reference),
@@ -113,6 +120,7 @@ const _: () = {
                 id: None,
                 livemode: None,
                 metadata: Some(None),
+                performance_location: Some(None),
                 product: Some(None),
                 quantity: None,
                 reference: None,
@@ -123,47 +131,39 @@ const _: () = {
         }
 
         fn take_out(&mut self) -> Option<Self::Out> {
-            let (
-                Some(amount),
-                Some(amount_tax),
-                Some(id),
-                Some(livemode),
-                Some(metadata),
-                Some(product),
-                Some(quantity),
-                Some(reference),
-                Some(tax_behavior),
-                Some(tax_breakdown),
-                Some(tax_code),
-            ) = (
-                self.amount,
-                self.amount_tax,
-                self.id.take(),
-                self.livemode,
-                self.metadata.take(),
-                self.product.take(),
-                self.quantity,
-                self.reference.take(),
-                self.tax_behavior.take(),
-                self.tax_breakdown.take(),
-                self.tax_code.take(),
-            )
-            else {
-                return None;
-            };
-            Some(Self::Out {
-                amount,
-                amount_tax,
-                id,
-                livemode,
-                metadata,
-                product,
-                quantity,
-                reference,
-                tax_behavior,
-                tax_breakdown,
-                tax_code,
-            })
+            match core::mem::replace(self, Self::deser_default()) {
+                Self {
+                    amount: Some(amount),
+                    amount_tax: Some(amount_tax),
+                    id: Some(id),
+                    livemode: Some(livemode),
+                    metadata: Some(metadata),
+                    performance_location: Some(performance_location),
+                    product: Some(product),
+                    quantity: Some(quantity),
+                    reference: Some(reference),
+                    tax_behavior: Some(tax_behavior),
+                    tax_breakdown: Some(tax_breakdown),
+                    tax_code: Some(tax_code),
+                } => Some(Self::Out {
+                    amount,
+                    amount_tax,
+                    id,
+                    livemode,
+                    metadata,
+                    performance_location,
+                    product,
+                    quantity,
+                    reference,
+                    tax_behavior,
+                    tax_breakdown,
+                    tax_code,
+                }),
+                builder => {
+                    *self = builder;
+                    None
+                }
+            }
         }
     }
 
@@ -173,7 +173,7 @@ const _: () = {
         }
 
         fn finish(&mut self) -> Result<()> {
-            *self.out = self.builder.take_out();
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
     }
@@ -184,27 +184,7 @@ const _: () = {
 
     impl FromValueOpt for TaxCalculationLineItem {
         fn from_value(v: Value) -> Option<Self> {
-            let Value::Object(obj) = v else {
-                return None;
-            };
-            let mut b = TaxCalculationLineItemBuilder::deser_default();
-            for (k, v) in obj {
-                match k.as_str() {
-                    "amount" => b.amount = FromValueOpt::from_value(v),
-                    "amount_tax" => b.amount_tax = FromValueOpt::from_value(v),
-                    "id" => b.id = FromValueOpt::from_value(v),
-                    "livemode" => b.livemode = FromValueOpt::from_value(v),
-                    "metadata" => b.metadata = FromValueOpt::from_value(v),
-                    "product" => b.product = FromValueOpt::from_value(v),
-                    "quantity" => b.quantity = FromValueOpt::from_value(v),
-                    "reference" => b.reference = FromValueOpt::from_value(v),
-                    "tax_behavior" => b.tax_behavior = FromValueOpt::from_value(v),
-                    "tax_breakdown" => b.tax_breakdown = FromValueOpt::from_value(v),
-                    "tax_code" => b.tax_code = FromValueOpt::from_value(v),
-                    _ => {}
-                }
-            }
-            b.take_out()
+            stripe_types::miniserde_helpers::from_value_via_deserialize(v)
         }
     }
 };
@@ -212,12 +192,13 @@ const _: () = {
 impl serde::Serialize for TaxCalculationLineItem {
     fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
         use serde::ser::SerializeStruct;
-        let mut s = s.serialize_struct("TaxCalculationLineItem", 12)?;
+        let mut s = s.serialize_struct("TaxCalculationLineItem", 13)?;
         s.serialize_field("amount", &self.amount)?;
         s.serialize_field("amount_tax", &self.amount_tax)?;
         s.serialize_field("id", &self.id)?;
         s.serialize_field("livemode", &self.livemode)?;
         s.serialize_field("metadata", &self.metadata)?;
+        s.serialize_field("performance_location", &self.performance_location)?;
         s.serialize_field("product", &self.product)?;
         s.serialize_field("quantity", &self.quantity)?;
         s.serialize_field("reference", &self.reference)?;

@@ -7,6 +7,7 @@ pub struct SetupIntentPaymentMethodOptions {
     pub amazon_pay: Option<stripe_shared::SetupIntentPaymentMethodOptionsAmazonPay>,
     pub bacs_debit: Option<stripe_shared::SetupIntentPaymentMethodOptionsBacsDebit>,
     pub bizum: Option<stripe_shared::SetupIntentPaymentMethodOptionsBizum>,
+    pub blik: Option<stripe_shared::SetupIntentPaymentMethodOptionsBlik>,
     pub card: Option<stripe_shared::SetupIntentPaymentMethodOptionsCard>,
     pub card_present: Option<stripe_shared::SetupIntentPaymentMethodOptionsCardPresent>,
     pub klarna: Option<stripe_shared::SetupIntentPaymentMethodOptionsKlarna>,
@@ -30,6 +31,7 @@ pub struct SetupIntentPaymentMethodOptionsBuilder {
     amazon_pay: Option<Option<stripe_shared::SetupIntentPaymentMethodOptionsAmazonPay>>,
     bacs_debit: Option<Option<stripe_shared::SetupIntentPaymentMethodOptionsBacsDebit>>,
     bizum: Option<Option<stripe_shared::SetupIntentPaymentMethodOptionsBizum>>,
+    blik: Option<Option<stripe_shared::SetupIntentPaymentMethodOptionsBlik>>,
     card: Option<Option<stripe_shared::SetupIntentPaymentMethodOptionsCard>>,
     card_present: Option<Option<stripe_shared::SetupIntentPaymentMethodOptionsCardPresent>>,
     klarna: Option<Option<stripe_shared::SetupIntentPaymentMethodOptionsKlarna>>,
@@ -86,6 +88,7 @@ const _: () = {
                 "amazon_pay" => Deserialize::begin(&mut self.amazon_pay),
                 "bacs_debit" => Deserialize::begin(&mut self.bacs_debit),
                 "bizum" => Deserialize::begin(&mut self.bizum),
+                "blik" => Deserialize::begin(&mut self.blik),
                 "card" => Deserialize::begin(&mut self.card),
                 "card_present" => Deserialize::begin(&mut self.card_present),
                 "klarna" => Deserialize::begin(&mut self.klarna),
@@ -106,6 +109,7 @@ const _: () = {
                 amazon_pay: Some(None),
                 bacs_debit: Some(None),
                 bizum: Some(None),
+                blik: Some(None),
                 card: Some(None),
                 card_present: Some(None),
                 klarna: Some(None),
@@ -120,56 +124,45 @@ const _: () = {
         }
 
         fn take_out(&mut self) -> Option<Self::Out> {
-            let (
-                Some(acss_debit),
-                Some(amazon_pay),
-                Some(bacs_debit),
-                Some(bizum),
-                Some(card),
-                Some(card_present),
-                Some(klarna),
-                Some(link),
-                Some(paypal),
-                Some(payto),
-                Some(pix),
-                Some(sepa_debit),
-                Some(upi),
-                Some(us_bank_account),
-            ) = (
-                self.acss_debit.take(),
-                self.amazon_pay,
-                self.bacs_debit.take(),
-                self.bizum,
-                self.card.take(),
-                self.card_present,
-                self.klarna.take(),
-                self.link.take(),
-                self.paypal.take(),
-                self.payto.take(),
-                self.pix.take(),
-                self.sepa_debit.take(),
-                self.upi.take(),
-                self.us_bank_account.take(),
-            )
-            else {
-                return None;
-            };
-            Some(Self::Out {
-                acss_debit,
-                amazon_pay,
-                bacs_debit,
-                bizum,
-                card,
-                card_present,
-                klarna,
-                link,
-                paypal,
-                payto,
-                pix,
-                sepa_debit,
-                upi,
-                us_bank_account,
-            })
+            match core::mem::replace(self, Self::deser_default()) {
+                Self {
+                    acss_debit: Some(acss_debit),
+                    amazon_pay: Some(amazon_pay),
+                    bacs_debit: Some(bacs_debit),
+                    bizum: Some(bizum),
+                    blik: Some(blik),
+                    card: Some(card),
+                    card_present: Some(card_present),
+                    klarna: Some(klarna),
+                    link: Some(link),
+                    paypal: Some(paypal),
+                    payto: Some(payto),
+                    pix: Some(pix),
+                    sepa_debit: Some(sepa_debit),
+                    upi: Some(upi),
+                    us_bank_account: Some(us_bank_account),
+                } => Some(Self::Out {
+                    acss_debit,
+                    amazon_pay,
+                    bacs_debit,
+                    bizum,
+                    blik,
+                    card,
+                    card_present,
+                    klarna,
+                    link,
+                    paypal,
+                    payto,
+                    pix,
+                    sepa_debit,
+                    upi,
+                    us_bank_account,
+                }),
+                builder => {
+                    *self = builder;
+                    None
+                }
+            }
         }
     }
 
@@ -179,7 +172,7 @@ const _: () = {
         }
 
         fn finish(&mut self) -> Result<()> {
-            *self.out = self.builder.take_out();
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
     }
@@ -190,30 +183,7 @@ const _: () = {
 
     impl FromValueOpt for SetupIntentPaymentMethodOptions {
         fn from_value(v: Value) -> Option<Self> {
-            let Value::Object(obj) = v else {
-                return None;
-            };
-            let mut b = SetupIntentPaymentMethodOptionsBuilder::deser_default();
-            for (k, v) in obj {
-                match k.as_str() {
-                    "acss_debit" => b.acss_debit = FromValueOpt::from_value(v),
-                    "amazon_pay" => b.amazon_pay = FromValueOpt::from_value(v),
-                    "bacs_debit" => b.bacs_debit = FromValueOpt::from_value(v),
-                    "bizum" => b.bizum = FromValueOpt::from_value(v),
-                    "card" => b.card = FromValueOpt::from_value(v),
-                    "card_present" => b.card_present = FromValueOpt::from_value(v),
-                    "klarna" => b.klarna = FromValueOpt::from_value(v),
-                    "link" => b.link = FromValueOpt::from_value(v),
-                    "paypal" => b.paypal = FromValueOpt::from_value(v),
-                    "payto" => b.payto = FromValueOpt::from_value(v),
-                    "pix" => b.pix = FromValueOpt::from_value(v),
-                    "sepa_debit" => b.sepa_debit = FromValueOpt::from_value(v),
-                    "upi" => b.upi = FromValueOpt::from_value(v),
-                    "us_bank_account" => b.us_bank_account = FromValueOpt::from_value(v),
-                    _ => {}
-                }
-            }
-            b.take_out()
+            stripe_types::miniserde_helpers::from_value_via_deserialize(v)
         }
     }
 };

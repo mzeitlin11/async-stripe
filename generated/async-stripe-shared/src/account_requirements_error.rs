@@ -75,12 +75,15 @@ const _: () = {
         }
 
         fn take_out(&mut self) -> Option<Self::Out> {
-            let (Some(code), Some(reason), Some(requirement)) =
-                (self.code.take(), self.reason.take(), self.requirement.take())
-            else {
-                return None;
-            };
-            Some(Self::Out { code, reason, requirement })
+            match core::mem::replace(self, Self::deser_default()) {
+                Self { code: Some(code), reason: Some(reason), requirement: Some(requirement) } => {
+                    Some(Self::Out { code, reason, requirement })
+                }
+                builder => {
+                    *self = builder;
+                    None
+                }
+            }
         }
     }
 
@@ -90,7 +93,7 @@ const _: () = {
         }
 
         fn finish(&mut self) -> Result<()> {
-            *self.out = self.builder.take_out();
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
     }
@@ -101,19 +104,7 @@ const _: () = {
 
     impl FromValueOpt for AccountRequirementsError {
         fn from_value(v: Value) -> Option<Self> {
-            let Value::Object(obj) = v else {
-                return None;
-            };
-            let mut b = AccountRequirementsErrorBuilder::deser_default();
-            for (k, v) in obj {
-                match k.as_str() {
-                    "code" => b.code = FromValueOpt::from_value(v),
-                    "reason" => b.reason = FromValueOpt::from_value(v),
-                    "requirement" => b.requirement = FromValueOpt::from_value(v),
-                    _ => {}
-                }
-            }
-            b.take_out()
+            stripe_types::miniserde_helpers::from_value_via_deserialize(v)
         }
     }
 };
@@ -124,8 +115,10 @@ pub enum AccountRequirementsErrorCode {
     ExternalRequest,
     InformationMissing,
     InvalidAddressCityStatePostalCode,
+    InvalidAddressCmraAddress,
     InvalidAddressHighwayContractBox,
     InvalidAddressPrivateMailbox,
+    InvalidAddressRegisteredAgentAddress,
     InvalidBusinessProfileName,
     InvalidBusinessProfileNameDenylisted,
     InvalidCompanyNameDenylisted,
@@ -228,8 +221,10 @@ impl AccountRequirementsErrorCode {
             ExternalRequest => "external_request",
             InformationMissing => "information_missing",
             InvalidAddressCityStatePostalCode => "invalid_address_city_state_postal_code",
+            InvalidAddressCmraAddress => "invalid_address_cmra_address",
             InvalidAddressHighwayContractBox => "invalid_address_highway_contract_box",
             InvalidAddressPrivateMailbox => "invalid_address_private_mailbox",
+            InvalidAddressRegisteredAgentAddress => "invalid_address_registered_agent_address",
             InvalidBusinessProfileName => "invalid_business_profile_name",
             InvalidBusinessProfileNameDenylisted => "invalid_business_profile_name_denylisted",
             InvalidCompanyNameDenylisted => "invalid_company_name_denylisted",
@@ -375,8 +370,10 @@ impl std::str::FromStr for AccountRequirementsErrorCode {
             "external_request" => Ok(ExternalRequest),
             "information_missing" => Ok(InformationMissing),
             "invalid_address_city_state_postal_code" => Ok(InvalidAddressCityStatePostalCode),
+            "invalid_address_cmra_address" => Ok(InvalidAddressCmraAddress),
             "invalid_address_highway_contract_box" => Ok(InvalidAddressHighwayContractBox),
             "invalid_address_private_mailbox" => Ok(InvalidAddressPrivateMailbox),
+            "invalid_address_registered_agent_address" => Ok(InvalidAddressRegisteredAgentAddress),
             "invalid_business_profile_name" => Ok(InvalidBusinessProfileName),
             "invalid_business_profile_name_denylisted" => Ok(InvalidBusinessProfileNameDenylisted),
             "invalid_company_name_denylisted" => Ok(InvalidCompanyNameDenylisted),

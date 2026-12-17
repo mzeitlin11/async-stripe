@@ -51,7 +51,7 @@ const _: () = {
         }
 
         fn finish(&mut self) -> Result<()> {
-            *self.out = self.builder.take_out();
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
     }
@@ -161,7 +161,7 @@ const _: () = {
         }
 
         fn finish(&mut self) -> Result<()> {
-            *self.out = self.builder.take_out();
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
     }
@@ -271,7 +271,7 @@ const _: () = {
         }
 
         fn finish(&mut self) -> Result<()> {
-            *self.out = self.builder.take_out();
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
     }
@@ -381,7 +381,7 @@ const _: () = {
         }
 
         fn finish(&mut self) -> Result<()> {
-            *self.out = self.builder.take_out();
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
     }
@@ -491,7 +491,7 @@ const _: () = {
         }
 
         fn finish(&mut self) -> Result<()> {
-            *self.out = self.builder.take_out();
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
     }
@@ -599,7 +599,7 @@ const _: () = {
         }
 
         fn finish(&mut self) -> Result<()> {
-            *self.out = self.builder.take_out();
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
     }
@@ -708,7 +708,7 @@ const _: () = {
         }
 
         fn finish(&mut self) -> Result<()> {
-            *self.out = self.builder.take_out();
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
     }
@@ -792,6 +792,18 @@ pub enum EventObject {
     /// Occurs whenever an application fee is refunded, whether from refunding a charge or from [refunding the application fee directly](#fee_refunds).
     /// This includes partial refunds.
     ApplicationFeeRefunded(Box<stripe_shared::ApplicationFee>),
+    /// Occurs whenever a user installs a Stripe app.
+    /// Sent to the app developer, embedding platform, and installing merchant.
+    #[cfg(feature = "async-stripe-connect")]
+    AppsInstallCreated(Box<stripe_connect::AppsInstall>),
+    /// Occurs whenever a user uninstalls a Stripe app.
+    /// Sent to the app developer, embedding platform, and installing merchant.
+    #[cfg(feature = "async-stripe-connect")]
+    AppsInstallDeleted(Box<stripe_connect::AppsInstall>),
+    /// Occurs whenever a user updates a Stripe app.
+    /// Sent to the app developer, embedding platform, and installing merchant.
+    #[cfg(feature = "async-stripe-connect")]
+    AppsInstallUpdated(Box<stripe_connect::AppsInstall>),
     /// Occurs whenever your Stripe balance has been updated (e.g., when a charge is available to be paid out).
     /// By default, Stripe automatically transfers funds in your balance to your bank account on a daily basis.
     /// This event is not fired for negative transactions.
@@ -1079,10 +1091,12 @@ pub enum EventObject {
     #[cfg(feature = "async-stripe-billing")]
     InvoiceitemDeleted(Box<stripe_billing::InvoiceItem>),
     /// Occurs whenever an authorization is created.
+    /// For verification authorizations, this event is only accessible via private preview.
     IssuingAuthorizationCreated(Box<stripe_shared::IssuingAuthorization>),
     /// Represents a synchronous request for authorization, see [Using your integration to handle authorization requests](https://docs.stripe.com/issuing/purchases/authorizations#authorization-handling).
     IssuingAuthorizationRequest(Box<stripe_shared::IssuingAuthorization>),
     /// Occurs whenever an authorization is updated.
+    /// For verification authorizations, this event is only accessible via private preview.
     IssuingAuthorizationUpdated(Box<stripe_shared::IssuingAuthorization>),
     /// Occurs whenever a card is created.
     IssuingCardCreated(Box<stripe_shared::IssuingCard>),
@@ -1263,7 +1277,7 @@ pub enum EventObject {
     SetupIntentRequiresAction(Box<stripe_shared::SetupIntent>),
     /// Occurs when a SetupIntent has failed the attempt to setup a payment method.
     SetupIntentSetupFailed(Box<stripe_shared::SetupIntent>),
-    /// Occurs when an SetupIntent has successfully setup a payment method.
+    /// Occurs when a SetupIntent has successfully setup a payment method.
     SetupIntentSucceeded(Box<stripe_shared::SetupIntent>),
     /// Occurs whenever a Sigma scheduled query run finishes.
     #[cfg(feature = "async-stripe-misc")]
@@ -1323,6 +1337,27 @@ pub enum EventObject {
     TestHelpersTestClockInternalFailure(Box<stripe_shared::TestHelpersTestClock>),
     /// Occurs whenever a test clock transitions to a ready status.
     TestHelpersTestClockReady(Box<stripe_shared::TestHelpersTestClock>),
+    /// Occurs when a 3DS Authentication's status transitions to 'canceled'
+    #[cfg(feature = "async-stripe-payment")]
+    ThreeDSecureAuthenticationCanceled(Box<stripe_payment::ThreeDSecureAuthentication>),
+    /// Occurs when a 3DS Authentication's 'challenge_url' was loaded.
+    #[cfg(feature = "async-stripe-payment")]
+    ThreeDSecureAuthenticationChallengeStarted(Box<stripe_payment::ThreeDSecureAuthentication>),
+    /// Occurs when a 3DS Authentication's status transitions to 'error'
+    #[cfg(feature = "async-stripe-payment")]
+    ThreeDSecureAuthenticationErrored(Box<stripe_payment::ThreeDSecureAuthentication>),
+    /// Occurs when a 3DS Authentication's status transitions to 'failed'
+    #[cfg(feature = "async-stripe-payment")]
+    ThreeDSecureAuthenticationFailed(Box<stripe_payment::ThreeDSecureAuthentication>),
+    /// Occurs when a 3DS Authentication's status transitions to 'requires_challenge'
+    #[cfg(feature = "async-stripe-payment")]
+    ThreeDSecureAuthenticationRequiresChallenge(Box<stripe_payment::ThreeDSecureAuthentication>),
+    /// Occurs when a 3DS Authentication's status transitions to 'requires_submission'
+    #[cfg(feature = "async-stripe-payment")]
+    ThreeDSecureAuthenticationRequiresSubmission(Box<stripe_payment::ThreeDSecureAuthentication>),
+    /// Occurs when a 3DS Authentication's status transitions to 'succeeded'
+    #[cfg(feature = "async-stripe-payment")]
+    ThreeDSecureAuthenticationSucceeded(Box<stripe_payment::ThreeDSecureAuthentication>),
     /// Occurs whenever a top-up is canceled.
     TopupCanceled(Box<stripe_shared::Topup>),
     /// Occurs whenever a top-up is created.
@@ -1339,10 +1374,10 @@ pub enum EventObject {
     TransferReversed(Box<stripe_shared::Transfer>),
     /// Occurs whenever a transfer's description or metadata is updated.
     TransferUpdated(Box<stripe_shared::Transfer>),
-    /// Occurs whenever an CreditReversal is submitted and created.
+    /// Occurs whenever a CreditReversal is submitted and created.
     #[cfg(feature = "async-stripe-treasury")]
     TreasuryCreditReversalCreated(Box<stripe_treasury::TreasuryCreditReversal>),
-    /// Occurs whenever an CreditReversal post is posted.
+    /// Occurs whenever a CreditReversal post is posted.
     #[cfg(feature = "async-stripe-treasury")]
     TreasuryCreditReversalPosted(Box<stripe_treasury::TreasuryCreditReversal>),
     /// Occurs whenever a DebitReversal is completed.
@@ -1451,8 +1486,9 @@ impl EventObject {
     pub(crate) fn from_raw_data(typ: &str, data: miniserde::json::Value) -> Option<Self> {
         use stripe_types::miniserde_helpers::FromValueOpt;
 
-        // Helper to avoid stack allocation for each branch
-        #[inline(always)]
+        // Keep parsing temporaries out of the dispatcher frame. Inlining this
+        // helper accumulates large stack slots across branches in debug builds.
+        #[inline(never)]
         fn parse_and_box<T: FromValueOpt>(data: miniserde::json::Value) -> Option<Box<T>> {
             FromValueOpt::from_value(data).map(Box::new)
         }
@@ -1483,6 +1519,18 @@ impl EventObject {
         }
         if typ == "application_fee.refunded" {
             return parse_and_box(data).map(Self::ApplicationFeeRefunded);
+        }
+        #[cfg(feature = "async-stripe-connect")]
+        if typ == "apps.install.created" {
+            return parse_and_box(data).map(Self::AppsInstallCreated);
+        }
+        #[cfg(feature = "async-stripe-connect")]
+        if typ == "apps.install.deleted" {
+            return parse_and_box(data).map(Self::AppsInstallDeleted);
+        }
+        #[cfg(feature = "async-stripe-connect")]
+        if typ == "apps.install.updated" {
+            return parse_and_box(data).map(Self::AppsInstallUpdated);
         }
         #[cfg(feature = "async-stripe-core")]
         if typ == "balance.available" {
@@ -2204,6 +2252,34 @@ impl EventObject {
         }
         if typ == "test_helpers.test_clock.ready" {
             return parse_and_box(data).map(Self::TestHelpersTestClockReady);
+        }
+        #[cfg(feature = "async-stripe-payment")]
+        if typ == "three_d_secure.authentication.canceled" {
+            return parse_and_box(data).map(Self::ThreeDSecureAuthenticationCanceled);
+        }
+        #[cfg(feature = "async-stripe-payment")]
+        if typ == "three_d_secure.authentication.challenge_started" {
+            return parse_and_box(data).map(Self::ThreeDSecureAuthenticationChallengeStarted);
+        }
+        #[cfg(feature = "async-stripe-payment")]
+        if typ == "three_d_secure.authentication.errored" {
+            return parse_and_box(data).map(Self::ThreeDSecureAuthenticationErrored);
+        }
+        #[cfg(feature = "async-stripe-payment")]
+        if typ == "three_d_secure.authentication.failed" {
+            return parse_and_box(data).map(Self::ThreeDSecureAuthenticationFailed);
+        }
+        #[cfg(feature = "async-stripe-payment")]
+        if typ == "three_d_secure.authentication.requires_challenge" {
+            return parse_and_box(data).map(Self::ThreeDSecureAuthenticationRequiresChallenge);
+        }
+        #[cfg(feature = "async-stripe-payment")]
+        if typ == "three_d_secure.authentication.requires_submission" {
+            return parse_and_box(data).map(Self::ThreeDSecureAuthenticationRequiresSubmission);
+        }
+        #[cfg(feature = "async-stripe-payment")]
+        if typ == "three_d_secure.authentication.succeeded" {
+            return parse_and_box(data).map(Self::ThreeDSecureAuthenticationSucceeded);
         }
         if typ == "topup.canceled" {
             return parse_and_box(data).map(Self::TopupCanceled);
@@ -2358,8 +2434,9 @@ impl EventObject {
     #[cfg(feature = "deserialize")]
     #[inline(never)]
     pub(crate) fn from_json_value(typ: &str, data: serde_json::Value) -> Result<Self, String> {
-        // Helper to avoid stack allocation for each branch
-        #[inline(always)]
+        // Keep parsing temporaries out of the dispatcher frame. Inlining this
+        // helper accumulates large stack slots across branches in debug builds.
+        #[inline(never)]
         fn parse_and_box<T: serde::de::DeserializeOwned>(
             data: serde_json::Value,
         ) -> Result<Box<T>, String> {
@@ -2403,6 +2480,18 @@ impl EventObject {
         }
         if typ == "application_fee.refunded" {
             return parse_and_box(data).map(Self::ApplicationFeeRefunded);
+        }
+        #[cfg(feature = "async-stripe-connect")]
+        if typ == "apps.install.created" {
+            return parse_and_box(data).map(Self::AppsInstallCreated);
+        }
+        #[cfg(feature = "async-stripe-connect")]
+        if typ == "apps.install.deleted" {
+            return parse_and_box(data).map(Self::AppsInstallDeleted);
+        }
+        #[cfg(feature = "async-stripe-connect")]
+        if typ == "apps.install.updated" {
+            return parse_and_box(data).map(Self::AppsInstallUpdated);
         }
         #[cfg(feature = "async-stripe-core")]
         if typ == "balance.available" {
@@ -3124,6 +3213,34 @@ impl EventObject {
         }
         if typ == "test_helpers.test_clock.ready" {
             return parse_and_box(data).map(Self::TestHelpersTestClockReady);
+        }
+        #[cfg(feature = "async-stripe-payment")]
+        if typ == "three_d_secure.authentication.canceled" {
+            return parse_and_box(data).map(Self::ThreeDSecureAuthenticationCanceled);
+        }
+        #[cfg(feature = "async-stripe-payment")]
+        if typ == "three_d_secure.authentication.challenge_started" {
+            return parse_and_box(data).map(Self::ThreeDSecureAuthenticationChallengeStarted);
+        }
+        #[cfg(feature = "async-stripe-payment")]
+        if typ == "three_d_secure.authentication.errored" {
+            return parse_and_box(data).map(Self::ThreeDSecureAuthenticationErrored);
+        }
+        #[cfg(feature = "async-stripe-payment")]
+        if typ == "three_d_secure.authentication.failed" {
+            return parse_and_box(data).map(Self::ThreeDSecureAuthenticationFailed);
+        }
+        #[cfg(feature = "async-stripe-payment")]
+        if typ == "three_d_secure.authentication.requires_challenge" {
+            return parse_and_box(data).map(Self::ThreeDSecureAuthenticationRequiresChallenge);
+        }
+        #[cfg(feature = "async-stripe-payment")]
+        if typ == "three_d_secure.authentication.requires_submission" {
+            return parse_and_box(data).map(Self::ThreeDSecureAuthenticationRequiresSubmission);
+        }
+        #[cfg(feature = "async-stripe-payment")]
+        if typ == "three_d_secure.authentication.succeeded" {
+            return parse_and_box(data).map(Self::ThreeDSecureAuthenticationSucceeded);
         }
         if typ == "topup.canceled" {
             return parse_and_box(data).map(Self::TopupCanceled);

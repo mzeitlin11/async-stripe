@@ -82,10 +82,15 @@ const _: () = {
         }
 
         fn take_out(&mut self) -> Option<Self::Out> {
-            let (Some(payment_reference),) = (self.payment_reference.take(),) else {
-                return None;
-            };
-            Some(Self::Out { payment_reference })
+            match core::mem::replace(self, Self::deser_default()) {
+                Self { payment_reference: Some(payment_reference) } => {
+                    Some(Self::Out { payment_reference })
+                }
+                builder => {
+                    *self = builder;
+                    None
+                }
+            }
         }
     }
 
@@ -95,7 +100,7 @@ const _: () = {
         }
 
         fn finish(&mut self) -> Result<()> {
-            *self.out = self.builder.take_out();
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
     }
@@ -109,17 +114,7 @@ const _: () = {
         for PaymentsPrimitivesPaymentRecordsResourceProcessorDetailsResourceCustomDetails
     {
         fn from_value(v: Value) -> Option<Self> {
-            let Value::Object(obj) = v else {
-                return None;
-            };
-            let mut b = PaymentsPrimitivesPaymentRecordsResourceProcessorDetailsResourceCustomDetailsBuilder::deser_default();
-            for (k, v) in obj {
-                match k.as_str() {
-                    "payment_reference" => b.payment_reference = FromValueOpt::from_value(v),
-                    _ => {}
-                }
-            }
-            b.take_out()
+            stripe_types::miniserde_helpers::from_value_via_deserialize(v)
         }
     }
 };

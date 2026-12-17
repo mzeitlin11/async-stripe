@@ -3,7 +3,7 @@
 #[cfg_attr(feature = "serialize", derive(serde::Serialize))]
 #[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
 pub struct ApiErrors {
-    /// For card errors resulting from a card issuer decline, a short string indicating [how to proceed with an error](https://docs.stripe.com/declines#retrying-issuer-declines) if they provide one.
+    /// For card errors resulting from a card issuer decline, a short string indicating [how to proceed with an error](https://docs.stripe.com/declines/card#retrying-issuer-declines) if they provide one.
     pub advice_code: Option<String>,
     /// For card errors, the ID of the failed charge.
     pub charge: Option<String>,
@@ -142,62 +142,47 @@ const _: () = {
         }
 
         fn take_out(&mut self) -> Option<Self::Out> {
-            let (
-                Some(advice_code),
-                Some(charge),
-                Some(code),
-                Some(decline_code),
-                Some(doc_url),
-                Some(message),
-                Some(network_advice_code),
-                Some(network_decline_code),
-                Some(param),
-                Some(payment_intent),
-                Some(payment_method),
-                Some(payment_method_type),
-                Some(request_log_url),
-                Some(setup_intent),
-                Some(source),
-                Some(type_),
-            ) = (
-                self.advice_code.take(),
-                self.charge.take(),
-                self.code.take(),
-                self.decline_code.take(),
-                self.doc_url.take(),
-                self.message.take(),
-                self.network_advice_code.take(),
-                self.network_decline_code.take(),
-                self.param.take(),
-                self.payment_intent.take(),
-                self.payment_method.take(),
-                self.payment_method_type.take(),
-                self.request_log_url.take(),
-                self.setup_intent.take(),
-                self.source.take(),
-                self.type_.take(),
-            )
-            else {
-                return None;
-            };
-            Some(Self::Out {
-                advice_code,
-                charge,
-                code,
-                decline_code,
-                doc_url,
-                message,
-                network_advice_code,
-                network_decline_code,
-                param,
-                payment_intent,
-                payment_method,
-                payment_method_type,
-                request_log_url,
-                setup_intent,
-                source,
-                type_,
-            })
+            match core::mem::replace(self, Self::deser_default()) {
+                Self {
+                    advice_code: Some(advice_code),
+                    charge: Some(charge),
+                    code: Some(code),
+                    decline_code: Some(decline_code),
+                    doc_url: Some(doc_url),
+                    message: Some(message),
+                    network_advice_code: Some(network_advice_code),
+                    network_decline_code: Some(network_decline_code),
+                    param: Some(param),
+                    payment_intent: Some(payment_intent),
+                    payment_method: Some(payment_method),
+                    payment_method_type: Some(payment_method_type),
+                    request_log_url: Some(request_log_url),
+                    setup_intent: Some(setup_intent),
+                    source: Some(source),
+                    type_: Some(type_),
+                } => Some(Self::Out {
+                    advice_code,
+                    charge,
+                    code,
+                    decline_code,
+                    doc_url,
+                    message,
+                    network_advice_code,
+                    network_decline_code,
+                    param,
+                    payment_intent,
+                    payment_method,
+                    payment_method_type,
+                    request_log_url,
+                    setup_intent,
+                    source,
+                    type_,
+                }),
+                builder => {
+                    *self = builder;
+                    None
+                }
+            }
         }
     }
 
@@ -207,7 +192,7 @@ const _: () = {
         }
 
         fn finish(&mut self) -> Result<()> {
-            *self.out = self.builder.take_out();
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
     }
@@ -218,32 +203,7 @@ const _: () = {
 
     impl FromValueOpt for ApiErrors {
         fn from_value(v: Value) -> Option<Self> {
-            let Value::Object(obj) = v else {
-                return None;
-            };
-            let mut b = ApiErrorsBuilder::deser_default();
-            for (k, v) in obj {
-                match k.as_str() {
-                    "advice_code" => b.advice_code = FromValueOpt::from_value(v),
-                    "charge" => b.charge = FromValueOpt::from_value(v),
-                    "code" => b.code = FromValueOpt::from_value(v),
-                    "decline_code" => b.decline_code = FromValueOpt::from_value(v),
-                    "doc_url" => b.doc_url = FromValueOpt::from_value(v),
-                    "message" => b.message = FromValueOpt::from_value(v),
-                    "network_advice_code" => b.network_advice_code = FromValueOpt::from_value(v),
-                    "network_decline_code" => b.network_decline_code = FromValueOpt::from_value(v),
-                    "param" => b.param = FromValueOpt::from_value(v),
-                    "payment_intent" => b.payment_intent = FromValueOpt::from_value(v),
-                    "payment_method" => b.payment_method = FromValueOpt::from_value(v),
-                    "payment_method_type" => b.payment_method_type = FromValueOpt::from_value(v),
-                    "request_log_url" => b.request_log_url = FromValueOpt::from_value(v),
-                    "setup_intent" => b.setup_intent = FromValueOpt::from_value(v),
-                    "source" => b.source = FromValueOpt::from_value(v),
-                    "type" => b.type_ = FromValueOpt::from_value(v),
-                    _ => {}
-                }
-            }
-            b.take_out()
+            stripe_types::miniserde_helpers::from_value_via_deserialize(v)
         }
     }
 };
@@ -303,6 +263,7 @@ pub enum ApiErrorsCode {
     CustomerSessionExpired,
     CustomerTaxLocationInvalid,
     DebitNotAuthorized,
+    DisputeEvidencePageLimitExceeded,
     EmailInvalid,
     ExpiredCard,
     ExpiredPaymentMethod,
@@ -313,6 +274,8 @@ pub enum ApiErrorsCode {
     FinancialConnectionsAccountInactive,
     FinancialConnectionsAccountPendingAccountNumbers,
     FinancialConnectionsAccountUnavailableAccountNumbers,
+    FinancialConnectionsConsentLocaleInvalid,
+    FinancialConnectionsConsentLocaleUnsupported,
     FinancialConnectionsNoSuccessfulTransactionRefresh,
     ForwardingApiInactive,
     ForwardingApiInvalidParameter,
@@ -321,6 +284,7 @@ pub enum ApiErrorsCode {
     ForwardingApiUpstreamConnectionTimeout,
     ForwardingApiUpstreamError,
     IdempotencyKeyInUse,
+    InactiveApiOperationConfirmationRequired,
     IncorrectAddress,
     IncorrectCvc,
     IncorrectNumber,
@@ -366,6 +330,7 @@ pub enum ApiErrorsCode {
     ParameterMissing,
     ParameterUnknown,
     ParametersExclusive,
+    PaymentEvaluationOnApiVersionNotSupported,
     PaymentIntentActionRequired,
     PaymentIntentAuthenticationFailure,
     PaymentIntentIncompatiblePaymentMethod,
@@ -429,11 +394,13 @@ pub enum ApiErrorsCode {
     ShippingCalculationFailed,
     SiretInvalid,
     SkuInactive,
+    SmartDisputesNotAvailable,
     StateUnsupported,
     StatusTransitionInvalid,
     StorerCapabilityMissing,
     StorerCapabilityNotActive,
     StripeTaxInactive,
+    SubscriptionUpdateTrialAfterBillingCycleAnchor,
     TaxIdInvalid,
     TaxIdProhibited,
     TaxesCalculationFailed,
@@ -445,6 +412,8 @@ pub enum ApiErrorsCode {
     TerminalReaderOffline,
     TerminalReaderTimeout,
     TestmodeChargesOnly,
+    ThreeDSecureAuthenticationNotSupported,
+    ThreeDSecureAuthenticationUpstreamError,
     TlsVersionUnsupported,
     TokenAlreadyUsed,
     TokenCardNetworkInvalid,
@@ -513,6 +482,7 @@ impl ApiErrorsCode {
             CustomerSessionExpired => "customer_session_expired",
             CustomerTaxLocationInvalid => "customer_tax_location_invalid",
             DebitNotAuthorized => "debit_not_authorized",
+            DisputeEvidencePageLimitExceeded => "dispute_evidence_page_limit_exceeded",
             EmailInvalid => "email_invalid",
             ExpiredCard => "expired_card",
             ExpiredPaymentMethod => "expired_payment_method",
@@ -529,6 +499,12 @@ impl ApiErrorsCode {
             FinancialConnectionsAccountUnavailableAccountNumbers => {
                 "financial_connections_account_unavailable_account_numbers"
             }
+            FinancialConnectionsConsentLocaleInvalid => {
+                "financial_connections_consent_locale_invalid"
+            }
+            FinancialConnectionsConsentLocaleUnsupported => {
+                "financial_connections_consent_locale_unsupported"
+            }
             FinancialConnectionsNoSuccessfulTransactionRefresh => {
                 "financial_connections_no_successful_transaction_refresh"
             }
@@ -539,6 +515,9 @@ impl ApiErrorsCode {
             ForwardingApiUpstreamConnectionTimeout => "forwarding_api_upstream_connection_timeout",
             ForwardingApiUpstreamError => "forwarding_api_upstream_error",
             IdempotencyKeyInUse => "idempotency_key_in_use",
+            InactiveApiOperationConfirmationRequired => {
+                "inactive_api_operation_confirmation_required"
+            }
             IncorrectAddress => "incorrect_address",
             IncorrectCvc => "incorrect_cvc",
             IncorrectNumber => "incorrect_number",
@@ -584,6 +563,9 @@ impl ApiErrorsCode {
             ParameterMissing => "parameter_missing",
             ParameterUnknown => "parameter_unknown",
             ParametersExclusive => "parameters_exclusive",
+            PaymentEvaluationOnApiVersionNotSupported => {
+                "payment_evaluation_on_api_version_not_supported"
+            }
             PaymentIntentActionRequired => "payment_intent_action_required",
             PaymentIntentAuthenticationFailure => "payment_intent_authentication_failure",
             PaymentIntentIncompatiblePaymentMethod => "payment_intent_incompatible_payment_method",
@@ -667,11 +649,15 @@ impl ApiErrorsCode {
             ShippingCalculationFailed => "shipping_calculation_failed",
             SiretInvalid => "siret_invalid",
             SkuInactive => "sku_inactive",
+            SmartDisputesNotAvailable => "smart_disputes_not_available",
             StateUnsupported => "state_unsupported",
             StatusTransitionInvalid => "status_transition_invalid",
             StorerCapabilityMissing => "storer_capability_missing",
             StorerCapabilityNotActive => "storer_capability_not_active",
             StripeTaxInactive => "stripe_tax_inactive",
+            SubscriptionUpdateTrialAfterBillingCycleAnchor => {
+                "subscription_update_trial_after_billing_cycle_anchor"
+            }
             TaxIdInvalid => "tax_id_invalid",
             TaxIdProhibited => "tax_id_prohibited",
             TaxesCalculationFailed => "taxes_calculation_failed",
@@ -687,6 +673,10 @@ impl ApiErrorsCode {
             TerminalReaderOffline => "terminal_reader_offline",
             TerminalReaderTimeout => "terminal_reader_timeout",
             TestmodeChargesOnly => "testmode_charges_only",
+            ThreeDSecureAuthenticationNotSupported => "three_d_secure_authentication_not_supported",
+            ThreeDSecureAuthenticationUpstreamError => {
+                "three_d_secure_authentication_upstream_error"
+            }
             TlsVersionUnsupported => "tls_version_unsupported",
             TokenAlreadyUsed => "token_already_used",
             TokenCardNetworkInvalid => "token_card_network_invalid",
@@ -760,6 +750,7 @@ impl std::str::FromStr for ApiErrorsCode {
             "customer_session_expired" => Ok(CustomerSessionExpired),
             "customer_tax_location_invalid" => Ok(CustomerTaxLocationInvalid),
             "debit_not_authorized" => Ok(DebitNotAuthorized),
+            "dispute_evidence_page_limit_exceeded" => Ok(DisputeEvidencePageLimitExceeded),
             "email_invalid" => Ok(EmailInvalid),
             "expired_card" => Ok(ExpiredCard),
             "expired_payment_method" => Ok(ExpiredPaymentMethod),
@@ -776,6 +767,12 @@ impl std::str::FromStr for ApiErrorsCode {
             "financial_connections_account_unavailable_account_numbers" => {
                 Ok(FinancialConnectionsAccountUnavailableAccountNumbers)
             }
+            "financial_connections_consent_locale_invalid" => {
+                Ok(FinancialConnectionsConsentLocaleInvalid)
+            }
+            "financial_connections_consent_locale_unsupported" => {
+                Ok(FinancialConnectionsConsentLocaleUnsupported)
+            }
             "financial_connections_no_successful_transaction_refresh" => {
                 Ok(FinancialConnectionsNoSuccessfulTransactionRefresh)
             }
@@ -788,6 +785,9 @@ impl std::str::FromStr for ApiErrorsCode {
             }
             "forwarding_api_upstream_error" => Ok(ForwardingApiUpstreamError),
             "idempotency_key_in_use" => Ok(IdempotencyKeyInUse),
+            "inactive_api_operation_confirmation_required" => {
+                Ok(InactiveApiOperationConfirmationRequired)
+            }
             "incorrect_address" => Ok(IncorrectAddress),
             "incorrect_cvc" => Ok(IncorrectCvc),
             "incorrect_number" => Ok(IncorrectNumber),
@@ -833,6 +833,9 @@ impl std::str::FromStr for ApiErrorsCode {
             "parameter_missing" => Ok(ParameterMissing),
             "parameter_unknown" => Ok(ParameterUnknown),
             "parameters_exclusive" => Ok(ParametersExclusive),
+            "payment_evaluation_on_api_version_not_supported" => {
+                Ok(PaymentEvaluationOnApiVersionNotSupported)
+            }
             "payment_intent_action_required" => Ok(PaymentIntentActionRequired),
             "payment_intent_authentication_failure" => Ok(PaymentIntentAuthenticationFailure),
             "payment_intent_incompatible_payment_method" => {
@@ -920,11 +923,15 @@ impl std::str::FromStr for ApiErrorsCode {
             "shipping_calculation_failed" => Ok(ShippingCalculationFailed),
             "siret_invalid" => Ok(SiretInvalid),
             "sku_inactive" => Ok(SkuInactive),
+            "smart_disputes_not_available" => Ok(SmartDisputesNotAvailable),
             "state_unsupported" => Ok(StateUnsupported),
             "status_transition_invalid" => Ok(StatusTransitionInvalid),
             "storer_capability_missing" => Ok(StorerCapabilityMissing),
             "storer_capability_not_active" => Ok(StorerCapabilityNotActive),
             "stripe_tax_inactive" => Ok(StripeTaxInactive),
+            "subscription_update_trial_after_billing_cycle_anchor" => {
+                Ok(SubscriptionUpdateTrialAfterBillingCycleAnchor)
+            }
             "tax_id_invalid" => Ok(TaxIdInvalid),
             "tax_id_prohibited" => Ok(TaxIdProhibited),
             "taxes_calculation_failed" => Ok(TaxesCalculationFailed),
@@ -940,6 +947,12 @@ impl std::str::FromStr for ApiErrorsCode {
             "terminal_reader_offline" => Ok(TerminalReaderOffline),
             "terminal_reader_timeout" => Ok(TerminalReaderTimeout),
             "testmode_charges_only" => Ok(TestmodeChargesOnly),
+            "three_d_secure_authentication_not_supported" => {
+                Ok(ThreeDSecureAuthenticationNotSupported)
+            }
+            "three_d_secure_authentication_upstream_error" => {
+                Ok(ThreeDSecureAuthenticationUpstreamError)
+            }
             "tls_version_unsupported" => Ok(TlsVersionUnsupported),
             "token_already_used" => Ok(TokenAlreadyUsed),
             "token_card_network_invalid" => Ok(TokenCardNetworkInvalid),

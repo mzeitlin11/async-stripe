@@ -8,11 +8,9 @@ pub struct InsightsResourcesPaymentEvaluationSignalV2 {
     pub evaluated_at: stripe_types::Timestamp,
     /// Risk level of this signal, based on the score.
     pub risk_level: InsightsResourcesPaymentEvaluationSignalV2RiskLevel,
-    /// Score for this signal.
-    /// Possible values for evaluated payments are between 0 and 100.
-    /// The value is returned with two decimal places and higher scores indicate a higher likelihood of the signal being true.
-    /// A score of -1 is returned when a model evaluation was not performed, such as requests from incomplete integrations.
-    pub score: f64,
+    /// Numeric score for this signal, returned with two decimal places.
+    /// Possible values for evaluated payments are between 0 and 100, where higher scores indicate a higher likelihood of the signal being true.
+    pub score: Option<f64>,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for InsightsResourcesPaymentEvaluationSignalV2 {
@@ -24,7 +22,7 @@ impl std::fmt::Debug for InsightsResourcesPaymentEvaluationSignalV2 {
 pub struct InsightsResourcesPaymentEvaluationSignalV2Builder {
     evaluated_at: Option<stripe_types::Timestamp>,
     risk_level: Option<InsightsResourcesPaymentEvaluationSignalV2RiskLevel>,
-    score: Option<f64>,
+    score: Option<Option<f64>>,
 }
 
 #[allow(
@@ -75,16 +73,21 @@ const _: () = {
         }
 
         fn deser_default() -> Self {
-            Self { evaluated_at: None, risk_level: None, score: None }
+            Self { evaluated_at: None, risk_level: None, score: Some(None) }
         }
 
         fn take_out(&mut self) -> Option<Self::Out> {
-            let (Some(evaluated_at), Some(risk_level), Some(score)) =
-                (self.evaluated_at, self.risk_level.take(), self.score)
-            else {
-                return None;
-            };
-            Some(Self::Out { evaluated_at, risk_level, score })
+            match core::mem::replace(self, Self::deser_default()) {
+                Self {
+                    evaluated_at: Some(evaluated_at),
+                    risk_level: Some(risk_level),
+                    score: Some(score),
+                } => Some(Self::Out { evaluated_at, risk_level, score }),
+                builder => {
+                    *self = builder;
+                    None
+                }
+            }
         }
     }
 
@@ -94,7 +97,7 @@ const _: () = {
         }
 
         fn finish(&mut self) -> Result<()> {
-            *self.out = self.builder.take_out();
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
     }
@@ -105,19 +108,7 @@ const _: () = {
 
     impl FromValueOpt for InsightsResourcesPaymentEvaluationSignalV2 {
         fn from_value(v: Value) -> Option<Self> {
-            let Value::Object(obj) = v else {
-                return None;
-            };
-            let mut b = InsightsResourcesPaymentEvaluationSignalV2Builder::deser_default();
-            for (k, v) in obj {
-                match k.as_str() {
-                    "evaluated_at" => b.evaluated_at = FromValueOpt::from_value(v),
-                    "risk_level" => b.risk_level = FromValueOpt::from_value(v),
-                    "score" => b.score = FromValueOpt::from_value(v),
-                    _ => {}
-                }
-            }
-            b.take_out()
+            stripe_types::miniserde_helpers::from_value_via_deserialize(v)
         }
     }
 };

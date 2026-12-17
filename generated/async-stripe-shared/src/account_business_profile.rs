@@ -20,6 +20,9 @@ pub struct AccountBusinessProfile {
     /// Internal-only description of the product sold or service provided by the business.
     /// It's used by Stripe for risk and underwriting purposes.
     pub product_description: Option<String>,
+    /// A link to the business's publicly available terms related to the Specified Commercial Transaction Act.
+    /// Only used for accounts in Japan.
+    pub specified_commercial_transactions_act_url: Option<String>,
     /// A publicly available mailing address for sending support issues to.
     pub support_address: Option<stripe_shared::Address>,
     /// A publicly available email address for sending support issues to.
@@ -47,6 +50,7 @@ pub struct AccountBusinessProfileBuilder {
     monthly_estimated_revenue: Option<Option<stripe_shared::AccountMonthlyEstimatedRevenue>>,
     name: Option<Option<String>>,
     product_description: Option<Option<String>>,
+    specified_commercial_transactions_act_url: Option<Option<String>>,
     support_address: Option<Option<stripe_shared::Address>>,
     support_email: Option<Option<String>>,
     support_phone: Option<Option<String>>,
@@ -105,6 +109,9 @@ const _: () = {
                 }
                 "name" => Deserialize::begin(&mut self.name),
                 "product_description" => Deserialize::begin(&mut self.product_description),
+                "specified_commercial_transactions_act_url" => {
+                    Deserialize::begin(&mut self.specified_commercial_transactions_act_url)
+                }
                 "support_address" => Deserialize::begin(&mut self.support_address),
                 "support_email" => Deserialize::begin(&mut self.support_email),
                 "support_phone" => Deserialize::begin(&mut self.support_phone),
@@ -123,6 +130,7 @@ const _: () = {
                 monthly_estimated_revenue: Some(None),
                 name: Some(None),
                 product_description: Some(None),
+                specified_commercial_transactions_act_url: Some(None),
                 support_address: Some(None),
                 support_email: Some(None),
                 support_phone: Some(None),
@@ -132,50 +140,42 @@ const _: () = {
         }
 
         fn take_out(&mut self) -> Option<Self::Out> {
-            let (
-                Some(annual_revenue),
-                Some(estimated_worker_count),
-                Some(mcc),
-                Some(minority_owned_business_designation),
-                Some(monthly_estimated_revenue),
-                Some(name),
-                Some(product_description),
-                Some(support_address),
-                Some(support_email),
-                Some(support_phone),
-                Some(support_url),
-                Some(url),
-            ) = (
-                self.annual_revenue.take(),
-                self.estimated_worker_count,
-                self.mcc.take(),
-                self.minority_owned_business_designation.take(),
-                self.monthly_estimated_revenue.take(),
-                self.name.take(),
-                self.product_description.take(),
-                self.support_address.take(),
-                self.support_email.take(),
-                self.support_phone.take(),
-                self.support_url.take(),
-                self.url.take(),
-            )
-            else {
-                return None;
-            };
-            Some(Self::Out {
-                annual_revenue,
-                estimated_worker_count,
-                mcc,
-                minority_owned_business_designation,
-                monthly_estimated_revenue,
-                name,
-                product_description,
-                support_address,
-                support_email,
-                support_phone,
-                support_url,
-                url,
-            })
+            match core::mem::replace(self, Self::deser_default()) {
+                Self {
+                    annual_revenue: Some(annual_revenue),
+                    estimated_worker_count: Some(estimated_worker_count),
+                    mcc: Some(mcc),
+                    minority_owned_business_designation: Some(minority_owned_business_designation),
+                    monthly_estimated_revenue: Some(monthly_estimated_revenue),
+                    name: Some(name),
+                    product_description: Some(product_description),
+                    specified_commercial_transactions_act_url:
+                        Some(specified_commercial_transactions_act_url),
+                    support_address: Some(support_address),
+                    support_email: Some(support_email),
+                    support_phone: Some(support_phone),
+                    support_url: Some(support_url),
+                    url: Some(url),
+                } => Some(Self::Out {
+                    annual_revenue,
+                    estimated_worker_count,
+                    mcc,
+                    minority_owned_business_designation,
+                    monthly_estimated_revenue,
+                    name,
+                    product_description,
+                    specified_commercial_transactions_act_url,
+                    support_address,
+                    support_email,
+                    support_phone,
+                    support_url,
+                    url,
+                }),
+                builder => {
+                    *self = builder;
+                    None
+                }
+            }
         }
     }
 
@@ -185,7 +185,7 @@ const _: () = {
         }
 
         fn finish(&mut self) -> Result<()> {
-            *self.out = self.builder.take_out();
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
     }
@@ -196,34 +196,7 @@ const _: () = {
 
     impl FromValueOpt for AccountBusinessProfile {
         fn from_value(v: Value) -> Option<Self> {
-            let Value::Object(obj) = v else {
-                return None;
-            };
-            let mut b = AccountBusinessProfileBuilder::deser_default();
-            for (k, v) in obj {
-                match k.as_str() {
-                    "annual_revenue" => b.annual_revenue = FromValueOpt::from_value(v),
-                    "estimated_worker_count" => {
-                        b.estimated_worker_count = FromValueOpt::from_value(v)
-                    }
-                    "mcc" => b.mcc = FromValueOpt::from_value(v),
-                    "minority_owned_business_designation" => {
-                        b.minority_owned_business_designation = FromValueOpt::from_value(v)
-                    }
-                    "monthly_estimated_revenue" => {
-                        b.monthly_estimated_revenue = FromValueOpt::from_value(v)
-                    }
-                    "name" => b.name = FromValueOpt::from_value(v),
-                    "product_description" => b.product_description = FromValueOpt::from_value(v),
-                    "support_address" => b.support_address = FromValueOpt::from_value(v),
-                    "support_email" => b.support_email = FromValueOpt::from_value(v),
-                    "support_phone" => b.support_phone = FromValueOpt::from_value(v),
-                    "support_url" => b.support_url = FromValueOpt::from_value(v),
-                    "url" => b.url = FromValueOpt::from_value(v),
-                    _ => {}
-                }
-            }
-            b.take_out()
+            stripe_types::miniserde_helpers::from_value_via_deserialize(v)
         }
     }
 };

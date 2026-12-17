@@ -76,12 +76,17 @@ const _: () = {
         }
 
         fn take_out(&mut self) -> Option<Self::Out> {
-            let (Some(display_name), Some(percentage_decimal), Some(tax_type)) =
-                (self.display_name.take(), self.percentage_decimal.take(), self.tax_type.take())
-            else {
-                return None;
-            };
-            Some(Self::Out { display_name, percentage_decimal, tax_type })
+            match core::mem::replace(self, Self::deser_default()) {
+                Self {
+                    display_name: Some(display_name),
+                    percentage_decimal: Some(percentage_decimal),
+                    tax_type: Some(tax_type),
+                } => Some(Self::Out { display_name, percentage_decimal, tax_type }),
+                builder => {
+                    *self = builder;
+                    None
+                }
+            }
         }
     }
 
@@ -91,7 +96,7 @@ const _: () = {
         }
 
         fn finish(&mut self) -> Result<()> {
-            *self.out = self.builder.take_out();
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
     }
@@ -102,19 +107,7 @@ const _: () = {
 
     impl FromValueOpt for TaxProductResourceLineItemTaxRateDetails {
         fn from_value(v: Value) -> Option<Self> {
-            let Value::Object(obj) = v else {
-                return None;
-            };
-            let mut b = TaxProductResourceLineItemTaxRateDetailsBuilder::deser_default();
-            for (k, v) in obj {
-                match k.as_str() {
-                    "display_name" => b.display_name = FromValueOpt::from_value(v),
-                    "percentage_decimal" => b.percentage_decimal = FromValueOpt::from_value(v),
-                    "tax_type" => b.tax_type = FromValueOpt::from_value(v),
-                    _ => {}
-                }
-            }
-            b.take_out()
+            stripe_types::miniserde_helpers::from_value_via_deserialize(v)
         }
     }
 };
@@ -122,21 +115,34 @@ const _: () = {
 #[derive(Clone, Eq, PartialEq)]
 #[non_exhaustive]
 pub enum TaxProductResourceLineItemTaxRateDetailsTaxType {
+    AdmissionsTax,
     AmusementTax,
+    AttendanceTax,
     CommunicationsTax,
+    DigitalExciseTax,
+    EntertainmentTax,
+    GetFund,
+    GrossReceiptsTax,
     Gst,
+    HospitalityTax,
     Hst,
     Igst,
     Jct,
     LeaseTax,
+    LuxuryTax,
     MassTransitParkingTax,
+    Nhil,
     ParkingTax,
     Pst,
     Qst,
+    RecyclingFee,
+    ResortTax,
     RetailDeliveryFee,
     Rst,
     SalesTax,
     ServiceTax,
+    TourismTax,
+    UtilityUsersTax,
     Vat,
     /// An unrecognized value from Stripe. Should not be used as a request parameter.
     Unknown(String),
@@ -145,21 +151,34 @@ impl TaxProductResourceLineItemTaxRateDetailsTaxType {
     pub fn as_str(&self) -> &str {
         use TaxProductResourceLineItemTaxRateDetailsTaxType::*;
         match self {
+            AdmissionsTax => "admissions_tax",
             AmusementTax => "amusement_tax",
+            AttendanceTax => "attendance_tax",
             CommunicationsTax => "communications_tax",
+            DigitalExciseTax => "digital_excise_tax",
+            EntertainmentTax => "entertainment_tax",
+            GetFund => "get_fund",
+            GrossReceiptsTax => "gross_receipts_tax",
             Gst => "gst",
+            HospitalityTax => "hospitality_tax",
             Hst => "hst",
             Igst => "igst",
             Jct => "jct",
             LeaseTax => "lease_tax",
+            LuxuryTax => "luxury_tax",
             MassTransitParkingTax => "mass_transit_parking_tax",
+            Nhil => "nhil",
             ParkingTax => "parking_tax",
             Pst => "pst",
             Qst => "qst",
+            RecyclingFee => "recycling_fee",
+            ResortTax => "resort_tax",
             RetailDeliveryFee => "retail_delivery_fee",
             Rst => "rst",
             SalesTax => "sales_tax",
             ServiceTax => "service_tax",
+            TourismTax => "tourism_tax",
+            UtilityUsersTax => "utility_users_tax",
             Vat => "vat",
             Unknown(v) => v,
         }
@@ -171,21 +190,34 @@ impl std::str::FromStr for TaxProductResourceLineItemTaxRateDetailsTaxType {
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         use TaxProductResourceLineItemTaxRateDetailsTaxType::*;
         match s {
+            "admissions_tax" => Ok(AdmissionsTax),
             "amusement_tax" => Ok(AmusementTax),
+            "attendance_tax" => Ok(AttendanceTax),
             "communications_tax" => Ok(CommunicationsTax),
+            "digital_excise_tax" => Ok(DigitalExciseTax),
+            "entertainment_tax" => Ok(EntertainmentTax),
+            "get_fund" => Ok(GetFund),
+            "gross_receipts_tax" => Ok(GrossReceiptsTax),
             "gst" => Ok(Gst),
+            "hospitality_tax" => Ok(HospitalityTax),
             "hst" => Ok(Hst),
             "igst" => Ok(Igst),
             "jct" => Ok(Jct),
             "lease_tax" => Ok(LeaseTax),
+            "luxury_tax" => Ok(LuxuryTax),
             "mass_transit_parking_tax" => Ok(MassTransitParkingTax),
+            "nhil" => Ok(Nhil),
             "parking_tax" => Ok(ParkingTax),
             "pst" => Ok(Pst),
             "qst" => Ok(Qst),
+            "recycling_fee" => Ok(RecyclingFee),
+            "resort_tax" => Ok(ResortTax),
             "retail_delivery_fee" => Ok(RetailDeliveryFee),
             "rst" => Ok(Rst),
             "sales_tax" => Ok(SalesTax),
             "service_tax" => Ok(ServiceTax),
+            "tourism_tax" => Ok(TourismTax),
+            "utility_users_tax" => Ok(UtilityUsersTax),
             "vat" => Ok(Vat),
             v => {
                 tracing::warn!(

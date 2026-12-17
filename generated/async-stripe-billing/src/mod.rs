@@ -106,7 +106,7 @@ pub use stripe_shared::invoice_line_item_period::*;
 pub use stripe_shared::invoice_mandate_options_card::*;
 pub use stripe_shared::invoice_mandate_options_payto::*;
 pub mod invoice_payment;
-pub use stripe_shared::invoice_payment::*;pub use stripe_shared::invoice_payment_method_options_acss_debit::*;pub use stripe_shared::invoice_payment_method_options_acss_debit_mandate_options::*;pub use stripe_shared::invoice_payment_method_options_bancontact::*;pub use stripe_shared::invoice_payment_method_options_billie::*;pub use stripe_shared::invoice_payment_method_options_card::*;pub use stripe_shared::invoice_payment_method_options_customer_balance::*;pub use stripe_shared::invoice_payment_method_options_customer_balance_bank_transfer::*;pub use stripe_shared::invoice_payment_method_options_customer_balance_bank_transfer_eu_bank_transfer::*;pub use stripe_shared::invoice_payment_method_options_konbini::*;pub use stripe_shared::invoice_payment_method_options_mandate_options_upi::*;pub use stripe_shared::invoice_payment_method_options_payto::*;pub use stripe_shared::invoice_payment_method_options_pix::*;pub use stripe_shared::invoice_payment_method_options_sepa_debit::*;pub use stripe_shared::invoice_payment_method_options_upi::*;pub use stripe_shared::invoice_payment_method_options_us_bank_account::*;pub use stripe_shared::invoice_payment_method_options_us_bank_account_linked_account_options::*;pub use stripe_shared::invoice_payment_method_options_us_bank_account_linked_account_options_filters::*;pub use stripe_shared::invoice_rendering_pdf::*;pub use invoice_rendering_template::types::*;
+pub use stripe_shared::invoice_payment::*;pub use stripe_shared::invoice_payment_method_options_acss_debit::*;pub use stripe_shared::invoice_payment_method_options_acss_debit_mandate_options::*;pub use stripe_shared::invoice_payment_method_options_bancontact::*;pub use stripe_shared::invoice_payment_method_options_billie::*;pub use stripe_shared::invoice_payment_method_options_billie_company_details::*;pub use stripe_shared::invoice_payment_method_options_billie_company_details_registered_address::*;pub use stripe_shared::invoice_payment_method_options_blik::*;pub use stripe_shared::invoice_payment_method_options_card::*;pub use stripe_shared::invoice_payment_method_options_customer_balance::*;pub use stripe_shared::invoice_payment_method_options_customer_balance_bank_transfer::*;pub use stripe_shared::invoice_payment_method_options_customer_balance_bank_transfer_eu_bank_transfer::*;pub use stripe_shared::invoice_payment_method_options_konbini::*;pub use stripe_shared::invoice_payment_method_options_mandate_options_upi::*;pub use stripe_shared::invoice_payment_method_options_payto::*;pub use stripe_shared::invoice_payment_method_options_pix::*;pub use stripe_shared::invoice_payment_method_options_sepa_debit::*;pub use stripe_shared::invoice_payment_method_options_upi::*;pub use stripe_shared::invoice_payment_method_options_us_bank_account::*;pub use stripe_shared::invoice_payment_method_options_us_bank_account_linked_account_options::*;pub use stripe_shared::invoice_payment_method_options_us_bank_account_linked_account_options_filters::*;pub use stripe_shared::invoice_rendering_pdf::*;pub use invoice_rendering_template::types::*;
 pub mod invoice_rendering_template;
 pub use stripe_shared::invoice_setting_checkout_rendering_options::*;
 pub use stripe_shared::invoice_setting_custom_field::*;
@@ -121,7 +121,6 @@ pub use stripe_shared::invoice_setting_subscription_schedule_phase_setting::*;
 pub use stripe_shared::invoice_setting_subscription_schedule_setting::*;
 pub use stripe_shared::invoice_threshold_reason::*;
 pub mod invoice_item;
-pub use stripe_shared::checkout_session_item::*;
 pub use stripe_shared::invoices_payment_method_options::*;
 pub use stripe_shared::invoices_payment_settings::*;
 pub use stripe_shared::invoices_payments_invoice_payment_associated_payment::*;
@@ -132,15 +131,28 @@ pub use stripe_shared::invoices_resource_invoice_rendering::*;
 pub use stripe_shared::invoices_resource_invoice_tax_id::*;
 pub use stripe_shared::invoices_resource_pretax_credit_amount::*;
 pub use stripe_shared::invoices_resource_shipping_cost::*;
+pub use stripe_shared::invoices_resource_status_details::*;
 pub use stripe_shared::invoices_resource_status_transitions::*;
+pub use stripe_shared::invoices_resource_uncollectible_status_details::*;
+#[doc(hidden)]
+pub mod invoicing_rule;
+#[doc(inline)]
+pub use invoicing_rule::*;
+pub use stripe_shared::checkout_session_item::*;
 pub mod invoice_line_item;
 pub use stripe_shared::invoice_line_item::*;
 pub use stripe_shared::line_items_adjustable_quantity::*;
-pub mod payment_record;
-pub use stripe_shared::payment_record::*;
 pub mod plan;
 pub use stripe_shared::plan::*;
 pub use stripe_shared::plan_tier::*;
+#[doc(hidden)]
+pub mod portal_after_expiration;
+#[doc(inline)]
+pub use portal_after_expiration::*;
+#[doc(hidden)]
+pub mod portal_after_expiration_customer_login;
+#[doc(inline)]
+pub use portal_after_expiration_customer_login::*;
 #[doc(hidden)]
 pub mod portal_business_profile;
 #[doc(inline)]
@@ -181,6 +193,10 @@ pub use portal_flows_flow_customer_update::*;
 pub mod portal_flows_flow_subscription_cancel;
 #[doc(inline)]
 pub use portal_flows_flow_subscription_cancel::*;
+#[doc(hidden)]
+pub mod portal_flows_flow_subscription_pause;
+#[doc(inline)]
+pub use portal_flows_flow_subscription_pause::*;
 #[doc(hidden)]
 pub mod portal_flows_flow_subscription_update;
 #[doc(inline)]
@@ -229,6 +245,18 @@ pub use portal_subscription_cancel::*;
 pub mod portal_subscription_cancellation_reason;
 #[doc(inline)]
 pub use portal_subscription_cancellation_reason::*;
+#[doc(hidden)]
+pub mod portal_subscription_pause;
+#[doc(inline)]
+pub use portal_subscription_pause::*;
+#[doc(hidden)]
+pub mod portal_subscription_pause_duration;
+#[doc(inline)]
+pub use portal_subscription_pause_duration::*;
+#[doc(hidden)]
+pub mod portal_subscription_pause_interval_option;
+#[doc(inline)]
+pub use portal_subscription_pause_interval_option::*;
 #[doc(hidden)]
 pub mod portal_subscription_update;
 #[doc(inline)]
@@ -299,13 +327,7 @@ pub use stripe_shared::subscription::*;
 pub use stripe_shared::subscription_automatic_tax::*;
 pub use stripe_shared::subscription_billing_thresholds::*;
 pub mod subscription_item;
-pub use stripe_shared::subscription_item::*;
-pub use stripe_shared::subscription_item_billing_thresholds::*;
-pub use stripe_shared::subscription_payment_method_options_billie::*;
-pub use stripe_shared::subscription_payment_method_options_card::*;
-pub use stripe_shared::subscription_payment_method_options_mandate_options_pix::*;
-pub use stripe_shared::subscription_payment_method_options_pix::*;
-pub use stripe_shared::subscription_pending_invoice_item_interval::*;
+pub use stripe_shared::subscription_item::*;pub use stripe_shared::subscription_item_billing_thresholds::*;pub use stripe_shared::subscription_payment_method_options_billie::*;pub use stripe_shared::subscription_payment_method_options_billie_company_details::*;pub use stripe_shared::subscription_payment_method_options_billie_company_details_registered_address::*;pub use stripe_shared::subscription_payment_method_options_blik::*;pub use stripe_shared::subscription_payment_method_options_card::*;pub use stripe_shared::subscription_payment_method_options_mandate_options_blik::*;pub use stripe_shared::subscription_payment_method_options_mandate_options_pix::*;pub use stripe_shared::subscription_payment_method_options_pix::*;pub use stripe_shared::subscription_payment_method_options_sepa_debit::*;pub use stripe_shared::subscription_payment_method_options_upi::*;pub use stripe_shared::subscription_pending_invoice_item_interval::*;
 pub mod subscription_schedule;
 pub use stripe_shared::subscription_schedule::*;
 pub use stripe_shared::subscription_schedule_add_invoice_item::*;
@@ -317,6 +339,17 @@ pub use stripe_shared::subscription_schedules_resource_default_settings::*;
 pub use stripe_shared::subscription_schedules_resource_default_settings_automatic_tax::*;
 pub use stripe_shared::subscription_schedules_resource_invoice_item_period_resource_period_end::*;
 pub use stripe_shared::subscription_schedules_resource_invoice_item_period_resource_period_start::*;
+pub use stripe_shared::subscription_schedules_resource_pause_schedule::*;
+pub use stripe_shared::subscription_schedules_resource_pause_schedule_bill_for::*;
+pub use stripe_shared::subscription_schedules_resource_pause_schedule_outstanding_usage_through::*;
+pub use stripe_shared::subscription_schedules_resource_pause_schedule_pause::*;
+pub use stripe_shared::subscription_schedules_resource_pause_schedule_pause_settings::*;
+pub use stripe_shared::subscription_schedules_resource_pause_schedule_pause_status::*;
+pub use stripe_shared::subscription_schedules_resource_pause_schedule_resume::*;
+pub use stripe_shared::subscription_schedules_resource_pause_schedule_resume_settings::*;
+pub use stripe_shared::subscription_schedules_resource_pause_schedule_resume_status::*;
+pub use stripe_shared::subscription_schedules_resource_pause_schedule_status_error::*;
+pub use stripe_shared::subscription_schedules_resource_pause_schedule_unused_time_from::*;
 pub use stripe_shared::subscription_transfer_data::*;
 pub use stripe_shared::subscriptions_resource_billing_cycle_anchor_config::*;
 pub use stripe_shared::subscriptions_resource_billing_mode::*;
@@ -326,13 +359,17 @@ pub use stripe_shared::subscriptions_resource_billing_schedules_applies_to::*;
 pub use stripe_shared::subscriptions_resource_billing_schedules_bill_until::*;
 pub use stripe_shared::subscriptions_resource_billing_schedules_bill_until_duration::*;
 pub use stripe_shared::subscriptions_resource_pause_collection::*;
+pub use stripe_shared::subscriptions_resource_paused_status_details_public::*;
+pub use stripe_shared::subscriptions_resource_paused_status_details_subscription::*;
 pub use stripe_shared::subscriptions_resource_payment_method_options::*;
 pub use stripe_shared::subscriptions_resource_payment_settings::*;
 pub use stripe_shared::subscriptions_resource_pending_update::*;
+pub use stripe_shared::subscriptions_resource_status_details_public::*;
 pub use stripe_shared::subscriptions_resource_subscription_invoice_settings::*;
 pub use stripe_shared::subscriptions_resource_subscription_presentment_details::*;
 pub use stripe_shared::subscriptions_resource_trial_settings_end_behavior::*;
 pub use stripe_shared::subscriptions_resource_trial_settings_trial_settings::*;
+pub use stripe_shared::subscriptions_trials_resource_current_trial::*;
 pub use stripe_shared::tax_i_ds_owner::*;
 pub mod tax_id;
 pub use stripe_shared::tax_id::*;

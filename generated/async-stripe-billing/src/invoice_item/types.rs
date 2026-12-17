@@ -42,6 +42,9 @@ pub struct InvoiceItem {
     pub id: stripe_billing::InvoiceItemId,
     /// The ID of the invoice this invoice item belongs to.
     pub invoice: Option<stripe_types::Expandable<stripe_shared::Invoice>>,
+    /// The rules that control when this invoice item is eligible for invoicing.
+    /// All rules must be satisfied for the item to be invoiced.
+    pub invoicing_rules: Option<Vec<stripe_billing::InvoicingRule>>,
     /// If the object exists in live mode, the value is `true`.
     /// If the object exists in test mode, the value is `false`.
     pub livemode: bool,
@@ -91,6 +94,7 @@ pub struct InvoiceItemBuilder {
     frozen_fields: Option<Option<Vec<InvoiceItemFrozenFields>>>,
     id: Option<stripe_billing::InvoiceItemId>,
     invoice: Option<Option<stripe_types::Expandable<stripe_shared::Invoice>>>,
+    invoicing_rules: Option<Option<Vec<stripe_billing::InvoicingRule>>>,
     livemode: Option<bool>,
     metadata: Option<Option<std::collections::HashMap<String, String>>>,
     net_amount: Option<Option<i64>>,
@@ -156,6 +160,7 @@ const _: () = {
                 "frozen_fields" => Deserialize::begin(&mut self.frozen_fields),
                 "id" => Deserialize::begin(&mut self.id),
                 "invoice" => Deserialize::begin(&mut self.invoice),
+                "invoicing_rules" => Deserialize::begin(&mut self.invoicing_rules),
                 "livemode" => Deserialize::begin(&mut self.livemode),
                 "metadata" => Deserialize::begin(&mut self.metadata),
                 "net_amount" => Deserialize::begin(&mut self.net_amount),
@@ -185,6 +190,7 @@ const _: () = {
                 frozen_fields: Some(None),
                 id: None,
                 invoice: Some(None),
+                invoicing_rules: Some(None),
                 livemode: None,
                 metadata: Some(None),
                 net_amount: Some(None),
@@ -201,83 +207,63 @@ const _: () = {
         }
 
         fn take_out(&mut self) -> Option<Self::Out> {
-            let (
-                Some(amount),
-                Some(currency),
-                Some(customer),
-                Some(customer_account),
-                Some(date),
-                Some(description),
-                Some(discountable),
-                Some(discounts),
-                Some(frozen_fields),
-                Some(id),
-                Some(invoice),
-                Some(livemode),
-                Some(metadata),
-                Some(net_amount),
-                Some(parent),
-                Some(period),
-                Some(pricing),
-                Some(proration),
-                Some(proration_details),
-                Some(quantity),
-                Some(quantity_decimal),
-                Some(tax_rates),
-                Some(test_clock),
-            ) = (
-                self.amount,
-                self.currency.take(),
-                self.customer.take(),
-                self.customer_account.take(),
-                self.date,
-                self.description.take(),
-                self.discountable,
-                self.discounts.take(),
-                self.frozen_fields.take(),
-                self.id.take(),
-                self.invoice.take(),
-                self.livemode,
-                self.metadata.take(),
-                self.net_amount,
-                self.parent.take(),
-                self.period,
-                self.pricing.take(),
-                self.proration,
-                self.proration_details.take(),
-                self.quantity,
-                self.quantity_decimal.take(),
-                self.tax_rates.take(),
-                self.test_clock.take(),
-            )
-            else {
-                return None;
-            };
-            Some(Self::Out {
-                amount,
-                currency,
-                customer,
-                customer_account,
-                date,
-                description,
-                discountable,
-                discounts,
-                frozen_fields,
-                id,
-                invoice,
-                livemode,
-                metadata,
-                net_amount,
-                parent,
-                period,
-                pricing,
-                proration,
-                proration_details,
-                quantity,
-                quantity_decimal,
-                tax_rates,
-                test_clock,
-            })
+            match core::mem::replace(self, Self::deser_default()) {
+                Self {
+                    amount: Some(amount),
+                    currency: Some(currency),
+                    customer: Some(customer),
+                    customer_account: Some(customer_account),
+                    date: Some(date),
+                    description: Some(description),
+                    discountable: Some(discountable),
+                    discounts: Some(discounts),
+                    frozen_fields: Some(frozen_fields),
+                    id: Some(id),
+                    invoice: Some(invoice),
+                    invoicing_rules: Some(invoicing_rules),
+                    livemode: Some(livemode),
+                    metadata: Some(metadata),
+                    net_amount: Some(net_amount),
+                    parent: Some(parent),
+                    period: Some(period),
+                    pricing: Some(pricing),
+                    proration: Some(proration),
+                    proration_details: Some(proration_details),
+                    quantity: Some(quantity),
+                    quantity_decimal: Some(quantity_decimal),
+                    tax_rates: Some(tax_rates),
+                    test_clock: Some(test_clock),
+                } => Some(Self::Out {
+                    amount,
+                    currency,
+                    customer,
+                    customer_account,
+                    date,
+                    description,
+                    discountable,
+                    discounts,
+                    frozen_fields,
+                    id,
+                    invoice,
+                    invoicing_rules,
+                    livemode,
+                    metadata,
+                    net_amount,
+                    parent,
+                    period,
+                    pricing,
+                    proration,
+                    proration_details,
+                    quantity,
+                    quantity_decimal,
+                    tax_rates,
+                    test_clock,
+                }),
+                builder => {
+                    *self = builder;
+                    None
+                }
+            }
         }
     }
 
@@ -287,7 +273,7 @@ const _: () = {
         }
 
         fn finish(&mut self) -> Result<()> {
-            *self.out = self.builder.take_out();
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
     }
@@ -298,39 +284,7 @@ const _: () = {
 
     impl FromValueOpt for InvoiceItem {
         fn from_value(v: Value) -> Option<Self> {
-            let Value::Object(obj) = v else {
-                return None;
-            };
-            let mut b = InvoiceItemBuilder::deser_default();
-            for (k, v) in obj {
-                match k.as_str() {
-                    "amount" => b.amount = FromValueOpt::from_value(v),
-                    "currency" => b.currency = FromValueOpt::from_value(v),
-                    "customer" => b.customer = FromValueOpt::from_value(v),
-                    "customer_account" => b.customer_account = FromValueOpt::from_value(v),
-                    "date" => b.date = FromValueOpt::from_value(v),
-                    "description" => b.description = FromValueOpt::from_value(v),
-                    "discountable" => b.discountable = FromValueOpt::from_value(v),
-                    "discounts" => b.discounts = FromValueOpt::from_value(v),
-                    "frozen_fields" => b.frozen_fields = FromValueOpt::from_value(v),
-                    "id" => b.id = FromValueOpt::from_value(v),
-                    "invoice" => b.invoice = FromValueOpt::from_value(v),
-                    "livemode" => b.livemode = FromValueOpt::from_value(v),
-                    "metadata" => b.metadata = FromValueOpt::from_value(v),
-                    "net_amount" => b.net_amount = FromValueOpt::from_value(v),
-                    "parent" => b.parent = FromValueOpt::from_value(v),
-                    "period" => b.period = FromValueOpt::from_value(v),
-                    "pricing" => b.pricing = FromValueOpt::from_value(v),
-                    "proration" => b.proration = FromValueOpt::from_value(v),
-                    "proration_details" => b.proration_details = FromValueOpt::from_value(v),
-                    "quantity" => b.quantity = FromValueOpt::from_value(v),
-                    "quantity_decimal" => b.quantity_decimal = FromValueOpt::from_value(v),
-                    "tax_rates" => b.tax_rates = FromValueOpt::from_value(v),
-                    "test_clock" => b.test_clock = FromValueOpt::from_value(v),
-                    _ => {}
-                }
-            }
-            b.take_out()
+            stripe_types::miniserde_helpers::from_value_via_deserialize(v)
         }
     }
 };
@@ -338,7 +292,7 @@ const _: () = {
 impl serde::Serialize for InvoiceItem {
     fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
         use serde::ser::SerializeStruct;
-        let mut s = s.serialize_struct("InvoiceItem", 24)?;
+        let mut s = s.serialize_struct("InvoiceItem", 25)?;
         s.serialize_field("amount", &self.amount)?;
         s.serialize_field("currency", &self.currency)?;
         s.serialize_field("customer", &self.customer)?;
@@ -350,6 +304,7 @@ impl serde::Serialize for InvoiceItem {
         s.serialize_field("frozen_fields", &self.frozen_fields)?;
         s.serialize_field("id", &self.id)?;
         s.serialize_field("invoice", &self.invoice)?;
+        s.serialize_field("invoicing_rules", &self.invoicing_rules)?;
         s.serialize_field("livemode", &self.livemode)?;
         s.serialize_field("metadata", &self.metadata)?;
         s.serialize_field("net_amount", &self.net_amount)?;

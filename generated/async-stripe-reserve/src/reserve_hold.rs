@@ -1,4 +1,5 @@
-/// ReserveHolds are used to place a temporary ReserveHold on a merchant's funds.
+/// A ReserveHold holds a portion of an account's funds until it's released.
+/// Stripe or the account's platform can create a ReserveHold directly, and a ReservePlan creates ReserveHolds automatically from incoming Charges.
 #[derive(Clone)]
 #[cfg_attr(not(feature = "redact-generated-debug"), derive(Debug))]
 #[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
@@ -15,6 +16,8 @@ pub struct ReserveHold {
     /// Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase.
     /// Must be a [supported currency](https://stripe.com/docs/currencies).
     pub currency: stripe_types::Currency,
+    /// The balance destination to which the reserved funds are sent.
+    pub destination: ReserveHoldDestination,
     /// Unique identifier for the object.
     pub id: stripe_reserve::ReserveHoldId,
     /// Whether there are any funds available to release on this ReserveHold.
@@ -52,6 +55,7 @@ pub struct ReserveHoldBuilder {
     created: Option<stripe_types::Timestamp>,
     created_by: Option<ReserveHoldCreatedBy>,
     currency: Option<stripe_types::Currency>,
+    destination: Option<ReserveHoldDestination>,
     id: Option<stripe_reserve::ReserveHoldId>,
     is_releasable: Option<Option<bool>>,
     livemode: Option<bool>,
@@ -110,6 +114,7 @@ const _: () = {
                 "created" => Deserialize::begin(&mut self.created),
                 "created_by" => Deserialize::begin(&mut self.created_by),
                 "currency" => Deserialize::begin(&mut self.currency),
+                "destination" => Deserialize::begin(&mut self.destination),
                 "id" => Deserialize::begin(&mut self.id),
                 "is_releasable" => Deserialize::begin(&mut self.is_releasable),
                 "livemode" => Deserialize::begin(&mut self.livemode),
@@ -131,6 +136,7 @@ const _: () = {
                 created: None,
                 created_by: None,
                 currency: None,
+                destination: None,
                 id: None,
                 is_releasable: Some(None),
                 livemode: None,
@@ -145,59 +151,47 @@ const _: () = {
         }
 
         fn take_out(&mut self) -> Option<Self::Out> {
-            let (
-                Some(amount),
-                Some(amount_releasable),
-                Some(created),
-                Some(created_by),
-                Some(currency),
-                Some(id),
-                Some(is_releasable),
-                Some(livemode),
-                Some(metadata),
-                Some(reason),
-                Some(release_details),
-                Some(release_schedule),
-                Some(reserve_plan),
-                Some(source_charge),
-                Some(source_type),
-            ) = (
-                self.amount,
-                self.amount_releasable,
-                self.created,
-                self.created_by.take(),
-                self.currency.take(),
-                self.id.take(),
-                self.is_releasable,
-                self.livemode,
-                self.metadata.take(),
-                self.reason.take(),
-                self.release_details.take(),
-                self.release_schedule,
-                self.reserve_plan.take(),
-                self.source_charge.take(),
-                self.source_type.take(),
-            )
-            else {
-                return None;
-            };
-            Some(Self::Out {
-                amount,
-                amount_releasable,
-                created,
-                created_by,
-                currency,
-                id,
-                is_releasable,
-                livemode,
-                metadata,
-                reason,
-                release_details,
-                release_schedule,
-                reserve_plan,
-                source_charge,
-                source_type,
-            })
+            match core::mem::replace(self, Self::deser_default()) {
+                Self {
+                    amount: Some(amount),
+                    amount_releasable: Some(amount_releasable),
+                    created: Some(created),
+                    created_by: Some(created_by),
+                    currency: Some(currency),
+                    destination: Some(destination),
+                    id: Some(id),
+                    is_releasable: Some(is_releasable),
+                    livemode: Some(livemode),
+                    metadata: Some(metadata),
+                    reason: Some(reason),
+                    release_details: Some(release_details),
+                    release_schedule: Some(release_schedule),
+                    reserve_plan: Some(reserve_plan),
+                    source_charge: Some(source_charge),
+                    source_type: Some(source_type),
+                } => Some(Self::Out {
+                    amount,
+                    amount_releasable,
+                    created,
+                    created_by,
+                    currency,
+                    destination,
+                    id,
+                    is_releasable,
+                    livemode,
+                    metadata,
+                    reason,
+                    release_details,
+                    release_schedule,
+                    reserve_plan,
+                    source_charge,
+                    source_type,
+                }),
+                builder => {
+                    *self = builder;
+                    None
+                }
+            }
         }
     }
 
@@ -207,7 +201,7 @@ const _: () = {
         }
 
         fn finish(&mut self) -> Result<()> {
-            *self.out = self.builder.take_out();
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
     }
@@ -218,31 +212,7 @@ const _: () = {
 
     impl FromValueOpt for ReserveHold {
         fn from_value(v: Value) -> Option<Self> {
-            let Value::Object(obj) = v else {
-                return None;
-            };
-            let mut b = ReserveHoldBuilder::deser_default();
-            for (k, v) in obj {
-                match k.as_str() {
-                    "amount" => b.amount = FromValueOpt::from_value(v),
-                    "amount_releasable" => b.amount_releasable = FromValueOpt::from_value(v),
-                    "created" => b.created = FromValueOpt::from_value(v),
-                    "created_by" => b.created_by = FromValueOpt::from_value(v),
-                    "currency" => b.currency = FromValueOpt::from_value(v),
-                    "id" => b.id = FromValueOpt::from_value(v),
-                    "is_releasable" => b.is_releasable = FromValueOpt::from_value(v),
-                    "livemode" => b.livemode = FromValueOpt::from_value(v),
-                    "metadata" => b.metadata = FromValueOpt::from_value(v),
-                    "reason" => b.reason = FromValueOpt::from_value(v),
-                    "release_details" => b.release_details = FromValueOpt::from_value(v),
-                    "release_schedule" => b.release_schedule = FromValueOpt::from_value(v),
-                    "reserve_plan" => b.reserve_plan = FromValueOpt::from_value(v),
-                    "source_charge" => b.source_charge = FromValueOpt::from_value(v),
-                    "source_type" => b.source_type = FromValueOpt::from_value(v),
-                    _ => {}
-                }
-            }
-            b.take_out()
+            stripe_types::miniserde_helpers::from_value_via_deserialize(v)
         }
     }
 };
@@ -250,12 +220,13 @@ const _: () = {
 impl serde::Serialize for ReserveHold {
     fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
         use serde::ser::SerializeStruct;
-        let mut s = s.serialize_struct("ReserveHold", 16)?;
+        let mut s = s.serialize_struct("ReserveHold", 17)?;
         s.serialize_field("amount", &self.amount)?;
         s.serialize_field("amount_releasable", &self.amount_releasable)?;
         s.serialize_field("created", &self.created)?;
         s.serialize_field("created_by", &self.created_by)?;
         s.serialize_field("currency", &self.currency)?;
+        s.serialize_field("destination", &self.destination)?;
         s.serialize_field("id", &self.id)?;
         s.serialize_field("is_releasable", &self.is_releasable)?;
         s.serialize_field("livemode", &self.livemode)?;
@@ -349,6 +320,93 @@ impl miniserde::de::Visitor for crate::Place<ReserveHoldCreatedBy> {
 stripe_types::impl_from_val_with_from_str!(ReserveHoldCreatedBy);
 #[cfg(feature = "deserialize")]
 impl<'de> serde::Deserialize<'de> for ReserveHoldCreatedBy {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        use std::str::FromStr;
+        let s: std::borrow::Cow<'de, str> = serde::Deserialize::deserialize(deserializer)?;
+        Ok(Self::from_str(&s).expect("infallible"))
+    }
+}
+/// The balance destination to which the reserved funds are sent.
+#[derive(Clone, Eq, PartialEq)]
+#[non_exhaustive]
+pub enum ReserveHoldDestination {
+    Other,
+    RiskReserved,
+    SettlementReserved,
+    /// An unrecognized value from Stripe. Should not be used as a request parameter.
+    Unknown(String),
+}
+impl ReserveHoldDestination {
+    pub fn as_str(&self) -> &str {
+        use ReserveHoldDestination::*;
+        match self {
+            Other => "other",
+            RiskReserved => "risk_reserved",
+            SettlementReserved => "settlement_reserved",
+            Unknown(v) => v,
+        }
+    }
+}
+
+impl std::str::FromStr for ReserveHoldDestination {
+    type Err = std::convert::Infallible;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        use ReserveHoldDestination::*;
+        match s {
+            "other" => Ok(Other),
+            "risk_reserved" => Ok(RiskReserved),
+            "settlement_reserved" => Ok(SettlementReserved),
+            v => {
+                tracing::warn!("Unknown value '{}' for enum '{}'", v, "ReserveHoldDestination");
+                Ok(Unknown(v.to_owned()))
+            }
+        }
+    }
+}
+impl std::fmt::Display for ReserveHoldDestination {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+#[cfg(not(feature = "redact-generated-debug"))]
+impl std::fmt::Debug for ReserveHoldDestination {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+#[cfg(feature = "redact-generated-debug")]
+impl std::fmt::Debug for ReserveHoldDestination {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.debug_struct(stringify!(ReserveHoldDestination)).finish_non_exhaustive()
+    }
+}
+#[cfg(feature = "serialize")]
+impl serde::Serialize for ReserveHoldDestination {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        serializer.serialize_str(self.as_str())
+    }
+}
+impl miniserde::Deserialize for ReserveHoldDestination {
+    fn begin(out: &mut Option<Self>) -> &mut dyn miniserde::de::Visitor {
+        crate::Place::new(out)
+    }
+}
+
+impl miniserde::de::Visitor for crate::Place<ReserveHoldDestination> {
+    fn string(&mut self, s: &str) -> miniserde::Result<()> {
+        use std::str::FromStr;
+        self.out = Some(ReserveHoldDestination::from_str(s).expect("infallible"));
+        Ok(())
+    }
+}
+
+stripe_types::impl_from_val_with_from_str!(ReserveHoldDestination);
+#[cfg(feature = "deserialize")]
+impl<'de> serde::Deserialize<'de> for ReserveHoldDestination {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         use std::str::FromStr;
         let s: std::borrow::Cow<'de, str> = serde::Deserialize::deserialize(deserializer)?;

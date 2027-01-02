@@ -1,0 +1,195 @@
+use std::fmt::Write;
+
+use indoc::{formatdoc, writedoc};
+
+use super::{FilePrinter, write_derives, write_redacted_debug_impl};
+use crate::analyze::{Traits, Usage};
+use crate::print::utils::{SerdeDeriveState, ShouldDerive, write_default_impl, write_doc_comment};
+use crate::rust_api::{RustField, RustScalar, RustType};
+use crate::stripe_api::ItemId;
+use crate::types::RustIdent;
+
+/// A struct to write, either an item or the builder of a request.
+#[derive(Copy, Clone)]
+pub(super) struct StructDecl<'a> {
+    pub name: &'a RustIdent,
+    pub fields: &'a [RustField],
+    pub usage: Usage,
+    pub traits: Traits,
+    /// Whether the struct itself can be named by users.
+    pub public: bool,
+    pub public_fields: bool,
+    pub object_tag: Option<&'a str>,
+}
+
+impl FilePrinter<'_> {
+    pub(super) fn write_struct_item(
+        &self,
+        item: ItemId,
+        fields: &[RustField],
+        object_tag: Option<&str>,
+        public: bool,
+        out: &mut String,
+    ) {
+        let usage = self.definitions.analysis.usage(item);
+        let decl = StructDecl {
+            name: self.item_name(item),
+            fields,
+            usage,
+            traits: self.definitions.analysis.item_traits(item),
+            public,
+            public_fields: public,
+            object_tag,
+        };
+        self.write_struct(decl, out);
+        if usage.sent {
+            self.write_constructor(decl, out);
+        }
+    }
+
+    pub(super) fn write_struct(&self, decl: StructDecl<'_>, out: &mut String) {
+        let StructDecl { name, fields, usage, traits, public, object_tag, .. } = decl;
+        let mut serde_derive = SerdeDeriveState::default();
+        if usage.received {
+            serde_derive.deserialize(ShouldDerive::Gated);
+        }
+        if usage.sent {
+            serde_derive.serialize(ShouldDerive::Always);
+        } else if object_tag.is_none() {
+            // Otherwise we can just use the proc macro if there is no object sentinel field
+            serde_derive.serialize(ShouldDerive::Gated);
+        }
+
+        let mut fields_str = String::with_capacity(64);
+        for field in fields {
+            self.write_field(field, decl, serde_derive, &mut fields_str);
+        }
+
+        write_derives(traits, true, out);
+        serde_derive.write_derives(out);
+        let vis = visibility(public);
+        let _ = writedoc!(
+            out,
+            r"
+        {vis} struct {name} {{
+        {fields_str}
+        }}
+    "
+        );
+        write_redacted_debug_impl(out, name);
+        if usage.received {
+            self.write_struct_deserialize(name, fields, out)
+        }
+        if let Some(object_tag) = object_tag {
+            write_tagged_serialize(name, fields, object_tag, out);
+        }
+    }
+
+    fn write_field(
+        &self,
+        field: &RustField,
+        decl: StructDecl<'_>,
+        serde_derive: SerdeDeriveState,
+        out: &mut String,
+    ) {
+        // `AlwaysTrue` only distinguishes types when deserializing, so there is
+        // no reason to make it public.
+        let is_marker = field.typ == RustType::Scalar(RustScalar::AlwaysTrue);
+        let public = decl.public_fields && !is_marker;
+        // We skip writing the doc comment for private fields because we'll write them
+        // later on the corresponding builder method.
+        if public && let Some(docs) = &field.docs {
+            let _ = writeln!(out, "{}", write_doc_comment(docs, 1).trim_end());
+        }
+        let ident = &field.ident;
+        if *ident != field.wire_name {
+            serde_derive.maybe_write_rename(out, &field.wire_name);
+        }
+
+        if !field.required && decl.usage.sent {
+            serde_derive.maybe_write_tag(out, r#"skip_serializing_if = "Option::is_none""#);
+        }
+        if *field.typ.strip_option() == RustType::Scalar(RustScalar::JsonValue) {
+            let optional = field.typ.is_option();
+            let with = if optional { "with_serde_json_opt" } else { "with_serde_json" };
+            let default = if optional { "default, " } else { "" };
+            serde_derive.maybe_write_tag(out, format!(r#"{default}with = "stripe_types::{with}""#));
+        }
+        if is_marker {
+            let _ = writeln!(out, "#[allow(dead_code)]");
+        }
+        let _ = writeln!(out, "{} {ident}: {},", visibility(public), self.typ(&field.typ));
+    }
+
+    fn write_constructor(&self, decl: StructDecl<'_>, out: &mut String) {
+        let StructDecl { name, fields, .. } = decl;
+        let mut params = String::new();
+        let mut values = String::new();
+        for field in fields {
+            let ident = &field.ident;
+            if field.required {
+                let _ = write!(params, "{ident}: impl Into<{}>,", self.typ(&field.typ));
+                let _ = write!(values, "{ident}: {ident}.into(),");
+            } else {
+                // `Default::default()` would also work here, but nice to
+                // generate less code and maybe make things easier for the compiler since all
+                // of these types are `Option`.
+                let _ = write!(values, "{ident}: None,");
+            }
+        }
+
+        let vis = visibility(decl.public);
+        let constructor = formatdoc! {
+            r"
+                {vis} fn new({params}) -> Self {{
+                    Self {{
+                        {values}
+                    }}
+                }}
+                "
+        };
+        let _ = writedoc!(
+            out,
+            r"
+            impl {name} {{
+                {constructor}
+            }}
+                "
+        );
+
+        // Implement `Default` for public types with no required parameters
+        if decl.public && params.is_empty() {
+            write_default_impl(name, out);
+        }
+    }
+}
+
+fn visibility(public: bool) -> &'static str {
+    if public { "pub" } else { "" }
+}
+
+fn write_tagged_serialize(name: &str, fields: &[RustField], object_tag: &str, out: &mut String) {
+    let field_count = fields.len() + 1;
+    let mut fields_inner = String::new();
+    for field in fields {
+        let wire_name = &field.wire_name;
+        let ident = &field.ident;
+        let _ = writeln!(fields_inner, r#"s.serialize_field("{wire_name}", &self.{ident})?;"#);
+    }
+
+    let _ = writedoc!(
+        out,
+        r#"
+        #[cfg(feature = "serialize")]
+        impl serde::Serialize for {name} {{
+            fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {{
+                use serde::ser::SerializeStruct;
+                let mut s = s.serialize_struct("{name}", {field_count})?;
+                {fields_inner}
+                s.serialize_field("object", "{object_tag}")?;
+                s.end()
+            }}
+        }}
+        "#
+    );
+}

@@ -1,19 +1,41 @@
+mod analyze;
+mod codegen;
+mod component_catalog;
+mod component_graph;
+mod crates;
+mod definitions;
+mod lower;
+mod merge;
+mod names;
+mod output;
+mod parse;
+mod place;
+mod print;
+mod rust_api;
+mod spec;
+mod spec_fetch;
+mod stripe_api;
+#[cfg(test)]
+mod test_spec;
+mod types;
+mod url_finder;
+
 use std::fs;
 use std::path::{Path, PathBuf};
 
 use anyhow::{Context, Result, bail};
 use clap::{Args, Parser, Subcommand};
-use petgraph::dot::{Config, Dot};
-use stripe_openapi_codegen::codegen::CodeGen;
-use stripe_openapi_codegen::crates::ALL_CRATES;
-use stripe_openapi_codegen::spec::Spec;
-use stripe_openapi_codegen::spec_fetch::{self, SpecUpdate};
-use stripe_openapi_codegen::url_finder::{UrlFinder, update_api_doc_data};
-use stripe_openapi_codegen::utils::write_to_file;
 use tracing::info;
 
+use crate::codegen::CodeGen;
+use crate::crates::CrateConfig;
+use crate::output::{GeneratedWorkspace, copy_to_repository};
+use crate::place::crate_inference::CrateInferenceWarning;
+use crate::spec::Spec;
+use crate::url_finder::{UrlFinder, update_api_doc_data};
+
 #[derive(Debug, Parser)]
-#[command(about = "Generate async-stripe's OpenAPI bindings and dependency graphs")]
+#[command(about = "Generate async-stripe's OpenAPI definitions and dependency graphs")]
 struct Cli {
     #[command(subcommand)]
     command: Command,
@@ -21,9 +43,9 @@ struct Cli {
 
 #[derive(Debug, Subcommand)]
 enum Command {
-    /// Generate bindings and install them into the repository.
+    /// Generate and format code, then copy it into the repository.
     Generate(GenerateArgs),
-    /// Write component and crate dependency graphs to out/graphs.
+    /// Write the component and crate graphs to out/graphs.
     Graph(VersionArgs),
     /// Refresh the Stripe documentation URL mapping.
     UpdateApiDocs(UpdateApiDocsArgs),
@@ -31,7 +53,7 @@ enum Command {
 
 #[derive(Debug, Args)]
 struct VersionArgs {
-    /// Library version to generate. Defaults to the root workspace version.
+    /// Version of the library to generate. Defaults to the root workspace version.
     #[arg(long)]
     version: Option<String>,
 }
@@ -43,13 +65,13 @@ struct GenerateArgs {
     /// Output directory for generated code.
     #[arg(long, default_value = "out")]
     out: PathBuf,
-    /// Update the pinned spec to `latest` or a release such as `v171`.
+    /// Update the pinned Stripe OpenAPI spec to `latest` or a release such as `v171`.
     #[arg(long, value_parser = spec_fetch::parse_spec_update)]
-    update_spec: Option<SpecUpdate>,
-    /// Generate staging output without installing it into the repository.
+    update_spec: Option<spec_fetch::SpecUpdate>,
+    /// Only write to the output directory, without copying the result into the repository.
     #[arg(long, alias = "dry-run")]
     no_install: bool,
-    /// Write crate inference warnings to out/crate_warnings.md.
+    /// Write crate inference warnings to <out>/crate_warnings.md.
     #[arg(long)]
     emit_warnings: bool,
 }
@@ -63,46 +85,113 @@ struct UpdateApiDocsArgs {
 
 fn main() -> Result<()> {
     tracing_subscriber::fmt::init();
-    match Cli::parse().command {
+    let cli = Cli::parse();
+    match cli.command {
         Command::Generate(args) => run_generate(args),
         Command::Graph(args) => {
-            let spec = Spec::new(spec_fetch::load_pinned_spec()?);
+            let spec = spec_fetch::load_pinned_spec()?;
             let codegen = build_codegen(args.version, spec)?;
-            prepare_output(Path::new("out"))?;
-            let components = codegen.components.gen_component_dep_graph();
-            write_to_file(
-                format!("{:?}", Dot::with_config(&components, &[Config::EdgeNoLabel])),
-                "graphs/components_graph.txt",
-            )?;
-            let crates = codegen.components.gen_crate_dep_graph();
-            write_to_file(
-                format!("{:?}", Dot::with_config(&crates, &[Config::EdgeNoLabel])),
-                "graphs/crate_graph.txt",
-            )
+            codegen.print_graphs()?.write_to(Path::new("out"))
         }
-        Command::UpdateApiDocs(args) => {
-            let spec = Spec::new(spec_fetch::load_pinned_spec()?);
-            let codegen = build_codegen(None, spec)?;
-            update_api_doc_data(&args.api_docs_url, &codegen.components)
-        }
+        Command::UpdateApiDocs(args) => run_update_api_docs(args),
     }
+}
+
+fn run_generate(args: GenerateArgs) -> Result<()> {
+    let spec = spec_fetch::load_generation_spec(args.update_spec)?;
+    let codegen = build_codegen(args.version.version, spec)?;
+    let workspace = codegen.print_workspace()?;
+    print_summary(&codegen);
+
+    write_and_format(&workspace, &args.out, &codegen.config)?;
+
+    if args.emit_warnings {
+        write_crate_inference_warnings(&codegen.crate_inference_warnings, &args.out)?;
+    }
+    if !args.no_install {
+        copy_to_repository(&args.out, Path::new(".."), &codegen.config)?;
+        info!("Copied generated files into the repository");
+    }
+    Ok(())
+}
+
+fn run_update_api_docs(args: UpdateApiDocsArgs) -> Result<()> {
+    let spec = spec_fetch::load_pinned_spec()?;
+    let codegen = build_codegen(None, spec)?;
+    update_api_doc_data(&args.api_docs_url, &codegen.definitions.api)
 }
 
 fn build_codegen(version: Option<String>, spec: Spec) -> Result<CodeGen> {
-    let url_finder = UrlFinder::new().context("Could not initialize URL finder")?;
+    let url_finder = UrlFinder::new().context("could not initialize URL finder")?;
     let version = version.map_or_else(parse_workspace_version, Ok)?;
-    CodeGen::new(spec, url_finder, version)
+    CodeGen::new(spec, url_finder, version, CrateConfig::load(Path::new("gen_crates.toml"))?)
 }
 
-fn prepare_output(out: &Path) -> Result<()> {
-    if out.exists() {
-        fs::remove_dir_all(out).context("Could not remove output folder")?;
+fn write_and_format(
+    workspace: &GeneratedWorkspace,
+    out: &Path,
+    config: &CrateConfig,
+) -> Result<()> {
+    info!(output = %out.display(), "Writing generated files");
+    workspace.write_to(out)?;
+    run_rustfmt(out, config)
+}
+
+fn run_rustfmt(out: &Path, config: &CrateConfig) -> Result<()> {
+    let mut command = std::process::Command::new("rustfmt");
+    let rustfmt_config = Path::new("../.rustfmt.toml").canonicalize()?;
+    command.arg("+nightly").arg("--edition").arg("2024").arg("--config-path").arg(rustfmt_config);
+    for krate in config.all() {
+        command.arg(out.join(krate.generated_out_path()).join("src/mod.rs"));
     }
-    fs::create_dir_all(out).context("Could not create output folder")
+    command.arg(out.join("async-stripe-webhook/mod.rs"));
+    command.arg(out.join("tests/mod.rs"));
+
+    let formatted = command.output().context("failed to invoke rustfmt")?;
+    if !formatted.status.success() {
+        bail!(
+            "rustfmt failed:\n{}{}",
+            String::from_utf8_lossy(&formatted.stdout),
+            String::from_utf8_lossy(&formatted.stderr)
+        );
+    }
+    Ok(())
 }
 
-fn write_crate_inference_warnings(codegen: &CodeGen) -> Result<()> {
+fn print_summary(codegen: &CodeGen) {
+    let components = &codegen.definitions.rust.components;
+    println!(
+        "Modeled {} components ({} with requests).",
+        components.len(),
+        components.values().filter(|component| !component.requests.is_empty()).count()
+    );
     if !codegen.crate_inference_warnings.is_empty() {
+        println!("Crate inference warnings: {}", codegen.crate_inference_warnings.len());
+    }
+}
+
+fn parse_workspace_version() -> Result<String> {
+    #[derive(serde::Deserialize)]
+    struct Manifest {
+        workspace: Workspace,
+    }
+
+    #[derive(serde::Deserialize)]
+    struct Workspace {
+        package: WorkspacePackage,
+    }
+
+    #[derive(serde::Deserialize)]
+    struct WorkspacePackage {
+        version: String,
+    }
+
+    let manifest = fs::read_to_string("../Cargo.toml")?;
+    Ok(toml::from_str::<Manifest>(&manifest)?.workspace.package.version)
+}
+
+fn write_crate_inference_warnings(warnings: &[CrateInferenceWarning], output: &Path) -> Result<()> {
+    if !warnings.is_empty() {
         let mut body = String::from(
             "## Crate Inference Warnings\n\n\
              The following components could not have their crate automatically inferred \
@@ -111,138 +200,55 @@ fn write_crate_inference_warnings(codegen: &CodeGen) -> Result<()> {
              | Component | Assigned Crate | Depended On By | Candidate Crates |\n\
              |-----------|---------------|----------------|------------------|\n",
         );
-        for w in &codegen.crate_inference_warnings {
+        for w in warnings {
             let deps =
                 w.depended_on_by.iter().map(|p| format!("`{p}`")).collect::<Vec<_>>().join(", ");
             let crates = w
                 .candidate_crates
                 .iter()
-                .map(|c| format!("`{}`", c.base_name()))
+                .map(|c| format!("`{}`", c))
                 .collect::<Vec<_>>()
                 .join(", ");
             body.push_str(&format!(
                 "| `{}` | `{}` | {} | {} |\n",
-                w.component,
-                w.chosen_crate.base_name(),
-                deps,
-                crates,
+                w.component, w.chosen_crate, deps, crates,
             ));
         }
         body.push_str("\n### Suggested `gen_crates.toml` entries\n\n");
         body.push_str(
             "Add the following paths to the appropriate crate's `paths` array:\n\n```toml\n",
         );
-        for w in &codegen.crate_inference_warnings {
+        for w in warnings {
             body.push_str(&format!(
                 "# currently auto-assigned to \"{}\"\n\"{}\",\n",
-                w.chosen_crate.base_name(),
-                w.component,
+                w.chosen_crate, w.component,
             ));
         }
         body.push_str("```\n");
-        write_to_file(body, "crate_warnings.md")?;
+        fs::write(output.join("crate_warnings.md"), body)?;
     }
 
     Ok(())
 }
 
-fn run_generate(args: GenerateArgs) -> Result<()> {
-    let spec = Spec::new(spec_fetch::load_generation_spec(args.update_spec)?);
-    let codegen = build_codegen(args.version.version, spec)?;
-    prepare_output(&args.out)?;
-    if args.emit_warnings {
-        write_crate_inference_warnings(&codegen)?;
+#[cfg(test)]
+mod tests {
+    use clap::Parser;
+
+    use super::{Cli, Command};
+
+    #[test]
+    fn accepts_existing_graph_and_warning_commands() {
+        assert!(matches!(
+            Cli::try_parse_from(["codegen", "graph"]).unwrap().command,
+            Command::Graph(_)
+        ));
+        let cli =
+            Cli::try_parse_from(["codegen", "generate", "--emit-warnings", "--dry-run"]).unwrap();
+        let Command::Generate(args) = cli.command else {
+            panic!("expected generation");
+        };
+        assert!(args.emit_warnings);
+        assert!(args.no_install);
     }
-    codegen.write_files()?;
-
-    let mut fmt_cmd = std::process::Command::new("cargo");
-    fmt_cmd.arg("+nightly").arg("fmt").arg("--");
-    for krate in &*ALL_CRATES {
-        fmt_cmd.arg(format!("out/{}/src/mod.rs", krate.generated_out_path()));
-    }
-    fmt_cmd.arg("out/async-stripe-webhook/mod.rs");
-    fmt_cmd.arg("out/tests/mod.rs");
-
-    if !args.no_install {
-        info!("Formatting generated files");
-
-        // in a rather bizarre turn of events, we actually need to run fmt _twice_
-        // to get it 'settled'. otherwise it will fail formatting checks
-        let _out = fmt_cmd.output()?;
-        let out = fmt_cmd.output()?;
-        if !out.status.success() {
-            bail!("Rustfmt failed with outputs {out:?}");
-        }
-
-        info!("Copying generated files");
-
-        let crate_paths = std::fs::read_dir("out/crates")?
-            .map(|dir| dir.map(|dir| dir.path()))
-            .collect::<Result<Vec<_>, _>>()?;
-
-        let crate_paths = crate_paths
-            .iter()
-            .map(|e| {
-                (
-                    e.as_path(),
-                    Path::new("../generated/")
-                        .join(format!("{}/", e.file_name().unwrap().to_str().unwrap())),
-                )
-            })
-            .chain([
-                (
-                    Path::new("out/async-stripe-webhook/"),
-                    Path::new("../async-stripe-webhook/src/generated/").to_owned(),
-                ),
-                (Path::new("out/tests/"), Path::new("../tests/tests/it/generated/").to_owned()),
-            ]);
-
-        // here, we need to copy over everything we generate, deleting previous versions
-        for (folder, dest) in crate_paths {
-            for path in std::fs::read_dir(folder)? {
-                let path = path?;
-                run_rsync(path.path().as_path(), &dest)?;
-            }
-        }
-
-        std::process::Command::new("cp")
-            .arg("out/crate_info.md")
-            .arg("../crate_info.md")
-            .output()?;
-    }
-    Ok(())
-}
-
-fn parse_workspace_version() -> Result<String> {
-    #[derive(serde::Deserialize)]
-    struct Manifest {
-        workspace: Workspace,
-    }
-    #[derive(serde::Deserialize)]
-    struct Workspace {
-        package: WorkspacePackage,
-    }
-    #[derive(serde::Deserialize)]
-    struct WorkspacePackage {
-        version: String,
-    }
-    let manifest = fs::read_to_string("../Cargo.toml")?;
-    Ok(toml::from_str::<Manifest>(&manifest)?.workspace.package.version)
-}
-
-// --delete-during so that generated files don't stick around when not
-// generated anymore, see https://github.com/arlyon/async-stripe/issues/229
-fn run_rsync(src: &Path, dest: &Path) -> Result<()> {
-    tracing::debug!("sending {} to {}", src.display(), dest.display());
-    let out = std::process::Command::new("rsync")
-        .arg("-a")
-        .arg("--delete-during")
-        .arg(src)
-        .arg(dest)
-        .output()?;
-
-    if !out.status.success() {
-        bail!("rsync failed with outputs {out:?}");
-    }
-    Ok(())
 }

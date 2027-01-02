@@ -26,11 +26,11 @@ Commands use the release pinned in `openapi/version.json`. A matching local spec
 
 | Command or option | Description |
 |-------------------|-------------|
-| `generate` | Regenerates and installs bindings using the pinned release. |
+| `generate` | Regenerates the library using the pinned release. |
 | `generate --update-spec <VERSION>` | Updates to `latest` or an exact release such as `v171`. The pin advances after both the spec and fixtures are available. |
-| `generate --no-install` | Generates staging output without installing it. `--dry-run` is an alias. |
-| `generate --out <DIR>` | Selects the output directory; defaults to `out`. |
-| `generate --emit-warnings` | Writes crate inference warnings to `out/crate_warnings.md`. |
+| `generate --no-install` | Only writes to the output directory, without copying the result into the repository. `--dry-run` is an alias. |
+| `generate --out <DIR>` | Selects the output directory; defaults to `out`. Other directories must be empty or belong to an earlier generator run. |
+| `generate --emit-warnings` | Writes crate inference warnings to `crate_warnings.md` in the output directory. |
 | `graph` | Writes `out/graphs/crate_graph.txt` and `out/graphs/components_graph.txt`. |
 | `update-api-docs` | Refreshes the Stripe documentation URL mapping. |
 
@@ -38,13 +38,13 @@ Run `cargo run -- --help` or a subcommand's `--help` for its options.
 
 ## Architecture & Workflow
 
-To manage the complexity of the Stripe API, the generator performs several optimization passes:
+The generator runs in these stages:
 
-1. **Fetching & Parsing**: Downloads `spec3.sdk.json` and parses thousands of schema definitions.
-2. **Dependency Analysis**: Builds a directed graph of all Stripe objects to identify dependencies between resources.
-3. **Crate Splitting**: Uses `gen_crates.toml` configuration to group resources into modular crates (e.g., `stripe-billing`, `stripe-connect`).
-4. **Cycle Breaking**: Identifies cyclic dependencies (e.g., a Customer has a Subscription, a Subscription has a Customer) and extracts shared types into the `async-stripe-types` crate to resolve them.
-5. **Rendering**: Outputs strongly-typed Rust structs, enums, and builder methods using `miniserde` for fast compilation.
+1. **Parse**: Turns schemas and operations into items that refer to each other by ID, and drops components that no request or event leads to.
+2. **Lower & Merge**: Declares every type in Rust, with the names of its fields and variants. Then merges duplicates within each component.
+3. **Analyze & Name**: Works out which types are sent or received and which traits they can derive, and names the types.
+4. **Place**: Chooses the crate and file of everything, starting from `gen_crates.toml`, and moves types into `async-stripe-shared` when another crate needs them.
+5. **Print**: Writes the generated files to `openapi/out`, formats them with nightly rustfmt, then copies them into the repository. `--no-install` skips the copy.
 
 ### Configuration (gen_crates.toml)
 

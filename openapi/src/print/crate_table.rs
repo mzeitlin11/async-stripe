@@ -1,12 +1,14 @@
 use tabled::settings::Style;
 use tabled::{Table, Tabled};
 
-use crate::components::Components;
-use crate::stripe_object::StripeObject;
-use crate::utils::write_to_file;
+use super::PrintContext;
+use crate::output::GeneratedWorkspace;
 
-/// Write a table describing where all generated requests live
-pub fn write_crate_table(components: &Components) -> anyhow::Result<()> {
+/// Write a table describing where all generated requests live.
+pub fn write_crate_table(
+    context: PrintContext<'_>,
+    output: &mut GeneratedWorkspace,
+) -> anyhow::Result<()> {
     #[derive(Tabled)]
     struct CrateDisplay {
         #[tabled(rename = "Name")]
@@ -18,30 +20,23 @@ pub fn write_crate_table(components: &Components) -> anyhow::Result<()> {
     }
 
     let mut comps = vec![];
-    for obj in components.components.values() {
-        if obj.requests.is_empty() {
+    for (&id, component) in &context.definitions.rust.components {
+        if component.requests.is_empty() {
             continue;
         }
+        let ident = context.definitions.names.component(id);
         comps.push(CrateDisplay {
-            krate: obj.krate_unwrapped().base().crate_name(),
-            feature_gate: obj.mod_path(),
-            name_cell: name_cell(obj),
+            krate: context.layout.component(id).request_crate.crate_name(),
+            feature_gate: context.definitions.names.module(id),
+            name_cell: match &component.doc_url {
+                Some(url) => format!("[{ident}]({url})"),
+                None => ident.to_string(),
+            },
         })
     }
     // Cloning when sorting definitely inefficient, but not a hot path at all
     comps.sort_unstable_by_key(|c| (c.krate.clone(), c.name_cell.clone()));
     let mut table = Table::new(comps);
     table.with(Style::markdown());
-    let display = table.to_string();
-    write_to_file(display, "crate_info.md")?;
-    Ok(())
-}
-
-fn name_cell(obj: &StripeObject) -> String {
-    let ident = obj.ident();
-    if let Some(doc_url) = &obj.stripe_doc_url {
-        format!("[{ident}]({doc_url})")
-    } else {
-        ident.to_string()
-    }
+    output.write("crate_info.md", table.to_string())
 }

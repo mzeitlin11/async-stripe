@@ -1,76 +1,85 @@
-# Code Generation
-The `openapi` crates handles code generation based on the [Stripe OpenAPI spec](https://github.com/stripe/openapi)
+# OpenAPI code generation
 
-## Running the Binary
-Run commands from this directory. Generation uses the Stripe OpenAPI release pinned in `version.json`:
+This crate generates async-stripe from Stripe's [OpenAPI specification](https://github.com/stripe/openapi). Run
+commands from this directory. Generated code is formatted with nightly rustfmt, which has to be installed.
 
-```console
+## Commands
+
+```sh
+# Generate and format code in `out`, then copy it into the repository
 cargo run --release -- generate
-```
-
-The managed `spec3.sdk.json` cache is downloaded automatically when missing, malformed, or tagged with a different release. Generation also synchronizes `fixtures.json`. Cache hits require no network requests.
-
-To advance the pin and regenerate:
-
-```console
+# Only write the result to `out`
+cargo run --release -- generate --no-install
+# Move to the latest Stripe release, or to an exact one such as `v2343`
 cargo run --release -- generate --update-spec latest
+# Write the component and crate graphs to `out/graphs`
+cargo run --release -- graph
 ```
 
-An exact release such as `v2343` can be selected instead of `latest`. The pin advances after both the spec and fixtures are available. `generate --no-install` (also `--dry-run`) generates staging output without installing it. Add `--emit-warnings` to write any crate inference warnings to `out/crate_warnings.md`.
+`--help` lists the other commands and options. The Stripe release in use is pinned in `version.json`, and its spec is
+downloaded to `spec3.sdk.json` when that is missing, malformed or from another release.
 
-`graph` writes the existing crate and component dependency graphs to `out/graphs/crate_graph.txt` and `out/graphs/components_graph.txt`. `update-api-docs` refreshes the Stripe documentation URL mapping. Both commands use the pinned spec.
+### Checking a change
 
-Run `cargo run -- --help` or a subcommand's `--help` for all options.
+CI fails if generating leaves any change in the repository. To see what a change to the generator does to the
+generated code, start from a clean `generated` tree and run:
 
-## Generated Files
-- `generated/*`: Crates including both type definitions and API requests
-- `async-stripe-types/generated/*`: Type definitions which are required by `generated/*` crates
-- `async-stripe-webhook/generated/*`: Type definitions related to Stripe webhook event deserialization
-- `crate_info.md`: A Markdown table explaining which crate contains each Stripe API object
-
-## Generated Crate Organization
-This section is not necessary for development, but explains the rationale behind the generated crate
-structure. The main annoyance in splitting the generated code into crates is that the Stripe OpenAPI
-specification easily creates cyclic dependencies.
-For example, a simplified definition of `BalanceTransactionSource` is 
-```rust
-pub enum BalanceTransactionSource {
-  // Many more fields
-  IssuingAuthorization(IssuingAuthorization),
-  // Many more fields
-}
+```sh
+cargo run --release -- generate
+git -C .. status --short -- ':(exclude)openapi'
 ```
-`IssuingAuthorization` then completes the cycle:
-```rust
-pub struct IssuingAuthorization {
-    // Many fields
-    pub balance_transactions: Vec<BalanceTransaction>,
-    // Many fields
-}
-```
-where `BalanceTransaction` is a struct containing a `BalanceTransactionSource` field.
 
-So the only way to avoid a cyclic dependency is for `BalanceTransactionSource` and `IssuingAuthorization`
-to live in the same crate.
+## Pipeline
 
-The solution to avoiding one giant crate was to separate the OpenAPI type definitions from the request
-definitions. Every type definition that would result in a cyclic dependency is contained in the
-`async-stripe-types` crate, which contains only type definitions (which also allows it to start 
-much earlier in a compilation pipeline since it does not depend on the client)
+The generator lowers the spec through 2 representations:
 
-Each of the crates in `generated/*` depends on `async-stripe-types`. Request definitions do not
-depend on each other, so each request can live behind its own feature gate, avoiding compilation 
-time scaling with the size of the OpenAPI spec.
+- `StripeApi` (`src/stripe_api.rs`) is what Stripe declares, without saying how it looks in Rust.
+- `RustApi` (`src/rust_api.rs`) is the above converted to a representation as Rust code.
 
-For a concrete example with `Account`:
-- The type definition for `Account` is part of many cycles, so it is defined in `async-stripe-types`.
-- The requests related to `Account` (`CreateAccount`, `UpdateAccount`, etc.) are defined in `generated/async-stripe-connect` and gated by the feature `account`.
-  - Users not needing those requests can just skip that feature or skip the entire crate if they need nothing from it.
-  - `Account` is also reexported in `async-stripe-connect` so that a user does not need to know about crate
-  structure, they just need to know everything related to `Account` lives in `async-stripe-connect`
+In both, every declaration is an item with an `ItemId`, and types refer to each other only by ID. Every stage after Lower
+works on the `RustApi`. The exceptions are `Origins`, which tell Merge and Name where items were found in the spec, and
+the legacy crate inference.
 
-### Special Files
-Where possible, keeping hardcoded logic in configuration files read by the code instead of the code
-itself is preferred. Currently, these files are:
-- `gen_crates.toml`: Specifications for the crates we generate, including which core parts of the 
-OpenAPI spec belong in each crate. Modifying this file is how you would change which items are included in which crate, or add additional crate splitting.
+| Stage | Code | Decides |
+|---|---|---|
+| Parse | `parse/` | What the spec declares, including details it leaves to be guessed, like currencies and ID types. Drops components that no request or event leads to. |
+| Lower | `lower/` | The Rust declaration of every item that is used, including the names of fields, variants and requests, and how the options of a union are told apart. Boxes the one type that would contain itself, and applies overrides. |
+| Merge | `merge.rs` | Which types within a component are the same and become one, and what that one is called (matching legacy behavior for now, subject to simplification in the future). |
+| Analyze | `analyze.rs` | Which items are sent or received, and which can be `Copy` or `Eq`. |
+| Name | `names.rs` | The names of all other types, after where they were found in the spec. |
+| Place | `place/` | The crate of every component, the file and visibility of every item, and the resulting crate dependencies. |
+| Print | `print/` | Only how things are written, including how modules declare and export each other. |
+
+`Definitions::new` in `src/definitions.rs` runs every stage before Place, and `CodeGen::new` in `src/codegen.rs` runs
+Place.
+
+### Where changes belong
+
+- **How something looks in Rust**: `lower/`. Traits, crate dependencies and printing follow from the
+  `RustType` chosen there.
+- **Merging more types**: `merge.rs`. `Shape` is what has to match, and `merged_name` decides whether matching items
+  mean the same thing.
+- **Different crates or files**: `place/`. Moving a type does not rename it.
+
+### Legacy behavior
+
+Three pieces exist only so that the output does not change, and are marked as legacy in the code. The first two can be
+deleted and the third replaced without affecting other code, but each of these changes the public API:
+
+- `LegacyLabels` in `merge.rs` stops identical types from being merged when the names or docs of their nested types
+  differ. Without it, about 20% of all types are merged with another.
+- `type_traits` in `analyze.rs` treats a `HashMap` as never being `Eq`, so types containing one do not derive it.
+- `place/crate_inference.rs` chooses the same crates for requests as before, partly by comparing the names of
+  components. Placing types by what uses them would not need it.
+
+## Crate organization
+
+Stripe's models refer to each other in cycles, which crates cannot do. Types that another crate needs are therefore
+written to `async-stripe-shared`, while requests stay in the crate for their part of the API, each behind a feature.
+That crate also reexports the shared types of its components, so users do not need to know where a type is written.
+
+`gen_crates.toml` lists the crates and which packages or components of the spec belong to them. Everything it leaves
+out is placed automatically. `crate_info.md` in the repository root shows the result.
+
+The manifest of `async-stripe-webhook` is handwritten, so a new feature gate in its generated code also needs a
+matching dependency and feature there.

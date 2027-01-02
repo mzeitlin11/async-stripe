@@ -49,48 +49,35 @@ impl Display for RustIdent {
     }
 }
 #[derive(Clone, Eq, PartialEq, Hash, Ord, PartialOrd)]
-pub struct ComponentPath(String);
+pub struct ComponentName(String);
 
-impl ComponentPath {
+impl ComponentName {
     pub const fn new(path: String) -> Self {
         Self(path)
     }
-
-    pub fn from_reference(reference: &str) -> Self {
-        let root_obj = reference.trim_start_matches("#/components/schemas/");
-        Self::new(root_obj.into())
-    }
-
-    pub fn as_not_deleted(&self) -> Self {
-        Self::new(self.0.trim_start_matches("deleted_").to_string())
-    }
-
-    pub fn is_deleted_obj(&self) -> bool {
-        self.0.starts_with("deleted_")
-    }
 }
 
-// This is a bit silly...just done because `petgraph` prints graph labels using `Debug` so this
-// is a hack to have the labels print more concisely while still using our `ComponentPath` newtype
-impl Debug for ComponentPath {
+// Petgraph uses `Debug` for DOT node labels. Print only the OpenAPI component name so generated
+// graphs contain `charge` rather than the newtype's structural debug representation.
+impl Debug for ComponentName {
     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
         write!(f, "{}", self.0)
     }
 }
 
-impl Display for ComponentPath {
+impl Display for ComponentName {
     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
         write!(f, "{}", self.0)
     }
 }
 
-impl AsRef<str> for ComponentPath {
+impl AsRef<str> for ComponentName {
     fn as_ref(&self) -> &str {
         &self.0
     }
 }
 
-impl Deref for ComponentPath {
+impl Deref for ComponentName {
     type Target = str;
 
     fn deref(&self) -> &Self::Target {
@@ -98,8 +85,31 @@ impl Deref for ComponentPath {
     }
 }
 
-impl Borrow<str> for ComponentPath {
+impl Borrow<str> for ComponentName {
     fn borrow(&self) -> &str {
         &self.0
     }
 }
+
+/// Defines a dense, run-local identity for an entry in a catalog `Vec`.
+///
+/// Only the owner of the `Vec` should allocate IDs; everything else can read
+/// the index back to look the entry up.
+macro_rules! index_id {
+    ($(#[$meta:meta])* $name:ident) => {
+        $(#[$meta])*
+        #[derive(Debug, Copy, Clone, Eq, PartialEq, Hash, Ord, PartialOrd)]
+        pub struct $name(u32);
+
+        impl $name {
+            pub fn from_index(index: usize) -> Self {
+                Self(index.try_into().expect(concat!("too many ", stringify!($name), " values")))
+            }
+
+            pub const fn index(self) -> usize {
+                self.0 as usize
+            }
+        }
+    };
+}
+pub(crate) use index_id;

@@ -1,17 +1,17 @@
 use std::collections::HashMap;
 use std::fs::File;
 
-use anyhow::{Result, anyhow, bail};
+use anyhow::{Context, Result, anyhow, bail};
 use heck::ToSnakeCase;
 use reqwest::blocking::Client;
 use tracing::{info, warn};
 
-use crate::components::Components;
+use crate::stripe_api::StripeApi;
 
 // we use a common user agent, otherwise stripe rejects the connection
 const APP_USER_AGENT: &str = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.71 Safari/537.36";
 
-#[derive(Debug)]
+#[derive(Debug, Default)]
 pub struct UrlFinder {
     /// Map of object name to stripe URL path (unprefixed)
     doc_links: HashMap<String, String>,
@@ -19,7 +19,8 @@ pub struct UrlFinder {
 
 impl UrlFinder {
     pub fn new() -> Result<Self> {
-        let doc_links = serde_json::from_reader(File::open("doc_urls.json")?)?;
+        let file = File::open("doc_urls.json").context("could not open doc_urls.json")?;
+        let doc_links = serde_json::from_reader(file).context("could not parse doc_urls.json")?;
         Ok(Self { doc_links })
     }
 
@@ -47,11 +48,12 @@ fn url_for_object(
     None
 }
 
-pub fn update_api_doc_data(api_url: &str, components: &Components) -> Result<()> {
+pub fn update_api_doc_data(api_url: &str, api: &StripeApi) -> Result<()> {
     let flattened = fetch_flattened_api_data(api_url)?;
 
     let mut new_doc_data: HashMap<String, String> = HashMap::new();
-    for path in components.components.keys() {
+    for &component in api.components.keys() {
+        let path = api.component_name(component);
         if let Some(doc_url) = url_for_object(path.as_ref(), &flattened) {
             new_doc_data.insert(path.to_string(), doc_url);
         } else {

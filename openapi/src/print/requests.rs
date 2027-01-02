@@ -2,49 +2,34 @@ use std::fmt::Write;
 
 use indoc::{formatdoc, writedoc};
 
-use crate::components::Components;
-use crate::print::ObjectWriter;
+use super::FilePrinter;
+use super::structs::StructDecl;
+use crate::analyze::{Traits, Usage};
 use crate::print::utils::{write_default_impl, write_doc_comment};
-use crate::printable::{Lifetime, PrintableType, PrintableWithLifetime};
-use crate::rust_object::{ObjectUsage, Struct, StructField, Visibility};
-use crate::rust_type::{Container, RustType};
-use crate::stripe_object::{OperationType, RequestSpec};
+use crate::rust_api::{RustField, RustRequest, RustType};
+use crate::stripe_api::HttpMethod;
 
-impl RequestSpec {
-    fn gen_path_arg(&self) -> String {
-        let req_path = &self.req_path;
+impl FilePrinter<'_> {
+    pub(super) fn write_request(&self, request: &RustRequest, out: &mut String) {
+        let name = &request.name;
+        self.write_builder(request, out);
 
-        // Parameterized request path
-        if !self.path_params.is_empty() {
-            format!(r#"format!("{req_path}")"#)
-            // Plain request path
-        } else {
-            format!(r#""{req_path}""#)
-        }
-    }
-
-    pub fn generate(&self, components: &Components) -> String {
-        let build_inner = self.write_build_inner();
-
-        let lifetime_str = if self.has_reference(components) { "<'_>" } else { "" };
-        let impl_for = &self.ident;
-        let impl_for_str = format!("{impl_for}{lifetime_str}");
-
-        let return_type = components.construct_printable_type(&self.returned);
-        let mut paginate_str = String::new();
-        if let Some(pagination_kind) = as_pagination_kind(&self.returned) {
-            self.gen_paginate(
-                components.construct_printable_type(&self.returned),
-                pagination_kind,
-                &mut paginate_str,
-            )
-        }
-
-        let mut out = self.write_builder_struct(components);
+        let output = self.typ(&request.returned);
+        // Pages after the first are requested with the same parameters.
+        let constructor = match &request.returned {
+            RustType::List(_) => Some("new_list"),
+            RustType::SearchList(_) => Some("new_search_list"),
+            _ => None,
+        };
+        let paginate = constructor
+            .filter(|_| request.params.is_some())
+            .map(|constructor| paginate_method(request, constructor, &output))
+            .unwrap_or_default();
+        let build = build_method(request);
         let _ = writedoc!(
             out,
             r#"
-            impl {impl_for_str} {{
+            impl {name} {{
                 /// Send the request and return the deserialized response.
                 pub async fn send<C: StripeClient>(&self, client: &C) -> Result<<Self as StripeRequest>::Output, C::Err> {{
                     self.customize().send(client).await
@@ -55,184 +40,87 @@ impl RequestSpec {
                     self.customize().send_blocking(client)
                 }}
 
-                {paginate_str}
+                {paginate}
             }}
 
-            impl StripeRequest for {impl_for_str} {{
-                type Output = {return_type};
+            impl StripeRequest for {name} {{
+                type Output = {output};
 
-                {build_inner}
+                {build}
             }}
-        "#
-        );
-
-        out
-    }
-
-    fn gen_path_param_assignments(&self) -> String {
-        let mut out = String::new();
-        for param in &self.path_params {
-            let name = &param.name;
-            let _ = writeln!(out, r#"let {name} = &self.{name};"#);
-        }
-        out
-    }
-
-    fn write_build_inner(&self) -> String {
-        let path_arg = self.gen_path_arg();
-
-        let method_enum = match self.method_type {
-            OperationType::Get => "Get",
-            OperationType::Post => "Post",
-            OperationType::Delete => "Delete",
-        };
-        let mut build_inner = self.gen_path_param_assignments();
-        let _ = write!(build_inner, "RequestBuilder::new(StripeMethod::{method_enum}, {path_arg})");
-
-        if self.params.is_some() {
-            if matches!(self.method_type, OperationType::Get) {
-                let _ = write!(build_inner, ".query(&self.inner)");
-            } else {
-                let _ = write!(build_inner, ".form(&self.inner)");
-            }
-        }
-
-        formatdoc!(
-            r#"
-        fn build(&self) -> RequestBuilder {{
-            {build_inner}
-        }}
-        "#
-        )
-    }
-
-    fn gen_paginate(&self, pagination_typ: PrintableType, kind: PaginationKind, out: &mut String) {
-        let path = self.gen_path_arg();
-
-        let paginate_method_name = match kind {
-            PaginationKind::List => "new_list",
-            PaginationKind::Search => "new_search_list",
-        };
-
-        let build_inner = self.gen_path_param_assignments();
-
-        let _ = writedoc!(
-            out,
-            r#"
-        pub fn paginate(&self) -> stripe_client_core::ListPaginator<{pagination_typ}> {{
-            {build_inner}
-            stripe_client_core::ListPaginator::{paginate_method_name}({path}, &self.inner)
-        }}
         "#
         );
     }
 
-    fn write_builder_struct(&self, components: &Components) -> String {
-        let name = &self.ident;
-        let mut out = String::new();
-        let (lifetime, lifetime_str) = if self.has_reference(components) {
-            (Some(Lifetime), Lifetime.as_param())
-        } else {
-            (None, "")
+    /// Write the public struct for a request: its path parameters, and `inner`
+    /// for the parameters that are sent in the query or body.
+    fn write_builder(&self, request: &RustRequest, out: &mut String) {
+        if let Some(docs) = &request.docs {
+            let _ = writeln!(out, "{}", write_doc_comment(docs, 1).trim_end());
+        }
+
+        let name = &request.name;
+        let inner = request.params.map(|params| RustField {
+            ident: "inner".to_owned(),
+            wire_name: "inner".to_owned(),
+            docs: None,
+            typ: RustType::Item(params),
+            required: true,
+        });
+        let fields = inner.into_iter().chain(request.path_params.clone()).collect::<Vec<_>>();
+        let decl = StructDecl {
+            name,
+            fields: &fields,
+            usage: Usage::SENT,
+            traits: Traits { copy: false, eq: false },
+            public: true,
+            public_fields: false,
+            object_tag: None,
         };
-        if let Some(doc) = &self.doc_comment {
-            let _ = writeln!(out, "{}", write_doc_comment(doc, 1).trim_end());
+        self.write_struct(decl, out);
+
+        let params = request.params.iter().flat_map(|&params| self.definitions.rust.fields(params));
+        let (required, optional): (Vec<_>, Vec<_>) = params.partition(|field| field.required);
+
+        let mut args = Vec::new();
+        let mut values = String::new();
+        for param in &request.path_params {
+            let ident = &param.ident;
+            args.push(format!("{ident}:impl Into<{}>", self.typ(&param.typ)));
+            let _ = write!(values, "{ident}: {ident}.into(),");
+        }
+        let mut inner_values = String::new();
+        for field in required {
+            let ident = &field.ident;
+            args.push(format!("{ident}:impl Into<{}>", self.typ(&field.typ)));
+            let _ = write!(inner_values, "{ident}.into(),");
+        }
+        if let Some(params) = request.params {
+            let _ = write!(values, "inner: {}::new({inner_values})", self.item_path(params));
         }
 
-        let mut fields = vec![];
-
-        if let Some(req_param) = &self.params {
-            fields.push(StructField::new("inner", req_param.typ.clone()).vis(Visibility::Private));
-        }
-
-        for arg in &self.path_params {
-            fields
-                .push(StructField::new(&arg.name, arg.rust_type.clone()).vis(Visibility::Private));
-        }
-
-        ObjectWriter::new(components, &self.ident, ObjectUsage::request_param())
-            .lifetime(lifetime)
-            .write_struct_definition(&mut out, &Struct::new(fields));
-
-        let mut required_args = self
-            .path_params
-            .iter()
-            .map(|p| {
-                format!(
-                    "{}:{}",
-                    p.name,
-                    PrintableWithLifetime::new(
-                        &components.construct_printable_type(&p.rust_type),
-                        lifetime
-                    )
-                    .impl_into()
-                )
-            })
-            .collect::<Vec<_>>();
-
-        let mut required_struct_fields = vec![];
-        let mut optional_struct_fields = vec![];
-        if let Some(fields) = self.param_struct_fields() {
-            for field in fields {
-                if field.required {
-                    required_struct_fields.push((field.variable_name(), &field.rust_type));
-                } else {
-                    optional_struct_fields.push((
-                        field.variable_name(),
-                        &field.rust_type,
-                        field.doc_comment.as_ref(),
-                    ))
-                }
-            }
-        }
-        for (f_name, typ) in &required_struct_fields {
-            let typ = components.construct_printable_type(typ);
-            let printable = PrintableWithLifetime::new(&typ, lifetime).impl_into();
-            required_args.push(format!("{f_name}:{printable}"))
-        }
-        let required_arg_str = required_args.join(",");
-
-        let mut cons_inner = String::new();
-        for path in &self.path_params {
-            let _ = write!(cons_inner, "{}: {}.into(),", path.name, path.name);
-        }
-
-        if let Some(req_param) = &self.params {
-            let builder_name = components.construct_printable_type(&req_param.typ);
-            let mut builder_params = String::new();
-            for (f_name, _) in &required_struct_fields {
-                let _ = write!(builder_params, "{f_name}.into(),");
-            }
-            let _ = write!(cons_inner, "inner: {builder_name}::new({builder_params})");
-        }
-
-        let mut cons_body = formatdoc! {
+        let args_str = args.join(",");
+        let mut body = formatdoc! {
             r"
                 /// Construct a new `{name}`.
-                pub fn new({required_arg_str}) -> Self {{
+                pub fn new({args_str}) -> Self {{
                     Self {{
-                        {cons_inner}
+                        {values}
                     }}
                 }}
                 "
         };
-
-        for (f_name, typ, doc_comment) in &optional_struct_fields {
-            let typ = match typ {
-                RustType::Container(Container::Option(inner)) => inner,
-                _ => panic!("expected `Option`, found {typ:?}"),
-            };
-            let typ = components.construct_printable_type(typ);
-            let typ = PrintableWithLifetime::new(&typ, lifetime).impl_into();
-
-            if let Some(doc_comment) = doc_comment {
-                let _ = writeln!(cons_body, "{}", write_doc_comment(doc_comment, 1).trim_end());
+        for field in optional {
+            let ident = &field.ident;
+            let typ = self.typ(field.typ.strip_option());
+            if let Some(docs) = &field.docs {
+                let _ = writeln!(body, "{}", write_doc_comment(docs, 1).trim_end());
             }
             let _ = writedoc!(
-                cons_body,
+                body,
                 r#"
-                pub fn {f_name}(mut self, {f_name}: {typ}) -> Self {{
-                    self.inner.{f_name} = Some({f_name}.into());
+                pub fn {ident}(mut self, {ident}: impl Into<{typ}>) -> Self {{
+                    self.inner.{ident} = Some({ident}.into());
                     self
                 }}
                 "#
@@ -242,31 +130,68 @@ impl RequestSpec {
         let _ = writedoc!(
             out,
             r"
-            impl{lifetime_str} {name}{lifetime_str} {{
-                {cons_body}
+            impl {name} {{
+                {body}
             }}
                 "
         );
-
-        if required_args.is_empty() {
-            write_default_impl(name, lifetime_str, &mut out);
+        if args.is_empty() {
+            write_default_impl(name, out);
         }
-        out
     }
 }
 
-#[derive(Copy, Clone)]
-enum PaginationKind {
-    /// List<T>
-    List,
-    /// Search<T>
-    Search,
+/// An expression for the request's path, using variables named after its
+/// parameters.
+fn path_expression(request: &RustRequest) -> String {
+    let path = &request.path;
+    if request.path_params.is_empty() {
+        format!(r#""{path}""#)
+    } else {
+        format!(r#"format!("{path}")"#)
+    }
 }
 
-fn as_pagination_kind(typ: &RustType) -> Option<PaginationKind> {
-    match typ {
-        RustType::Container(Container::List(_)) => Some(PaginationKind::List),
-        RustType::Container(Container::SearchList(_)) => Some(PaginationKind::Search),
-        _ => None,
+fn path_param_assignments(request: &RustRequest) -> String {
+    let mut out = String::new();
+    for param in &request.path_params {
+        let name = &param.ident;
+        let _ = writeln!(out, r#"let {name} = &self.{name};"#);
     }
+    out
+}
+
+fn build_method(request: &RustRequest) -> String {
+    let method = match request.method {
+        HttpMethod::Get => "Get",
+        HttpMethod::Post => "Post",
+        HttpMethod::Delete => "Delete",
+    };
+    let params = match (request.params, request.method) {
+        (None, _) => "",
+        (Some(_), HttpMethod::Get) => ".query(&self.inner)",
+        (Some(_), HttpMethod::Post | HttpMethod::Delete) => ".form(&self.inner)",
+    };
+    let assignments = path_param_assignments(request);
+    let path = path_expression(request);
+    formatdoc!(
+        r#"
+        fn build(&self) -> RequestBuilder {{
+            {assignments}RequestBuilder::new(StripeMethod::{method}, {path}){params}
+        }}
+        "#
+    )
+}
+
+fn paginate_method(request: &RustRequest, constructor: &str, output: &str) -> String {
+    let assignments = path_param_assignments(request);
+    let path = path_expression(request);
+    formatdoc!(
+        r#"
+        pub fn paginate(&self) -> stripe_client_core::ListPaginator<{output}> {{
+            {assignments}
+            stripe_client_core::ListPaginator::{constructor}({path}, &self.inner)
+        }}
+        "#
+    )
 }

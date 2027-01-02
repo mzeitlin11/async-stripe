@@ -1,87 +1,40 @@
 use std::fmt::Write;
-use std::path::Path;
 
-use anyhow::{Context, bail, ensure};
 use indoc::writedoc;
-use openapiv3::Schema;
 
-use crate::components::Components;
+use super::{FilePrinter, PrintContext, write_derives, write_redacted_debug_impl};
+use crate::analyze::Traits;
 use crate::crates::Crate;
-use crate::print::ObjectWriter;
-use crate::print::object_writer::{write_derives_line, write_redacted_debug_impl};
+use crate::output::GeneratedWorkspace;
+use crate::place::item_layout::{FileCrate, SourceFile};
 use crate::print::utils::write_doc_comment;
-use crate::printable::PrintableType;
-use crate::rust_object::{ObjectUsage, RustObject, as_enum_of_objects};
-use crate::rust_type::RustType;
-use crate::spec_inference::Inference;
-use crate::types::RustIdent;
-use crate::utils::append_to_file;
+use crate::rust_api::EventVariant;
 
-pub fn write_generated_for_webhooks(components: &Components) -> anyhow::Result<()> {
-    let base = Path::new("async-stripe-webhook");
-    write_event_object(components, base)?;
-    Ok(())
-}
-
-fn write_event_object(components: &Components, out_path: &Path) -> anyhow::Result<()> {
+pub fn write_webhooks(context: PrintContext<'_>, output: &mut GeneratedWorkspace) {
+    let printer = FilePrinter { context, file: SourceFile::Webhooks };
     let mut out = String::new();
     let mut enum_body = String::new();
     let mut match_inner = String::new();
     let mut match_inner_serde = String::new();
-    for webhook_obj in &components.webhook_objs {
-        let ident = RustIdent::create(&webhook_obj.event_type);
+    for EventVariant { ident, event_type, docs, payload } in &context.definitions.rust.events {
+        // The webhook crate does not always depend on the crates containing payloads.
+        let payload_file = payload.item().map(|item| context.layout.item(item).file);
+        let gate = match payload_file.map(|file| context.layout.file(file).krate) {
+            Some(FileCrate::Generated(krate)) if krate != Crate::SHARED => {
+                format!("#[cfg(feature = \"{}\")]\n", krate.crate_name())
+            }
+            _ => String::new(),
+        };
 
-        let (printable, feature_gate) =
-            if let Some(enum_objs) = webhook_obj.typ.as_rust_object().and_then(|o| match o {
-                RustObject::Enum(variants) => as_enum_of_objects(components, variants),
-                _ => None,
-            }) {
-                ObjectWriter::new(components, &ident, ObjectUsage::type_def())
-                    .write_enum_of_objects(&mut out, &enum_objs);
-                (
-                    PrintableType::QualifiedPath {
-                        path: None,
-                        ident: ident.clone(),
-                        has_ref: false,
-                        is_ref: false,
-                    },
-                    None,
-                )
-            } else {
-                let path = webhook_obj.typ.as_component_path().context(
-                    "expected webhook data type to be enum of objects or component path",
-                )?;
-                let belonging_crate = components.get(path).krate_unwrapped().for_types();
-                (
-                    components.construct_printable_type_from_path(path),
-                    if belonging_crate != Crate::SHARED {
-                        Some(belonging_crate.crate_name())
-                    } else {
-                        None
-                    },
-                )
-            };
-
-        let comment = write_doc_comment(&webhook_obj.doc, 1);
-        let _ = write!(enum_body, "{comment}");
-        if let Some(gate) = &feature_gate {
-            let _ = writeln!(enum_body, r#"#[cfg(feature = "{gate}")]"#);
+        let docs = write_doc_comment(docs, 1);
+        let payload = printer.typ(payload);
+        let _ = writeln!(enum_body, "{docs}{gate}{ident}({payload}),");
+        for out in [&mut match_inner, &mut match_inner_serde] {
+            let _ = writeln!(
+                out,
+                r#"{gate}if typ == "{event_type}" {{ return parse_and_box(data).map(Self::{ident}); }}"#
+            );
         }
-        let _ = writeln!(enum_body, "{ident}(Box<{printable}>),");
-
-        if let Some(gate) = &feature_gate {
-            let _ = writeln!(match_inner, r#"#[cfg(feature = "{gate}")]"#);
-            let _ = writeln!(match_inner_serde, r#"#[cfg(feature = "{gate}")]"#);
-        }
-        let evt_type = &webhook_obj.event_type;
-        let _ = writeln!(
-            match_inner,
-            r#"if typ == "{evt_type}" {{ return parse_and_box(data).map(Self::{ident}); }}"#
-        );
-        let _ = writeln!(
-            match_inner_serde,
-            r#"if typ == "{evt_type}" {{ return parse_and_box(data).map(Self::{ident}); }}"#
-        );
     }
     let _ = writedoc! {enum_body, r#"
     #[cfg_attr(
@@ -91,7 +44,7 @@ fn write_event_object(components: &Components, out_path: &Path) -> anyhow::Resul
     Unknown(miniserde::json::Value),
     "#};
 
-    write_derives_line(&mut out, Default::default());
+    write_derives(Traits { copy: false, eq: false }, true, &mut out);
     let _ = writedoc! {out, r#"
     #[cfg_attr(feature = "serialize", derive(serde::Serialize))]
     #[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
@@ -102,7 +55,7 @@ fn write_event_object(components: &Components, out_path: &Path) -> anyhow::Resul
         {enum_body}
     }}
     "#};
-    write_redacted_debug_impl(&mut out, "EventObject", "");
+    write_redacted_debug_impl(&mut out, "EventObject");
 
     let _ = writedoc! {out, r#"
     impl EventObject {{
@@ -149,48 +102,31 @@ fn write_event_object(components: &Components, out_path: &Path) -> anyhow::Resul
     }}
     "#};
 
-    append_to_file(out, out_path.join("mod.rs"))?;
-    Ok(())
+    output.append(context.layout.file(printer.file).path(), out);
 }
 
-#[derive(Debug, Clone, Eq, PartialEq, Hash)]
-pub struct WebhookObject {
-    pub event_type: String,
-    pub doc: String,
-    pub typ: RustType,
-}
+#[cfg(test)]
+mod tests {
+    use serde_json::json;
 
-impl WebhookObject {
-    pub fn from_schema(schema: &Schema) -> anyhow::Result<Option<Self>> {
-        let Some(event_info) = schema.schema_data.extensions.get("x-stripeEvent") else {
-            return Ok(None);
-        };
-        let event_type =
-            event_info.get("type").context("no type")?.as_str().context("expected string")?;
-        let desc = schema.schema_data.description.as_ref().context("expected description")?;
+    use crate::test_spec::*;
 
-        let ident = RustIdent::create(event_type);
-        let infer_ctx = Inference::new(&ident);
-        let typ = infer_ctx.required(true).infer_schema_type(schema);
-
-        Ok(Some(Self {
-            event_type: event_type.to_string(),
-            doc: desc.to_string(),
-            typ: extract_object_type(typ)?,
-        }))
+    #[test]
+    fn payloads_outside_the_shared_crate_are_feature_gated() {
+        let output = TestSpec::new()
+            .component("charge", "core", json!({ "id": id() }))
+            .component("event", "core", json!({ "id": id() }))
+            .event("charge.made", reference("charge"))
+            .event("event.made", reference("event"))
+            .codegen()
+            .print_workspace()
+            .unwrap();
+        let file = output.contents("async-stripe-webhook/mod.rs").unwrap();
+        let file = std::str::from_utf8(file).unwrap();
+        let gate = "#[cfg(feature = \"async-stripe-core\")]\n";
+        assert!(file.contains(&format!("{gate}ChargeMade(Box<stripe_core::Charge>)")));
+        assert!(file.contains(&format!("{gate}if typ == \"charge.made\"")));
+        assert!(file.contains("EventMade(Box<stripe_shared::Event>)"));
+        assert_eq!(file.matches("feature = \"async-stripe-").count(), 3);
     }
-}
-
-/// Extract and validate the type of the object field
-fn extract_object_type(typ: RustType) -> anyhow::Result<RustType> {
-    let (obj, _) = typ.into_object().context("expected object")?;
-
-    let RustObject::Struct(struct_) = obj else {
-        bail!("expected struct");
-    };
-    ensure!(struct_.fields.len() == 1);
-
-    let object_field =
-        struct_.fields.into_iter().find(|f| f.field_name == "object").context("no object field")?;
-    Ok(object_field.rust_type)
 }

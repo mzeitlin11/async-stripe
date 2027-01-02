@@ -2,17 +2,17 @@ use std::fmt::Write;
 
 use indoc::{formatdoc, writedoc};
 
-use crate::print::ObjectWriter;
-use crate::rust_object::{EnumOfObjects, StructField};
+use super::FilePrinter;
+use crate::rust_api::{ComponentUnion, PayloadVariant, RustField};
 use crate::types::RustIdent;
 
-pub fn gen_enum_of_objects_miniserde(ident: &RustIdent, objects: &EnumOfObjects) -> String {
+pub(super) fn component_union_deserialize(ident: &RustIdent, options: &ComponentUnion) -> String {
     let builder_name = RustIdent::joined(ident, "Builder");
-    let inner_builder_type = match objects {
-        EnumOfObjects::MaybeDeleted(_) => "MaybeDeletedBuilderInner",
-        EnumOfObjects::ObjectUnion(_) => "ObjectBuilderInner",
+    let inner_builder_type = match options {
+        ComponentUnion::MaybeDeleted { .. } => "MaybeDeletedBuilderInner",
+        ComponentUnion::Tagged(_) => "ObjectBuilderInner",
     };
-    let inner = build_inner(ident, &builder_name, objects);
+    let inner = build_inner(ident, &builder_name, options);
     formatdoc! {
         r#"
         #[derive(Default)]
@@ -36,11 +36,11 @@ pub fn gen_enum_of_objects_miniserde(ident: &RustIdent, objects: &EnumOfObjects)
     }
 }
 
-fn take_out_inner(ident: &RustIdent, objects: &EnumOfObjects) -> String {
-    match objects {
-        EnumOfObjects::MaybeDeleted(items) => {
-            let deleted_name = &items.deleted.ident;
-            let base_name = &items.base.ident;
+fn take_out_inner(ident: &RustIdent, options: &ComponentUnion) -> String {
+    match options {
+        ComponentUnion::MaybeDeleted { base, deleted } => {
+            let deleted_name = &deleted.ident;
+            let base_name = &base.ident;
             formatdoc! {r#"
             let (deleted, o) = self.inner.finish_inner()?;
             Some(if deleted {{
@@ -50,7 +50,7 @@ fn take_out_inner(ident: &RustIdent, objects: &EnumOfObjects) -> String {
             }})
             "#}
         }
-        EnumOfObjects::ObjectUnion(_) => {
+        ComponentUnion::Tagged(_) => {
             formatdoc! {r#"
             let (k, o) = self.inner.finish_inner()?;
             {ident}::construct(&k, o)
@@ -61,8 +61,8 @@ fn take_out_inner(ident: &RustIdent, objects: &EnumOfObjects) -> String {
     }
 }
 
-fn build_inner(ident: &RustIdent, builder_name: &RustIdent, objects: &EnumOfObjects) -> String {
-    let take_out_func_inner = take_out_inner(ident, objects);
+fn build_inner(ident: &RustIdent, builder_name: &RustIdent, options: &ComponentUnion) -> String {
+    let take_out_func_inner = take_out_inner(ident, options);
     let mut out = formatdoc! {r#"
     struct Builder<'a> {{
         out: &'a mut Option<{ident}>,
@@ -116,10 +116,9 @@ fn build_inner(ident: &RustIdent, builder_name: &RustIdent, objects: &EnumOfObje
     }}
     "#
     };
-    if let EnumOfObjects::ObjectUnion(objects) = objects {
+    if let ComponentUnion::Tagged(variants) = options {
         let mut cons_inner = String::new();
-        for (obj_discr, obj) in objects {
-            let name = &obj.ident;
+        for (obj_discr, PayloadVariant { ident: name, .. }) in variants {
             let _ = writeln!(
                 cons_inner,
                 r#""{obj_discr}" => Self::{name}(FromValueOpt::from_value(Value::Object(o))?),"#
@@ -152,14 +151,18 @@ fn build_inner(ident: &RustIdent, builder_name: &RustIdent, objects: &EnumOfObje
     out
 }
 
-impl ObjectWriter<'_> {
-    pub fn gen_miniserde_struct_deserialize(&self, out: &mut String, fields: &[StructField]) {
-        let ident = self.ident;
+impl FilePrinter<'_> {
+    pub(super) fn write_struct_deserialize(
+        &self,
+        ident: &RustIdent,
+        fields: &[RustField],
+        out: &mut String,
+    ) {
         let builder_name = RustIdent::joined(ident, "Builder");
         let mut builder_inner = String::new();
         for field in fields {
-            let f_name = &field.variable_name();
-            let printable = self.components.construct_printable_type(&field.rust_type);
+            let f_name = &field.ident;
+            let printable = self.typ(&field.typ);
             let _ = writeln!(builder_inner, "{f_name}: Option<{printable}>,");
         }
 
@@ -192,15 +195,15 @@ impl ObjectWriter<'_> {
 fn miniserde_struct_inner(
     ident: &RustIdent,
     builder_name: &RustIdent,
-    fields: &[StructField],
+    fields: &[RustField],
 ) -> String {
     let mut key_inner = String::new();
     let mut builder_new_inner = String::new();
 
     let mut take_out_pattern = String::new();
     for field in fields {
-        let f_name = &field.variable_name();
-        let wire_name = field.wire_name();
+        let f_name = &field.ident;
+        let wire_name = &field.wire_name;
 
         let _ = write!(
             key_inner,
@@ -211,12 +214,11 @@ fn miniserde_struct_inner(
 
         // NB: matches miniserde::Deserialize::default(), but generates smaller artifacts. `None` vs `Some(None)`
         // is how missing required values are detected
-        let builder_default = if field.rust_type.is_option() { "Some(None)" } else { "None" };
+        let builder_default = if field.typ.is_option() { "Some(None)" } else { "None" };
         let _ = writeln!(builder_new_inner, "{f_name}: {builder_default},");
     }
 
-    let comma_sep_fields =
-        fields.iter().map(|f| f.variable_name().clone()).collect::<Vec<_>>().join(",");
+    let comma_sep_fields = fields.iter().map(|f| f.ident.as_str()).collect::<Vec<_>>().join(",");
 
     // Restore the whole builder on failure to keep cleanup on the builder rather than on
     // separate field temporaries. Optional fields still require their initialized outer Some.

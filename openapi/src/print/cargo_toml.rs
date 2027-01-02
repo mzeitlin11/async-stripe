@@ -1,8 +1,34 @@
 use std::fmt::Write;
+use std::path::PathBuf;
 
 use indoc::formatdoc;
+use petgraph::prelude::DiGraphMap;
 
+use super::PrintContext;
 use crate::crates::Crate;
+use crate::output::GeneratedWorkspace;
+
+pub fn write_manifests(
+    PrintContext { definitions, layout, config }: PrintContext<'_>,
+    crate_dependencies: &DiGraphMap<Crate, ()>,
+    version: &str,
+    output: &mut GeneratedWorkspace,
+) -> anyhow::Result<()> {
+    for krate in config.all() {
+        let mut dependencies = crate_dependencies.neighbors(krate).collect::<Vec<_>>();
+        dependencies.sort_by_key(|c| c.base_name());
+        let components = definitions.rust.components.iter();
+        let request_features = components
+            .filter(|&(&id, component)| {
+                !component.requests.is_empty() && layout.component(id).request_crate == krate
+            })
+            .map(|(&id, _)| definitions.names.module(id))
+            .collect();
+        let toml = gen_crate_toml(krate, dependencies, request_features, version);
+        output.write(PathBuf::from(krate.generated_out_path()).join("Cargo.toml"), toml)?;
+    }
+    Ok(())
+}
 
 fn get_serialization_feature(deps: &[Crate], kind: &str) -> String {
     let mut features = vec![format!("async-stripe-types/{kind}")];
@@ -12,7 +38,7 @@ fn get_serialization_feature(deps: &[Crate], kind: &str) -> String {
     features.into_iter().map(|f| format!(r#""{f}""#)).collect::<Vec<_>>().join(",")
 }
 
-pub fn gen_crate_toml(
+fn gen_crate_toml(
     krate: Crate,
     crate_deps: Vec<Crate>,
     crate_features: Vec<String>,

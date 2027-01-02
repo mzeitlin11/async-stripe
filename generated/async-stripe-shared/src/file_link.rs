@@ -14,7 +14,7 @@ pub struct FileLink {
     /// Time that the link expires.
     pub expires_at: Option<stripe_types::Timestamp>,
     /// The file object this link points to.
-    pub file: stripe_types::Expandable<stripe_shared::File>,
+    pub file: stripe_types::Expandable<stripe_shared::FileId>,
     /// Unique identifier for the object.
     pub id: stripe_shared::FileLinkId,
     /// If the object exists in live mode, the value is `true`.
@@ -37,7 +37,7 @@ pub struct FileLinkBuilder {
     created: Option<stripe_types::Timestamp>,
     expired: Option<bool>,
     expires_at: Option<Option<stripe_types::Timestamp>>,
-    file: Option<stripe_types::Expandable<stripe_shared::File>>,
+    file: Option<stripe_types::Expandable<stripe_shared::FileId>>,
     id: Option<stripe_shared::FileLinkId>,
     livemode: Option<bool>,
     metadata: Option<std::collections::HashMap<String, String>>,
@@ -55,8 +55,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -146,10 +146,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for FileLink {
-        type Builder = FileLinkBuilder;
-    }
-
     impl FromValueOpt for FileLink {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -176,6 +172,7 @@ impl serde::Serialize for FileLink {
 }
 impl stripe_types::Object for FileLink {
     type Id = stripe_shared::FileLinkId;
+    const OBJECT_TYPE: Option<&'static str> = Some("file_link");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -184,4 +181,4 @@ impl stripe_types::Object for FileLink {
         self.id
     }
 }
-stripe_types::def_id!(FileLinkId);
+impl stripe_types::ExpandsTo<FileLink> for stripe_shared::FileLinkId {}

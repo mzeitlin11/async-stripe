@@ -53,8 +53,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -134,12 +134,6 @@ us_bank_account: Some(us_bank_account),
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser
-        for TreasurySharedResourceInitiatingPaymentMethodDetailsInitiatingPaymentMethodDetails
-    {
-        type Builder = TreasurySharedResourceInitiatingPaymentMethodDetailsInitiatingPaymentMethodDetailsBuilder;
     }
 
     impl FromValueOpt

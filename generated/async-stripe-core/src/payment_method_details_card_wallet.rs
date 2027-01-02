@@ -1,0 +1,261 @@
+#[derive(Clone, Eq, PartialEq)]
+#[cfg_attr(not(feature = "redact-generated-debug"), derive(Debug))]
+#[cfg_attr(feature = "serialize", derive(serde::Serialize))]
+#[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
+pub struct PaymentMethodDetailsCardWallet {
+    pub amex_express_checkout:
+        Option<stripe_core::PaymentMethodDetailsCardWalletAmexExpressCheckout>,
+    pub apple_pay: Option<stripe_core::PaymentMethodDetailsCardWalletApplePay>,
+    /// (For tokenized numbers only.) The last four digits of the device account number.
+    pub dynamic_last4: Option<String>,
+    pub google_pay: Option<stripe_core::PaymentMethodDetailsCardWalletGooglePay>,
+    pub link: Option<stripe_core::PaymentMethodDetailsCardWalletLink>,
+    pub masterpass: Option<stripe_core::PaymentMethodDetailsCardWalletMasterpass>,
+    pub samsung_pay: Option<stripe_core::PaymentMethodDetailsCardWalletSamsungPay>,
+    /// The type of the card wallet, one of `amex_express_checkout`, `apple_pay`, `google_pay`, `masterpass`, `samsung_pay`, `visa_checkout`, or `link`.
+    /// An additional hash is included on the Wallet subhash with a name matching this value.
+    /// It contains additional information specific to the card wallet type.
+    #[cfg_attr(any(feature = "deserialize", feature = "serialize"), serde(rename = "type"))]
+    pub type_: PaymentMethodDetailsCardWalletType,
+    pub visa_checkout: Option<stripe_core::PaymentMethodDetailsCardWalletVisaCheckout>,
+}
+#[cfg(feature = "redact-generated-debug")]
+impl std::fmt::Debug for PaymentMethodDetailsCardWallet {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.debug_struct("PaymentMethodDetailsCardWallet").finish_non_exhaustive()
+    }
+}
+#[doc(hidden)]
+pub struct PaymentMethodDetailsCardWalletBuilder {
+    amex_express_checkout:
+        Option<Option<stripe_core::PaymentMethodDetailsCardWalletAmexExpressCheckout>>,
+    apple_pay: Option<Option<stripe_core::PaymentMethodDetailsCardWalletApplePay>>,
+    dynamic_last4: Option<Option<String>>,
+    google_pay: Option<Option<stripe_core::PaymentMethodDetailsCardWalletGooglePay>>,
+    link: Option<Option<stripe_core::PaymentMethodDetailsCardWalletLink>>,
+    masterpass: Option<Option<stripe_core::PaymentMethodDetailsCardWalletMasterpass>>,
+    samsung_pay: Option<Option<stripe_core::PaymentMethodDetailsCardWalletSamsungPay>>,
+    type_: Option<PaymentMethodDetailsCardWalletType>,
+    visa_checkout: Option<Option<stripe_core::PaymentMethodDetailsCardWalletVisaCheckout>>,
+}
+
+#[allow(
+    unused_variables,
+    irrefutable_let_patterns,
+    clippy::let_unit_value,
+    clippy::match_single_binding,
+    clippy::single_match
+)]
+const _: () = {
+    use miniserde::de::{Map, Visitor};
+    use miniserde::json::Value;
+    use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
+    use stripe_types::miniserde_helpers::FromValueOpt;
+
+    make_place!(Place);
+
+    impl Deserialize for PaymentMethodDetailsCardWallet {
+        fn begin(out: &mut Option<Self>) -> &mut dyn Visitor {
+            Place::new(out)
+        }
+    }
+
+    struct Builder<'a> {
+        out: &'a mut Option<PaymentMethodDetailsCardWallet>,
+        builder: PaymentMethodDetailsCardWalletBuilder,
+    }
+
+    impl Visitor for Place<PaymentMethodDetailsCardWallet> {
+        fn map(&mut self) -> Result<Box<dyn Map + '_>> {
+            Ok(Box::new(Builder {
+                out: &mut self.out,
+                builder: PaymentMethodDetailsCardWalletBuilder::deser_default(),
+            }))
+        }
+    }
+
+    impl MapBuilder for PaymentMethodDetailsCardWalletBuilder {
+        type Out = PaymentMethodDetailsCardWallet;
+        fn key(&mut self, k: &str) -> Result<&mut dyn Visitor> {
+            Ok(match k {
+                "amex_express_checkout" => Deserialize::begin(&mut self.amex_express_checkout),
+                "apple_pay" => Deserialize::begin(&mut self.apple_pay),
+                "dynamic_last4" => Deserialize::begin(&mut self.dynamic_last4),
+                "google_pay" => Deserialize::begin(&mut self.google_pay),
+                "link" => Deserialize::begin(&mut self.link),
+                "masterpass" => Deserialize::begin(&mut self.masterpass),
+                "samsung_pay" => Deserialize::begin(&mut self.samsung_pay),
+                "type" => Deserialize::begin(&mut self.type_),
+                "visa_checkout" => Deserialize::begin(&mut self.visa_checkout),
+                _ => <dyn Visitor>::ignore(),
+            })
+        }
+
+        fn deser_default() -> Self {
+            Self {
+                amex_express_checkout: Some(None),
+                apple_pay: Some(None),
+                dynamic_last4: Some(None),
+                google_pay: Some(None),
+                link: Some(None),
+                masterpass: Some(None),
+                samsung_pay: Some(None),
+                type_: None,
+                visa_checkout: Some(None),
+            }
+        }
+
+        fn take_out(&mut self) -> Option<Self::Out> {
+            match core::mem::replace(self, Self::deser_default()) {
+                Self {
+                    amex_express_checkout: Some(amex_express_checkout),
+                    apple_pay: Some(apple_pay),
+                    dynamic_last4: Some(dynamic_last4),
+                    google_pay: Some(google_pay),
+                    link: Some(link),
+                    masterpass: Some(masterpass),
+                    samsung_pay: Some(samsung_pay),
+                    type_: Some(type_),
+                    visa_checkout: Some(visa_checkout),
+                } => Some(Self::Out {
+                    amex_express_checkout,
+                    apple_pay,
+                    dynamic_last4,
+                    google_pay,
+                    link,
+                    masterpass,
+                    samsung_pay,
+                    type_,
+                    visa_checkout,
+                }),
+                builder => {
+                    *self = builder;
+                    None
+                }
+            }
+        }
+    }
+
+    impl Map for Builder<'_> {
+        fn key(&mut self, k: &str) -> Result<&mut dyn Visitor> {
+            self.builder.key(k)
+        }
+
+        fn finish(&mut self) -> Result<()> {
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
+            Ok(())
+        }
+    }
+
+    impl FromValueOpt for PaymentMethodDetailsCardWallet {
+        fn from_value(v: Value) -> Option<Self> {
+            stripe_types::miniserde_helpers::from_value_via_deserialize(v)
+        }
+    }
+};
+/// The type of the card wallet, one of `amex_express_checkout`, `apple_pay`, `google_pay`, `masterpass`, `samsung_pay`, `visa_checkout`, or `link`.
+/// An additional hash is included on the Wallet subhash with a name matching this value.
+/// It contains additional information specific to the card wallet type.
+#[derive(Clone, Eq, PartialEq)]
+#[non_exhaustive]
+pub enum PaymentMethodDetailsCardWalletType {
+    AmexExpressCheckout,
+    ApplePay,
+    GooglePay,
+    Link,
+    Masterpass,
+    SamsungPay,
+    VisaCheckout,
+    /// An unrecognized value from Stripe. Should not be used as a request parameter.
+    Unknown(String),
+}
+impl PaymentMethodDetailsCardWalletType {
+    pub fn as_str(&self) -> &str {
+        use PaymentMethodDetailsCardWalletType::*;
+        match self {
+            AmexExpressCheckout => "amex_express_checkout",
+            ApplePay => "apple_pay",
+            GooglePay => "google_pay",
+            Link => "link",
+            Masterpass => "masterpass",
+            SamsungPay => "samsung_pay",
+            VisaCheckout => "visa_checkout",
+            Unknown(v) => v,
+        }
+    }
+}
+
+impl std::str::FromStr for PaymentMethodDetailsCardWalletType {
+    type Err = std::convert::Infallible;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        use PaymentMethodDetailsCardWalletType::*;
+        match s {
+            "amex_express_checkout" => Ok(AmexExpressCheckout),
+            "apple_pay" => Ok(ApplePay),
+            "google_pay" => Ok(GooglePay),
+            "link" => Ok(Link),
+            "masterpass" => Ok(Masterpass),
+            "samsung_pay" => Ok(SamsungPay),
+            "visa_checkout" => Ok(VisaCheckout),
+            v => {
+                tracing::warn!(
+                    "Unknown value '{}' for enum '{}'",
+                    v,
+                    "PaymentMethodDetailsCardWalletType"
+                );
+                Ok(Unknown(v.to_owned()))
+            }
+        }
+    }
+}
+impl std::fmt::Display for PaymentMethodDetailsCardWalletType {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+#[cfg(not(feature = "redact-generated-debug"))]
+impl std::fmt::Debug for PaymentMethodDetailsCardWalletType {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+#[cfg(feature = "redact-generated-debug")]
+impl std::fmt::Debug for PaymentMethodDetailsCardWalletType {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.debug_struct(stringify!(PaymentMethodDetailsCardWalletType)).finish_non_exhaustive()
+    }
+}
+#[cfg(feature = "serialize")]
+impl serde::Serialize for PaymentMethodDetailsCardWalletType {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        serializer.serialize_str(self.as_str())
+    }
+}
+impl miniserde::Deserialize for PaymentMethodDetailsCardWalletType {
+    fn begin(out: &mut Option<Self>) -> &mut dyn miniserde::de::Visitor {
+        crate::Place::new(out)
+    }
+}
+
+impl miniserde::de::Visitor for crate::Place<PaymentMethodDetailsCardWalletType> {
+    fn string(&mut self, s: &str) -> miniserde::Result<()> {
+        use std::str::FromStr;
+        self.out = Some(PaymentMethodDetailsCardWalletType::from_str(s).expect("infallible"));
+        Ok(())
+    }
+}
+
+stripe_types::impl_from_val_with_from_str!(PaymentMethodDetailsCardWalletType);
+#[cfg(feature = "deserialize")]
+impl<'de> serde::Deserialize<'de> for PaymentMethodDetailsCardWalletType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        use std::str::FromStr;
+        let s: std::borrow::Cow<'de, str> = serde::Deserialize::deserialize(deserializer)?;
+        Ok(Self::from_str(&s).expect("infallible"))
+    }
+}

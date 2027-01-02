@@ -7,7 +7,7 @@ pub struct ConfirmationTokenPaymentMethodPreviewCard {
     /// Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `jcb`, `link`, `mastercard`, `unionpay`, `visa` or `unknown`.
     pub brand: String,
     /// Checks on Card address and CVC if provided.
-    pub checks: Option<stripe_shared::PaymentMethodCardChecks>,
+    pub checks: Option<stripe_payment::PaymentMethodCardChecks>,
     /// Two-letter ISO code representing the country of the card.
     /// You could use this attribute to get a sense of the international breakdown of cards you've collected.
     pub country: Option<String>,
@@ -30,7 +30,7 @@ pub struct ConfirmationTokenPaymentMethodPreviewCard {
     /// Card funding type. Can be `credit`, `debit`, `prepaid`, or `unknown`.
     pub funding: String,
     /// Details of the original PaymentMethod that created this object.
-    pub generated_from: Option<stripe_shared::PaymentMethodCardGeneratedCard>,
+    pub generated_from: Option<stripe_payment::PaymentMethodCardGeneratedCard>,
     /// Issuer identification number of the card.
     /// (For internal use only and not typically available in standard API requests.).
     pub iin: Option<String>,
@@ -40,11 +40,11 @@ pub struct ConfirmationTokenPaymentMethodPreviewCard {
     /// The last four digits of the card.
     pub last4: String,
     /// Contains information about card networks that can be used to process the payment.
-    pub networks: Option<stripe_shared::Networks>,
+    pub networks: Option<stripe_payment::Networks>,
     /// Status of a card based on the card issuer.
     pub regulated_status: Option<ConfirmationTokenPaymentMethodPreviewCardRegulatedStatus>,
     /// Contains details on how this Card may be used for 3D Secure authentication.
-    pub three_d_secure_usage: Option<stripe_shared::ThreeDSecureUsage>,
+    pub three_d_secure_usage: Option<stripe_payment::ThreeDSecureUsage>,
     /// If this Card is part of a card wallet, this contains the details of the card wallet.
     pub wallet: Option<stripe_payment::ConfirmationTokenPaymentMethodPreviewCardWallet>,
 }
@@ -57,7 +57,7 @@ impl std::fmt::Debug for ConfirmationTokenPaymentMethodPreviewCard {
 #[doc(hidden)]
 pub struct ConfirmationTokenPaymentMethodPreviewCardBuilder {
     brand: Option<String>,
-    checks: Option<Option<stripe_shared::PaymentMethodCardChecks>>,
+    checks: Option<Option<stripe_payment::PaymentMethodCardChecks>>,
     country: Option<Option<String>>,
     description: Option<Option<String>>,
     display_brand: Option<Option<String>>,
@@ -65,13 +65,13 @@ pub struct ConfirmationTokenPaymentMethodPreviewCardBuilder {
     exp_year: Option<i64>,
     fingerprint: Option<Option<String>>,
     funding: Option<String>,
-    generated_from: Option<Option<stripe_shared::PaymentMethodCardGeneratedCard>>,
+    generated_from: Option<Option<stripe_payment::PaymentMethodCardGeneratedCard>>,
     iin: Option<Option<String>>,
     issuer: Option<Option<String>>,
     last4: Option<String>,
-    networks: Option<Option<stripe_shared::Networks>>,
+    networks: Option<Option<stripe_payment::Networks>>,
     regulated_status: Option<Option<ConfirmationTokenPaymentMethodPreviewCardRegulatedStatus>>,
-    three_d_secure_usage: Option<Option<stripe_shared::ThreeDSecureUsage>>,
+    three_d_secure_usage: Option<Option<stripe_payment::ThreeDSecureUsage>>,
     wallet: Option<Option<stripe_payment::ConfirmationTokenPaymentMethodPreviewCardWallet>>,
 }
 
@@ -86,8 +86,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -214,10 +214,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for ConfirmationTokenPaymentMethodPreviewCard {
-        type Builder = ConfirmationTokenPaymentMethodPreviewCardBuilder;
     }
 
     impl FromValueOpt for ConfirmationTokenPaymentMethodPreviewCard {

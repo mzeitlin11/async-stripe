@@ -7,7 +7,7 @@
 #[cfg_attr(not(feature = "redact-generated-debug"), derive(Debug))]
 #[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
 pub struct TerminalLocation {
-    pub address: stripe_shared::AddressApiResourceTerminal,
+    pub address: stripe_terminal::AddressApiResourceTerminal,
     pub address_kana: Option<stripe_shared::LegalEntityJapanAddress>,
     pub address_kanji: Option<stripe_shared::LegalEntityJapanAddress>,
     /// The ID of a configuration that will be used to customize all readers in this location.
@@ -19,7 +19,7 @@ pub struct TerminalLocation {
     /// The Kanji variation of the display name of the location.
     pub display_name_kanji: Option<String>,
     /// Unique identifier for the object.
-    pub id: stripe_terminal::TerminalLocationId,
+    pub id: stripe_shared::TerminalLocationId,
     /// If the object exists in live mode, the value is `true`.
     /// If the object exists in test mode, the value is `false`.
     pub livemode: bool,
@@ -37,14 +37,14 @@ impl std::fmt::Debug for TerminalLocation {
 }
 #[doc(hidden)]
 pub struct TerminalLocationBuilder {
-    address: Option<stripe_shared::AddressApiResourceTerminal>,
+    address: Option<stripe_terminal::AddressApiResourceTerminal>,
     address_kana: Option<Option<stripe_shared::LegalEntityJapanAddress>>,
     address_kanji: Option<Option<stripe_shared::LegalEntityJapanAddress>>,
     configuration_overrides: Option<Option<String>>,
     display_name: Option<String>,
     display_name_kana: Option<Option<String>>,
     display_name_kanji: Option<Option<String>>,
-    id: Option<stripe_terminal::TerminalLocationId>,
+    id: Option<stripe_shared::TerminalLocationId>,
     livemode: Option<bool>,
     metadata: Option<std::collections::HashMap<String, String>>,
     phone: Option<Option<String>>,
@@ -61,8 +61,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -167,10 +167,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for TerminalLocation {
-        type Builder = TerminalLocationBuilder;
-    }
-
     impl FromValueOpt for TerminalLocation {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -199,7 +195,8 @@ impl serde::Serialize for TerminalLocation {
     }
 }
 impl stripe_types::Object for TerminalLocation {
-    type Id = stripe_terminal::TerminalLocationId;
+    type Id = stripe_shared::TerminalLocationId;
+    const OBJECT_TYPE: Option<&'static str> = Some("terminal.location");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -208,4 +205,4 @@ impl stripe_types::Object for TerminalLocation {
         self.id
     }
 }
-stripe_types::def_id!(TerminalLocationId);
+impl stripe_types::ExpandsTo<TerminalLocation> for stripe_shared::TerminalLocationId {}

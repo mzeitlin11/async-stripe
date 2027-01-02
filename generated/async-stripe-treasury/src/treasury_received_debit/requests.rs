@@ -144,7 +144,7 @@ impl RetrieveTreasuryReceivedDebitBuilder {
 #[derive(serde::Serialize)]
 pub struct RetrieveTreasuryReceivedDebit {
     inner: RetrieveTreasuryReceivedDebitBuilder,
-    id: stripe_treasury::TreasuryReceivedDebitId,
+    id: stripe_shared::TreasuryReceivedDebitId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for RetrieveTreasuryReceivedDebit {
@@ -154,7 +154,7 @@ impl std::fmt::Debug for RetrieveTreasuryReceivedDebit {
 }
 impl RetrieveTreasuryReceivedDebit {
     /// Construct a new `RetrieveTreasuryReceivedDebit`.
-    pub fn new(id: impl Into<stripe_treasury::TreasuryReceivedDebitId>) -> Self {
+    pub fn new(id: impl Into<stripe_shared::TreasuryReceivedDebitId>) -> Self {
         Self { id: id.into(), inner: RetrieveTreasuryReceivedDebitBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.

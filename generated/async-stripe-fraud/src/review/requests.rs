@@ -102,13 +102,13 @@ impl ListReview {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_shared::Review>> {
+    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_fraud::Review>> {
         stripe_client_core::ListPaginator::new_list("/reviews", &self.inner)
     }
 }
 
 impl StripeRequest for ListReview {
-    type Output = stripe_types::List<stripe_shared::Review>;
+    type Output = stripe_types::List<stripe_fraud::Review>;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Get, "/reviews").query(&self.inner)
@@ -176,7 +176,7 @@ impl RetrieveReview {
 }
 
 impl StripeRequest for RetrieveReview {
-    type Output = stripe_shared::Review;
+    type Output = stripe_fraud::Review;
 
     fn build(&self) -> RequestBuilder {
         let review = &self.review;
@@ -245,7 +245,7 @@ impl ApproveReview {
 }
 
 impl StripeRequest for ApproveReview {
-    type Output = stripe_shared::Review;
+    type Output = stripe_fraud::Review;
 
     fn build(&self) -> RequestBuilder {
         let review = &self.review;

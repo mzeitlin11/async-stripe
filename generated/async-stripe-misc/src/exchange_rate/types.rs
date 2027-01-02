@@ -35,7 +35,7 @@
 pub struct ExchangeRate {
     /// Unique identifier for the object.
     /// Represented as the three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html) in lowercase.
-    pub id: stripe_misc::ExchangeRateId,
+    pub id: stripe_shared::ExchangeRateId,
     /// Hash where the keys are supported currencies and the values are the exchange rate at which the base id currency converts to the key currency.
     pub rates: std::collections::HashMap<String, f64>,
 }
@@ -47,7 +47,7 @@ impl std::fmt::Debug for ExchangeRate {
 }
 #[doc(hidden)]
 pub struct ExchangeRateBuilder {
-    id: Option<stripe_misc::ExchangeRateId>,
+    id: Option<stripe_shared::ExchangeRateId>,
     rates: Option<std::collections::HashMap<String, f64>>,
 }
 
@@ -62,8 +62,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -123,10 +123,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for ExchangeRate {
-        type Builder = ExchangeRateBuilder;
-    }
-
     impl FromValueOpt for ExchangeRate {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -146,7 +142,8 @@ impl serde::Serialize for ExchangeRate {
     }
 }
 impl stripe_types::Object for ExchangeRate {
-    type Id = stripe_misc::ExchangeRateId;
+    type Id = stripe_shared::ExchangeRateId;
+    const OBJECT_TYPE: Option<&'static str> = Some("exchange_rate");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -155,4 +152,4 @@ impl stripe_types::Object for ExchangeRate {
         self.id
     }
 }
-stripe_types::def_id!(ExchangeRateId);
+impl stripe_types::ExpandsTo<ExchangeRate> for stripe_shared::ExchangeRateId {}

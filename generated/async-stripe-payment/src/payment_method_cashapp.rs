@@ -1,0 +1,102 @@
+#[derive(Clone, Eq, PartialEq)]
+#[cfg_attr(not(feature = "redact-generated-debug"), derive(Debug))]
+#[cfg_attr(feature = "serialize", derive(serde::Serialize))]
+#[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
+pub struct PaymentMethodCashapp {
+    /// A unique and immutable identifier assigned by Cash App to every buyer.
+    pub buyer_id: Option<String>,
+    /// A public identifier for buyers using Cash App.
+    pub cashtag: Option<String>,
+}
+#[cfg(feature = "redact-generated-debug")]
+impl std::fmt::Debug for PaymentMethodCashapp {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.debug_struct("PaymentMethodCashapp").finish_non_exhaustive()
+    }
+}
+#[doc(hidden)]
+pub struct PaymentMethodCashappBuilder {
+    buyer_id: Option<Option<String>>,
+    cashtag: Option<Option<String>>,
+}
+
+#[allow(
+    unused_variables,
+    irrefutable_let_patterns,
+    clippy::let_unit_value,
+    clippy::match_single_binding,
+    clippy::single_match
+)]
+const _: () = {
+    use miniserde::de::{Map, Visitor};
+    use miniserde::json::Value;
+    use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
+    use stripe_types::miniserde_helpers::FromValueOpt;
+
+    make_place!(Place);
+
+    impl Deserialize for PaymentMethodCashapp {
+        fn begin(out: &mut Option<Self>) -> &mut dyn Visitor {
+            Place::new(out)
+        }
+    }
+
+    struct Builder<'a> {
+        out: &'a mut Option<PaymentMethodCashapp>,
+        builder: PaymentMethodCashappBuilder,
+    }
+
+    impl Visitor for Place<PaymentMethodCashapp> {
+        fn map(&mut self) -> Result<Box<dyn Map + '_>> {
+            Ok(Box::new(Builder {
+                out: &mut self.out,
+                builder: PaymentMethodCashappBuilder::deser_default(),
+            }))
+        }
+    }
+
+    impl MapBuilder for PaymentMethodCashappBuilder {
+        type Out = PaymentMethodCashapp;
+        fn key(&mut self, k: &str) -> Result<&mut dyn Visitor> {
+            Ok(match k {
+                "buyer_id" => Deserialize::begin(&mut self.buyer_id),
+                "cashtag" => Deserialize::begin(&mut self.cashtag),
+                _ => <dyn Visitor>::ignore(),
+            })
+        }
+
+        fn deser_default() -> Self {
+            Self { buyer_id: Some(None), cashtag: Some(None) }
+        }
+
+        fn take_out(&mut self) -> Option<Self::Out> {
+            match core::mem::replace(self, Self::deser_default()) {
+                Self { buyer_id: Some(buyer_id), cashtag: Some(cashtag) } => {
+                    Some(Self::Out { buyer_id, cashtag })
+                }
+                builder => {
+                    *self = builder;
+                    None
+                }
+            }
+        }
+    }
+
+    impl Map for Builder<'_> {
+        fn key(&mut self, k: &str) -> Result<&mut dyn Visitor> {
+            self.builder.key(k)
+        }
+
+        fn finish(&mut self) -> Result<()> {
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
+            Ok(())
+        }
+    }
+
+    impl FromValueOpt for PaymentMethodCashapp {
+        fn from_value(v: Value) -> Option<Self> {
+            stripe_types::miniserde_helpers::from_value_via_deserialize(v)
+        }
+    }
+};

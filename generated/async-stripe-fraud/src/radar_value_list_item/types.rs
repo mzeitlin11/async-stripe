@@ -12,7 +12,7 @@ pub struct RadarValueListItem {
     /// The name or email address of the user who added this item to the value list.
     pub created_by: String,
     /// Unique identifier for the object.
-    pub id: stripe_fraud::RadarValueListItemId,
+    pub id: stripe_shared::RadarValueListItemId,
     /// If the object exists in live mode, the value is `true`.
     /// If the object exists in test mode, the value is `false`.
     pub livemode: bool,
@@ -31,7 +31,7 @@ impl std::fmt::Debug for RadarValueListItem {
 pub struct RadarValueListItemBuilder {
     created: Option<stripe_types::Timestamp>,
     created_by: Option<String>,
-    id: Option<stripe_fraud::RadarValueListItemId>,
+    id: Option<stripe_shared::RadarValueListItemId>,
     livemode: Option<bool>,
     value: Option<String>,
     value_list: Option<String>,
@@ -48,8 +48,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -127,10 +127,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for RadarValueListItem {
-        type Builder = RadarValueListItemBuilder;
-    }
-
     impl FromValueOpt for RadarValueListItem {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -154,7 +150,8 @@ impl serde::Serialize for RadarValueListItem {
     }
 }
 impl stripe_types::Object for RadarValueListItem {
-    type Id = stripe_fraud::RadarValueListItemId;
+    type Id = stripe_shared::RadarValueListItemId;
+    const OBJECT_TYPE: Option<&'static str> = Some("radar.value_list_item");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -163,4 +160,4 @@ impl stripe_types::Object for RadarValueListItem {
         self.id
     }
 }
-stripe_types::def_id!(RadarValueListItemId);
+impl stripe_types::ExpandsTo<RadarValueListItem> for stripe_shared::RadarValueListItemId {}

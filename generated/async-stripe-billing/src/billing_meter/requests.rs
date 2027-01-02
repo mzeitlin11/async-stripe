@@ -137,7 +137,7 @@ impl RetrieveBillingMeterBuilder {
 #[derive(serde::Serialize)]
 pub struct RetrieveBillingMeter {
     inner: RetrieveBillingMeterBuilder,
-    id: stripe_billing::BillingMeterId,
+    id: stripe_shared::BillingMeterId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for RetrieveBillingMeter {
@@ -147,7 +147,7 @@ impl std::fmt::Debug for RetrieveBillingMeter {
 }
 impl RetrieveBillingMeter {
     /// Construct a new `RetrieveBillingMeter`.
-    pub fn new(id: impl Into<stripe_billing::BillingMeterId>) -> Self {
+    pub fn new(id: impl Into<stripe_shared::BillingMeterId>) -> Self {
         Self { id: id.into(), inner: RetrieveBillingMeterBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.
@@ -539,7 +539,7 @@ impl UpdateBillingMeterBuilder {
 #[derive(serde::Serialize)]
 pub struct UpdateBillingMeter {
     inner: UpdateBillingMeterBuilder,
-    id: stripe_billing::BillingMeterId,
+    id: stripe_shared::BillingMeterId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for UpdateBillingMeter {
@@ -549,7 +549,7 @@ impl std::fmt::Debug for UpdateBillingMeter {
 }
 impl UpdateBillingMeter {
     /// Construct a new `UpdateBillingMeter`.
-    pub fn new(id: impl Into<stripe_billing::BillingMeterId>) -> Self {
+    pub fn new(id: impl Into<stripe_shared::BillingMeterId>) -> Self {
         Self { id: id.into(), inner: UpdateBillingMeterBuilder::new() }
     }
     /// The meter’s name. Not visible to the customer.
@@ -614,7 +614,7 @@ impl DeactivateBillingMeterBuilder {
 #[derive(serde::Serialize)]
 pub struct DeactivateBillingMeter {
     inner: DeactivateBillingMeterBuilder,
-    id: stripe_billing::BillingMeterId,
+    id: stripe_shared::BillingMeterId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for DeactivateBillingMeter {
@@ -624,7 +624,7 @@ impl std::fmt::Debug for DeactivateBillingMeter {
 }
 impl DeactivateBillingMeter {
     /// Construct a new `DeactivateBillingMeter`.
-    pub fn new(id: impl Into<stripe_billing::BillingMeterId>) -> Self {
+    pub fn new(id: impl Into<stripe_shared::BillingMeterId>) -> Self {
         Self { id: id.into(), inner: DeactivateBillingMeterBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.
@@ -684,7 +684,7 @@ impl ReactivateBillingMeterBuilder {
 #[derive(serde::Serialize)]
 pub struct ReactivateBillingMeter {
     inner: ReactivateBillingMeterBuilder,
-    id: stripe_billing::BillingMeterId,
+    id: stripe_shared::BillingMeterId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for ReactivateBillingMeter {
@@ -694,7 +694,7 @@ impl std::fmt::Debug for ReactivateBillingMeter {
 }
 impl ReactivateBillingMeter {
     /// Construct a new `ReactivateBillingMeter`.
-    pub fn new(id: impl Into<stripe_billing::BillingMeterId>) -> Self {
+    pub fn new(id: impl Into<stripe_shared::BillingMeterId>) -> Self {
         Self { id: id.into(), inner: ReactivateBillingMeterBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.

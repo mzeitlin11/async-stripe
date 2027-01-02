@@ -126,7 +126,7 @@ impl<'de> serde::Deserialize<'de> for ListIdBillingMeterEventSummaryValueGroupin
 #[derive(serde::Serialize)]
 pub struct ListIdBillingMeterEventSummary {
     inner: ListIdBillingMeterEventSummaryBuilder,
-    id: stripe_billing::BillingMeterId,
+    id: stripe_shared::BillingMeterId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for ListIdBillingMeterEventSummary {
@@ -137,7 +137,7 @@ impl std::fmt::Debug for ListIdBillingMeterEventSummary {
 impl ListIdBillingMeterEventSummary {
     /// Construct a new `ListIdBillingMeterEventSummary`.
     pub fn new(
-        id: impl Into<stripe_billing::BillingMeterId>,
+        id: impl Into<stripe_shared::BillingMeterId>,
         customer: impl Into<String>,
         end_time: impl Into<stripe_types::Timestamp>,
         start_time: impl Into<stripe_types::Timestamp>,

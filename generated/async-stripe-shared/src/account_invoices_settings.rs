@@ -5,7 +5,7 @@
 pub struct AccountInvoicesSettings {
     /// The list of default Account Tax IDs to automatically include on invoices.
     /// Account Tax IDs get added when an invoice is finalized.
-    pub default_account_tax_ids: Option<Vec<stripe_types::Expandable<stripe_shared::TaxId>>>,
+    pub default_account_tax_ids: Option<Vec<stripe_types::Expandable<stripe_shared::TaxIdId>>>,
     /// Whether to save the payment method after a payment is completed for a one-time invoice or a subscription invoice when the customer already has a default payment method on the hosted invoice page.
     pub hosted_payment_method_save: Option<AccountInvoicesSettingsHostedPaymentMethodSave>,
 }
@@ -17,7 +17,7 @@ impl std::fmt::Debug for AccountInvoicesSettings {
 }
 #[doc(hidden)]
 pub struct AccountInvoicesSettingsBuilder {
-    default_account_tax_ids: Option<Option<Vec<stripe_types::Expandable<stripe_shared::TaxId>>>>,
+    default_account_tax_ids: Option<Option<Vec<stripe_types::Expandable<stripe_shared::TaxIdId>>>>,
     hosted_payment_method_save: Option<Option<AccountInvoicesSettingsHostedPaymentMethodSave>>,
 }
 
@@ -32,8 +32,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -96,10 +96,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for AccountInvoicesSettings {
-        type Builder = AccountInvoicesSettingsBuilder;
     }
 
     impl FromValueOpt for AccountInvoicesSettings {

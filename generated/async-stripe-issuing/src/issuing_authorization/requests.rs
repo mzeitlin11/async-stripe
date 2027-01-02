@@ -21,7 +21,7 @@ struct ListIssuingAuthorizationBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     starting_after: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    status: Option<stripe_shared::IssuingAuthorizationStatus>,
+    status: Option<stripe_issuing::IssuingAuthorizationStatus>,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for ListIssuingAuthorizationBuilder {
@@ -103,7 +103,7 @@ impl ListIssuingAuthorization {
         self
     }
     /// Only return authorizations with the given status. One of `pending`, `closed`, or `reversed`.
-    pub fn status(mut self, status: impl Into<stripe_shared::IssuingAuthorizationStatus>) -> Self {
+    pub fn status(mut self, status: impl Into<stripe_issuing::IssuingAuthorizationStatus>) -> Self {
         self.inner.status = Some(status.into());
         self
     }
@@ -132,14 +132,14 @@ impl ListIssuingAuthorization {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_shared::IssuingAuthorization>>
+    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_issuing::IssuingAuthorization>>
     {
         stripe_client_core::ListPaginator::new_list("/issuing/authorizations", &self.inner)
     }
 }
 
 impl StripeRequest for ListIssuingAuthorization {
-    type Output = stripe_types::List<stripe_shared::IssuingAuthorization>;
+    type Output = stripe_types::List<stripe_issuing::IssuingAuthorization>;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Get, "/issuing/authorizations").query(&self.inner)
@@ -210,7 +210,7 @@ impl RetrieveIssuingAuthorization {
 }
 
 impl StripeRequest for RetrieveIssuingAuthorization {
-    type Output = stripe_shared::IssuingAuthorization;
+    type Output = stripe_issuing::IssuingAuthorization;
 
     fn build(&self) -> RequestBuilder {
         let authorization = &self.authorization;
@@ -297,7 +297,7 @@ impl UpdateIssuingAuthorization {
 }
 
 impl StripeRequest for UpdateIssuingAuthorization {
-    type Output = stripe_shared::IssuingAuthorization;
+    type Output = stripe_issuing::IssuingAuthorization;
 
     fn build(&self) -> RequestBuilder {
         let authorization = &self.authorization;
@@ -395,7 +395,7 @@ impl ApproveIssuingAuthorization {
 }
 
 impl StripeRequest for ApproveIssuingAuthorization {
-    type Output = stripe_shared::IssuingAuthorization;
+    type Output = stripe_issuing::IssuingAuthorization;
 
     fn build(&self) -> RequestBuilder {
         let authorization = &self.authorization;
@@ -487,7 +487,7 @@ impl DeclineIssuingAuthorization {
 }
 
 impl StripeRequest for DeclineIssuingAuthorization {
-    type Output = stripe_shared::IssuingAuthorization;
+    type Output = stripe_issuing::IssuingAuthorization;
 
     fn build(&self) -> RequestBuilder {
         let authorization = &self.authorization;
@@ -507,7 +507,7 @@ struct CreateIssuingAuthorizationBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     amount_details: Option<CreateIssuingAuthorizationAmountDetails>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    authorization_method: Option<stripe_shared::IssuingAuthorizationAuthorizationMethod>,
+    authorization_method: Option<stripe_issuing::IssuingAuthorizationAuthorizationMethod>,
     card: String,
     #[serde(skip_serializing_if = "Option::is_none")]
     currency: Option<stripe_types::Currency>,
@@ -3361,7 +3361,7 @@ impl CreateIssuingAuthorization {
     /// How the card details were provided. Defaults to online.
     pub fn authorization_method(
         mut self,
-        authorization_method: impl Into<stripe_shared::IssuingAuthorizationAuthorizationMethod>,
+        authorization_method: impl Into<stripe_issuing::IssuingAuthorizationAuthorizationMethod>,
     ) -> Self {
         self.inner.authorization_method = Some(authorization_method.into());
         self
@@ -3481,7 +3481,7 @@ impl CreateIssuingAuthorization {
 }
 
 impl StripeRequest for CreateIssuingAuthorization {
-    type Output = stripe_shared::IssuingAuthorization;
+    type Output = stripe_issuing::IssuingAuthorization;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Post, "/test_helpers/issuing/authorizations")
@@ -4197,7 +4197,7 @@ impl CaptureIssuingAuthorization {
 }
 
 impl StripeRequest for CaptureIssuingAuthorization {
-    type Output = stripe_shared::IssuingAuthorization;
+    type Output = stripe_issuing::IssuingAuthorization;
 
     fn build(&self) -> RequestBuilder {
         let authorization = &self.authorization;
@@ -4273,7 +4273,7 @@ impl ExpireIssuingAuthorization {
 }
 
 impl StripeRequest for ExpireIssuingAuthorization {
-    type Output = stripe_shared::IssuingAuthorization;
+    type Output = stripe_issuing::IssuingAuthorization;
 
     fn build(&self) -> RequestBuilder {
         let authorization = &self.authorization;
@@ -4779,7 +4779,7 @@ impl FinalizeAmountIssuingAuthorization {
 }
 
 impl StripeRequest for FinalizeAmountIssuingAuthorization {
-    type Output = stripe_shared::IssuingAuthorization;
+    type Output = stripe_issuing::IssuingAuthorization;
 
     fn build(&self) -> RequestBuilder {
         let authorization = &self.authorization;
@@ -4856,7 +4856,7 @@ impl RespondIssuingAuthorization {
 }
 
 impl StripeRequest for RespondIssuingAuthorization {
-    type Output = stripe_shared::IssuingAuthorization;
+    type Output = stripe_issuing::IssuingAuthorization;
 
     fn build(&self) -> RequestBuilder {
         let authorization = &self.authorization;
@@ -4946,7 +4946,7 @@ impl IncrementIssuingAuthorization {
 }
 
 impl StripeRequest for IncrementIssuingAuthorization {
-    type Output = stripe_shared::IssuingAuthorization;
+    type Output = stripe_issuing::IssuingAuthorization;
 
     fn build(&self) -> RequestBuilder {
         let authorization = &self.authorization;
@@ -5031,7 +5031,7 @@ impl ReverseIssuingAuthorization {
 }
 
 impl StripeRequest for ReverseIssuingAuthorization {
-    type Output = stripe_shared::IssuingAuthorization;
+    type Output = stripe_issuing::IssuingAuthorization;
 
     fn build(&self) -> RequestBuilder {
         let authorization = &self.authorization;

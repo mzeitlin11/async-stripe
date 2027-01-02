@@ -124,13 +124,13 @@ impl ListTransfer {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_shared::Transfer>> {
+    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_connect::Transfer>> {
         stripe_client_core::ListPaginator::new_list("/transfers", &self.inner)
     }
 }
 
 impl StripeRequest for ListTransfer {
-    type Output = stripe_types::List<stripe_shared::Transfer>;
+    type Output = stripe_types::List<stripe_connect::Transfer>;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Get, "/transfers").query(&self.inner)
@@ -199,7 +199,7 @@ impl RetrieveTransfer {
 }
 
 impl StripeRequest for RetrieveTransfer {
-    type Output = stripe_shared::Transfer;
+    type Output = stripe_connect::Transfer;
 
     fn build(&self) -> RequestBuilder {
         let transfer = &self.transfer;
@@ -409,7 +409,7 @@ impl CreateTransfer {
 }
 
 impl StripeRequest for CreateTransfer {
-    type Output = stripe_shared::Transfer;
+    type Output = stripe_connect::Transfer;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Post, "/transfers").form(&self.inner)
@@ -500,7 +500,7 @@ impl UpdateTransfer {
 }
 
 impl StripeRequest for UpdateTransfer {
-    type Output = stripe_shared::Transfer;
+    type Output = stripe_connect::Transfer;
 
     fn build(&self) -> RequestBuilder {
         let transfer = &self.transfer;

@@ -9,7 +9,7 @@ pub struct TerminalReaderReaderResourceProcessSetupIntentAction {
     pub generated_card: Option<String>,
     pub process_config: Option<stripe_terminal::TerminalReaderReaderResourceProcessSetupConfig>,
     /// Most recent SetupIntent processed by the reader.
-    pub setup_intent: stripe_types::Expandable<stripe_shared::SetupIntent>,
+    pub setup_intent: stripe_types::Expandable<stripe_shared::SetupIntentId>,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for TerminalReaderReaderResourceProcessSetupIntentAction {
@@ -22,7 +22,7 @@ impl std::fmt::Debug for TerminalReaderReaderResourceProcessSetupIntentAction {
 pub struct TerminalReaderReaderResourceProcessSetupIntentActionBuilder {
     generated_card: Option<Option<String>>,
     process_config: Option<Option<stripe_terminal::TerminalReaderReaderResourceProcessSetupConfig>>,
-    setup_intent: Option<stripe_types::Expandable<stripe_shared::SetupIntent>>,
+    setup_intent: Option<stripe_types::Expandable<stripe_shared::SetupIntentId>>,
 }
 
 #[allow(
@@ -36,8 +36,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -101,10 +101,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for TerminalReaderReaderResourceProcessSetupIntentAction {
-        type Builder = TerminalReaderReaderResourceProcessSetupIntentActionBuilder;
     }
 
     impl FromValueOpt for TerminalReaderReaderResourceProcessSetupIntentAction {

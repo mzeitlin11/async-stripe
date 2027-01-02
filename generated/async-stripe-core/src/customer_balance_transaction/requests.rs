@@ -115,7 +115,7 @@ impl ListCustomerCustomerBalanceTransaction {
     pub fn paginate(
         &self,
     ) -> stripe_client_core::ListPaginator<
-        stripe_types::List<stripe_shared::CustomerBalanceTransaction>,
+        stripe_types::List<stripe_core::CustomerBalanceTransaction>,
     > {
         let customer = &self.customer;
 
@@ -127,7 +127,7 @@ impl ListCustomerCustomerBalanceTransaction {
 }
 
 impl StripeRequest for ListCustomerCustomerBalanceTransaction {
-    type Output = stripe_types::List<stripe_shared::CustomerBalanceTransaction>;
+    type Output = stripe_types::List<stripe_core::CustomerBalanceTransaction>;
 
     fn build(&self) -> RequestBuilder {
         let customer = &self.customer;
@@ -208,7 +208,7 @@ impl RetrieveCustomerBalanceTransaction {
 }
 
 impl StripeRequest for RetrieveCustomerBalanceTransaction {
-    type Output = stripe_shared::CustomerBalanceTransaction;
+    type Output = stripe_core::CustomerBalanceTransaction;
 
     fn build(&self) -> RequestBuilder {
         let customer = &self.customer;
@@ -320,7 +320,7 @@ impl CreateCustomerCustomerBalanceTransaction {
 }
 
 impl StripeRequest for CreateCustomerCustomerBalanceTransaction {
-    type Output = stripe_shared::CustomerBalanceTransaction;
+    type Output = stripe_core::CustomerBalanceTransaction;
 
     fn build(&self) -> RequestBuilder {
         let customer = &self.customer;
@@ -421,7 +421,7 @@ impl UpdateCustomerBalanceTransaction {
 }
 
 impl StripeRequest for UpdateCustomerBalanceTransaction {
-    type Output = stripe_shared::CustomerBalanceTransaction;
+    type Output = stripe_core::CustomerBalanceTransaction;
 
     fn build(&self) -> RequestBuilder {
         let customer = &self.customer;

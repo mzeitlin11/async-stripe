@@ -254,7 +254,7 @@ impl DeleteSubscriptionItem {
 }
 
 impl StripeRequest for DeleteSubscriptionItem {
-    type Output = stripe_shared::DeletedSubscriptionItem;
+    type Output = stripe_billing::DeletedSubscriptionItem;
 
     fn build(&self) -> RequestBuilder {
         let item = &self.item;
@@ -356,14 +356,14 @@ impl ListSubscriptionItem {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_shared::SubscriptionItem>>
+    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_billing::SubscriptionItem>>
     {
         stripe_client_core::ListPaginator::new_list("/subscription_items", &self.inner)
     }
 }
 
 impl StripeRequest for ListSubscriptionItem {
-    type Output = stripe_types::List<stripe_shared::SubscriptionItem>;
+    type Output = stripe_types::List<stripe_billing::SubscriptionItem>;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Get, "/subscription_items").query(&self.inner)
@@ -431,7 +431,7 @@ impl RetrieveSubscriptionItem {
 }
 
 impl StripeRequest for RetrieveSubscriptionItem {
-    type Output = stripe_shared::SubscriptionItem;
+    type Output = stripe_billing::SubscriptionItem;
 
     fn build(&self) -> RequestBuilder {
         let item = &self.item;
@@ -1004,7 +1004,7 @@ impl CreateSubscriptionItem {
 }
 
 impl StripeRequest for CreateSubscriptionItem {
-    type Output = stripe_shared::SubscriptionItem;
+    type Output = stripe_billing::SubscriptionItem;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Post, "/subscription_items").form(&self.inner)
@@ -1590,7 +1590,7 @@ impl UpdateSubscriptionItem {
 }
 
 impl StripeRequest for UpdateSubscriptionItem {
-    type Output = stripe_shared::SubscriptionItem;
+    type Output = stripe_billing::SubscriptionItem;
 
     fn build(&self) -> RequestBuilder {
         let item = &self.item;

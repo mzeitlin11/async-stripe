@@ -244,7 +244,7 @@ impl RetrieveIdentityVerificationReportBuilder {
 #[derive(serde::Serialize)]
 pub struct RetrieveIdentityVerificationReport {
     inner: RetrieveIdentityVerificationReportBuilder,
-    report: stripe_misc::IdentityVerificationReportId,
+    report: stripe_shared::IdentityVerificationReportId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for RetrieveIdentityVerificationReport {
@@ -254,7 +254,7 @@ impl std::fmt::Debug for RetrieveIdentityVerificationReport {
 }
 impl RetrieveIdentityVerificationReport {
     /// Construct a new `RetrieveIdentityVerificationReport`.
-    pub fn new(report: impl Into<stripe_misc::IdentityVerificationReportId>) -> Self {
+    pub fn new(report: impl Into<stripe_shared::IdentityVerificationReportId>) -> Self {
         Self { report: report.into(), inner: RetrieveIdentityVerificationReportBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.

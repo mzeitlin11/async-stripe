@@ -145,8 +145,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -354,10 +354,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for Source {
-        type Builder = SourceBuilder;
     }
 
     impl FromValueOpt for Source {
@@ -643,6 +639,7 @@ impl<'de> serde::Deserialize<'de> for SourceType {
 }
 impl stripe_types::Object for Source {
     type Id = stripe_shared::SourceId;
+    const OBJECT_TYPE: Option<&'static str> = Some("source");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -651,4 +648,5 @@ impl stripe_types::Object for Source {
         self.id
     }
 }
-stripe_types::def_id!(SourceId);
+impl stripe_types::ExpandsTo<Source> for stripe_shared::PaymentSourceId {}
+impl stripe_types::ExpandsTo<Source> for stripe_shared::SourceId {}

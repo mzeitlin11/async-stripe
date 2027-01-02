@@ -1,0 +1,967 @@
+/// PaymentMethod objects represent your customer's payment instruments.
+/// You can use them with [PaymentIntents](https://docs.stripe.com/payments/payment-intents) to collect payments or save them to.
+/// Customer objects to store instrument details for future payments.
+///
+/// Related guides: [Payment Methods](https://docs.stripe.com/payments/payment-methods) and [More Payment Scenarios](https://docs.stripe.com/payments/more-payment-scenarios).
+///
+/// For more details see <<https://stripe.com/docs/api/payment_methods/object>>.
+#[derive(Clone)]
+#[cfg_attr(not(feature = "redact-generated-debug"), derive(Debug))]
+#[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
+pub struct PaymentMethod {
+    pub acss_debit: Option<stripe_payment::PaymentMethodAcssDebit>,
+    pub affirm: Option<stripe_payment::PaymentMethodAffirm>,
+    pub afterpay_clearpay: Option<stripe_payment::PaymentMethodAfterpayClearpay>,
+    pub alipay: Option<stripe_payment::PaymentFlowsPrivatePaymentMethodsAlipay>,
+    /// This field indicates whether this payment method can be shown again to its customer in a checkout flow.
+    /// Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow.
+    /// The field defaults to “unspecified”.
+    pub allow_redisplay: Option<stripe_payment::PaymentMethodAllowRedisplay>,
+    pub alma: Option<stripe_payment::PaymentMethodAlma>,
+    pub amazon_pay: Option<stripe_payment::PaymentMethodAmazonPay>,
+    pub au_becs_debit: Option<stripe_payment::PaymentMethodAuBecsDebit>,
+    pub bacs_debit: Option<stripe_payment::PaymentMethodBacsDebit>,
+    pub bancontact: Option<stripe_payment::PaymentMethodBancontact>,
+    pub billie: Option<stripe_payment::PaymentMethodBillie>,
+    pub billing_details: stripe_shared::BillingDetails,
+    pub bizum: Option<stripe_payment::PaymentMethodBizum>,
+    pub blik: Option<stripe_payment::PaymentMethodBlik>,
+    pub boleto: Option<stripe_payment::PaymentMethodBoleto>,
+    pub card: Option<stripe_payment::PaymentMethodCard>,
+    pub card_present: Option<stripe_payment::PaymentMethodCardPresent>,
+    pub cashapp: Option<stripe_payment::PaymentMethodCashapp>,
+    /// Time at which the object was created. Measured in seconds since the Unix epoch.
+    pub created: stripe_types::Timestamp,
+    pub crypto: Option<stripe_payment::PaymentMethodCrypto>,
+    pub custom: Option<stripe_payment::PaymentMethodCustom>,
+    /// The ID of the Customer to which this PaymentMethod is saved.
+    /// This will not be set when the PaymentMethod has not been saved to a Customer.
+    pub customer: Option<stripe_types::Expandable<stripe_shared::CustomerId>>,
+    pub customer_account: Option<String>,
+    pub customer_balance: Option<stripe_payment::PaymentMethodCustomerBalance>,
+    pub eps: Option<stripe_payment::PaymentMethodEps>,
+    pub fpx: Option<stripe_payment::PaymentMethodFpx>,
+    pub giropay: Option<stripe_payment::PaymentMethodGiropay>,
+    pub grabpay: Option<stripe_payment::PaymentMethodGrabpay>,
+    /// Unique identifier for the object.
+    pub id: stripe_shared::PaymentMethodId,
+    pub ideal: Option<stripe_payment::PaymentMethodIdeal>,
+    pub interac_present: Option<stripe_payment::PaymentMethodInteracPresent>,
+    pub kakao_pay: Option<stripe_payment::PaymentMethodKakaoPay>,
+    pub klarna: Option<stripe_payment::PaymentMethodKlarna>,
+    pub konbini: Option<stripe_payment::PaymentMethodKonbini>,
+    pub kr_card: Option<stripe_payment::PaymentMethodKrCard>,
+    pub link: Option<stripe_payment::PaymentMethodLink>,
+    /// If the object exists in live mode, the value is `true`.
+    /// If the object exists in test mode, the value is `false`.
+    pub livemode: bool,
+    pub mb_way: Option<stripe_payment::PaymentMethodMbWay>,
+    /// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object.
+    /// This can be useful for storing additional information about the object in a structured format.
+    pub metadata: Option<std::collections::HashMap<String, String>>,
+    pub mobilepay: Option<stripe_payment::PaymentMethodMobilepay>,
+    pub multibanco: Option<stripe_payment::PaymentMethodMultibanco>,
+    pub naver_pay: Option<stripe_payment::PaymentMethodNaverPay>,
+    pub nz_bank_account: Option<stripe_payment::PaymentMethodNzBankAccount>,
+    pub oxxo: Option<stripe_payment::PaymentMethodOxxo>,
+    pub p24: Option<stripe_payment::PaymentMethodP24>,
+    pub pay_by_bank: Option<stripe_payment::PaymentMethodPayByBank>,
+    pub payco: Option<stripe_payment::PaymentMethodPayco>,
+    pub paynow: Option<stripe_payment::PaymentMethodPaynow>,
+    pub paypal: Option<stripe_payment::PaymentMethodPaypal>,
+    pub paypay: Option<stripe_payment::PaymentMethodPaypay>,
+    pub payto: Option<stripe_payment::PaymentMethodPayto>,
+    pub pix: Option<stripe_payment::PaymentMethodPix>,
+    pub promptpay: Option<stripe_payment::PaymentMethodPromptpay>,
+    pub radar_options: Option<stripe_shared::RadarRadarOptions>,
+    pub revolut_pay: Option<stripe_payment::PaymentMethodRevolutPay>,
+    pub samsung_pay: Option<stripe_payment::PaymentMethodSamsungPay>,
+    pub satispay: Option<stripe_payment::PaymentMethodSatispay>,
+    pub scalapay: Option<stripe_payment::PaymentMethodScalapay>,
+    pub sepa_debit: Option<stripe_payment::PaymentMethodSepaDebit>,
+    pub sequra: Option<stripe_payment::PaymentMethodSequra>,
+    pub sofort: Option<stripe_payment::PaymentMethodSofort>,
+    pub sunbit: Option<stripe_payment::PaymentMethodSunbit>,
+    pub swish: Option<stripe_payment::PaymentMethodSwish>,
+    pub twint: Option<stripe_payment::PaymentMethodTwint>,
+    /// The type of the PaymentMethod.
+    /// An additional hash is included on the PaymentMethod with a name matching this value.
+    /// It contains additional information specific to the PaymentMethod type.
+    #[cfg_attr(feature = "deserialize", serde(rename = "type"))]
+    pub type_: PaymentMethodType,
+    pub upi: Option<stripe_payment::PaymentMethodUpi>,
+    pub us_bank_account: Option<stripe_payment::PaymentMethodUsBankAccount>,
+    pub wechat_pay: Option<stripe_payment::PaymentMethodWechatPay>,
+    pub zip: Option<stripe_payment::PaymentMethodZip>,
+}
+#[cfg(feature = "redact-generated-debug")]
+impl std::fmt::Debug for PaymentMethod {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.debug_struct("PaymentMethod").finish_non_exhaustive()
+    }
+}
+#[doc(hidden)]
+pub struct PaymentMethodBuilder {
+    acss_debit: Option<Option<stripe_payment::PaymentMethodAcssDebit>>,
+    affirm: Option<Option<stripe_payment::PaymentMethodAffirm>>,
+    afterpay_clearpay: Option<Option<stripe_payment::PaymentMethodAfterpayClearpay>>,
+    alipay: Option<Option<stripe_payment::PaymentFlowsPrivatePaymentMethodsAlipay>>,
+    allow_redisplay: Option<Option<stripe_payment::PaymentMethodAllowRedisplay>>,
+    alma: Option<Option<stripe_payment::PaymentMethodAlma>>,
+    amazon_pay: Option<Option<stripe_payment::PaymentMethodAmazonPay>>,
+    au_becs_debit: Option<Option<stripe_payment::PaymentMethodAuBecsDebit>>,
+    bacs_debit: Option<Option<stripe_payment::PaymentMethodBacsDebit>>,
+    bancontact: Option<Option<stripe_payment::PaymentMethodBancontact>>,
+    billie: Option<Option<stripe_payment::PaymentMethodBillie>>,
+    billing_details: Option<stripe_shared::BillingDetails>,
+    bizum: Option<Option<stripe_payment::PaymentMethodBizum>>,
+    blik: Option<Option<stripe_payment::PaymentMethodBlik>>,
+    boleto: Option<Option<stripe_payment::PaymentMethodBoleto>>,
+    card: Option<Option<stripe_payment::PaymentMethodCard>>,
+    card_present: Option<Option<stripe_payment::PaymentMethodCardPresent>>,
+    cashapp: Option<Option<stripe_payment::PaymentMethodCashapp>>,
+    created: Option<stripe_types::Timestamp>,
+    crypto: Option<Option<stripe_payment::PaymentMethodCrypto>>,
+    custom: Option<Option<stripe_payment::PaymentMethodCustom>>,
+    customer: Option<Option<stripe_types::Expandable<stripe_shared::CustomerId>>>,
+    customer_account: Option<Option<String>>,
+    customer_balance: Option<Option<stripe_payment::PaymentMethodCustomerBalance>>,
+    eps: Option<Option<stripe_payment::PaymentMethodEps>>,
+    fpx: Option<Option<stripe_payment::PaymentMethodFpx>>,
+    giropay: Option<Option<stripe_payment::PaymentMethodGiropay>>,
+    grabpay: Option<Option<stripe_payment::PaymentMethodGrabpay>>,
+    id: Option<stripe_shared::PaymentMethodId>,
+    ideal: Option<Option<stripe_payment::PaymentMethodIdeal>>,
+    interac_present: Option<Option<stripe_payment::PaymentMethodInteracPresent>>,
+    kakao_pay: Option<Option<stripe_payment::PaymentMethodKakaoPay>>,
+    klarna: Option<Option<stripe_payment::PaymentMethodKlarna>>,
+    konbini: Option<Option<stripe_payment::PaymentMethodKonbini>>,
+    kr_card: Option<Option<stripe_payment::PaymentMethodKrCard>>,
+    link: Option<Option<stripe_payment::PaymentMethodLink>>,
+    livemode: Option<bool>,
+    mb_way: Option<Option<stripe_payment::PaymentMethodMbWay>>,
+    metadata: Option<Option<std::collections::HashMap<String, String>>>,
+    mobilepay: Option<Option<stripe_payment::PaymentMethodMobilepay>>,
+    multibanco: Option<Option<stripe_payment::PaymentMethodMultibanco>>,
+    naver_pay: Option<Option<stripe_payment::PaymentMethodNaverPay>>,
+    nz_bank_account: Option<Option<stripe_payment::PaymentMethodNzBankAccount>>,
+    oxxo: Option<Option<stripe_payment::PaymentMethodOxxo>>,
+    p24: Option<Option<stripe_payment::PaymentMethodP24>>,
+    pay_by_bank: Option<Option<stripe_payment::PaymentMethodPayByBank>>,
+    payco: Option<Option<stripe_payment::PaymentMethodPayco>>,
+    paynow: Option<Option<stripe_payment::PaymentMethodPaynow>>,
+    paypal: Option<Option<stripe_payment::PaymentMethodPaypal>>,
+    paypay: Option<Option<stripe_payment::PaymentMethodPaypay>>,
+    payto: Option<Option<stripe_payment::PaymentMethodPayto>>,
+    pix: Option<Option<stripe_payment::PaymentMethodPix>>,
+    promptpay: Option<Option<stripe_payment::PaymentMethodPromptpay>>,
+    radar_options: Option<Option<stripe_shared::RadarRadarOptions>>,
+    revolut_pay: Option<Option<stripe_payment::PaymentMethodRevolutPay>>,
+    samsung_pay: Option<Option<stripe_payment::PaymentMethodSamsungPay>>,
+    satispay: Option<Option<stripe_payment::PaymentMethodSatispay>>,
+    scalapay: Option<Option<stripe_payment::PaymentMethodScalapay>>,
+    sepa_debit: Option<Option<stripe_payment::PaymentMethodSepaDebit>>,
+    sequra: Option<Option<stripe_payment::PaymentMethodSequra>>,
+    sofort: Option<Option<stripe_payment::PaymentMethodSofort>>,
+    sunbit: Option<Option<stripe_payment::PaymentMethodSunbit>>,
+    swish: Option<Option<stripe_payment::PaymentMethodSwish>>,
+    twint: Option<Option<stripe_payment::PaymentMethodTwint>>,
+    type_: Option<PaymentMethodType>,
+    upi: Option<Option<stripe_payment::PaymentMethodUpi>>,
+    us_bank_account: Option<Option<stripe_payment::PaymentMethodUsBankAccount>>,
+    wechat_pay: Option<Option<stripe_payment::PaymentMethodWechatPay>>,
+    zip: Option<Option<stripe_payment::PaymentMethodZip>>,
+}
+
+#[allow(
+    unused_variables,
+    irrefutable_let_patterns,
+    clippy::let_unit_value,
+    clippy::match_single_binding,
+    clippy::single_match
+)]
+const _: () = {
+    use miniserde::de::{Map, Visitor};
+    use miniserde::json::Value;
+    use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
+    use stripe_types::miniserde_helpers::FromValueOpt;
+
+    make_place!(Place);
+
+    impl Deserialize for PaymentMethod {
+        fn begin(out: &mut Option<Self>) -> &mut dyn Visitor {
+            Place::new(out)
+        }
+    }
+
+    struct Builder<'a> {
+        out: &'a mut Option<PaymentMethod>,
+        builder: PaymentMethodBuilder,
+    }
+
+    impl Visitor for Place<PaymentMethod> {
+        fn map(&mut self) -> Result<Box<dyn Map + '_>> {
+            Ok(Box::new(Builder {
+                out: &mut self.out,
+                builder: PaymentMethodBuilder::deser_default(),
+            }))
+        }
+    }
+
+    impl MapBuilder for PaymentMethodBuilder {
+        type Out = PaymentMethod;
+        fn key(&mut self, k: &str) -> Result<&mut dyn Visitor> {
+            Ok(match k {
+                "acss_debit" => Deserialize::begin(&mut self.acss_debit),
+                "affirm" => Deserialize::begin(&mut self.affirm),
+                "afterpay_clearpay" => Deserialize::begin(&mut self.afterpay_clearpay),
+                "alipay" => Deserialize::begin(&mut self.alipay),
+                "allow_redisplay" => Deserialize::begin(&mut self.allow_redisplay),
+                "alma" => Deserialize::begin(&mut self.alma),
+                "amazon_pay" => Deserialize::begin(&mut self.amazon_pay),
+                "au_becs_debit" => Deserialize::begin(&mut self.au_becs_debit),
+                "bacs_debit" => Deserialize::begin(&mut self.bacs_debit),
+                "bancontact" => Deserialize::begin(&mut self.bancontact),
+                "billie" => Deserialize::begin(&mut self.billie),
+                "billing_details" => Deserialize::begin(&mut self.billing_details),
+                "bizum" => Deserialize::begin(&mut self.bizum),
+                "blik" => Deserialize::begin(&mut self.blik),
+                "boleto" => Deserialize::begin(&mut self.boleto),
+                "card" => Deserialize::begin(&mut self.card),
+                "card_present" => Deserialize::begin(&mut self.card_present),
+                "cashapp" => Deserialize::begin(&mut self.cashapp),
+                "created" => Deserialize::begin(&mut self.created),
+                "crypto" => Deserialize::begin(&mut self.crypto),
+                "custom" => Deserialize::begin(&mut self.custom),
+                "customer" => Deserialize::begin(&mut self.customer),
+                "customer_account" => Deserialize::begin(&mut self.customer_account),
+                "customer_balance" => Deserialize::begin(&mut self.customer_balance),
+                "eps" => Deserialize::begin(&mut self.eps),
+                "fpx" => Deserialize::begin(&mut self.fpx),
+                "giropay" => Deserialize::begin(&mut self.giropay),
+                "grabpay" => Deserialize::begin(&mut self.grabpay),
+                "id" => Deserialize::begin(&mut self.id),
+                "ideal" => Deserialize::begin(&mut self.ideal),
+                "interac_present" => Deserialize::begin(&mut self.interac_present),
+                "kakao_pay" => Deserialize::begin(&mut self.kakao_pay),
+                "klarna" => Deserialize::begin(&mut self.klarna),
+                "konbini" => Deserialize::begin(&mut self.konbini),
+                "kr_card" => Deserialize::begin(&mut self.kr_card),
+                "link" => Deserialize::begin(&mut self.link),
+                "livemode" => Deserialize::begin(&mut self.livemode),
+                "mb_way" => Deserialize::begin(&mut self.mb_way),
+                "metadata" => Deserialize::begin(&mut self.metadata),
+                "mobilepay" => Deserialize::begin(&mut self.mobilepay),
+                "multibanco" => Deserialize::begin(&mut self.multibanco),
+                "naver_pay" => Deserialize::begin(&mut self.naver_pay),
+                "nz_bank_account" => Deserialize::begin(&mut self.nz_bank_account),
+                "oxxo" => Deserialize::begin(&mut self.oxxo),
+                "p24" => Deserialize::begin(&mut self.p24),
+                "pay_by_bank" => Deserialize::begin(&mut self.pay_by_bank),
+                "payco" => Deserialize::begin(&mut self.payco),
+                "paynow" => Deserialize::begin(&mut self.paynow),
+                "paypal" => Deserialize::begin(&mut self.paypal),
+                "paypay" => Deserialize::begin(&mut self.paypay),
+                "payto" => Deserialize::begin(&mut self.payto),
+                "pix" => Deserialize::begin(&mut self.pix),
+                "promptpay" => Deserialize::begin(&mut self.promptpay),
+                "radar_options" => Deserialize::begin(&mut self.radar_options),
+                "revolut_pay" => Deserialize::begin(&mut self.revolut_pay),
+                "samsung_pay" => Deserialize::begin(&mut self.samsung_pay),
+                "satispay" => Deserialize::begin(&mut self.satispay),
+                "scalapay" => Deserialize::begin(&mut self.scalapay),
+                "sepa_debit" => Deserialize::begin(&mut self.sepa_debit),
+                "sequra" => Deserialize::begin(&mut self.sequra),
+                "sofort" => Deserialize::begin(&mut self.sofort),
+                "sunbit" => Deserialize::begin(&mut self.sunbit),
+                "swish" => Deserialize::begin(&mut self.swish),
+                "twint" => Deserialize::begin(&mut self.twint),
+                "type" => Deserialize::begin(&mut self.type_),
+                "upi" => Deserialize::begin(&mut self.upi),
+                "us_bank_account" => Deserialize::begin(&mut self.us_bank_account),
+                "wechat_pay" => Deserialize::begin(&mut self.wechat_pay),
+                "zip" => Deserialize::begin(&mut self.zip),
+                _ => <dyn Visitor>::ignore(),
+            })
+        }
+
+        fn deser_default() -> Self {
+            Self {
+                acss_debit: Some(None),
+                affirm: Some(None),
+                afterpay_clearpay: Some(None),
+                alipay: Some(None),
+                allow_redisplay: Some(None),
+                alma: Some(None),
+                amazon_pay: Some(None),
+                au_becs_debit: Some(None),
+                bacs_debit: Some(None),
+                bancontact: Some(None),
+                billie: Some(None),
+                billing_details: None,
+                bizum: Some(None),
+                blik: Some(None),
+                boleto: Some(None),
+                card: Some(None),
+                card_present: Some(None),
+                cashapp: Some(None),
+                created: None,
+                crypto: Some(None),
+                custom: Some(None),
+                customer: Some(None),
+                customer_account: Some(None),
+                customer_balance: Some(None),
+                eps: Some(None),
+                fpx: Some(None),
+                giropay: Some(None),
+                grabpay: Some(None),
+                id: None,
+                ideal: Some(None),
+                interac_present: Some(None),
+                kakao_pay: Some(None),
+                klarna: Some(None),
+                konbini: Some(None),
+                kr_card: Some(None),
+                link: Some(None),
+                livemode: None,
+                mb_way: Some(None),
+                metadata: Some(None),
+                mobilepay: Some(None),
+                multibanco: Some(None),
+                naver_pay: Some(None),
+                nz_bank_account: Some(None),
+                oxxo: Some(None),
+                p24: Some(None),
+                pay_by_bank: Some(None),
+                payco: Some(None),
+                paynow: Some(None),
+                paypal: Some(None),
+                paypay: Some(None),
+                payto: Some(None),
+                pix: Some(None),
+                promptpay: Some(None),
+                radar_options: Some(None),
+                revolut_pay: Some(None),
+                samsung_pay: Some(None),
+                satispay: Some(None),
+                scalapay: Some(None),
+                sepa_debit: Some(None),
+                sequra: Some(None),
+                sofort: Some(None),
+                sunbit: Some(None),
+                swish: Some(None),
+                twint: Some(None),
+                type_: None,
+                upi: Some(None),
+                us_bank_account: Some(None),
+                wechat_pay: Some(None),
+                zip: Some(None),
+            }
+        }
+
+        fn take_out(&mut self) -> Option<Self::Out> {
+            match core::mem::replace(self, Self::deser_default()) {
+                Self {
+                    acss_debit: Some(acss_debit),
+                    affirm: Some(affirm),
+                    afterpay_clearpay: Some(afterpay_clearpay),
+                    alipay: Some(alipay),
+                    allow_redisplay: Some(allow_redisplay),
+                    alma: Some(alma),
+                    amazon_pay: Some(amazon_pay),
+                    au_becs_debit: Some(au_becs_debit),
+                    bacs_debit: Some(bacs_debit),
+                    bancontact: Some(bancontact),
+                    billie: Some(billie),
+                    billing_details: Some(billing_details),
+                    bizum: Some(bizum),
+                    blik: Some(blik),
+                    boleto: Some(boleto),
+                    card: Some(card),
+                    card_present: Some(card_present),
+                    cashapp: Some(cashapp),
+                    created: Some(created),
+                    crypto: Some(crypto),
+                    custom: Some(custom),
+                    customer: Some(customer),
+                    customer_account: Some(customer_account),
+                    customer_balance: Some(customer_balance),
+                    eps: Some(eps),
+                    fpx: Some(fpx),
+                    giropay: Some(giropay),
+                    grabpay: Some(grabpay),
+                    id: Some(id),
+                    ideal: Some(ideal),
+                    interac_present: Some(interac_present),
+                    kakao_pay: Some(kakao_pay),
+                    klarna: Some(klarna),
+                    konbini: Some(konbini),
+                    kr_card: Some(kr_card),
+                    link: Some(link),
+                    livemode: Some(livemode),
+                    mb_way: Some(mb_way),
+                    metadata: Some(metadata),
+                    mobilepay: Some(mobilepay),
+                    multibanco: Some(multibanco),
+                    naver_pay: Some(naver_pay),
+                    nz_bank_account: Some(nz_bank_account),
+                    oxxo: Some(oxxo),
+                    p24: Some(p24),
+                    pay_by_bank: Some(pay_by_bank),
+                    payco: Some(payco),
+                    paynow: Some(paynow),
+                    paypal: Some(paypal),
+                    paypay: Some(paypay),
+                    payto: Some(payto),
+                    pix: Some(pix),
+                    promptpay: Some(promptpay),
+                    radar_options: Some(radar_options),
+                    revolut_pay: Some(revolut_pay),
+                    samsung_pay: Some(samsung_pay),
+                    satispay: Some(satispay),
+                    scalapay: Some(scalapay),
+                    sepa_debit: Some(sepa_debit),
+                    sequra: Some(sequra),
+                    sofort: Some(sofort),
+                    sunbit: Some(sunbit),
+                    swish: Some(swish),
+                    twint: Some(twint),
+                    type_: Some(type_),
+                    upi: Some(upi),
+                    us_bank_account: Some(us_bank_account),
+                    wechat_pay: Some(wechat_pay),
+                    zip: Some(zip),
+                } => Some(Self::Out {
+                    acss_debit,
+                    affirm,
+                    afterpay_clearpay,
+                    alipay,
+                    allow_redisplay,
+                    alma,
+                    amazon_pay,
+                    au_becs_debit,
+                    bacs_debit,
+                    bancontact,
+                    billie,
+                    billing_details,
+                    bizum,
+                    blik,
+                    boleto,
+                    card,
+                    card_present,
+                    cashapp,
+                    created,
+                    crypto,
+                    custom,
+                    customer,
+                    customer_account,
+                    customer_balance,
+                    eps,
+                    fpx,
+                    giropay,
+                    grabpay,
+                    id,
+                    ideal,
+                    interac_present,
+                    kakao_pay,
+                    klarna,
+                    konbini,
+                    kr_card,
+                    link,
+                    livemode,
+                    mb_way,
+                    metadata,
+                    mobilepay,
+                    multibanco,
+                    naver_pay,
+                    nz_bank_account,
+                    oxxo,
+                    p24,
+                    pay_by_bank,
+                    payco,
+                    paynow,
+                    paypal,
+                    paypay,
+                    payto,
+                    pix,
+                    promptpay,
+                    radar_options,
+                    revolut_pay,
+                    samsung_pay,
+                    satispay,
+                    scalapay,
+                    sepa_debit,
+                    sequra,
+                    sofort,
+                    sunbit,
+                    swish,
+                    twint,
+                    type_,
+                    upi,
+                    us_bank_account,
+                    wechat_pay,
+                    zip,
+                }),
+                builder => {
+                    *self = builder;
+                    None
+                }
+            }
+        }
+    }
+
+    impl Map for Builder<'_> {
+        fn key(&mut self, k: &str) -> Result<&mut dyn Visitor> {
+            self.builder.key(k)
+        }
+
+        fn finish(&mut self) -> Result<()> {
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
+            Ok(())
+        }
+    }
+
+    impl FromValueOpt for PaymentMethod {
+        fn from_value(v: Value) -> Option<Self> {
+            stripe_types::miniserde_helpers::from_value_via_deserialize(v)
+        }
+    }
+};
+#[cfg(feature = "serialize")]
+impl serde::Serialize for PaymentMethod {
+    fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeStruct;
+        let mut s = s.serialize_struct("PaymentMethod", 70)?;
+        s.serialize_field("acss_debit", &self.acss_debit)?;
+        s.serialize_field("affirm", &self.affirm)?;
+        s.serialize_field("afterpay_clearpay", &self.afterpay_clearpay)?;
+        s.serialize_field("alipay", &self.alipay)?;
+        s.serialize_field("allow_redisplay", &self.allow_redisplay)?;
+        s.serialize_field("alma", &self.alma)?;
+        s.serialize_field("amazon_pay", &self.amazon_pay)?;
+        s.serialize_field("au_becs_debit", &self.au_becs_debit)?;
+        s.serialize_field("bacs_debit", &self.bacs_debit)?;
+        s.serialize_field("bancontact", &self.bancontact)?;
+        s.serialize_field("billie", &self.billie)?;
+        s.serialize_field("billing_details", &self.billing_details)?;
+        s.serialize_field("bizum", &self.bizum)?;
+        s.serialize_field("blik", &self.blik)?;
+        s.serialize_field("boleto", &self.boleto)?;
+        s.serialize_field("card", &self.card)?;
+        s.serialize_field("card_present", &self.card_present)?;
+        s.serialize_field("cashapp", &self.cashapp)?;
+        s.serialize_field("created", &self.created)?;
+        s.serialize_field("crypto", &self.crypto)?;
+        s.serialize_field("custom", &self.custom)?;
+        s.serialize_field("customer", &self.customer)?;
+        s.serialize_field("customer_account", &self.customer_account)?;
+        s.serialize_field("customer_balance", &self.customer_balance)?;
+        s.serialize_field("eps", &self.eps)?;
+        s.serialize_field("fpx", &self.fpx)?;
+        s.serialize_field("giropay", &self.giropay)?;
+        s.serialize_field("grabpay", &self.grabpay)?;
+        s.serialize_field("id", &self.id)?;
+        s.serialize_field("ideal", &self.ideal)?;
+        s.serialize_field("interac_present", &self.interac_present)?;
+        s.serialize_field("kakao_pay", &self.kakao_pay)?;
+        s.serialize_field("klarna", &self.klarna)?;
+        s.serialize_field("konbini", &self.konbini)?;
+        s.serialize_field("kr_card", &self.kr_card)?;
+        s.serialize_field("link", &self.link)?;
+        s.serialize_field("livemode", &self.livemode)?;
+        s.serialize_field("mb_way", &self.mb_way)?;
+        s.serialize_field("metadata", &self.metadata)?;
+        s.serialize_field("mobilepay", &self.mobilepay)?;
+        s.serialize_field("multibanco", &self.multibanco)?;
+        s.serialize_field("naver_pay", &self.naver_pay)?;
+        s.serialize_field("nz_bank_account", &self.nz_bank_account)?;
+        s.serialize_field("oxxo", &self.oxxo)?;
+        s.serialize_field("p24", &self.p24)?;
+        s.serialize_field("pay_by_bank", &self.pay_by_bank)?;
+        s.serialize_field("payco", &self.payco)?;
+        s.serialize_field("paynow", &self.paynow)?;
+        s.serialize_field("paypal", &self.paypal)?;
+        s.serialize_field("paypay", &self.paypay)?;
+        s.serialize_field("payto", &self.payto)?;
+        s.serialize_field("pix", &self.pix)?;
+        s.serialize_field("promptpay", &self.promptpay)?;
+        s.serialize_field("radar_options", &self.radar_options)?;
+        s.serialize_field("revolut_pay", &self.revolut_pay)?;
+        s.serialize_field("samsung_pay", &self.samsung_pay)?;
+        s.serialize_field("satispay", &self.satispay)?;
+        s.serialize_field("scalapay", &self.scalapay)?;
+        s.serialize_field("sepa_debit", &self.sepa_debit)?;
+        s.serialize_field("sequra", &self.sequra)?;
+        s.serialize_field("sofort", &self.sofort)?;
+        s.serialize_field("sunbit", &self.sunbit)?;
+        s.serialize_field("swish", &self.swish)?;
+        s.serialize_field("twint", &self.twint)?;
+        s.serialize_field("type", &self.type_)?;
+        s.serialize_field("upi", &self.upi)?;
+        s.serialize_field("us_bank_account", &self.us_bank_account)?;
+        s.serialize_field("wechat_pay", &self.wechat_pay)?;
+        s.serialize_field("zip", &self.zip)?;
+
+        s.serialize_field("object", "payment_method")?;
+        s.end()
+    }
+}
+/// The type of the PaymentMethod.
+/// An additional hash is included on the PaymentMethod with a name matching this value.
+/// It contains additional information specific to the PaymentMethod type.
+#[derive(Clone, Eq, PartialEq)]
+#[non_exhaustive]
+pub enum PaymentMethodType {
+    AcssDebit,
+    Affirm,
+    AfterpayClearpay,
+    Alipay,
+    Alma,
+    AmazonPay,
+    AuBecsDebit,
+    BacsDebit,
+    Bancontact,
+    Billie,
+    Bizum,
+    Blik,
+    Boleto,
+    Card,
+    CardPresent,
+    Cashapp,
+    Crypto,
+    Custom,
+    CustomerBalance,
+    Eps,
+    Fpx,
+    Giropay,
+    Grabpay,
+    Ideal,
+    InteracPresent,
+    KakaoPay,
+    Klarna,
+    Konbini,
+    KrCard,
+    Link,
+    MbWay,
+    Mobilepay,
+    Multibanco,
+    NaverPay,
+    NzBankAccount,
+    Oxxo,
+    P24,
+    PayByBank,
+    Payco,
+    Paynow,
+    Paypal,
+    Paypay,
+    Payto,
+    Pix,
+    Promptpay,
+    RevolutPay,
+    SamsungPay,
+    Satispay,
+    Scalapay,
+    SepaDebit,
+    Sequra,
+    Sofort,
+    Sunbit,
+    Swish,
+    Twint,
+    Upi,
+    UsBankAccount,
+    WechatPay,
+    Zip,
+    /// An unrecognized value from Stripe. Should not be used as a request parameter.
+    Unknown(String),
+}
+impl PaymentMethodType {
+    pub fn as_str(&self) -> &str {
+        use PaymentMethodType::*;
+        match self {
+            AcssDebit => "acss_debit",
+            Affirm => "affirm",
+            AfterpayClearpay => "afterpay_clearpay",
+            Alipay => "alipay",
+            Alma => "alma",
+            AmazonPay => "amazon_pay",
+            AuBecsDebit => "au_becs_debit",
+            BacsDebit => "bacs_debit",
+            Bancontact => "bancontact",
+            Billie => "billie",
+            Bizum => "bizum",
+            Blik => "blik",
+            Boleto => "boleto",
+            Card => "card",
+            CardPresent => "card_present",
+            Cashapp => "cashapp",
+            Crypto => "crypto",
+            Custom => "custom",
+            CustomerBalance => "customer_balance",
+            Eps => "eps",
+            Fpx => "fpx",
+            Giropay => "giropay",
+            Grabpay => "grabpay",
+            Ideal => "ideal",
+            InteracPresent => "interac_present",
+            KakaoPay => "kakao_pay",
+            Klarna => "klarna",
+            Konbini => "konbini",
+            KrCard => "kr_card",
+            Link => "link",
+            MbWay => "mb_way",
+            Mobilepay => "mobilepay",
+            Multibanco => "multibanco",
+            NaverPay => "naver_pay",
+            NzBankAccount => "nz_bank_account",
+            Oxxo => "oxxo",
+            P24 => "p24",
+            PayByBank => "pay_by_bank",
+            Payco => "payco",
+            Paynow => "paynow",
+            Paypal => "paypal",
+            Paypay => "paypay",
+            Payto => "payto",
+            Pix => "pix",
+            Promptpay => "promptpay",
+            RevolutPay => "revolut_pay",
+            SamsungPay => "samsung_pay",
+            Satispay => "satispay",
+            Scalapay => "scalapay",
+            SepaDebit => "sepa_debit",
+            Sequra => "sequra",
+            Sofort => "sofort",
+            Sunbit => "sunbit",
+            Swish => "swish",
+            Twint => "twint",
+            Upi => "upi",
+            UsBankAccount => "us_bank_account",
+            WechatPay => "wechat_pay",
+            Zip => "zip",
+            Unknown(v) => v,
+        }
+    }
+}
+
+impl std::str::FromStr for PaymentMethodType {
+    type Err = std::convert::Infallible;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        use PaymentMethodType::*;
+        match s {
+            "acss_debit" => Ok(AcssDebit),
+            "affirm" => Ok(Affirm),
+            "afterpay_clearpay" => Ok(AfterpayClearpay),
+            "alipay" => Ok(Alipay),
+            "alma" => Ok(Alma),
+            "amazon_pay" => Ok(AmazonPay),
+            "au_becs_debit" => Ok(AuBecsDebit),
+            "bacs_debit" => Ok(BacsDebit),
+            "bancontact" => Ok(Bancontact),
+            "billie" => Ok(Billie),
+            "bizum" => Ok(Bizum),
+            "blik" => Ok(Blik),
+            "boleto" => Ok(Boleto),
+            "card" => Ok(Card),
+            "card_present" => Ok(CardPresent),
+            "cashapp" => Ok(Cashapp),
+            "crypto" => Ok(Crypto),
+            "custom" => Ok(Custom),
+            "customer_balance" => Ok(CustomerBalance),
+            "eps" => Ok(Eps),
+            "fpx" => Ok(Fpx),
+            "giropay" => Ok(Giropay),
+            "grabpay" => Ok(Grabpay),
+            "ideal" => Ok(Ideal),
+            "interac_present" => Ok(InteracPresent),
+            "kakao_pay" => Ok(KakaoPay),
+            "klarna" => Ok(Klarna),
+            "konbini" => Ok(Konbini),
+            "kr_card" => Ok(KrCard),
+            "link" => Ok(Link),
+            "mb_way" => Ok(MbWay),
+            "mobilepay" => Ok(Mobilepay),
+            "multibanco" => Ok(Multibanco),
+            "naver_pay" => Ok(NaverPay),
+            "nz_bank_account" => Ok(NzBankAccount),
+            "oxxo" => Ok(Oxxo),
+            "p24" => Ok(P24),
+            "pay_by_bank" => Ok(PayByBank),
+            "payco" => Ok(Payco),
+            "paynow" => Ok(Paynow),
+            "paypal" => Ok(Paypal),
+            "paypay" => Ok(Paypay),
+            "payto" => Ok(Payto),
+            "pix" => Ok(Pix),
+            "promptpay" => Ok(Promptpay),
+            "revolut_pay" => Ok(RevolutPay),
+            "samsung_pay" => Ok(SamsungPay),
+            "satispay" => Ok(Satispay),
+            "scalapay" => Ok(Scalapay),
+            "sepa_debit" => Ok(SepaDebit),
+            "sequra" => Ok(Sequra),
+            "sofort" => Ok(Sofort),
+            "sunbit" => Ok(Sunbit),
+            "swish" => Ok(Swish),
+            "twint" => Ok(Twint),
+            "upi" => Ok(Upi),
+            "us_bank_account" => Ok(UsBankAccount),
+            "wechat_pay" => Ok(WechatPay),
+            "zip" => Ok(Zip),
+            v => {
+                tracing::warn!("Unknown value '{}' for enum '{}'", v, "PaymentMethodType");
+                Ok(Unknown(v.to_owned()))
+            }
+        }
+    }
+}
+impl std::fmt::Display for PaymentMethodType {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+#[cfg(not(feature = "redact-generated-debug"))]
+impl std::fmt::Debug for PaymentMethodType {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+#[cfg(feature = "redact-generated-debug")]
+impl std::fmt::Debug for PaymentMethodType {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.debug_struct(stringify!(PaymentMethodType)).finish_non_exhaustive()
+    }
+}
+#[cfg(feature = "serialize")]
+impl serde::Serialize for PaymentMethodType {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        serializer.serialize_str(self.as_str())
+    }
+}
+impl miniserde::Deserialize for PaymentMethodType {
+    fn begin(out: &mut Option<Self>) -> &mut dyn miniserde::de::Visitor {
+        crate::Place::new(out)
+    }
+}
+
+impl miniserde::de::Visitor for crate::Place<PaymentMethodType> {
+    fn string(&mut self, s: &str) -> miniserde::Result<()> {
+        use std::str::FromStr;
+        self.out = Some(PaymentMethodType::from_str(s).expect("infallible"));
+        Ok(())
+    }
+}
+
+stripe_types::impl_from_val_with_from_str!(PaymentMethodType);
+#[cfg(feature = "deserialize")]
+impl<'de> serde::Deserialize<'de> for PaymentMethodType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        use std::str::FromStr;
+        let s: std::borrow::Cow<'de, str> = serde::Deserialize::deserialize(deserializer)?;
+        Ok(Self::from_str(&s).expect("infallible"))
+    }
+}
+impl stripe_types::Object for PaymentMethod {
+    type Id = stripe_shared::PaymentMethodId;
+    const OBJECT_TYPE: Option<&'static str> = Some("payment_method");
+    fn id(&self) -> &Self::Id {
+        &self.id
+    }
+
+    fn into_id(self) -> Self::Id {
+        self.id
+    }
+}
+impl stripe_types::ExpandsTo<PaymentMethod> for stripe_shared::PaymentMethodId {}
+#[derive(Clone, Eq, PartialEq)]
+#[non_exhaustive]
+pub enum PaymentMethodAllowRedisplay {
+    Always,
+    Limited,
+    Unspecified,
+    /// An unrecognized value from Stripe. Should not be used as a request parameter.
+    Unknown(String),
+}
+impl PaymentMethodAllowRedisplay {
+    pub fn as_str(&self) -> &str {
+        use PaymentMethodAllowRedisplay::*;
+        match self {
+            Always => "always",
+            Limited => "limited",
+            Unspecified => "unspecified",
+            Unknown(v) => v,
+        }
+    }
+}
+
+impl std::str::FromStr for PaymentMethodAllowRedisplay {
+    type Err = std::convert::Infallible;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        use PaymentMethodAllowRedisplay::*;
+        match s {
+            "always" => Ok(Always),
+            "limited" => Ok(Limited),
+            "unspecified" => Ok(Unspecified),
+            v => {
+                tracing::warn!(
+                    "Unknown value '{}' for enum '{}'",
+                    v,
+                    "PaymentMethodAllowRedisplay"
+                );
+                Ok(Unknown(v.to_owned()))
+            }
+        }
+    }
+}
+impl std::fmt::Display for PaymentMethodAllowRedisplay {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+#[cfg(not(feature = "redact-generated-debug"))]
+impl std::fmt::Debug for PaymentMethodAllowRedisplay {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+#[cfg(feature = "redact-generated-debug")]
+impl std::fmt::Debug for PaymentMethodAllowRedisplay {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.debug_struct(stringify!(PaymentMethodAllowRedisplay)).finish_non_exhaustive()
+    }
+}
+impl serde::Serialize for PaymentMethodAllowRedisplay {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        serializer.serialize_str(self.as_str())
+    }
+}
+impl miniserde::Deserialize for PaymentMethodAllowRedisplay {
+    fn begin(out: &mut Option<Self>) -> &mut dyn miniserde::de::Visitor {
+        crate::Place::new(out)
+    }
+}
+
+impl miniserde::de::Visitor for crate::Place<PaymentMethodAllowRedisplay> {
+    fn string(&mut self, s: &str) -> miniserde::Result<()> {
+        use std::str::FromStr;
+        self.out = Some(PaymentMethodAllowRedisplay::from_str(s).expect("infallible"));
+        Ok(())
+    }
+}
+
+stripe_types::impl_from_val_with_from_str!(PaymentMethodAllowRedisplay);
+#[cfg(feature = "deserialize")]
+impl<'de> serde::Deserialize<'de> for PaymentMethodAllowRedisplay {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        use std::str::FromStr;
+        let s: std::borrow::Cow<'de, str> = serde::Deserialize::deserialize(deserializer)?;
+        Ok(Self::from_str(&s).expect("infallible"))
+    }
+}

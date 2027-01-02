@@ -4,7 +4,7 @@
 #[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
 pub struct TerminalConfigurationConfigurationResourceDeviceTypeSpecificConfig {
     /// A File ID representing an image to display on the reader
-    pub splashscreen: Option<stripe_types::Expandable<stripe_shared::File>>,
+    pub splashscreen: Option<stripe_types::Expandable<stripe_shared::FileId>>,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for TerminalConfigurationConfigurationResourceDeviceTypeSpecificConfig {
@@ -15,7 +15,7 @@ impl std::fmt::Debug for TerminalConfigurationConfigurationResourceDeviceTypeSpe
 }
 #[doc(hidden)]
 pub struct TerminalConfigurationConfigurationResourceDeviceTypeSpecificConfigBuilder {
-    splashscreen: Option<Option<stripe_types::Expandable<stripe_shared::File>>>,
+    splashscreen: Option<Option<stripe_types::Expandable<stripe_shared::FileId>>>,
 }
 
 #[allow(
@@ -29,8 +29,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -87,10 +87,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for TerminalConfigurationConfigurationResourceDeviceTypeSpecificConfig {
-        type Builder = TerminalConfigurationConfigurationResourceDeviceTypeSpecificConfigBuilder;
     }
 
     impl FromValueOpt for TerminalConfigurationConfigurationResourceDeviceTypeSpecificConfig {

@@ -4,9 +4,9 @@
 #[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
 pub struct ReservesReserveReleasesResourcesSourceTransaction {
     /// The ID of the dispute.
-    pub dispute: Option<stripe_types::Expandable<stripe_shared::Dispute>>,
+    pub dispute: Option<stripe_types::Expandable<stripe_shared::DisputeId>>,
     /// The ID of the refund.
-    pub refund: Option<stripe_types::Expandable<stripe_shared::Refund>>,
+    pub refund: Option<stripe_types::Expandable<stripe_shared::RefundId>>,
     /// The type of source transaction.
     #[cfg_attr(any(feature = "deserialize", feature = "serialize"), serde(rename = "type"))]
     pub type_: ReservesReserveReleasesResourcesSourceTransactionType,
@@ -19,8 +19,8 @@ impl std::fmt::Debug for ReservesReserveReleasesResourcesSourceTransaction {
 }
 #[doc(hidden)]
 pub struct ReservesReserveReleasesResourcesSourceTransactionBuilder {
-    dispute: Option<Option<stripe_types::Expandable<stripe_shared::Dispute>>>,
-    refund: Option<Option<stripe_types::Expandable<stripe_shared::Refund>>>,
+    dispute: Option<Option<stripe_types::Expandable<stripe_shared::DisputeId>>>,
+    refund: Option<Option<stripe_types::Expandable<stripe_shared::RefundId>>>,
     type_: Option<ReservesReserveReleasesResourcesSourceTransactionType>,
 }
 
@@ -35,8 +35,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -97,10 +97,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for ReservesReserveReleasesResourcesSourceTransaction {
-        type Builder = ReservesReserveReleasesResourcesSourceTransactionBuilder;
     }
 
     impl FromValueOpt for ReservesReserveReleasesResourcesSourceTransaction {

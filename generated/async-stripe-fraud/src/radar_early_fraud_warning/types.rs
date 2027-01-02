@@ -10,19 +10,19 @@ pub struct RadarEarlyFraudWarning {
     /// You may wish to proactively refund a charge that receives an EFW, in order to avoid receiving a dispute later.
     pub actionable: bool,
     /// ID of the charge this early fraud warning is for, optionally expanded.
-    pub charge: stripe_types::Expandable<stripe_shared::Charge>,
+    pub charge: stripe_types::Expandable<stripe_shared::ChargeId>,
     /// Time at which the object was created. Measured in seconds since the Unix epoch.
     pub created: stripe_types::Timestamp,
     /// The type of fraud labelled by the issuer.
     /// One of `card_never_received`, `fraudulent_card_application`, `made_with_counterfeit_card`, `made_with_lost_card`, `made_with_stolen_card`, `misc`, `unauthorized_use_of_card`.
     pub fraud_type: String,
     /// Unique identifier for the object.
-    pub id: stripe_fraud::RadarEarlyFraudWarningId,
+    pub id: stripe_shared::RadarEarlyFraudWarningId,
     /// If the object exists in live mode, the value is `true`.
     /// If the object exists in test mode, the value is `false`.
     pub livemode: bool,
     /// ID of the Payment Intent this early fraud warning is for, optionally expanded.
-    pub payment_intent: Option<stripe_types::Expandable<stripe_shared::PaymentIntent>>,
+    pub payment_intent: Option<stripe_types::Expandable<stripe_shared::PaymentIntentId>>,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for RadarEarlyFraudWarning {
@@ -33,12 +33,12 @@ impl std::fmt::Debug for RadarEarlyFraudWarning {
 #[doc(hidden)]
 pub struct RadarEarlyFraudWarningBuilder {
     actionable: Option<bool>,
-    charge: Option<stripe_types::Expandable<stripe_shared::Charge>>,
+    charge: Option<stripe_types::Expandable<stripe_shared::ChargeId>>,
     created: Option<stripe_types::Timestamp>,
     fraud_type: Option<String>,
-    id: Option<stripe_fraud::RadarEarlyFraudWarningId>,
+    id: Option<stripe_shared::RadarEarlyFraudWarningId>,
     livemode: Option<bool>,
-    payment_intent: Option<Option<stripe_types::Expandable<stripe_shared::PaymentIntent>>>,
+    payment_intent: Option<Option<stripe_types::Expandable<stripe_shared::PaymentIntentId>>>,
 }
 
 #[allow(
@@ -52,8 +52,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -142,10 +142,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for RadarEarlyFraudWarning {
-        type Builder = RadarEarlyFraudWarningBuilder;
-    }
-
     impl FromValueOpt for RadarEarlyFraudWarning {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -170,7 +166,8 @@ impl serde::Serialize for RadarEarlyFraudWarning {
     }
 }
 impl stripe_types::Object for RadarEarlyFraudWarning {
-    type Id = stripe_fraud::RadarEarlyFraudWarningId;
+    type Id = stripe_shared::RadarEarlyFraudWarningId;
+    const OBJECT_TYPE: Option<&'static str> = Some("radar.early_fraud_warning");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -179,4 +176,4 @@ impl stripe_types::Object for RadarEarlyFraudWarning {
         self.id
     }
 }
-stripe_types::def_id!(RadarEarlyFraudWarningId);
+impl stripe_types::ExpandsTo<RadarEarlyFraudWarning> for stripe_shared::RadarEarlyFraudWarningId {}

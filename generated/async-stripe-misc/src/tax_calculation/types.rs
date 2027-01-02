@@ -18,7 +18,7 @@ pub struct TaxCalculation {
     /// Timestamp of date at which the tax calculation will expire.
     pub expires_at: Option<stripe_types::Timestamp>,
     /// Unique identifier for the calculation.
-    pub id: Option<stripe_misc::TaxCalculationId>,
+    pub id: Option<stripe_shared::TaxCalculationId>,
     /// The list of items the customer is purchasing.
     pub line_items: Option<stripe_types::List<stripe_misc::TaxCalculationLineItem>>,
     /// If the object exists in live mode, the value is `true`.
@@ -53,7 +53,7 @@ pub struct TaxCalculationBuilder {
     customer: Option<Option<String>>,
     customer_details: Option<stripe_misc::TaxProductResourceCustomerDetails>,
     expires_at: Option<Option<stripe_types::Timestamp>>,
-    id: Option<Option<stripe_misc::TaxCalculationId>>,
+    id: Option<Option<stripe_shared::TaxCalculationId>>,
     line_items: Option<Option<stripe_types::List<stripe_misc::TaxCalculationLineItem>>>,
     livemode: Option<bool>,
     ship_from_details: Option<Option<stripe_misc::TaxProductResourceShipFromDetails>>,
@@ -75,8 +75,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -193,10 +193,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for TaxCalculation {
-        type Builder = TaxCalculationBuilder;
-    }
-
     impl FromValueOpt for TaxCalculation {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -228,7 +224,8 @@ impl serde::Serialize for TaxCalculation {
     }
 }
 impl stripe_types::Object for TaxCalculation {
-    type Id = Option<stripe_misc::TaxCalculationId>;
+    type Id = Option<stripe_shared::TaxCalculationId>;
+    const OBJECT_TYPE: Option<&'static str> = Some("tax.calculation");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -237,4 +234,4 @@ impl stripe_types::Object for TaxCalculation {
         self.id
     }
 }
-stripe_types::def_id!(TaxCalculationId);
+impl stripe_types::ExpandsTo<TaxCalculation> for stripe_shared::TaxCalculationId {}

@@ -189,7 +189,7 @@ impl RetrieveFinancialConnectionsAccountBuilder {
 #[derive(serde::Serialize)]
 pub struct RetrieveFinancialConnectionsAccount {
     inner: RetrieveFinancialConnectionsAccountBuilder,
-    account: stripe_misc::FinancialConnectionsAccountId,
+    account: stripe_shared::FinancialConnectionsAccountId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for RetrieveFinancialConnectionsAccount {
@@ -199,7 +199,7 @@ impl std::fmt::Debug for RetrieveFinancialConnectionsAccount {
 }
 impl RetrieveFinancialConnectionsAccount {
     /// Construct a new `RetrieveFinancialConnectionsAccount`.
-    pub fn new(account: impl Into<stripe_misc::FinancialConnectionsAccountId>) -> Self {
+    pub fn new(account: impl Into<stripe_shared::FinancialConnectionsAccountId>) -> Self {
         Self { account: account.into(), inner: RetrieveFinancialConnectionsAccountBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.
@@ -272,7 +272,7 @@ impl ListOwnersFinancialConnectionsAccountBuilder {
 #[derive(serde::Serialize)]
 pub struct ListOwnersFinancialConnectionsAccount {
     inner: ListOwnersFinancialConnectionsAccountBuilder,
-    account: stripe_misc::FinancialConnectionsAccountId,
+    account: stripe_shared::FinancialConnectionsAccountId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for ListOwnersFinancialConnectionsAccount {
@@ -283,7 +283,7 @@ impl std::fmt::Debug for ListOwnersFinancialConnectionsAccount {
 impl ListOwnersFinancialConnectionsAccount {
     /// Construct a new `ListOwnersFinancialConnectionsAccount`.
     pub fn new(
-        account: impl Into<stripe_misc::FinancialConnectionsAccountId>,
+        account: impl Into<stripe_shared::FinancialConnectionsAccountId>,
         ownership: impl Into<String>,
     ) -> Self {
         Self {
@@ -386,7 +386,7 @@ impl DisconnectFinancialConnectionsAccountBuilder {
 #[derive(serde::Serialize)]
 pub struct DisconnectFinancialConnectionsAccount {
     inner: DisconnectFinancialConnectionsAccountBuilder,
-    account: stripe_misc::FinancialConnectionsAccountId,
+    account: stripe_shared::FinancialConnectionsAccountId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for DisconnectFinancialConnectionsAccount {
@@ -396,7 +396,7 @@ impl std::fmt::Debug for DisconnectFinancialConnectionsAccount {
 }
 impl DisconnectFinancialConnectionsAccount {
     /// Construct a new `DisconnectFinancialConnectionsAccount`.
-    pub fn new(account: impl Into<stripe_misc::FinancialConnectionsAccountId>) -> Self {
+    pub fn new(account: impl Into<stripe_shared::FinancialConnectionsAccountId>) -> Self {
         Self { account: account.into(), inner: DisconnectFinancialConnectionsAccountBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.
@@ -536,7 +536,7 @@ impl<'de> serde::Deserialize<'de> for RefreshFinancialConnectionsAccountFeatures
 #[derive(serde::Serialize)]
 pub struct RefreshFinancialConnectionsAccount {
     inner: RefreshFinancialConnectionsAccountBuilder,
-    account: stripe_misc::FinancialConnectionsAccountId,
+    account: stripe_shared::FinancialConnectionsAccountId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for RefreshFinancialConnectionsAccount {
@@ -547,7 +547,7 @@ impl std::fmt::Debug for RefreshFinancialConnectionsAccount {
 impl RefreshFinancialConnectionsAccount {
     /// Construct a new `RefreshFinancialConnectionsAccount`.
     pub fn new(
-        account: impl Into<stripe_misc::FinancialConnectionsAccountId>,
+        account: impl Into<stripe_shared::FinancialConnectionsAccountId>,
         features: impl Into<Vec<RefreshFinancialConnectionsAccountFeatures>>,
     ) -> Self {
         Self {
@@ -687,7 +687,7 @@ impl<'de> serde::Deserialize<'de> for SubscribeFinancialConnectionsAccountFeatur
 #[derive(serde::Serialize)]
 pub struct SubscribeFinancialConnectionsAccount {
     inner: SubscribeFinancialConnectionsAccountBuilder,
-    account: stripe_misc::FinancialConnectionsAccountId,
+    account: stripe_shared::FinancialConnectionsAccountId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for SubscribeFinancialConnectionsAccount {
@@ -698,7 +698,7 @@ impl std::fmt::Debug for SubscribeFinancialConnectionsAccount {
 impl SubscribeFinancialConnectionsAccount {
     /// Construct a new `SubscribeFinancialConnectionsAccount`.
     pub fn new(
-        account: impl Into<stripe_misc::FinancialConnectionsAccountId>,
+        account: impl Into<stripe_shared::FinancialConnectionsAccountId>,
         features: impl Into<Vec<SubscribeFinancialConnectionsAccountFeatures>>,
     ) -> Self {
         Self {
@@ -837,7 +837,7 @@ impl<'de> serde::Deserialize<'de> for UnsubscribeFinancialConnectionsAccountFeat
 #[derive(serde::Serialize)]
 pub struct UnsubscribeFinancialConnectionsAccount {
     inner: UnsubscribeFinancialConnectionsAccountBuilder,
-    account: stripe_misc::FinancialConnectionsAccountId,
+    account: stripe_shared::FinancialConnectionsAccountId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for UnsubscribeFinancialConnectionsAccount {
@@ -848,7 +848,7 @@ impl std::fmt::Debug for UnsubscribeFinancialConnectionsAccount {
 impl UnsubscribeFinancialConnectionsAccount {
     /// Construct a new `UnsubscribeFinancialConnectionsAccount`.
     pub fn new(
-        account: impl Into<stripe_misc::FinancialConnectionsAccountId>,
+        account: impl Into<stripe_shared::FinancialConnectionsAccountId>,
         features: impl Into<Vec<UnsubscribeFinancialConnectionsAccountFeatures>>,
     ) -> Self {
         Self {

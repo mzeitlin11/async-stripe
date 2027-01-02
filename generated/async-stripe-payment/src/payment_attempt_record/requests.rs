@@ -123,7 +123,7 @@ impl RetrievePaymentAttemptRecordBuilder {
 #[derive(serde::Serialize)]
 pub struct RetrievePaymentAttemptRecord {
     inner: RetrievePaymentAttemptRecordBuilder,
-    id: stripe_payment::PaymentAttemptRecordId,
+    id: stripe_shared::PaymentAttemptRecordId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for RetrievePaymentAttemptRecord {
@@ -133,7 +133,7 @@ impl std::fmt::Debug for RetrievePaymentAttemptRecord {
 }
 impl RetrievePaymentAttemptRecord {
     /// Construct a new `RetrievePaymentAttemptRecord`.
-    pub fn new(id: impl Into<stripe_payment::PaymentAttemptRecordId>) -> Self {
+    pub fn new(id: impl Into<stripe_shared::PaymentAttemptRecordId>) -> Self {
         Self { id: id.into(), inner: RetrievePaymentAttemptRecordBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.

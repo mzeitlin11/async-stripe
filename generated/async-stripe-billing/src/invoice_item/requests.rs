@@ -8,7 +8,7 @@ use stripe_client_core::{
 #[cfg_attr(not(feature = "redact-generated-debug"), derive(Debug))]
 #[derive(serde::Serialize)]
 pub struct DeleteInvoiceItem {
-    invoiceitem: stripe_billing::InvoiceItemId,
+    invoiceitem: stripe_shared::InvoiceItemId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for DeleteInvoiceItem {
@@ -18,7 +18,7 @@ impl std::fmt::Debug for DeleteInvoiceItem {
 }
 impl DeleteInvoiceItem {
     /// Construct a new `DeleteInvoiceItem`.
-    pub fn new(invoiceitem: impl Into<stripe_billing::InvoiceItemId>) -> Self {
+    pub fn new(invoiceitem: impl Into<stripe_shared::InvoiceItemId>) -> Self {
         Self { invoiceitem: invoiceitem.into() }
     }
 }
@@ -228,7 +228,7 @@ impl RetrieveInvoiceItemBuilder {
 #[derive(serde::Serialize)]
 pub struct RetrieveInvoiceItem {
     inner: RetrieveInvoiceItemBuilder,
-    invoiceitem: stripe_billing::InvoiceItemId,
+    invoiceitem: stripe_shared::InvoiceItemId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for RetrieveInvoiceItem {
@@ -238,7 +238,7 @@ impl std::fmt::Debug for RetrieveInvoiceItem {
 }
 impl RetrieveInvoiceItem {
     /// Construct a new `RetrieveInvoiceItem`.
-    pub fn new(invoiceitem: impl Into<stripe_billing::InvoiceItemId>) -> Self {
+    pub fn new(invoiceitem: impl Into<stripe_shared::InvoiceItemId>) -> Self {
         Self { invoiceitem: invoiceitem.into(), inner: RetrieveInvoiceItemBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.
@@ -999,7 +999,7 @@ impl<'de> serde::Deserialize<'de> for UpdateInvoiceItemTaxBehavior {
 #[derive(serde::Serialize)]
 pub struct UpdateInvoiceItem {
     inner: UpdateInvoiceItemBuilder,
-    invoiceitem: stripe_billing::InvoiceItemId,
+    invoiceitem: stripe_shared::InvoiceItemId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for UpdateInvoiceItem {
@@ -1009,7 +1009,7 @@ impl std::fmt::Debug for UpdateInvoiceItem {
 }
 impl UpdateInvoiceItem {
     /// Construct a new `UpdateInvoiceItem`.
-    pub fn new(invoiceitem: impl Into<stripe_billing::InvoiceItemId>) -> Self {
+    pub fn new(invoiceitem: impl Into<stripe_shared::InvoiceItemId>) -> Self {
         Self { invoiceitem: invoiceitem.into(), inner: UpdateInvoiceItemBuilder::new() }
     }
     /// The integer amount in cents (or local equivalent) of the charge to be applied to the upcoming invoice.

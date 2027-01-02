@@ -1,0 +1,268 @@
+#[derive(Clone)]
+#[cfg_attr(not(feature = "redact-generated-debug"), derive(Debug))]
+#[cfg_attr(feature = "serialize", derive(serde::Serialize))]
+#[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
+pub struct SetupAttemptPaymentMethodDetails {
+    pub acss_debit: Option<stripe_core::SetupAttemptPaymentMethodDetailsAcssDebit>,
+    pub amazon_pay: Option<stripe_core::SetupAttemptPaymentMethodDetailsAmazonPay>,
+    pub au_becs_debit: Option<stripe_core::SetupAttemptPaymentMethodDetailsAuBecsDebit>,
+    pub bacs_debit: Option<stripe_core::SetupAttemptPaymentMethodDetailsBacsDebit>,
+    pub bancontact: Option<stripe_core::SetupAttemptPaymentMethodDetailsBancontact>,
+    pub blik: Option<stripe_core::SetupAttemptPaymentMethodDetailsBlik>,
+    pub boleto: Option<stripe_core::SetupAttemptPaymentMethodDetailsBoleto>,
+    pub card: Option<stripe_core::SetupAttemptPaymentMethodDetailsCard>,
+    pub card_present: Option<stripe_core::SetupAttemptPaymentMethodDetailsCardPresent>,
+    pub cashapp: Option<stripe_core::SetupAttemptPaymentMethodDetailsCashapp>,
+    pub ideal: Option<stripe_core::SetupAttemptPaymentMethodDetailsIdeal>,
+    pub kakao_pay: Option<stripe_core::SetupAttemptPaymentMethodDetailsKakaoPay>,
+    pub klarna: Option<stripe_core::SetupAttemptPaymentMethodDetailsKlarna>,
+    pub kr_card: Option<stripe_core::SetupAttemptPaymentMethodDetailsKrCard>,
+    pub link: Option<stripe_core::SetupAttemptPaymentMethodDetailsLink>,
+    pub naver_pay: Option<stripe_core::SetupAttemptPaymentMethodDetailsNaverPay>,
+    pub nz_bank_account: Option<stripe_core::SetupAttemptPaymentMethodDetailsNzBankAccount>,
+    pub paypal: Option<stripe_core::SetupAttemptPaymentMethodDetailsPaypal>,
+    pub payto: Option<stripe_core::SetupAttemptPaymentMethodDetailsPayto>,
+    pub pix: Option<stripe_core::SetupAttemptPaymentMethodDetailsPix>,
+    pub revolut_pay: Option<stripe_core::SetupAttemptPaymentMethodDetailsRevolutPay>,
+    pub satispay: Option<stripe_core::PaymentFlowsPrivatePaymentMethodsSatispaySetupAttemptDetails>,
+    pub sepa_debit: Option<stripe_core::SetupAttemptPaymentMethodDetailsSepaDebit>,
+    pub sofort: Option<stripe_core::SetupAttemptPaymentMethodDetailsSofort>,
+    pub twint: Option<stripe_core::SetupAttemptPaymentMethodDetailsTwint>,
+    /// The type of the payment method used in the SetupIntent (e.g., `card`).
+    /// An additional hash is included on `payment_method_details` with a name matching this value.
+    /// It contains confirmation-specific information for the payment method.
+    #[cfg_attr(any(feature = "deserialize", feature = "serialize"), serde(rename = "type"))]
+    pub type_: String,
+    pub upi: Option<stripe_core::SetupAttemptPaymentMethodDetailsUpi>,
+    pub us_bank_account: Option<stripe_core::SetupAttemptPaymentMethodDetailsUsBankAccount>,
+}
+#[cfg(feature = "redact-generated-debug")]
+impl std::fmt::Debug for SetupAttemptPaymentMethodDetails {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.debug_struct("SetupAttemptPaymentMethodDetails").finish_non_exhaustive()
+    }
+}
+#[doc(hidden)]
+pub struct SetupAttemptPaymentMethodDetailsBuilder {
+    acss_debit: Option<Option<stripe_core::SetupAttemptPaymentMethodDetailsAcssDebit>>,
+    amazon_pay: Option<Option<stripe_core::SetupAttemptPaymentMethodDetailsAmazonPay>>,
+    au_becs_debit: Option<Option<stripe_core::SetupAttemptPaymentMethodDetailsAuBecsDebit>>,
+    bacs_debit: Option<Option<stripe_core::SetupAttemptPaymentMethodDetailsBacsDebit>>,
+    bancontact: Option<Option<stripe_core::SetupAttemptPaymentMethodDetailsBancontact>>,
+    blik: Option<Option<stripe_core::SetupAttemptPaymentMethodDetailsBlik>>,
+    boleto: Option<Option<stripe_core::SetupAttemptPaymentMethodDetailsBoleto>>,
+    card: Option<Option<stripe_core::SetupAttemptPaymentMethodDetailsCard>>,
+    card_present: Option<Option<stripe_core::SetupAttemptPaymentMethodDetailsCardPresent>>,
+    cashapp: Option<Option<stripe_core::SetupAttemptPaymentMethodDetailsCashapp>>,
+    ideal: Option<Option<stripe_core::SetupAttemptPaymentMethodDetailsIdeal>>,
+    kakao_pay: Option<Option<stripe_core::SetupAttemptPaymentMethodDetailsKakaoPay>>,
+    klarna: Option<Option<stripe_core::SetupAttemptPaymentMethodDetailsKlarna>>,
+    kr_card: Option<Option<stripe_core::SetupAttemptPaymentMethodDetailsKrCard>>,
+    link: Option<Option<stripe_core::SetupAttemptPaymentMethodDetailsLink>>,
+    naver_pay: Option<Option<stripe_core::SetupAttemptPaymentMethodDetailsNaverPay>>,
+    nz_bank_account: Option<Option<stripe_core::SetupAttemptPaymentMethodDetailsNzBankAccount>>,
+    paypal: Option<Option<stripe_core::SetupAttemptPaymentMethodDetailsPaypal>>,
+    payto: Option<Option<stripe_core::SetupAttemptPaymentMethodDetailsPayto>>,
+    pix: Option<Option<stripe_core::SetupAttemptPaymentMethodDetailsPix>>,
+    revolut_pay: Option<Option<stripe_core::SetupAttemptPaymentMethodDetailsRevolutPay>>,
+    satispay:
+        Option<Option<stripe_core::PaymentFlowsPrivatePaymentMethodsSatispaySetupAttemptDetails>>,
+    sepa_debit: Option<Option<stripe_core::SetupAttemptPaymentMethodDetailsSepaDebit>>,
+    sofort: Option<Option<stripe_core::SetupAttemptPaymentMethodDetailsSofort>>,
+    twint: Option<Option<stripe_core::SetupAttemptPaymentMethodDetailsTwint>>,
+    type_: Option<String>,
+    upi: Option<Option<stripe_core::SetupAttemptPaymentMethodDetailsUpi>>,
+    us_bank_account: Option<Option<stripe_core::SetupAttemptPaymentMethodDetailsUsBankAccount>>,
+}
+
+#[allow(
+    unused_variables,
+    irrefutable_let_patterns,
+    clippy::let_unit_value,
+    clippy::match_single_binding,
+    clippy::single_match
+)]
+const _: () = {
+    use miniserde::de::{Map, Visitor};
+    use miniserde::json::Value;
+    use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
+    use stripe_types::miniserde_helpers::FromValueOpt;
+
+    make_place!(Place);
+
+    impl Deserialize for SetupAttemptPaymentMethodDetails {
+        fn begin(out: &mut Option<Self>) -> &mut dyn Visitor {
+            Place::new(out)
+        }
+    }
+
+    struct Builder<'a> {
+        out: &'a mut Option<SetupAttemptPaymentMethodDetails>,
+        builder: SetupAttemptPaymentMethodDetailsBuilder,
+    }
+
+    impl Visitor for Place<SetupAttemptPaymentMethodDetails> {
+        fn map(&mut self) -> Result<Box<dyn Map + '_>> {
+            Ok(Box::new(Builder {
+                out: &mut self.out,
+                builder: SetupAttemptPaymentMethodDetailsBuilder::deser_default(),
+            }))
+        }
+    }
+
+    impl MapBuilder for SetupAttemptPaymentMethodDetailsBuilder {
+        type Out = SetupAttemptPaymentMethodDetails;
+        fn key(&mut self, k: &str) -> Result<&mut dyn Visitor> {
+            Ok(match k {
+                "acss_debit" => Deserialize::begin(&mut self.acss_debit),
+                "amazon_pay" => Deserialize::begin(&mut self.amazon_pay),
+                "au_becs_debit" => Deserialize::begin(&mut self.au_becs_debit),
+                "bacs_debit" => Deserialize::begin(&mut self.bacs_debit),
+                "bancontact" => Deserialize::begin(&mut self.bancontact),
+                "blik" => Deserialize::begin(&mut self.blik),
+                "boleto" => Deserialize::begin(&mut self.boleto),
+                "card" => Deserialize::begin(&mut self.card),
+                "card_present" => Deserialize::begin(&mut self.card_present),
+                "cashapp" => Deserialize::begin(&mut self.cashapp),
+                "ideal" => Deserialize::begin(&mut self.ideal),
+                "kakao_pay" => Deserialize::begin(&mut self.kakao_pay),
+                "klarna" => Deserialize::begin(&mut self.klarna),
+                "kr_card" => Deserialize::begin(&mut self.kr_card),
+                "link" => Deserialize::begin(&mut self.link),
+                "naver_pay" => Deserialize::begin(&mut self.naver_pay),
+                "nz_bank_account" => Deserialize::begin(&mut self.nz_bank_account),
+                "paypal" => Deserialize::begin(&mut self.paypal),
+                "payto" => Deserialize::begin(&mut self.payto),
+                "pix" => Deserialize::begin(&mut self.pix),
+                "revolut_pay" => Deserialize::begin(&mut self.revolut_pay),
+                "satispay" => Deserialize::begin(&mut self.satispay),
+                "sepa_debit" => Deserialize::begin(&mut self.sepa_debit),
+                "sofort" => Deserialize::begin(&mut self.sofort),
+                "twint" => Deserialize::begin(&mut self.twint),
+                "type" => Deserialize::begin(&mut self.type_),
+                "upi" => Deserialize::begin(&mut self.upi),
+                "us_bank_account" => Deserialize::begin(&mut self.us_bank_account),
+                _ => <dyn Visitor>::ignore(),
+            })
+        }
+
+        fn deser_default() -> Self {
+            Self {
+                acss_debit: Some(None),
+                amazon_pay: Some(None),
+                au_becs_debit: Some(None),
+                bacs_debit: Some(None),
+                bancontact: Some(None),
+                blik: Some(None),
+                boleto: Some(None),
+                card: Some(None),
+                card_present: Some(None),
+                cashapp: Some(None),
+                ideal: Some(None),
+                kakao_pay: Some(None),
+                klarna: Some(None),
+                kr_card: Some(None),
+                link: Some(None),
+                naver_pay: Some(None),
+                nz_bank_account: Some(None),
+                paypal: Some(None),
+                payto: Some(None),
+                pix: Some(None),
+                revolut_pay: Some(None),
+                satispay: Some(None),
+                sepa_debit: Some(None),
+                sofort: Some(None),
+                twint: Some(None),
+                type_: None,
+                upi: Some(None),
+                us_bank_account: Some(None),
+            }
+        }
+
+        fn take_out(&mut self) -> Option<Self::Out> {
+            match core::mem::replace(self, Self::deser_default()) {
+                Self {
+                    acss_debit: Some(acss_debit),
+                    amazon_pay: Some(amazon_pay),
+                    au_becs_debit: Some(au_becs_debit),
+                    bacs_debit: Some(bacs_debit),
+                    bancontact: Some(bancontact),
+                    blik: Some(blik),
+                    boleto: Some(boleto),
+                    card: Some(card),
+                    card_present: Some(card_present),
+                    cashapp: Some(cashapp),
+                    ideal: Some(ideal),
+                    kakao_pay: Some(kakao_pay),
+                    klarna: Some(klarna),
+                    kr_card: Some(kr_card),
+                    link: Some(link),
+                    naver_pay: Some(naver_pay),
+                    nz_bank_account: Some(nz_bank_account),
+                    paypal: Some(paypal),
+                    payto: Some(payto),
+                    pix: Some(pix),
+                    revolut_pay: Some(revolut_pay),
+                    satispay: Some(satispay),
+                    sepa_debit: Some(sepa_debit),
+                    sofort: Some(sofort),
+                    twint: Some(twint),
+                    type_: Some(type_),
+                    upi: Some(upi),
+                    us_bank_account: Some(us_bank_account),
+                } => Some(Self::Out {
+                    acss_debit,
+                    amazon_pay,
+                    au_becs_debit,
+                    bacs_debit,
+                    bancontact,
+                    blik,
+                    boleto,
+                    card,
+                    card_present,
+                    cashapp,
+                    ideal,
+                    kakao_pay,
+                    klarna,
+                    kr_card,
+                    link,
+                    naver_pay,
+                    nz_bank_account,
+                    paypal,
+                    payto,
+                    pix,
+                    revolut_pay,
+                    satispay,
+                    sepa_debit,
+                    sofort,
+                    twint,
+                    type_,
+                    upi,
+                    us_bank_account,
+                }),
+                builder => {
+                    *self = builder;
+                    None
+                }
+            }
+        }
+    }
+
+    impl Map for Builder<'_> {
+        fn key(&mut self, k: &str) -> Result<&mut dyn Visitor> {
+            self.builder.key(k)
+        }
+
+        fn finish(&mut self) -> Result<()> {
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
+            Ok(())
+        }
+    }
+
+    impl FromValueOpt for SetupAttemptPaymentMethodDetails {
+        fn from_value(v: Value) -> Option<Self> {
+            stripe_types::miniserde_helpers::from_value_via_deserialize(v)
+        }
+    }
+};

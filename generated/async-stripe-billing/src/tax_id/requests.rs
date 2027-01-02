@@ -41,7 +41,7 @@ impl DeleteCustomerTaxId {
 }
 
 impl StripeRequest for DeleteCustomerTaxId {
-    type Output = stripe_shared::DeletedTaxId;
+    type Output = stripe_billing::DeletedTaxId;
 
     fn build(&self) -> RequestBuilder {
         let customer = &self.customer;
@@ -87,7 +87,7 @@ impl DeleteIdTaxId {
 }
 
 impl StripeRequest for DeleteIdTaxId {
-    type Output = stripe_shared::DeletedTaxId;
+    type Output = stripe_billing::DeletedTaxId;
 
     fn build(&self) -> RequestBuilder {
         let id = &self.id;
@@ -182,7 +182,7 @@ impl ListCustomerTaxId {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_shared::TaxId>> {
+    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_billing::TaxId>> {
         let customer = &self.customer;
 
         stripe_client_core::ListPaginator::new_list(
@@ -193,7 +193,7 @@ impl ListCustomerTaxId {
 }
 
 impl StripeRequest for ListCustomerTaxId {
-    type Output = stripe_types::List<stripe_shared::TaxId>;
+    type Output = stripe_types::List<stripe_billing::TaxId>;
 
     fn build(&self) -> RequestBuilder {
         let customer = &self.customer;
@@ -268,7 +268,7 @@ impl RetrieveCustomerTaxId {
 }
 
 impl StripeRequest for RetrieveCustomerTaxId {
-    type Output = stripe_shared::TaxId;
+    type Output = stripe_billing::TaxId;
 
     fn build(&self) -> RequestBuilder {
         let customer = &self.customer;
@@ -480,13 +480,13 @@ impl ListTaxId {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_shared::TaxId>> {
+    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_billing::TaxId>> {
         stripe_client_core::ListPaginator::new_list("/tax_ids", &self.inner)
     }
 }
 
 impl StripeRequest for ListTaxId {
-    type Output = stripe_types::List<stripe_shared::TaxId>;
+    type Output = stripe_types::List<stripe_billing::TaxId>;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Get, "/tax_ids").query(&self.inner)
@@ -554,7 +554,7 @@ impl RetrieveIdTaxId {
 }
 
 impl StripeRequest for RetrieveIdTaxId {
-    type Output = stripe_shared::TaxId;
+    type Output = stripe_billing::TaxId;
 
     fn build(&self) -> RequestBuilder {
         let id = &self.id;
@@ -1100,7 +1100,7 @@ impl CreateCustomerTaxId {
 }
 
 impl StripeRequest for CreateCustomerTaxId {
-    type Output = stripe_shared::TaxId;
+    type Output = stripe_billing::TaxId;
 
     fn build(&self) -> RequestBuilder {
         let customer = &self.customer;
@@ -1750,7 +1750,7 @@ impl CreateTaxId {
 }
 
 impl StripeRequest for CreateTaxId {
-    type Output = stripe_shared::TaxId;
+    type Output = stripe_billing::TaxId;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Post, "/tax_ids").form(&self.inner)

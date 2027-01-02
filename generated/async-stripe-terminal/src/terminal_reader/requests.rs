@@ -7,7 +7,7 @@ use stripe_client_core::{
 #[cfg_attr(not(feature = "redact-generated-debug"), derive(Debug))]
 #[derive(serde::Serialize)]
 pub struct DeleteTerminalReader {
-    reader: stripe_terminal::TerminalReaderId,
+    reader: stripe_shared::TerminalReaderId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for DeleteTerminalReader {
@@ -17,7 +17,7 @@ impl std::fmt::Debug for DeleteTerminalReader {
 }
 impl DeleteTerminalReader {
     /// Construct a new `DeleteTerminalReader`.
-    pub fn new(reader: impl Into<stripe_terminal::TerminalReaderId>) -> Self {
+    pub fn new(reader: impl Into<stripe_shared::TerminalReaderId>) -> Self {
         Self { reader: reader.into() }
     }
 }
@@ -216,7 +216,7 @@ impl RetrieveTerminalReaderBuilder {
 #[derive(serde::Serialize)]
 pub struct RetrieveTerminalReader {
     inner: RetrieveTerminalReaderBuilder,
-    reader: stripe_terminal::TerminalReaderId,
+    reader: stripe_shared::TerminalReaderId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for RetrieveTerminalReader {
@@ -226,7 +226,7 @@ impl std::fmt::Debug for RetrieveTerminalReader {
 }
 impl RetrieveTerminalReader {
     /// Construct a new `RetrieveTerminalReader`.
-    pub fn new(reader: impl Into<stripe_terminal::TerminalReaderId>) -> Self {
+    pub fn new(reader: impl Into<stripe_shared::TerminalReaderId>) -> Self {
         Self { reader: reader.into(), inner: RetrieveTerminalReaderBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.
@@ -338,10 +338,6 @@ const _: () = {
                 )?)
             })
         }
-    }
-
-    impl stripe_types::ObjectDeser for RetrieveTerminalReaderReturned {
-        type Builder = RetrieveTerminalReaderReturnedBuilder;
     }
 };
 
@@ -482,7 +478,7 @@ impl UpdateTerminalReaderBuilder {
 #[derive(serde::Serialize)]
 pub struct UpdateTerminalReader {
     inner: UpdateTerminalReaderBuilder,
-    reader: stripe_terminal::TerminalReaderId,
+    reader: stripe_shared::TerminalReaderId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for UpdateTerminalReader {
@@ -492,7 +488,7 @@ impl std::fmt::Debug for UpdateTerminalReader {
 }
 impl UpdateTerminalReader {
     /// Construct a new `UpdateTerminalReader`.
-    pub fn new(reader: impl Into<stripe_terminal::TerminalReaderId>) -> Self {
+    pub fn new(reader: impl Into<stripe_shared::TerminalReaderId>) -> Self {
         Self { reader: reader.into(), inner: UpdateTerminalReaderBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.
@@ -621,10 +617,6 @@ const _: () = {
             })
         }
     }
-
-    impl stripe_types::ObjectDeser for UpdateTerminalReaderReturned {
-        type Builder = UpdateTerminalReaderReturnedBuilder;
-    }
 };
 
 #[cfg(feature = "redact-generated-debug")]
@@ -658,7 +650,7 @@ impl CancelActionTerminalReaderBuilder {
 #[derive(serde::Serialize)]
 pub struct CancelActionTerminalReader {
     inner: CancelActionTerminalReaderBuilder,
-    reader: stripe_terminal::TerminalReaderId,
+    reader: stripe_shared::TerminalReaderId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for CancelActionTerminalReader {
@@ -668,7 +660,7 @@ impl std::fmt::Debug for CancelActionTerminalReader {
 }
 impl CancelActionTerminalReader {
     /// Construct a new `CancelActionTerminalReader`.
-    pub fn new(reader: impl Into<stripe_terminal::TerminalReaderId>) -> Self {
+    pub fn new(reader: impl Into<stripe_shared::TerminalReaderId>) -> Self {
         Self { reader: reader.into(), inner: CancelActionTerminalReaderBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.
@@ -780,10 +772,6 @@ const _: () = {
                 )?)
             })
         }
-    }
-
-    impl stripe_types::ObjectDeser for CancelActionTerminalReaderReturned {
-        type Builder = CancelActionTerminalReaderReturnedBuilder;
     }
 };
 
@@ -1196,7 +1184,7 @@ impl<'de> serde::Deserialize<'de> for CollectInputsTerminalReaderInputsType {
 #[derive(serde::Serialize)]
 pub struct CollectInputsTerminalReader {
     inner: CollectInputsTerminalReaderBuilder,
-    reader: stripe_terminal::TerminalReaderId,
+    reader: stripe_shared::TerminalReaderId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for CollectInputsTerminalReader {
@@ -1207,7 +1195,7 @@ impl std::fmt::Debug for CollectInputsTerminalReader {
 impl CollectInputsTerminalReader {
     /// Construct a new `CollectInputsTerminalReader`.
     pub fn new(
-        reader: impl Into<stripe_terminal::TerminalReaderId>,
+        reader: impl Into<stripe_shared::TerminalReaderId>,
         inputs: impl Into<Vec<CollectInputsTerminalReaderInputs>>,
     ) -> Self {
         Self {
@@ -1409,7 +1397,7 @@ impl<'de> serde::Deserialize<'de>
 #[derive(serde::Serialize)]
 pub struct CollectPaymentMethodTerminalReader {
     inner: CollectPaymentMethodTerminalReaderBuilder,
-    reader: stripe_terminal::TerminalReaderId,
+    reader: stripe_shared::TerminalReaderId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for CollectPaymentMethodTerminalReader {
@@ -1420,7 +1408,7 @@ impl std::fmt::Debug for CollectPaymentMethodTerminalReader {
 impl CollectPaymentMethodTerminalReader {
     /// Construct a new `CollectPaymentMethodTerminalReader`.
     pub fn new(
-        reader: impl Into<stripe_terminal::TerminalReaderId>,
+        reader: impl Into<stripe_shared::TerminalReaderId>,
         payment_intent: impl Into<String>,
     ) -> Self {
         Self {
@@ -1526,7 +1514,7 @@ impl Default for ConfirmPaymentIntentTerminalReaderConfirmConfig {
 #[derive(serde::Serialize)]
 pub struct ConfirmPaymentIntentTerminalReader {
     inner: ConfirmPaymentIntentTerminalReaderBuilder,
-    reader: stripe_terminal::TerminalReaderId,
+    reader: stripe_shared::TerminalReaderId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for ConfirmPaymentIntentTerminalReader {
@@ -1537,7 +1525,7 @@ impl std::fmt::Debug for ConfirmPaymentIntentTerminalReader {
 impl ConfirmPaymentIntentTerminalReader {
     /// Construct a new `ConfirmPaymentIntentTerminalReader`.
     pub fn new(
-        reader: impl Into<stripe_terminal::TerminalReaderId>,
+        reader: impl Into<stripe_shared::TerminalReaderId>,
         payment_intent: impl Into<String>,
     ) -> Self {
         Self {
@@ -1741,7 +1729,7 @@ impl<'de> serde::Deserialize<'de>
 #[derive(serde::Serialize)]
 pub struct ProcessPaymentIntentTerminalReader {
     inner: ProcessPaymentIntentTerminalReaderBuilder,
-    reader: stripe_terminal::TerminalReaderId,
+    reader: stripe_shared::TerminalReaderId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for ProcessPaymentIntentTerminalReader {
@@ -1752,7 +1740,7 @@ impl std::fmt::Debug for ProcessPaymentIntentTerminalReader {
 impl ProcessPaymentIntentTerminalReader {
     /// Construct a new `ProcessPaymentIntentTerminalReader`.
     pub fn new(
-        reader: impl Into<stripe_terminal::TerminalReaderId>,
+        reader: impl Into<stripe_shared::TerminalReaderId>,
         payment_intent: impl Into<String>,
     ) -> Self {
         Self {
@@ -1943,7 +1931,7 @@ impl Default for ProcessSetupIntentTerminalReaderProcessConfig {
 #[derive(serde::Serialize)]
 pub struct ProcessSetupIntentTerminalReader {
     inner: ProcessSetupIntentTerminalReaderBuilder,
-    reader: stripe_terminal::TerminalReaderId,
+    reader: stripe_shared::TerminalReaderId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for ProcessSetupIntentTerminalReader {
@@ -1954,7 +1942,7 @@ impl std::fmt::Debug for ProcessSetupIntentTerminalReader {
 impl ProcessSetupIntentTerminalReader {
     /// Construct a new `ProcessSetupIntentTerminalReader`.
     pub fn new(
-        reader: impl Into<stripe_terminal::TerminalReaderId>,
+        reader: impl Into<stripe_shared::TerminalReaderId>,
         allow_redisplay: impl Into<ProcessSetupIntentTerminalReaderAllowRedisplay>,
         setup_intent: impl Into<String>,
     ) -> Self {
@@ -2083,7 +2071,7 @@ impl Default for RefundPaymentTerminalReaderRefundPaymentConfig {
 #[derive(serde::Serialize)]
 pub struct RefundPaymentTerminalReader {
     inner: RefundPaymentTerminalReaderBuilder,
-    reader: stripe_terminal::TerminalReaderId,
+    reader: stripe_shared::TerminalReaderId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for RefundPaymentTerminalReader {
@@ -2093,7 +2081,7 @@ impl std::fmt::Debug for RefundPaymentTerminalReader {
 }
 impl RefundPaymentTerminalReader {
     /// Construct a new `RefundPaymentTerminalReader`.
-    pub fn new(reader: impl Into<stripe_terminal::TerminalReaderId>) -> Self {
+    pub fn new(reader: impl Into<stripe_shared::TerminalReaderId>) -> Self {
         Self { reader: reader.into(), inner: RefundPaymentTerminalReaderBuilder::new() }
     }
     /// A positive integer in __cents__ representing how much of this charge to refund.
@@ -2341,7 +2329,7 @@ impl<'de> serde::Deserialize<'de> for SetReaderDisplayTerminalReaderType {
 #[derive(serde::Serialize)]
 pub struct SetReaderDisplayTerminalReader {
     inner: SetReaderDisplayTerminalReaderBuilder,
-    reader: stripe_terminal::TerminalReaderId,
+    reader: stripe_shared::TerminalReaderId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for SetReaderDisplayTerminalReader {
@@ -2352,7 +2340,7 @@ impl std::fmt::Debug for SetReaderDisplayTerminalReader {
 impl SetReaderDisplayTerminalReader {
     /// Construct a new `SetReaderDisplayTerminalReader`.
     pub fn new(
-        reader: impl Into<stripe_terminal::TerminalReaderId>,
+        reader: impl Into<stripe_shared::TerminalReaderId>,
         type_: impl Into<SetReaderDisplayTerminalReaderType>,
     ) -> Self {
         Self {

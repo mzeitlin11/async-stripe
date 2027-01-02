@@ -6,7 +6,7 @@ pub struct TaxAssociation {
     /// The [Tax Calculation](https://docs.stripe.com/api/tax/calculations/object) that was included in PaymentIntent.
     pub calculation: String,
     /// Unique identifier for the object.
-    pub id: stripe_misc::TaxAssociationId,
+    pub id: stripe_shared::TaxAssociationId,
     /// The [PaymentIntent](https://docs.stripe.com/api/payment_intents/object) that this Tax Association is tracking.
     pub payment_intent: String,
     /// Information about the tax transactions linked to this payment intent
@@ -22,7 +22,7 @@ impl std::fmt::Debug for TaxAssociation {
 #[doc(hidden)]
 pub struct TaxAssociationBuilder {
     calculation: Option<String>,
-    id: Option<stripe_misc::TaxAssociationId>,
+    id: Option<stripe_shared::TaxAssociationId>,
     payment_intent: Option<String>,
     tax_transaction_attempts:
         Option<Option<Vec<stripe_misc::TaxProductResourceTaxAssociationTransactionAttempts>>>,
@@ -39,8 +39,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -114,10 +114,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for TaxAssociation {
-        type Builder = TaxAssociationBuilder;
-    }
-
     impl FromValueOpt for TaxAssociation {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -139,7 +135,8 @@ impl serde::Serialize for TaxAssociation {
     }
 }
 impl stripe_types::Object for TaxAssociation {
-    type Id = stripe_misc::TaxAssociationId;
+    type Id = stripe_shared::TaxAssociationId;
+    const OBJECT_TYPE: Option<&'static str> = Some("tax.association");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -148,4 +145,4 @@ impl stripe_types::Object for TaxAssociation {
         self.id
     }
 }
-stripe_types::def_id!(TaxAssociationId);
+impl stripe_types::ExpandsTo<TaxAssociation> for stripe_shared::TaxAssociationId {}

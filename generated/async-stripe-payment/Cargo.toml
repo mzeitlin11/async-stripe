@@ -31,19 +31,115 @@ async-stripe-shared = {path = "../../generated/async-stripe-shared", version = "
 serialize = ["async-stripe-types/serialize","async-stripe-shared/serialize"]
 deserialize = ["async-stripe-types/deserialize","async-stripe-shared/deserialize", "dep:serde_json"]
 redact-generated-debug = ["async-stripe-types/redact-generated-debug","async-stripe-shared/redact-generated-debug"]
-bank_account = []
-card = []
-confirmation_token = []
-payment_attempt_record = []
-payment_link = []
-payment_method = []
-payment_method_configuration = []
-payment_method_domain = []
-payment_record = []
-source = []
-three_d_secure_authentication = []
+__account_types = ["async-stripe-shared/__account_types"]
+__application_types = ["async-stripe-shared/__application_types"]
+__bank_account_types = ["async-stripe-shared/__bank_account_types"]
+__capability_types = ["async-stripe-shared/__capability_types"]
+__card_types = ["async-stripe-shared/__card_types"]
+__charge_types = ["async-stripe-shared/__charge_types"]
+__checkout_session_types = ["async-stripe-shared/__checkout_session_types"]
+__confirmation_token_types = ["async-stripe-shared/__confirmation_token_types"]
+__credit_note_types = ["async-stripe-shared/__credit_note_types"]
+__customer_types = ["async-stripe-shared/__customer_types"]
+__discount_types = ["async-stripe-shared/__discount_types"]
+__external_account_types = ["async-stripe-shared/__external_account_types"]
+__financial_connections_session_types = ["async-stripe-shared/__financial_connections_session_types"]
+__identity_verification_report_types = ["async-stripe-shared/__identity_verification_report_types"]
+__identity_verification_session_types = ["async-stripe-shared/__identity_verification_session_types"]
+__invoice_types = ["async-stripe-shared/__invoice_types"]
+__issuing_authorization_types = ["async-stripe-shared/__issuing_authorization_types"]
+__issuing_card_types = ["async-stripe-shared/__issuing_card_types"]
+__issuing_cardholder_types = ["async-stripe-shared/__issuing_cardholder_types"]
+__payment_attempt_record_types = ["async-stripe-shared/__payment_attempt_record_types"]
+__payment_intent_types = ["async-stripe-shared/__payment_intent_types"]
+__payment_link_types = ["async-stripe-shared/__payment_link_types"]
+__payment_method_configuration_types = []
+__payment_method_domain_types = []
+__payment_method_types = ["async-stripe-shared/__payment_method_types"]
+__payment_record_types = ["async-stripe-shared/__payment_record_types"]
+__payment_source_types = ["async-stripe-shared/__payment_source_types"]
+__person_types = ["async-stripe-shared/__person_types"]
+__quote_types = ["async-stripe-shared/__quote_types"]
+__setup_attempt_types = ["async-stripe-shared/__setup_attempt_types"]
+__source_mandate_notification_types = ["async-stripe-shared/__source_mandate_notification_types"]
+__source_transaction_types = []
+__source_types = ["async-stripe-shared/__source_types"]
+__subscription_schedule_types = ["async-stripe-shared/__subscription_schedule_types"]
+__subscription_types = ["async-stripe-shared/__subscription_types"]
+__tax_location_types = ["async-stripe-shared/__tax_location_types"]
+__tax_settings_types = ["async-stripe-shared/__tax_settings_types"]
+__terminal_reader_types = ["async-stripe-shared/__terminal_reader_types"]
+__three_d_secure_authentication_types = []
+__token_types = ["async-stripe-shared/__token_types"]
+__topup_types = ["async-stripe-shared/__topup_types"]
+__treasury_inbound_transfer_types = ["async-stripe-shared/__treasury_inbound_transfer_types"]
+__treasury_outbound_payment_types = ["async-stripe-shared/__treasury_outbound_payment_types"]
+__treasury_outbound_transfer_types = ["async-stripe-shared/__treasury_outbound_transfer_types"]
+__treasury_received_credit_types = ["async-stripe-shared/__treasury_received_credit_types"]
+__treasury_received_debit_types = ["async-stripe-shared/__treasury_received_debit_types"]
+__treasury_transaction_entry_types = ["async-stripe-shared/__treasury_transaction_entry_types"]
+__treasury_transaction_types = ["async-stripe-shared/__treasury_transaction_types"]
+bank_account = ["__bank_account_types"]
+card = ["__card_types"]
+confirmation_token = ["__confirmation_token_types"]
+payment_attempt_record = ["__payment_attempt_record_types"]
+payment_link = ["__payment_link_types"]
+payment_method = ["__payment_method_types"]
+payment_method_configuration = ["__payment_method_configuration_types"]
+payment_method_domain = ["__payment_method_domain_types"]
+payment_record = ["__payment_record_types"]
+source = ["__source_types"]
+three_d_secure_authentication = ["__three_d_secure_authentication_types"]
 
-full = ["bank_account",
+full = ["__account_types",
+"__application_types",
+"__bank_account_types",
+"__capability_types",
+"__card_types",
+"__charge_types",
+"__checkout_session_types",
+"__confirmation_token_types",
+"__credit_note_types",
+"__customer_types",
+"__discount_types",
+"__external_account_types",
+"__financial_connections_session_types",
+"__identity_verification_report_types",
+"__identity_verification_session_types",
+"__invoice_types",
+"__issuing_authorization_types",
+"__issuing_card_types",
+"__issuing_cardholder_types",
+"__payment_attempt_record_types",
+"__payment_intent_types",
+"__payment_link_types",
+"__payment_method_configuration_types",
+"__payment_method_domain_types",
+"__payment_method_types",
+"__payment_record_types",
+"__payment_source_types",
+"__person_types",
+"__quote_types",
+"__setup_attempt_types",
+"__source_mandate_notification_types",
+"__source_transaction_types",
+"__source_types",
+"__subscription_schedule_types",
+"__subscription_types",
+"__tax_location_types",
+"__tax_settings_types",
+"__terminal_reader_types",
+"__three_d_secure_authentication_types",
+"__token_types",
+"__topup_types",
+"__treasury_inbound_transfer_types",
+"__treasury_outbound_payment_types",
+"__treasury_outbound_transfer_types",
+"__treasury_received_credit_types",
+"__treasury_received_debit_types",
+"__treasury_transaction_entry_types",
+"__treasury_transaction_types",
+"bank_account",
 "card",
 "confirmation_token",
 "payment_attempt_record",
@@ -54,7 +150,6 @@ full = ["bank_account",
 "payment_record",
 "source",
 "three_d_secure_authentication"]
-
 
 [package.metadata.docs.rs]
 features = ["full"]

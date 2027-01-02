@@ -1,13 +1,12 @@
 /// The resource representing a Stripe Polymorphic
 #[derive(Clone)]
 #[cfg_attr(not(feature = "redact-generated-debug"), derive(Debug))]
-#[cfg_attr(feature = "serialize", derive(serde::Serialize))]
 #[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
-#[cfg_attr(any(feature = "deserialize", feature = "serialize"), serde(tag = "object"))]
+#[cfg_attr(feature = "deserialize", serde(tag = "object"))]
 pub enum ExternalAccount {
-    #[cfg_attr(any(feature = "deserialize", feature = "serialize"), serde(rename = "bank_account"))]
+    #[cfg_attr(feature = "deserialize", serde(rename = "bank_account"))]
     BankAccount(stripe_shared::BankAccount),
-    #[cfg_attr(any(feature = "deserialize", feature = "serialize"), serde(rename = "card"))]
+    #[cfg_attr(feature = "deserialize", serde(rename = "card"))]
     Card(stripe_shared::Card),
 }
 
@@ -71,9 +70,6 @@ const _: () = {
         }
     }
 
-    impl stripe_types::ObjectDeser for ExternalAccount {
-        type Builder = ExternalAccountBuilder;
-    }
     impl ExternalAccount {
         fn construct(key: &str, o: miniserde::json::Object) -> Option<Self> {
             Some(match key {
@@ -106,8 +102,18 @@ impl std::fmt::Debug for ExternalAccount {
         f.debug_struct("ExternalAccount").finish_non_exhaustive()
     }
 }
+#[cfg(feature = "serialize")]
+impl serde::Serialize for ExternalAccount {
+    fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        match self {
+            Self::BankAccount(object) => object.serialize(s),
+            Self::Card(object) => object.serialize(s),
+        }
+    }
+}
 impl stripe_types::Object for ExternalAccount {
     type Id = smol_str::SmolStr;
+    const OBJECT_TYPE: Option<&'static str> = None;
     fn id(&self) -> &Self::Id {
         match self {
             Self::BankAccount(v) => v.id.inner(),
@@ -122,3 +128,4 @@ impl stripe_types::Object for ExternalAccount {
         }
     }
 }
+impl stripe_types::ExpandsTo<ExternalAccount> for stripe_shared::ExternalAccountId {}

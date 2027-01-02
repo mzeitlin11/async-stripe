@@ -46,8 +46,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -125,10 +125,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for EntitlementsFeature {
-        type Builder = EntitlementsFeatureBuilder;
-    }
-
     impl FromValueOpt for EntitlementsFeature {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -153,6 +149,7 @@ impl serde::Serialize for EntitlementsFeature {
 }
 impl stripe_types::Object for EntitlementsFeature {
     type Id = stripe_shared::EntitlementsFeatureId;
+    const OBJECT_TYPE: Option<&'static str> = Some("entitlements.feature");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -161,4 +158,4 @@ impl stripe_types::Object for EntitlementsFeature {
         self.id
     }
 }
-stripe_types::def_id!(EntitlementsFeatureId);
+impl stripe_types::ExpandsTo<EntitlementsFeature> for stripe_shared::EntitlementsFeatureId {}

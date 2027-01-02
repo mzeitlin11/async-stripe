@@ -30,4 +30,136 @@ async-stripe-types = {path = "../../async-stripe-types", version = "1.0.0-rc.10"
 serialize = ["async-stripe-types/serialize"]
 deserialize = ["async-stripe-types/deserialize", "dep:serde_json"]
 redact-generated-debug = ["async-stripe-types/redact-generated-debug"]
+__account_types = []
+__application_types = []
+__balance_transaction_types = []
+__bank_account_types = []
+__capability_types = []
+__card_types = []
+__charge_types = []
+__checkout_session_types = []
+__confirmation_token_types = []
+__credit_note_line_item_types = []
+__credit_note_types = []
+__customer_types = []
+__discount_types = []
+__dispute_types = []
+__entitlements_feature_types = []
+__event_types = []
+__external_account_types = []
+__file_link_types = []
+__file_types = []
+__financial_connections_session_types = []
+__identity_verification_report_types = []
+__identity_verification_session_types = []
+__invoice_item_types = []
+__invoice_types = []
+__issuing_authorization_types = []
+__issuing_card_types = []
+__issuing_cardholder_types = []
+__issuing_dispute_types = []
+__payment_attempt_record_types = []
+__payment_intent_types = []
+__payment_link_types = []
+__payment_method_types = []
+__payment_record_types = []
+__payment_source_types = []
+__payout_types = []
+__person_types = []
+__price_types = []
+__product_feature_types = []
+__quote_types = []
+__refund_types = []
+__reporting_report_run_types = []
+__scheduled_query_run_types = []
+__setup_attempt_types = []
+__setup_intent_types = []
+__source_mandate_notification_types = []
+__source_types = []
+__subscription_item_types = []
+__subscription_schedule_types = []
+__subscription_types = []
+__tax_calculation_types = []
+__tax_location_types = []
+__tax_rate_types = []
+__tax_settings_types = []
+__terminal_location_types = []
+__terminal_reader_types = []
+__token_types = []
+__topup_types = []
+__treasury_inbound_transfer_types = []
+__treasury_outbound_payment_types = []
+__treasury_outbound_transfer_types = []
+__treasury_received_credit_types = []
+__treasury_received_debit_types = []
+__treasury_transaction_entry_types = []
+__treasury_transaction_types = []
+
+full = ["__account_types",
+"__application_types",
+"__balance_transaction_types",
+"__bank_account_types",
+"__capability_types",
+"__card_types",
+"__charge_types",
+"__checkout_session_types",
+"__confirmation_token_types",
+"__credit_note_line_item_types",
+"__credit_note_types",
+"__customer_types",
+"__discount_types",
+"__dispute_types",
+"__entitlements_feature_types",
+"__event_types",
+"__external_account_types",
+"__file_link_types",
+"__file_types",
+"__financial_connections_session_types",
+"__identity_verification_report_types",
+"__identity_verification_session_types",
+"__invoice_item_types",
+"__invoice_types",
+"__issuing_authorization_types",
+"__issuing_card_types",
+"__issuing_cardholder_types",
+"__issuing_dispute_types",
+"__payment_attempt_record_types",
+"__payment_intent_types",
+"__payment_link_types",
+"__payment_method_types",
+"__payment_record_types",
+"__payment_source_types",
+"__payout_types",
+"__person_types",
+"__price_types",
+"__product_feature_types",
+"__quote_types",
+"__refund_types",
+"__reporting_report_run_types",
+"__scheduled_query_run_types",
+"__setup_attempt_types",
+"__setup_intent_types",
+"__source_mandate_notification_types",
+"__source_types",
+"__subscription_item_types",
+"__subscription_schedule_types",
+"__subscription_types",
+"__tax_calculation_types",
+"__tax_location_types",
+"__tax_rate_types",
+"__tax_settings_types",
+"__terminal_location_types",
+"__terminal_reader_types",
+"__token_types",
+"__topup_types",
+"__treasury_inbound_transfer_types",
+"__treasury_outbound_payment_types",
+"__treasury_outbound_transfer_types",
+"__treasury_received_credit_types",
+"__treasury_received_debit_types",
+"__treasury_transaction_entry_types",
+"__treasury_transaction_types"]
+
+[package.metadata.docs.rs]
+features = ["full"]
 

@@ -15,7 +15,7 @@ struct ListBillingFeedbackOptionBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     starting_after: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    status: Option<stripe_shared::BillingFeedbackOptionStatus>,
+    status: Option<stripe_billing::BillingFeedbackOptionStatus>,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for ListBillingFeedbackOptionBuilder {
@@ -72,7 +72,10 @@ impl ListBillingFeedbackOption {
         self
     }
     /// Filter results to only include feedback options with the given status.
-    pub fn status(mut self, status: impl Into<stripe_shared::BillingFeedbackOptionStatus>) -> Self {
+    pub fn status(
+        mut self,
+        status: impl Into<stripe_billing::BillingFeedbackOptionStatus>,
+    ) -> Self {
         self.inner.status = Some(status.into());
         self
     }
@@ -101,14 +104,14 @@ impl ListBillingFeedbackOption {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_shared::BillingFeedbackOption>>
+    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_billing::BillingFeedbackOption>>
     {
         stripe_client_core::ListPaginator::new_list("/billing/feedback_options", &self.inner)
     }
 }
 
 impl StripeRequest for ListBillingFeedbackOption {
-    type Output = stripe_types::List<stripe_shared::BillingFeedbackOption>;
+    type Output = stripe_types::List<stripe_billing::BillingFeedbackOption>;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Get, "/billing/feedback_options").query(&self.inner)
@@ -176,7 +179,7 @@ impl RetrieveBillingFeedbackOption {
 }
 
 impl StripeRequest for RetrieveBillingFeedbackOption {
-    type Output = stripe_shared::BillingFeedbackOption;
+    type Output = stripe_billing::BillingFeedbackOption;
 
     fn build(&self) -> RequestBuilder {
         let id = &self.id;
@@ -246,7 +249,7 @@ impl CreateBillingFeedbackOption {
 }
 
 impl StripeRequest for CreateBillingFeedbackOption {
-    type Output = stripe_shared::BillingFeedbackOption;
+    type Output = stripe_billing::BillingFeedbackOption;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Post, "/billing/feedback_options").form(&self.inner)
@@ -321,7 +324,7 @@ impl UpdateBillingFeedbackOption {
 }
 
 impl StripeRequest for UpdateBillingFeedbackOption {
-    type Output = stripe_shared::BillingFeedbackOption;
+    type Output = stripe_billing::BillingFeedbackOption;
 
     fn build(&self) -> RequestBuilder {
         let id = &self.id;
@@ -392,7 +395,7 @@ impl DeactivateBillingFeedbackOption {
 }
 
 impl StripeRequest for DeactivateBillingFeedbackOption {
-    type Output = stripe_shared::BillingFeedbackOption;
+    type Output = stripe_billing::BillingFeedbackOption;
 
     fn build(&self) -> RequestBuilder {
         let id = &self.id;

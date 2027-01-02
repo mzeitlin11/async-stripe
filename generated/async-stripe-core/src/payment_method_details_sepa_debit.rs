@@ -1,0 +1,146 @@
+#[derive(Clone, Eq, PartialEq)]
+#[cfg_attr(not(feature = "redact-generated-debug"), derive(Debug))]
+#[cfg_attr(feature = "serialize", derive(serde::Serialize))]
+#[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
+pub struct PaymentMethodDetailsSepaDebit {
+    /// Bank code of bank associated with the bank account.
+    pub bank_code: Option<String>,
+    /// Branch code of bank associated with the bank account.
+    pub branch_code: Option<String>,
+    /// Two-letter ISO code representing the country the bank account is located in.
+    pub country: Option<String>,
+    /// Estimated date to debit the customer's bank account. A date string in YYYY-MM-DD format.
+    pub expected_debit_date: Option<String>,
+    /// Uniquely identifies this particular bank account.
+    /// You can use this attribute to check whether two bank accounts are the same.
+    pub fingerprint: Option<String>,
+    /// Last four characters of the IBAN.
+    pub last4: Option<String>,
+    /// Find the ID of the mandate used for this payment under the [payment_method_details.sepa_debit.mandate](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-sepa_debit-mandate) property on the Charge.
+    /// Use this mandate ID to [retrieve the Mandate](https://docs.stripe.com/api/mandates/retrieve).
+    pub mandate: Option<String>,
+}
+#[cfg(feature = "redact-generated-debug")]
+impl std::fmt::Debug for PaymentMethodDetailsSepaDebit {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.debug_struct("PaymentMethodDetailsSepaDebit").finish_non_exhaustive()
+    }
+}
+#[doc(hidden)]
+pub struct PaymentMethodDetailsSepaDebitBuilder {
+    bank_code: Option<Option<String>>,
+    branch_code: Option<Option<String>>,
+    country: Option<Option<String>>,
+    expected_debit_date: Option<Option<String>>,
+    fingerprint: Option<Option<String>>,
+    last4: Option<Option<String>>,
+    mandate: Option<Option<String>>,
+}
+
+#[allow(
+    unused_variables,
+    irrefutable_let_patterns,
+    clippy::let_unit_value,
+    clippy::match_single_binding,
+    clippy::single_match
+)]
+const _: () = {
+    use miniserde::de::{Map, Visitor};
+    use miniserde::json::Value;
+    use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
+    use stripe_types::miniserde_helpers::FromValueOpt;
+
+    make_place!(Place);
+
+    impl Deserialize for PaymentMethodDetailsSepaDebit {
+        fn begin(out: &mut Option<Self>) -> &mut dyn Visitor {
+            Place::new(out)
+        }
+    }
+
+    struct Builder<'a> {
+        out: &'a mut Option<PaymentMethodDetailsSepaDebit>,
+        builder: PaymentMethodDetailsSepaDebitBuilder,
+    }
+
+    impl Visitor for Place<PaymentMethodDetailsSepaDebit> {
+        fn map(&mut self) -> Result<Box<dyn Map + '_>> {
+            Ok(Box::new(Builder {
+                out: &mut self.out,
+                builder: PaymentMethodDetailsSepaDebitBuilder::deser_default(),
+            }))
+        }
+    }
+
+    impl MapBuilder for PaymentMethodDetailsSepaDebitBuilder {
+        type Out = PaymentMethodDetailsSepaDebit;
+        fn key(&mut self, k: &str) -> Result<&mut dyn Visitor> {
+            Ok(match k {
+                "bank_code" => Deserialize::begin(&mut self.bank_code),
+                "branch_code" => Deserialize::begin(&mut self.branch_code),
+                "country" => Deserialize::begin(&mut self.country),
+                "expected_debit_date" => Deserialize::begin(&mut self.expected_debit_date),
+                "fingerprint" => Deserialize::begin(&mut self.fingerprint),
+                "last4" => Deserialize::begin(&mut self.last4),
+                "mandate" => Deserialize::begin(&mut self.mandate),
+                _ => <dyn Visitor>::ignore(),
+            })
+        }
+
+        fn deser_default() -> Self {
+            Self {
+                bank_code: Some(None),
+                branch_code: Some(None),
+                country: Some(None),
+                expected_debit_date: Some(None),
+                fingerprint: Some(None),
+                last4: Some(None),
+                mandate: Some(None),
+            }
+        }
+
+        fn take_out(&mut self) -> Option<Self::Out> {
+            match core::mem::replace(self, Self::deser_default()) {
+                Self {
+                    bank_code: Some(bank_code),
+                    branch_code: Some(branch_code),
+                    country: Some(country),
+                    expected_debit_date: Some(expected_debit_date),
+                    fingerprint: Some(fingerprint),
+                    last4: Some(last4),
+                    mandate: Some(mandate),
+                } => Some(Self::Out {
+                    bank_code,
+                    branch_code,
+                    country,
+                    expected_debit_date,
+                    fingerprint,
+                    last4,
+                    mandate,
+                }),
+                builder => {
+                    *self = builder;
+                    None
+                }
+            }
+        }
+    }
+
+    impl Map for Builder<'_> {
+        fn key(&mut self, k: &str) -> Result<&mut dyn Visitor> {
+            self.builder.key(k)
+        }
+
+        fn finish(&mut self) -> Result<()> {
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
+            Ok(())
+        }
+    }
+
+    impl FromValueOpt for PaymentMethodDetailsSepaDebit {
+        fn from_value(v: Value) -> Option<Self> {
+            stripe_types::miniserde_helpers::from_value_via_deserialize(v)
+        }
+    }
+};

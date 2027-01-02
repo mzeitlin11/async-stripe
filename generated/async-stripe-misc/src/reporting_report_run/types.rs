@@ -18,7 +18,7 @@ pub struct ReportingReportRun {
     ///  `status=failed`).
     pub error: Option<String>,
     /// Unique identifier for the object.
-    pub id: stripe_misc::ReportingReportRunId,
+    pub id: stripe_shared::ReportingReportRunId,
     /// `true` if the report is run on live mode data and `false` if it is run on test mode data.
     pub livemode: bool,
     pub parameters: stripe_misc::FinancialReportingFinanceReportRunRunParameters,
@@ -45,7 +45,7 @@ impl std::fmt::Debug for ReportingReportRun {
 pub struct ReportingReportRunBuilder {
     created: Option<stripe_types::Timestamp>,
     error: Option<Option<String>>,
-    id: Option<stripe_misc::ReportingReportRunId>,
+    id: Option<stripe_shared::ReportingReportRunId>,
     livemode: Option<bool>,
     parameters: Option<stripe_misc::FinancialReportingFinanceReportRunRunParameters>,
     report_type: Option<String>,
@@ -65,8 +65,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -163,10 +163,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for ReportingReportRun {
-        type Builder = ReportingReportRunBuilder;
-    }
-
     impl FromValueOpt for ReportingReportRun {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -193,7 +189,8 @@ impl serde::Serialize for ReportingReportRun {
     }
 }
 impl stripe_types::Object for ReportingReportRun {
-    type Id = stripe_misc::ReportingReportRunId;
+    type Id = stripe_shared::ReportingReportRunId;
+    const OBJECT_TYPE: Option<&'static str> = Some("reporting.report_run");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -202,4 +199,4 @@ impl stripe_types::Object for ReportingReportRun {
         self.id
     }
 }
-stripe_types::def_id!(ReportingReportRunId);
+impl stripe_types::ExpandsTo<ReportingReportRun> for stripe_shared::ReportingReportRunId {}

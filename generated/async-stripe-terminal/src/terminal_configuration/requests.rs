@@ -7,7 +7,7 @@ use stripe_client_core::{
 #[cfg_attr(not(feature = "redact-generated-debug"), derive(Debug))]
 #[derive(serde::Serialize)]
 pub struct DeleteTerminalConfiguration {
-    configuration: stripe_terminal::TerminalConfigurationId,
+    configuration: stripe_shared::TerminalConfigurationId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for DeleteTerminalConfiguration {
@@ -17,7 +17,7 @@ impl std::fmt::Debug for DeleteTerminalConfiguration {
 }
 impl DeleteTerminalConfiguration {
     /// Construct a new `DeleteTerminalConfiguration`.
-    pub fn new(configuration: impl Into<stripe_terminal::TerminalConfigurationId>) -> Self {
+    pub fn new(configuration: impl Into<stripe_shared::TerminalConfigurationId>) -> Self {
         Self { configuration: configuration.into() }
     }
 }
@@ -192,7 +192,7 @@ impl RetrieveTerminalConfigurationBuilder {
 #[derive(serde::Serialize)]
 pub struct RetrieveTerminalConfiguration {
     inner: RetrieveTerminalConfigurationBuilder,
-    configuration: stripe_terminal::TerminalConfigurationId,
+    configuration: stripe_shared::TerminalConfigurationId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for RetrieveTerminalConfiguration {
@@ -202,7 +202,7 @@ impl std::fmt::Debug for RetrieveTerminalConfiguration {
 }
 impl RetrieveTerminalConfiguration {
     /// Construct a new `RetrieveTerminalConfiguration`.
-    pub fn new(configuration: impl Into<stripe_terminal::TerminalConfigurationId>) -> Self {
+    pub fn new(configuration: impl Into<stripe_shared::TerminalConfigurationId>) -> Self {
         Self {
             configuration: configuration.into(),
             inner: RetrieveTerminalConfigurationBuilder::new(),
@@ -317,10 +317,6 @@ const _: () = {
                 )
             })
         }
-    }
-
-    impl stripe_types::ObjectDeser for RetrieveTerminalConfigurationReturned {
-        type Builder = RetrieveTerminalConfigurationReturnedBuilder;
     }
 };
 
@@ -1316,7 +1312,7 @@ impl<'de> serde::Deserialize<'de> for UpdateTerminalConfigurationWifiType {
 #[derive(serde::Serialize)]
 pub struct UpdateTerminalConfiguration {
     inner: UpdateTerminalConfigurationBuilder,
-    configuration: stripe_terminal::TerminalConfigurationId,
+    configuration: stripe_shared::TerminalConfigurationId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for UpdateTerminalConfiguration {
@@ -1326,7 +1322,7 @@ impl std::fmt::Debug for UpdateTerminalConfiguration {
 }
 impl UpdateTerminalConfiguration {
     /// Construct a new `UpdateTerminalConfiguration`.
-    pub fn new(configuration: impl Into<stripe_terminal::TerminalConfigurationId>) -> Self {
+    pub fn new(configuration: impl Into<stripe_shared::TerminalConfigurationId>) -> Self {
         Self {
             configuration: configuration.into(),
             inner: UpdateTerminalConfigurationBuilder::new(),
@@ -1553,10 +1549,6 @@ const _: () = {
                 )
             })
         }
-    }
-
-    impl stripe_types::ObjectDeser for UpdateTerminalConfigurationReturned {
-        type Builder = UpdateTerminalConfigurationReturnedBuilder;
     }
 };
 

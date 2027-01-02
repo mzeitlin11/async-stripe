@@ -11,7 +11,7 @@
 pub struct BankAccount {
     /// The account this bank account belongs to.
     /// Only applicable on Accounts (not customers or recipients) This property is only available when returned as an [External Account](/api/external_account_bank_accounts/object) where [controller.is_controller](/api/accounts/object#account_object-controller-is_controller) is `true`.
-    pub account: Option<stripe_types::Expandable<stripe_shared::Account>>,
+    pub account: Option<stripe_types::Expandable<stripe_shared::AccountId>>,
     /// The name of the person or business that owns the bank account.
     pub account_holder_name: Option<String>,
     /// The type of entity that holds the account. This can be either `individual` or `company`.
@@ -30,7 +30,10 @@ pub struct BankAccount {
     /// Three-letter [ISO code for the currency](https://stripe.com/docs/payouts) paid out to the bank account.
     pub currency: stripe_types::Currency,
     /// The ID of the customer that the bank account is associated with.
-    pub customer: Option<stripe_types::Expandable<stripe_shared::Customer>>,
+    ///
+    /// The object may have been deleted since, and then cannot be read if expanded.
+    /// See `ExpandError::Deleted`.
+    pub customer: Option<stripe_types::Expandable<stripe_shared::CustomerId>>,
     /// Whether this bank account is the default external account for its currency.
     pub default_for_currency: Option<bool>,
     /// Uniquely identifies this particular bank account.
@@ -74,7 +77,7 @@ impl std::fmt::Debug for BankAccount {
 }
 #[doc(hidden)]
 pub struct BankAccountBuilder {
-    account: Option<Option<stripe_types::Expandable<stripe_shared::Account>>>,
+    account: Option<Option<stripe_types::Expandable<stripe_shared::AccountId>>>,
     account_holder_name: Option<Option<String>>,
     account_holder_type: Option<Option<String>>,
     account_type: Option<Option<String>>,
@@ -82,7 +85,7 @@ pub struct BankAccountBuilder {
     bank_name: Option<Option<String>>,
     country: Option<String>,
     currency: Option<stripe_types::Currency>,
-    customer: Option<Option<stripe_types::Expandable<stripe_shared::Customer>>>,
+    customer: Option<Option<stripe_types::Expandable<stripe_shared::CustomerId>>>,
     default_for_currency: Option<Option<bool>>,
     fingerprint: Option<Option<String>>,
     future_requirements: Option<Option<stripe_shared::ExternalAccountRequirements>>,
@@ -105,8 +108,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -241,10 +244,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for BankAccount {
-        type Builder = BankAccountBuilder;
-    }
-
     impl FromValueOpt for BankAccount {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -370,6 +369,7 @@ impl<'de> serde::Deserialize<'de> for BankAccountAvailablePayoutMethods {
 }
 impl stripe_types::Object for BankAccount {
     type Id = stripe_shared::BankAccountId;
+    const OBJECT_TYPE: Option<&'static str> = Some("bank_account");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -378,4 +378,6 @@ impl stripe_types::Object for BankAccount {
         self.id
     }
 }
-stripe_types::def_id!(BankAccountId);
+impl stripe_types::ExpandsTo<BankAccount> for stripe_shared::BankAccountId {}
+impl stripe_types::ExpandsTo<BankAccount> for stripe_shared::ExternalAccountId {}
+impl stripe_types::ExpandsTo<BankAccount> for stripe_shared::PaymentSourceId {}

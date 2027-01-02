@@ -27,7 +27,7 @@ pub struct TreasuryInboundTransfer {
     /// A [hosted transaction receipt](https://docs.stripe.com/treasury/moving-money/regulatory-receipts) URL that is provided when money movement is considered regulated under Stripe's money transmission licenses.
     pub hosted_regulatory_receipt_url: Option<String>,
     /// Unique identifier for the object.
-    pub id: stripe_treasury::TreasuryInboundTransferId,
+    pub id: stripe_shared::TreasuryInboundTransferId,
     pub linked_flows:
         stripe_treasury::TreasuryInboundTransfersResourceInboundTransferResourceLinkedFlows,
     /// If the object exists in live mode, the value is `true`.
@@ -53,7 +53,7 @@ pub struct TreasuryInboundTransfer {
     pub status_transitions:
         stripe_treasury::TreasuryInboundTransfersResourceInboundTransferResourceStatusTransitions,
     /// The Transaction associated with this object.
-    pub transaction: Option<stripe_types::Expandable<stripe_treasury::TreasuryTransaction>>,
+    pub transaction: Option<stripe_types::Expandable<stripe_shared::TreasuryTransactionId>>,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for TreasuryInboundTransfer {
@@ -72,7 +72,7 @@ pub struct TreasuryInboundTransferBuilder {
         Option<Option<stripe_treasury::TreasuryInboundTransfersResourceFailureDetails>>,
     financial_account: Option<String>,
     hosted_regulatory_receipt_url: Option<Option<String>>,
-    id: Option<stripe_treasury::TreasuryInboundTransferId>,
+    id: Option<stripe_shared::TreasuryInboundTransferId>,
     linked_flows:
         Option<stripe_treasury::TreasuryInboundTransfersResourceInboundTransferResourceLinkedFlows>,
     livemode: Option<bool>,
@@ -85,7 +85,7 @@ pub struct TreasuryInboundTransferBuilder {
     status_transitions: Option<
         stripe_treasury::TreasuryInboundTransfersResourceInboundTransferResourceStatusTransitions,
     >,
-    transaction: Option<Option<stripe_types::Expandable<stripe_treasury::TreasuryTransaction>>>,
+    transaction: Option<Option<stripe_types::Expandable<stripe_shared::TreasuryTransactionId>>>,
 }
 
 #[allow(
@@ -99,8 +99,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -241,10 +241,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for TreasuryInboundTransfer {
-        type Builder = TreasuryInboundTransferBuilder;
-    }
-
     impl FromValueOpt for TreasuryInboundTransfer {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -281,7 +277,8 @@ impl serde::Serialize for TreasuryInboundTransfer {
     }
 }
 impl stripe_types::Object for TreasuryInboundTransfer {
-    type Id = stripe_treasury::TreasuryInboundTransferId;
+    type Id = stripe_shared::TreasuryInboundTransferId;
+    const OBJECT_TYPE: Option<&'static str> = Some("treasury.inbound_transfer");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -290,7 +287,7 @@ impl stripe_types::Object for TreasuryInboundTransfer {
         self.id
     }
 }
-stripe_types::def_id!(TreasuryInboundTransferId);
+impl stripe_types::ExpandsTo<TreasuryInboundTransfer> for stripe_shared::TreasuryInboundTransferId {}
 #[derive(Clone, Eq, PartialEq)]
 #[non_exhaustive]
 pub enum TreasuryInboundTransferStatus {

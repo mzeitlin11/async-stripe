@@ -65,7 +65,7 @@ impl ListAccountCapability {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_shared::Capability>> {
+    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_connect::Capability>> {
         let account = &self.account;
 
         stripe_client_core::ListPaginator::new_list(
@@ -76,7 +76,7 @@ impl ListAccountCapability {
 }
 
 impl StripeRequest for ListAccountCapability {
-    type Output = stripe_types::List<stripe_shared::Capability>;
+    type Output = stripe_types::List<stripe_connect::Capability>;
 
     fn build(&self) -> RequestBuilder {
         let account = &self.account;
@@ -154,7 +154,7 @@ impl RetrieveCapability {
 }
 
 impl StripeRequest for RetrieveCapability {
-    type Output = stripe_shared::Capability;
+    type Output = stripe_connect::Capability;
 
     fn build(&self) -> RequestBuilder {
         let account = &self.account;
@@ -250,7 +250,7 @@ impl UpdateCapability {
 }
 
 impl StripeRequest for UpdateCapability {
-    type Output = stripe_shared::Capability;
+    type Output = stripe_connect::Capability;
 
     fn build(&self) -> RequestBuilder {
         let account = &self.account;

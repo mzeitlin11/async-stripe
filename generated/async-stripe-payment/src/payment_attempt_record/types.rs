@@ -8,26 +8,26 @@
 #[cfg_attr(not(feature = "redact-generated-debug"), derive(Debug))]
 #[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
 pub struct PaymentAttemptRecord {
-    pub amount: stripe_shared::PaymentsPrimitivesPaymentRecordsResourceAmount,
-    pub amount_authorized: stripe_shared::PaymentsPrimitivesPaymentRecordsResourceAmount,
-    pub amount_canceled: stripe_shared::PaymentsPrimitivesPaymentRecordsResourceAmount,
-    pub amount_failed: stripe_shared::PaymentsPrimitivesPaymentRecordsResourceAmount,
-    pub amount_guaranteed: stripe_shared::PaymentsPrimitivesPaymentRecordsResourceAmount,
-    pub amount_refunded: stripe_shared::PaymentsPrimitivesPaymentRecordsResourceAmount,
-    pub amount_requested: stripe_shared::PaymentsPrimitivesPaymentRecordsResourceAmount,
+    pub amount: stripe_payment::PaymentsPrimitivesPaymentRecordsResourceAmount,
+    pub amount_authorized: stripe_payment::PaymentsPrimitivesPaymentRecordsResourceAmount,
+    pub amount_canceled: stripe_payment::PaymentsPrimitivesPaymentRecordsResourceAmount,
+    pub amount_failed: stripe_payment::PaymentsPrimitivesPaymentRecordsResourceAmount,
+    pub amount_guaranteed: stripe_payment::PaymentsPrimitivesPaymentRecordsResourceAmount,
+    pub amount_refunded: stripe_payment::PaymentsPrimitivesPaymentRecordsResourceAmount,
+    pub amount_requested: stripe_payment::PaymentsPrimitivesPaymentRecordsResourceAmount,
     /// ID of the Connect application that created the PaymentAttemptRecord.
     pub application: Option<String>,
     /// Time at which the object was created. Measured in seconds since the Unix epoch.
     pub created: stripe_types::Timestamp,
     /// Customer information for this payment.
     pub customer_details:
-        Option<stripe_shared::PaymentsPrimitivesPaymentRecordsResourceCustomerDetails>,
+        Option<stripe_payment::PaymentsPrimitivesPaymentRecordsResourceCustomerDetails>,
     /// Indicates whether the customer was present in your checkout flow during this payment.
     pub customer_presence: Option<PaymentAttemptRecordCustomerPresence>,
     /// An arbitrary string attached to the object. Often useful for displaying to users.
     pub description: Option<String>,
     /// Unique identifier for the object.
-    pub id: stripe_payment::PaymentAttemptRecordId,
+    pub id: stripe_shared::PaymentAttemptRecordId,
     /// If the object exists in live mode, the value is `true`.
     /// If the object exists in test mode, the value is `false`.
     pub livemode: bool,
@@ -36,15 +36,15 @@ pub struct PaymentAttemptRecord {
     pub metadata: std::collections::HashMap<String, String>,
     /// Information about the Payment Method debited for this payment.
     pub payment_method_details:
-        Option<stripe_shared::PaymentsPrimitivesPaymentRecordsResourcePaymentMethodDetails>,
+        Option<stripe_payment::PaymentsPrimitivesPaymentRecordsResourcePaymentMethodDetails>,
     /// ID of the Payment Record this Payment Attempt Record belongs to.
     pub payment_record: Option<String>,
-    pub processor_details: stripe_shared::PaymentsPrimitivesPaymentRecordsResourceProcessorDetails,
+    pub processor_details: stripe_payment::PaymentsPrimitivesPaymentRecordsResourceProcessorDetails,
     /// Indicates who reported the payment.
     pub reported_by: PaymentAttemptRecordReportedBy,
     /// Shipping information for this payment.
     pub shipping_details:
-        Option<stripe_shared::PaymentsPrimitivesPaymentRecordsResourceShippingDetails>,
+        Option<stripe_payment::PaymentsPrimitivesPaymentRecordsResourceShippingDetails>,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for PaymentAttemptRecord {
@@ -54,30 +54,31 @@ impl std::fmt::Debug for PaymentAttemptRecord {
 }
 #[doc(hidden)]
 pub struct PaymentAttemptRecordBuilder {
-    amount: Option<stripe_shared::PaymentsPrimitivesPaymentRecordsResourceAmount>,
-    amount_authorized: Option<stripe_shared::PaymentsPrimitivesPaymentRecordsResourceAmount>,
-    amount_canceled: Option<stripe_shared::PaymentsPrimitivesPaymentRecordsResourceAmount>,
-    amount_failed: Option<stripe_shared::PaymentsPrimitivesPaymentRecordsResourceAmount>,
-    amount_guaranteed: Option<stripe_shared::PaymentsPrimitivesPaymentRecordsResourceAmount>,
-    amount_refunded: Option<stripe_shared::PaymentsPrimitivesPaymentRecordsResourceAmount>,
-    amount_requested: Option<stripe_shared::PaymentsPrimitivesPaymentRecordsResourceAmount>,
+    amount: Option<stripe_payment::PaymentsPrimitivesPaymentRecordsResourceAmount>,
+    amount_authorized: Option<stripe_payment::PaymentsPrimitivesPaymentRecordsResourceAmount>,
+    amount_canceled: Option<stripe_payment::PaymentsPrimitivesPaymentRecordsResourceAmount>,
+    amount_failed: Option<stripe_payment::PaymentsPrimitivesPaymentRecordsResourceAmount>,
+    amount_guaranteed: Option<stripe_payment::PaymentsPrimitivesPaymentRecordsResourceAmount>,
+    amount_refunded: Option<stripe_payment::PaymentsPrimitivesPaymentRecordsResourceAmount>,
+    amount_requested: Option<stripe_payment::PaymentsPrimitivesPaymentRecordsResourceAmount>,
     application: Option<Option<String>>,
     created: Option<stripe_types::Timestamp>,
     customer_details:
-        Option<Option<stripe_shared::PaymentsPrimitivesPaymentRecordsResourceCustomerDetails>>,
+        Option<Option<stripe_payment::PaymentsPrimitivesPaymentRecordsResourceCustomerDetails>>,
     customer_presence: Option<Option<PaymentAttemptRecordCustomerPresence>>,
     description: Option<Option<String>>,
-    id: Option<stripe_payment::PaymentAttemptRecordId>,
+    id: Option<stripe_shared::PaymentAttemptRecordId>,
     livemode: Option<bool>,
     metadata: Option<std::collections::HashMap<String, String>>,
-    payment_method_details:
-        Option<Option<stripe_shared::PaymentsPrimitivesPaymentRecordsResourcePaymentMethodDetails>>,
+    payment_method_details: Option<
+        Option<stripe_payment::PaymentsPrimitivesPaymentRecordsResourcePaymentMethodDetails>,
+    >,
     payment_record: Option<Option<String>>,
     processor_details:
-        Option<stripe_shared::PaymentsPrimitivesPaymentRecordsResourceProcessorDetails>,
+        Option<stripe_payment::PaymentsPrimitivesPaymentRecordsResourceProcessorDetails>,
     reported_by: Option<PaymentAttemptRecordReportedBy>,
     shipping_details:
-        Option<Option<stripe_shared::PaymentsPrimitivesPaymentRecordsResourceShippingDetails>>,
+        Option<Option<stripe_payment::PaymentsPrimitivesPaymentRecordsResourceShippingDetails>>,
 }
 
 #[allow(
@@ -91,8 +92,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -231,10 +232,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for PaymentAttemptRecord {
-        type Builder = PaymentAttemptRecordBuilder;
     }
 
     impl FromValueOpt for PaymentAttemptRecord {
@@ -450,7 +447,8 @@ impl<'de> serde::Deserialize<'de> for PaymentAttemptRecordReportedBy {
     }
 }
 impl stripe_types::Object for PaymentAttemptRecord {
-    type Id = stripe_payment::PaymentAttemptRecordId;
+    type Id = stripe_shared::PaymentAttemptRecordId;
+    const OBJECT_TYPE: Option<&'static str> = Some("payment_attempt_record");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -459,4 +457,4 @@ impl stripe_types::Object for PaymentAttemptRecord {
         self.id
     }
 }
-stripe_types::def_id!(PaymentAttemptRecordId);
+impl stripe_types::ExpandsTo<PaymentAttemptRecord> for stripe_shared::PaymentAttemptRecordId {}

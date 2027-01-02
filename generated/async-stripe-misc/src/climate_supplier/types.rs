@@ -4,7 +4,7 @@
 #[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
 pub struct ClimateSupplier {
     /// Unique identifier for the object.
-    pub id: stripe_misc::ClimateSupplierId,
+    pub id: stripe_shared::ClimateSupplierId,
     /// Link to a webpage to learn more about the supplier.
     pub info_url: String,
     /// Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.
@@ -24,7 +24,7 @@ impl std::fmt::Debug for ClimateSupplier {
 }
 #[doc(hidden)]
 pub struct ClimateSupplierBuilder {
-    id: Option<stripe_misc::ClimateSupplierId>,
+    id: Option<stripe_shared::ClimateSupplierId>,
     info_url: Option<String>,
     livemode: Option<bool>,
     locations: Option<Vec<stripe_misc::ClimateRemovalsLocation>>,
@@ -43,8 +43,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -120,10 +120,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for ClimateSupplier {
-        type Builder = ClimateSupplierBuilder;
     }
 
     impl FromValueOpt for ClimateSupplier {
@@ -243,7 +239,8 @@ impl<'de> serde::Deserialize<'de> for ClimateSupplierRemovalPathway {
     }
 }
 impl stripe_types::Object for ClimateSupplier {
-    type Id = stripe_misc::ClimateSupplierId;
+    type Id = stripe_shared::ClimateSupplierId;
+    const OBJECT_TYPE: Option<&'static str> = Some("climate.supplier");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -252,4 +249,4 @@ impl stripe_types::Object for ClimateSupplier {
         self.id
     }
 }
-stripe_types::def_id!(ClimateSupplierId);
+impl stripe_types::ExpandsTo<ClimateSupplier> for stripe_shared::ClimateSupplierId {}

@@ -1,0 +1,137 @@
+#[derive(Clone, Eq, PartialEq)]
+#[cfg_attr(not(feature = "redact-generated-debug"), derive(Debug))]
+#[cfg_attr(feature = "serialize", derive(serde::Serialize))]
+#[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
+pub struct IssuingTransactionFlightDataLeg {
+    /// The three-letter IATA airport code of the flight's destination.
+    pub arrival_airport_code: Option<String>,
+    /// The airline carrier code.
+    pub carrier: Option<String>,
+    /// The three-letter IATA airport code that the flight departed from.
+    pub departure_airport_code: Option<String>,
+    /// The flight number.
+    pub flight_number: Option<String>,
+    /// The flight's service class.
+    pub service_class: Option<String>,
+    /// Whether a stopover is allowed on this flight.
+    pub stopover_allowed: Option<bool>,
+}
+#[cfg(feature = "redact-generated-debug")]
+impl std::fmt::Debug for IssuingTransactionFlightDataLeg {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.debug_struct("IssuingTransactionFlightDataLeg").finish_non_exhaustive()
+    }
+}
+#[doc(hidden)]
+pub struct IssuingTransactionFlightDataLegBuilder {
+    arrival_airport_code: Option<Option<String>>,
+    carrier: Option<Option<String>>,
+    departure_airport_code: Option<Option<String>>,
+    flight_number: Option<Option<String>>,
+    service_class: Option<Option<String>>,
+    stopover_allowed: Option<Option<bool>>,
+}
+
+#[allow(
+    unused_variables,
+    irrefutable_let_patterns,
+    clippy::let_unit_value,
+    clippy::match_single_binding,
+    clippy::single_match
+)]
+const _: () = {
+    use miniserde::de::{Map, Visitor};
+    use miniserde::json::Value;
+    use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
+    use stripe_types::miniserde_helpers::FromValueOpt;
+
+    make_place!(Place);
+
+    impl Deserialize for IssuingTransactionFlightDataLeg {
+        fn begin(out: &mut Option<Self>) -> &mut dyn Visitor {
+            Place::new(out)
+        }
+    }
+
+    struct Builder<'a> {
+        out: &'a mut Option<IssuingTransactionFlightDataLeg>,
+        builder: IssuingTransactionFlightDataLegBuilder,
+    }
+
+    impl Visitor for Place<IssuingTransactionFlightDataLeg> {
+        fn map(&mut self) -> Result<Box<dyn Map + '_>> {
+            Ok(Box::new(Builder {
+                out: &mut self.out,
+                builder: IssuingTransactionFlightDataLegBuilder::deser_default(),
+            }))
+        }
+    }
+
+    impl MapBuilder for IssuingTransactionFlightDataLegBuilder {
+        type Out = IssuingTransactionFlightDataLeg;
+        fn key(&mut self, k: &str) -> Result<&mut dyn Visitor> {
+            Ok(match k {
+                "arrival_airport_code" => Deserialize::begin(&mut self.arrival_airport_code),
+                "carrier" => Deserialize::begin(&mut self.carrier),
+                "departure_airport_code" => Deserialize::begin(&mut self.departure_airport_code),
+                "flight_number" => Deserialize::begin(&mut self.flight_number),
+                "service_class" => Deserialize::begin(&mut self.service_class),
+                "stopover_allowed" => Deserialize::begin(&mut self.stopover_allowed),
+                _ => <dyn Visitor>::ignore(),
+            })
+        }
+
+        fn deser_default() -> Self {
+            Self {
+                arrival_airport_code: Some(None),
+                carrier: Some(None),
+                departure_airport_code: Some(None),
+                flight_number: Some(None),
+                service_class: Some(None),
+                stopover_allowed: Some(None),
+            }
+        }
+
+        fn take_out(&mut self) -> Option<Self::Out> {
+            match core::mem::replace(self, Self::deser_default()) {
+                Self {
+                    arrival_airport_code: Some(arrival_airport_code),
+                    carrier: Some(carrier),
+                    departure_airport_code: Some(departure_airport_code),
+                    flight_number: Some(flight_number),
+                    service_class: Some(service_class),
+                    stopover_allowed: Some(stopover_allowed),
+                } => Some(Self::Out {
+                    arrival_airport_code,
+                    carrier,
+                    departure_airport_code,
+                    flight_number,
+                    service_class,
+                    stopover_allowed,
+                }),
+                builder => {
+                    *self = builder;
+                    None
+                }
+            }
+        }
+    }
+
+    impl Map for Builder<'_> {
+        fn key(&mut self, k: &str) -> Result<&mut dyn Visitor> {
+            self.builder.key(k)
+        }
+
+        fn finish(&mut self) -> Result<()> {
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
+            Ok(())
+        }
+    }
+
+    impl FromValueOpt for IssuingTransactionFlightDataLeg {
+        fn from_value(v: Value) -> Option<Self> {
+            stripe_types::miniserde_helpers::from_value_via_deserialize(v)
+        }
+    }
+};

@@ -19,7 +19,7 @@ pub struct BillingPortalSession {
     /// Behavior after the portal session expires.
     pub after_expiration: Option<stripe_billing::PortalAfterExpiration>,
     /// The configuration used by this session, describing the features available.
-    pub configuration: stripe_types::Expandable<stripe_billing::BillingPortalConfiguration>,
+    pub configuration: stripe_types::Expandable<stripe_shared::BillingPortalConfigurationId>,
     /// Time at which the object was created. Measured in seconds since the Unix epoch.
     pub created: stripe_types::Timestamp,
     /// The ID of the customer for this session.
@@ -30,7 +30,7 @@ pub struct BillingPortalSession {
     /// See the [docs](https://docs.stripe.com/customer-management/portal-deep-links) to learn more about using customer portal deep links and flows.
     pub flow: Option<stripe_billing::PortalFlowsFlow>,
     /// Unique identifier for the object.
-    pub id: stripe_billing::BillingPortalSessionId,
+    pub id: stripe_shared::BillingPortalSessionId,
     /// If the object exists in live mode, the value is `true`.
     /// If the object exists in test mode, the value is `false`.
     pub livemode: bool,
@@ -56,12 +56,12 @@ impl std::fmt::Debug for BillingPortalSession {
 #[doc(hidden)]
 pub struct BillingPortalSessionBuilder {
     after_expiration: Option<Option<stripe_billing::PortalAfterExpiration>>,
-    configuration: Option<stripe_types::Expandable<stripe_billing::BillingPortalConfiguration>>,
+    configuration: Option<stripe_types::Expandable<stripe_shared::BillingPortalConfigurationId>>,
     created: Option<stripe_types::Timestamp>,
     customer: Option<String>,
     customer_account: Option<Option<String>>,
     flow: Option<Option<stripe_billing::PortalFlowsFlow>>,
-    id: Option<stripe_billing::BillingPortalSessionId>,
+    id: Option<stripe_shared::BillingPortalSessionId>,
     livemode: Option<bool>,
     locale: Option<Option<stripe_billing::BillingPortalSessionLocale>>,
     on_behalf_of: Option<Option<String>>,
@@ -80,8 +80,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -190,10 +190,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for BillingPortalSession {
-        type Builder = BillingPortalSessionBuilder;
-    }
-
     impl FromValueOpt for BillingPortalSession {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -223,7 +219,8 @@ impl serde::Serialize for BillingPortalSession {
     }
 }
 impl stripe_types::Object for BillingPortalSession {
-    type Id = stripe_billing::BillingPortalSessionId;
+    type Id = stripe_shared::BillingPortalSessionId;
+    const OBJECT_TYPE: Option<&'static str> = Some("billing_portal.session");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -232,7 +229,7 @@ impl stripe_types::Object for BillingPortalSession {
         self.id
     }
 }
-stripe_types::def_id!(BillingPortalSessionId);
+impl stripe_types::ExpandsTo<BillingPortalSession> for stripe_shared::BillingPortalSessionId {}
 #[derive(Clone, Eq, PartialEq)]
 #[non_exhaustive]
 pub enum BillingPortalSessionLocale {

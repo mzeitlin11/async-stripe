@@ -16,7 +16,7 @@ pub struct ScheduledQueryRun {
     /// The file object representing the results of the query.
     pub file: Option<stripe_shared::File>,
     /// Unique identifier for the object.
-    pub id: stripe_misc::ScheduledQueryRunId,
+    pub id: stripe_shared::ScheduledQueryRunId,
     /// If the object exists in live mode, the value is `true`.
     /// If the object exists in test mode, the value is `false`.
     pub livemode: bool,
@@ -41,7 +41,7 @@ pub struct ScheduledQueryRunBuilder {
     data_load_time: Option<stripe_types::Timestamp>,
     error: Option<Option<stripe_misc::SigmaScheduledQueryRunError>>,
     file: Option<Option<stripe_shared::File>>,
-    id: Option<stripe_misc::ScheduledQueryRunId>,
+    id: Option<stripe_shared::ScheduledQueryRunId>,
     livemode: Option<bool>,
     result_available_until: Option<stripe_types::Timestamp>,
     sql: Option<String>,
@@ -60,8 +60,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -162,10 +162,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for ScheduledQueryRun {
-        type Builder = ScheduledQueryRunBuilder;
-    }
-
     impl FromValueOpt for ScheduledQueryRun {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -193,7 +189,8 @@ impl serde::Serialize for ScheduledQueryRun {
     }
 }
 impl stripe_types::Object for ScheduledQueryRun {
-    type Id = stripe_misc::ScheduledQueryRunId;
+    type Id = stripe_shared::ScheduledQueryRunId;
+    const OBJECT_TYPE: Option<&'static str> = Some("scheduled_query_run");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -202,4 +199,4 @@ impl stripe_types::Object for ScheduledQueryRun {
         self.id
     }
 }
-stripe_types::def_id!(ScheduledQueryRunId);
+impl stripe_types::ExpandsTo<ScheduledQueryRun> for stripe_shared::ScheduledQueryRunId {}

@@ -239,7 +239,7 @@ impl RetrieveTreasuryTransactionEntryBuilder {
 #[derive(serde::Serialize)]
 pub struct RetrieveTreasuryTransactionEntry {
     inner: RetrieveTreasuryTransactionEntryBuilder,
-    id: stripe_treasury::TreasuryTransactionEntryId,
+    id: stripe_shared::TreasuryTransactionEntryId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for RetrieveTreasuryTransactionEntry {
@@ -249,7 +249,7 @@ impl std::fmt::Debug for RetrieveTreasuryTransactionEntry {
 }
 impl RetrieveTreasuryTransactionEntry {
     /// Construct a new `RetrieveTreasuryTransactionEntry`.
-    pub fn new(id: impl Into<stripe_treasury::TreasuryTransactionEntryId>) -> Self {
+    pub fn new(id: impl Into<stripe_shared::TreasuryTransactionEntryId>) -> Self {
         Self { id: id.into(), inner: RetrieveTreasuryTransactionEntryBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.

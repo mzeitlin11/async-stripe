@@ -4,7 +4,7 @@
 #[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
 pub struct ThresholdsResourceUsageAlertFilter {
     /// Limit the scope of the alert to this customer ID
-    pub customer: Option<stripe_types::Expandable<stripe_shared::Customer>>,
+    pub customer: Option<stripe_types::Expandable<stripe_shared::CustomerId>>,
     #[cfg_attr(any(feature = "deserialize", feature = "serialize"), serde(rename = "type"))]
     pub type_: ThresholdsResourceUsageAlertFilterType,
 }
@@ -16,7 +16,7 @@ impl std::fmt::Debug for ThresholdsResourceUsageAlertFilter {
 }
 #[doc(hidden)]
 pub struct ThresholdsResourceUsageAlertFilterBuilder {
-    customer: Option<Option<stripe_types::Expandable<stripe_shared::Customer>>>,
+    customer: Option<Option<stripe_types::Expandable<stripe_shared::CustomerId>>>,
     type_: Option<ThresholdsResourceUsageAlertFilterType>,
 }
 
@@ -31,8 +31,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -92,10 +92,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for ThresholdsResourceUsageAlertFilter {
-        type Builder = ThresholdsResourceUsageAlertFilterBuilder;
     }
 
     impl FromValueOpt for ThresholdsResourceUsageAlertFilter {

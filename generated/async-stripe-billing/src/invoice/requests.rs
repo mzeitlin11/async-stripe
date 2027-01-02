@@ -42,7 +42,7 @@ impl DeleteInvoice {
 }
 
 impl StripeRequest for DeleteInvoice {
-    type Output = stripe_shared::DeletedInvoice;
+    type Output = stripe_billing::DeletedInvoice;
 
     fn build(&self) -> RequestBuilder {
         let invoice = &self.invoice;
@@ -54,7 +54,7 @@ impl StripeRequest for DeleteInvoice {
 #[derive(serde::Serialize)]
 struct ListInvoiceBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
-    collection_method: Option<stripe_shared::InvoiceCollectionMethod>,
+    collection_method: Option<stripe_billing::InvoiceCollectionMethod>,
     #[serde(skip_serializing_if = "Option::is_none")]
     created: Option<stripe_types::RangeQueryTs>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -72,7 +72,7 @@ struct ListInvoiceBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     starting_after: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    status: Option<stripe_shared::InvoiceStatus>,
+    status: Option<stripe_billing::InvoiceStatus>,
     #[serde(skip_serializing_if = "Option::is_none")]
     subscription: Option<String>,
 }
@@ -121,7 +121,7 @@ impl ListInvoice {
     /// The collection method of the invoice to retrieve. Either `charge_automatically` or `send_invoice`.
     pub fn collection_method(
         mut self,
-        collection_method: impl Into<stripe_shared::InvoiceCollectionMethod>,
+        collection_method: impl Into<stripe_billing::InvoiceCollectionMethod>,
     ) -> Self {
         self.inner.collection_method = Some(collection_method.into());
         self
@@ -172,7 +172,7 @@ impl ListInvoice {
     }
     /// The status of the invoice, one of `draft`, `open`, `paid`, `uncollectible`, or `void`.
     /// [Learn more](https://docs.stripe.com/billing/invoices/workflow#workflow-overview).
-    pub fn status(mut self, status: impl Into<stripe_shared::InvoiceStatus>) -> Self {
+    pub fn status(mut self, status: impl Into<stripe_billing::InvoiceStatus>) -> Self {
         self.inner.status = Some(status.into());
         self
     }
@@ -206,13 +206,13 @@ impl ListInvoice {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_shared::Invoice>> {
+    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_billing::Invoice>> {
         stripe_client_core::ListPaginator::new_list("/invoices", &self.inner)
     }
 }
 
 impl StripeRequest for ListInvoice {
-    type Output = stripe_types::List<stripe_shared::Invoice>;
+    type Output = stripe_types::List<stripe_billing::Invoice>;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Get, "/invoices").query(&self.inner)
@@ -280,7 +280,7 @@ impl RetrieveInvoice {
 }
 
 impl StripeRequest for RetrieveInvoice {
-    type Output = stripe_shared::Invoice;
+    type Output = stripe_billing::Invoice;
 
     fn build(&self) -> RequestBuilder {
         let invoice = &self.invoice;
@@ -371,13 +371,13 @@ impl SearchInvoice {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::SearchList<stripe_shared::Invoice>> {
+    ) -> stripe_client_core::ListPaginator<stripe_types::SearchList<stripe_billing::Invoice>> {
         stripe_client_core::ListPaginator::new_search_list("/invoices/search", &self.inner)
     }
 }
 
 impl StripeRequest for SearchInvoice {
-    type Output = stripe_types::SearchList<stripe_shared::Invoice>;
+    type Output = stripe_types::SearchList<stripe_billing::Invoice>;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Get, "/invoices/search").query(&self.inner)
@@ -398,7 +398,7 @@ struct CreateInvoiceBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     automatically_finalizes_at: Option<stripe_types::Timestamp>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    collection_method: Option<stripe_shared::InvoiceCollectionMethod>,
+    collection_method: Option<stripe_billing::InvoiceCollectionMethod>,
     #[serde(skip_serializing_if = "Option::is_none")]
     currency: Option<stripe_types::Currency>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -3924,7 +3924,7 @@ impl CreateInvoice {
     /// Defaults to `charge_automatically`.
     pub fn collection_method(
         mut self,
-        collection_method: impl Into<stripe_shared::InvoiceCollectionMethod>,
+        collection_method: impl Into<stripe_billing::InvoiceCollectionMethod>,
     ) -> Self {
         self.inner.collection_method = Some(collection_method.into());
         self
@@ -4131,7 +4131,7 @@ impl CreateInvoice {
 }
 
 impl StripeRequest for CreateInvoice {
-    type Output = stripe_shared::Invoice;
+    type Output = stripe_billing::Invoice;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Post, "/invoices").form(&self.inner)
@@ -4152,7 +4152,7 @@ struct UpdateInvoiceBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     automatically_finalizes_at: Option<stripe_types::Timestamp>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    collection_method: Option<stripe_shared::InvoiceCollectionMethod>,
+    collection_method: Option<stripe_billing::InvoiceCollectionMethod>,
     #[serde(skip_serializing_if = "Option::is_none")]
     custom_fields: Option<Vec<CustomFieldParams>>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -7494,7 +7494,7 @@ impl UpdateInvoice {
     /// This field can be updated only on `draft` invoices.
     pub fn collection_method(
         mut self,
-        collection_method: impl Into<stripe_shared::InvoiceCollectionMethod>,
+        collection_method: impl Into<stripe_billing::InvoiceCollectionMethod>,
     ) -> Self {
         self.inner.collection_method = Some(collection_method.into());
         self
@@ -7663,7 +7663,7 @@ impl UpdateInvoice {
 }
 
 impl StripeRequest for UpdateInvoice {
-    type Output = stripe_shared::Invoice;
+    type Output = stripe_billing::Invoice;
 
     fn build(&self) -> RequestBuilder {
         let invoice = &self.invoice;
@@ -8461,7 +8461,7 @@ impl AddLinesInvoice {
 }
 
 impl StripeRequest for AddLinesInvoice {
-    type Output = stripe_shared::Invoice;
+    type Output = stripe_billing::Invoice;
 
     fn build(&self) -> RequestBuilder {
         let invoice = &self.invoice;
@@ -8554,7 +8554,7 @@ impl AttachPaymentInvoice {
 }
 
 impl StripeRequest for AttachPaymentInvoice {
-    type Output = stripe_shared::Invoice;
+    type Output = stripe_billing::Invoice;
 
     fn build(&self) -> RequestBuilder {
         let invoice = &self.invoice;
@@ -8633,7 +8633,7 @@ impl FinalizeInvoiceInvoice {
 }
 
 impl StripeRequest for FinalizeInvoiceInvoice {
-    type Output = stripe_shared::Invoice;
+    type Output = stripe_billing::Invoice;
 
     fn build(&self) -> RequestBuilder {
         let invoice = &self.invoice;
@@ -8703,7 +8703,7 @@ impl MarkUncollectibleInvoice {
 }
 
 impl StripeRequest for MarkUncollectibleInvoice {
-    type Output = stripe_shared::Invoice;
+    type Output = stripe_billing::Invoice;
 
     fn build(&self) -> RequestBuilder {
         let invoice = &self.invoice;
@@ -8836,7 +8836,7 @@ impl PayInvoice {
 }
 
 impl StripeRequest for PayInvoice {
-    type Output = stripe_shared::Invoice;
+    type Output = stripe_billing::Invoice;
 
     fn build(&self) -> RequestBuilder {
         let invoice = &self.invoice;
@@ -9024,7 +9024,7 @@ impl RemoveLinesInvoice {
 }
 
 impl StripeRequest for RemoveLinesInvoice {
-    type Output = stripe_shared::Invoice;
+    type Output = stripe_billing::Invoice;
 
     fn build(&self) -> RequestBuilder {
         let invoice = &self.invoice;
@@ -9098,7 +9098,7 @@ impl SendInvoiceInvoice {
 }
 
 impl StripeRequest for SendInvoiceInvoice {
-    type Output = stripe_shared::Invoice;
+    type Output = stripe_billing::Invoice;
 
     fn build(&self) -> RequestBuilder {
         let invoice = &self.invoice;
@@ -9895,7 +9895,7 @@ impl UpdateLinesInvoice {
 }
 
 impl StripeRequest for UpdateLinesInvoice {
-    type Output = stripe_shared::Invoice;
+    type Output = stripe_billing::Invoice;
 
     fn build(&self) -> RequestBuilder {
         let invoice = &self.invoice;
@@ -9971,7 +9971,7 @@ impl VoidInvoiceInvoice {
 }
 
 impl StripeRequest for VoidInvoiceInvoice {
-    type Output = stripe_shared::Invoice;
+    type Output = stripe_billing::Invoice;
 
     fn build(&self) -> RequestBuilder {
         let invoice = &self.invoice;
@@ -12981,7 +12981,7 @@ pub struct CreatePreviewInvoiceScheduleDetailsPhases {
     /// When sending an invoice, Stripe will email your customer an invoice with payment instructions and mark the subscription as `active`.
     /// Defaults to `charge_automatically` on creation.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub collection_method: Option<stripe_shared::InvoiceCollectionMethod>,
+    pub collection_method: Option<stripe_billing::InvoiceCollectionMethod>,
     /// Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase.
     /// Must be a [supported currency](https://stripe.com/docs/currencies).
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -16574,7 +16574,7 @@ impl CreatePreviewInvoice {
 }
 
 impl StripeRequest for CreatePreviewInvoice {
-    type Output = stripe_shared::Invoice;
+    type Output = stripe_billing::Invoice;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Post, "/invoices/create_preview").form(&self.inner)

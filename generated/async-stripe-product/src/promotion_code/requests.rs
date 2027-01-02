@@ -148,13 +148,13 @@ impl ListPromotionCode {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_shared::PromotionCode>> {
+    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_product::PromotionCode>> {
         stripe_client_core::ListPaginator::new_list("/promotion_codes", &self.inner)
     }
 }
 
 impl StripeRequest for ListPromotionCode {
-    type Output = stripe_types::List<stripe_shared::PromotionCode>;
+    type Output = stripe_types::List<stripe_product::PromotionCode>;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Get, "/promotion_codes").query(&self.inner)
@@ -223,7 +223,7 @@ impl RetrievePromotionCode {
 }
 
 impl StripeRequest for RetrievePromotionCode {
-    type Output = stripe_shared::PromotionCode;
+    type Output = stripe_product::PromotionCode;
 
     fn build(&self) -> RequestBuilder {
         let promotion_code = &self.promotion_code;
@@ -510,7 +510,7 @@ impl CreatePromotionCode {
 }
 
 impl StripeRequest for CreatePromotionCode {
-    type Output = stripe_shared::PromotionCode;
+    type Output = stripe_product::PromotionCode;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Post, "/promotion_codes").form(&self.inner)
@@ -637,7 +637,7 @@ impl UpdatePromotionCode {
 }
 
 impl StripeRequest for UpdatePromotionCode {
-    type Output = stripe_shared::PromotionCode;
+    type Output = stripe_product::PromotionCode;
 
     fn build(&self) -> RequestBuilder {
         let promotion_code = &self.promotion_code;

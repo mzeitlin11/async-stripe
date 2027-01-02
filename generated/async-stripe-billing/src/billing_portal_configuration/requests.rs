@@ -153,7 +153,7 @@ impl RetrieveBillingPortalConfigurationBuilder {
 #[derive(serde::Serialize)]
 pub struct RetrieveBillingPortalConfiguration {
     inner: RetrieveBillingPortalConfigurationBuilder,
-    configuration: stripe_billing::BillingPortalConfigurationId,
+    configuration: stripe_shared::BillingPortalConfigurationId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for RetrieveBillingPortalConfiguration {
@@ -163,7 +163,7 @@ impl std::fmt::Debug for RetrieveBillingPortalConfiguration {
 }
 impl RetrieveBillingPortalConfiguration {
     /// Construct a new `RetrieveBillingPortalConfiguration`.
-    pub fn new(configuration: impl Into<stripe_billing::BillingPortalConfigurationId>) -> Self {
+    pub fn new(configuration: impl Into<stripe_shared::BillingPortalConfigurationId>) -> Self {
         Self {
             configuration: configuration.into(),
             inner: RetrieveBillingPortalConfigurationBuilder::new(),
@@ -3145,7 +3145,7 @@ impl UpdateBillingPortalConfigurationLoginPage {
 #[derive(serde::Serialize)]
 pub struct UpdateBillingPortalConfiguration {
     inner: UpdateBillingPortalConfigurationBuilder,
-    configuration: stripe_billing::BillingPortalConfigurationId,
+    configuration: stripe_shared::BillingPortalConfigurationId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for UpdateBillingPortalConfiguration {
@@ -3155,7 +3155,7 @@ impl std::fmt::Debug for UpdateBillingPortalConfiguration {
 }
 impl UpdateBillingPortalConfiguration {
     /// Construct a new `UpdateBillingPortalConfiguration`.
-    pub fn new(configuration: impl Into<stripe_billing::BillingPortalConfigurationId>) -> Self {
+    pub fn new(configuration: impl Into<stripe_shared::BillingPortalConfigurationId>) -> Self {
         Self {
             configuration: configuration.into(),
             inner: UpdateBillingPortalConfigurationBuilder::new(),

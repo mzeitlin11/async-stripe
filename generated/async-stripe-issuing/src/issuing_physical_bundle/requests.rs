@@ -15,10 +15,10 @@ struct ListIssuingPhysicalBundleBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     starting_after: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    status: Option<stripe_shared::IssuingPhysicalBundleStatus>,
+    status: Option<stripe_issuing::IssuingPhysicalBundleStatus>,
     #[serde(rename = "type")]
     #[serde(skip_serializing_if = "Option::is_none")]
-    type_: Option<stripe_shared::IssuingPhysicalBundleType>,
+    type_: Option<stripe_issuing::IssuingPhysicalBundleType>,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for ListIssuingPhysicalBundleBuilder {
@@ -83,12 +83,15 @@ impl ListIssuingPhysicalBundle {
         self
     }
     /// Only return physical bundles with the given status.
-    pub fn status(mut self, status: impl Into<stripe_shared::IssuingPhysicalBundleStatus>) -> Self {
+    pub fn status(
+        mut self,
+        status: impl Into<stripe_issuing::IssuingPhysicalBundleStatus>,
+    ) -> Self {
         self.inner.status = Some(status.into());
         self
     }
     /// Only return physical bundles with the given type.
-    pub fn type_(mut self, type_: impl Into<stripe_shared::IssuingPhysicalBundleType>) -> Self {
+    pub fn type_(mut self, type_: impl Into<stripe_issuing::IssuingPhysicalBundleType>) -> Self {
         self.inner.type_ = Some(type_.into());
         self
     }
@@ -117,14 +120,14 @@ impl ListIssuingPhysicalBundle {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_shared::IssuingPhysicalBundle>>
+    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_issuing::IssuingPhysicalBundle>>
     {
         stripe_client_core::ListPaginator::new_list("/issuing/physical_bundles", &self.inner)
     }
 }
 
 impl StripeRequest for ListIssuingPhysicalBundle {
-    type Output = stripe_types::List<stripe_shared::IssuingPhysicalBundle>;
+    type Output = stripe_types::List<stripe_issuing::IssuingPhysicalBundle>;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Get, "/issuing/physical_bundles").query(&self.inner)
@@ -195,7 +198,7 @@ impl RetrieveIssuingPhysicalBundle {
 }
 
 impl StripeRequest for RetrieveIssuingPhysicalBundle {
-    type Output = stripe_shared::IssuingPhysicalBundle;
+    type Output = stripe_issuing::IssuingPhysicalBundle;
 
     fn build(&self) -> RequestBuilder {
         let physical_bundle = &self.physical_bundle;

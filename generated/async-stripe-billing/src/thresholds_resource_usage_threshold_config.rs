@@ -10,7 +10,7 @@ pub struct ThresholdsResourceUsageThresholdConfig {
     /// The value at which this alert will trigger.
     pub gte: i64,
     /// The [Billing Meter](/api/billing/meter) ID whose usage is monitored.
-    pub meter: stripe_types::Expandable<stripe_billing::BillingMeter>,
+    pub meter: stripe_types::Expandable<stripe_shared::BillingMeterId>,
     /// Defines how the alert will behave.
     pub recurrence: ThresholdsResourceUsageThresholdConfigRecurrence,
 }
@@ -24,7 +24,7 @@ impl std::fmt::Debug for ThresholdsResourceUsageThresholdConfig {
 pub struct ThresholdsResourceUsageThresholdConfigBuilder {
     filters: Option<Option<Vec<stripe_billing::ThresholdsResourceUsageAlertFilter>>>,
     gte: Option<i64>,
-    meter: Option<stripe_types::Expandable<stripe_billing::BillingMeter>>,
+    meter: Option<stripe_types::Expandable<stripe_shared::BillingMeterId>>,
     recurrence: Option<ThresholdsResourceUsageThresholdConfigRecurrence>,
 }
 
@@ -39,8 +39,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -105,10 +105,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for ThresholdsResourceUsageThresholdConfig {
-        type Builder = ThresholdsResourceUsageThresholdConfigBuilder;
     }
 
     impl FromValueOpt for ThresholdsResourceUsageThresholdConfig {

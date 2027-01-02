@@ -16,7 +16,7 @@ pub struct Payout {
     pub amount: i64,
     /// The application fee (if any) for the payout.
     /// [See the Connect documentation](https://docs.stripe.com/connect/instant-payouts#monetization-and-fees) for details.
-    pub application_fee: Option<stripe_types::Expandable<stripe_shared::ApplicationFee>>,
+    pub application_fee: Option<stripe_types::Expandable<stripe_shared::ApplicationFeeId>>,
     /// The amount of the application fee (if any) requested for the payout.
     /// [See the Connect documentation](https://docs.stripe.com/connect/instant-payouts#monetization-and-fees) for details.
     pub application_fee_amount: Option<i64>,
@@ -26,7 +26,7 @@ pub struct Payout {
     /// Returns `true` if the payout is created by an [automated payout schedule](https://docs.stripe.com/payouts#payout-schedule) and `false` if it's [requested manually](https://stripe.com/docs/payouts#manual-payouts).
     pub automatic: bool,
     /// ID of the balance transaction that describes the impact of this payout on your account balance.
-    pub balance_transaction: Option<stripe_types::Expandable<stripe_shared::BalanceTransaction>>,
+    pub balance_transaction: Option<stripe_types::Expandable<stripe_shared::BalanceTransactionId>>,
     /// Time at which the object was created. Measured in seconds since the Unix epoch.
     pub created: stripe_types::Timestamp,
     /// Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase.
@@ -35,10 +35,13 @@ pub struct Payout {
     /// An arbitrary string attached to the object. Often useful for displaying to users.
     pub description: Option<String>,
     /// ID of the bank account or card the payout is sent to.
-    pub destination: Option<stripe_types::Expandable<stripe_shared::ExternalAccount>>,
+    ///
+    /// The object may have been deleted since, and then cannot be read if expanded.
+    /// See `ExpandError::Deleted`.
+    pub destination: Option<stripe_types::Expandable<stripe_shared::ExternalAccountId>>,
     /// If the payout fails or cancels, this is the ID of the balance transaction that reverses the initial balance transaction and returns the funds from the failed payout back in your balance.
     pub failure_balance_transaction:
-        Option<stripe_types::Expandable<stripe_shared::BalanceTransaction>>,
+        Option<stripe_types::Expandable<stripe_shared::BalanceTransactionId>>,
     /// Error code that provides a reason for a payout failure, if available.
     pub failure_code: Option<String>,
     /// Message that provides the reason for a payout failure, if available.
@@ -56,13 +59,13 @@ pub struct Payout {
     /// Learn more about [bank support for Instant Payouts](https://stripe.com/docs/payouts/instant-payouts-banks).
     pub method: String,
     /// If the payout reverses another, this is the ID of the original payout.
-    pub original_payout: Option<stripe_types::Expandable<stripe_shared::Payout>>,
+    pub original_payout: Option<stripe_types::Expandable<stripe_shared::PayoutId>>,
     /// ID of the v2 FinancialAccount the funds are sent to.
     pub payout_method: Option<String>,
     /// If `completed`, you can use the [Balance Transactions API](https://docs.stripe.com/api/balance_transactions/list#balance_transaction_list-payout) to list all balance transactions that are paid out in this payout.
     pub reconciliation_status: PayoutReconciliationStatus,
     /// If the payout reverses, this is the ID of the payout that reverses this payout.
-    pub reversed_by: Option<stripe_types::Expandable<stripe_shared::Payout>>,
+    pub reversed_by: Option<stripe_types::Expandable<stripe_shared::PayoutId>>,
     /// The source balance this payout came from, which can be one of the following: `card`, `fpx`, or `bank_account`.
     pub source_type: String,
     /// Extra information about a payout that displays on the user's bank statement.
@@ -88,28 +91,28 @@ impl std::fmt::Debug for Payout {
 #[doc(hidden)]
 pub struct PayoutBuilder {
     amount: Option<i64>,
-    application_fee: Option<Option<stripe_types::Expandable<stripe_shared::ApplicationFee>>>,
+    application_fee: Option<Option<stripe_types::Expandable<stripe_shared::ApplicationFeeId>>>,
     application_fee_amount: Option<Option<i64>>,
     arrival_date: Option<stripe_types::Timestamp>,
     automatic: Option<bool>,
     balance_transaction:
-        Option<Option<stripe_types::Expandable<stripe_shared::BalanceTransaction>>>,
+        Option<Option<stripe_types::Expandable<stripe_shared::BalanceTransactionId>>>,
     created: Option<stripe_types::Timestamp>,
     currency: Option<stripe_types::Currency>,
     description: Option<Option<String>>,
-    destination: Option<Option<stripe_types::Expandable<stripe_shared::ExternalAccount>>>,
+    destination: Option<Option<stripe_types::Expandable<stripe_shared::ExternalAccountId>>>,
     failure_balance_transaction:
-        Option<Option<stripe_types::Expandable<stripe_shared::BalanceTransaction>>>,
+        Option<Option<stripe_types::Expandable<stripe_shared::BalanceTransactionId>>>,
     failure_code: Option<Option<String>>,
     failure_message: Option<Option<String>>,
     id: Option<stripe_shared::PayoutId>,
     livemode: Option<bool>,
     metadata: Option<Option<std::collections::HashMap<String, String>>>,
     method: Option<String>,
-    original_payout: Option<Option<stripe_types::Expandable<stripe_shared::Payout>>>,
+    original_payout: Option<Option<stripe_types::Expandable<stripe_shared::PayoutId>>>,
     payout_method: Option<Option<String>>,
     reconciliation_status: Option<PayoutReconciliationStatus>,
-    reversed_by: Option<Option<stripe_types::Expandable<stripe_shared::Payout>>>,
+    reversed_by: Option<Option<stripe_types::Expandable<stripe_shared::PayoutId>>>,
     source_type: Option<String>,
     statement_descriptor: Option<Option<String>>,
     status: Option<String>,
@@ -128,8 +131,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -291,10 +294,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for Payout {
-        type Builder = PayoutBuilder;
     }
 
     impl FromValueOpt for Payout {
@@ -512,6 +511,7 @@ impl<'de> serde::Deserialize<'de> for PayoutType {
 }
 impl stripe_types::Object for Payout {
     type Id = stripe_shared::PayoutId;
+    const OBJECT_TYPE: Option<&'static str> = Some("payout");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -520,4 +520,5 @@ impl stripe_types::Object for Payout {
         self.id
     }
 }
-stripe_types::def_id!(PayoutId);
+impl stripe_types::ExpandsTo<Payout> for stripe_shared::BalanceTransactionSourceId {}
+impl stripe_types::ExpandsTo<Payout> for stripe_shared::PayoutId {}

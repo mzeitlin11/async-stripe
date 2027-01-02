@@ -7,7 +7,7 @@ use stripe_client_core::{
 #[derive(serde::Serialize)]
 struct ListPaymentMethodBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
-    allow_redisplay: Option<stripe_shared::PaymentMethodAllowRedisplay>,
+    allow_redisplay: Option<stripe_payment::PaymentMethodAllowRedisplay>,
     #[serde(skip_serializing_if = "Option::is_none")]
     customer: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -301,7 +301,7 @@ impl ListPaymentMethod {
     /// Stripe products such as Checkout and Elements use this field to determine whether a payment method can be shown as a saved payment method in a checkout flow.
     pub fn allow_redisplay(
         mut self,
-        allow_redisplay: impl Into<stripe_shared::PaymentMethodAllowRedisplay>,
+        allow_redisplay: impl Into<stripe_payment::PaymentMethodAllowRedisplay>,
     ) -> Self {
         self.inner.allow_redisplay = Some(allow_redisplay.into());
         self
@@ -373,13 +373,13 @@ impl ListPaymentMethod {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_shared::PaymentMethod>> {
+    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_payment::PaymentMethod>> {
         stripe_client_core::ListPaginator::new_list("/payment_methods", &self.inner)
     }
 }
 
 impl StripeRequest for ListPaymentMethod {
-    type Output = stripe_types::List<stripe_shared::PaymentMethod>;
+    type Output = stripe_types::List<stripe_payment::PaymentMethod>;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Get, "/payment_methods").query(&self.inner)
@@ -448,7 +448,7 @@ impl RetrievePaymentMethod {
 }
 
 impl StripeRequest for RetrievePaymentMethod {
-    type Output = stripe_shared::PaymentMethod;
+    type Output = stripe_payment::PaymentMethod;
 
     fn build(&self) -> RequestBuilder {
         let payment_method = &self.payment_method;
@@ -472,7 +472,7 @@ struct CreatePaymentMethodBuilder {
     #[serde(default, with = "stripe_types::with_serde_json_opt")]
     alipay: Option<miniserde::json::Value>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    allow_redisplay: Option<stripe_shared::PaymentMethodAllowRedisplay>,
+    allow_redisplay: Option<stripe_payment::PaymentMethodAllowRedisplay>,
     #[serde(skip_serializing_if = "Option::is_none")]
     #[serde(default, with = "stripe_types::with_serde_json_opt")]
     alma: Option<miniserde::json::Value>,
@@ -2721,7 +2721,7 @@ impl CreatePaymentMethod {
     /// The field defaults to `unspecified`.
     pub fn allow_redisplay(
         mut self,
-        allow_redisplay: impl Into<stripe_shared::PaymentMethodAllowRedisplay>,
+        allow_redisplay: impl Into<stripe_payment::PaymentMethodAllowRedisplay>,
     ) -> Self {
         self.inner.allow_redisplay = Some(allow_redisplay.into());
         self
@@ -3083,7 +3083,7 @@ impl CreatePaymentMethod {
 }
 
 impl StripeRequest for CreatePaymentMethod {
-    type Output = stripe_shared::PaymentMethod;
+    type Output = stripe_payment::PaymentMethod;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Post, "/payment_methods").form(&self.inner)
@@ -3094,7 +3094,7 @@ impl StripeRequest for CreatePaymentMethod {
 #[derive(serde::Serialize)]
 struct UpdatePaymentMethodBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
-    allow_redisplay: Option<stripe_shared::PaymentMethodAllowRedisplay>,
+    allow_redisplay: Option<stripe_payment::PaymentMethodAllowRedisplay>,
     #[serde(skip_serializing_if = "Option::is_none")]
     billing_details: Option<BillingDetailsInnerParams>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -3457,7 +3457,7 @@ impl UpdatePaymentMethod {
     /// The field defaults to `unspecified`.
     pub fn allow_redisplay(
         mut self,
-        allow_redisplay: impl Into<stripe_shared::PaymentMethodAllowRedisplay>,
+        allow_redisplay: impl Into<stripe_payment::PaymentMethodAllowRedisplay>,
     ) -> Self {
         self.inner.allow_redisplay = Some(allow_redisplay.into());
         self
@@ -3519,7 +3519,7 @@ impl UpdatePaymentMethod {
 }
 
 impl StripeRequest for UpdatePaymentMethod {
-    type Output = stripe_shared::PaymentMethod;
+    type Output = stripe_payment::PaymentMethod;
 
     fn build(&self) -> RequestBuilder {
         let payment_method = &self.payment_method;
@@ -3616,7 +3616,7 @@ impl AttachPaymentMethod {
 }
 
 impl StripeRequest for AttachPaymentMethod {
-    type Output = stripe_shared::PaymentMethod;
+    type Output = stripe_payment::PaymentMethod;
 
     fn build(&self) -> RequestBuilder {
         let payment_method = &self.payment_method;
@@ -3687,7 +3687,7 @@ impl DetachPaymentMethod {
 }
 
 impl StripeRequest for DetachPaymentMethod {
-    type Output = stripe_shared::PaymentMethod;
+    type Output = stripe_payment::PaymentMethod;
 
     fn build(&self) -> RequestBuilder {
         let payment_method = &self.payment_method;

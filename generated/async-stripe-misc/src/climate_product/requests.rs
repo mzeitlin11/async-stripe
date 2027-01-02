@@ -130,7 +130,7 @@ impl RetrieveClimateProductBuilder {
 #[derive(serde::Serialize)]
 pub struct RetrieveClimateProduct {
     inner: RetrieveClimateProductBuilder,
-    product: stripe_misc::ClimateProductId,
+    product: stripe_shared::ClimateProductId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for RetrieveClimateProduct {
@@ -140,7 +140,7 @@ impl std::fmt::Debug for RetrieveClimateProduct {
 }
 impl RetrieveClimateProduct {
     /// Construct a new `RetrieveClimateProduct`.
-    pub fn new(product: impl Into<stripe_misc::ClimateProductId>) -> Self {
+    pub fn new(product: impl Into<stripe_shared::ClimateProductId>) -> Self {
         Self { product: product.into(), inner: RetrieveClimateProductBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.

@@ -200,13 +200,13 @@ impl ListTopup {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_shared::Topup>> {
+    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_connect::Topup>> {
         stripe_client_core::ListPaginator::new_list("/topups", &self.inner)
     }
 }
 
 impl StripeRequest for ListTopup {
-    type Output = stripe_types::List<stripe_shared::Topup>;
+    type Output = stripe_types::List<stripe_connect::Topup>;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Get, "/topups").query(&self.inner)
@@ -275,7 +275,7 @@ impl RetrieveTopup {
 }
 
 impl StripeRequest for RetrieveTopup {
-    type Output = stripe_shared::Topup;
+    type Output = stripe_connect::Topup;
 
     fn build(&self) -> RequestBuilder {
         let topup = &self.topup;
@@ -527,7 +527,7 @@ impl CreateTopup {
 }
 
 impl StripeRequest for CreateTopup {
-    type Output = stripe_shared::Topup;
+    type Output = stripe_connect::Topup;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Post, "/topups").form(&self.inner)
@@ -615,7 +615,7 @@ impl UpdateTopup {
 }
 
 impl StripeRequest for UpdateTopup {
-    type Output = stripe_shared::Topup;
+    type Output = stripe_connect::Topup;
 
     fn build(&self) -> RequestBuilder {
         let topup = &self.topup;
@@ -684,7 +684,7 @@ impl CancelTopup {
 }
 
 impl StripeRequest for CancelTopup {
-    type Output = stripe_shared::Topup;
+    type Output = stripe_connect::Topup;
 
     fn build(&self) -> RequestBuilder {
         let topup = &self.topup;

@@ -153,7 +153,7 @@ impl RetrieveTreasuryCreditReversalBuilder {
 #[derive(serde::Serialize)]
 pub struct RetrieveTreasuryCreditReversal {
     inner: RetrieveTreasuryCreditReversalBuilder,
-    credit_reversal: stripe_treasury::TreasuryCreditReversalId,
+    credit_reversal: stripe_shared::TreasuryCreditReversalId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for RetrieveTreasuryCreditReversal {
@@ -163,7 +163,7 @@ impl std::fmt::Debug for RetrieveTreasuryCreditReversal {
 }
 impl RetrieveTreasuryCreditReversal {
     /// Construct a new `RetrieveTreasuryCreditReversal`.
-    pub fn new(credit_reversal: impl Into<stripe_treasury::TreasuryCreditReversalId>) -> Self {
+    pub fn new(credit_reversal: impl Into<stripe_shared::TreasuryCreditReversalId>) -> Self {
         Self {
             credit_reversal: credit_reversal.into(),
             inner: RetrieveTreasuryCreditReversalBuilder::new(),

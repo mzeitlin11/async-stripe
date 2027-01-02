@@ -252,8 +252,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -732,10 +732,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for TaxProductRegistrationsResourceCountryOptions {
-        type Builder = TaxProductRegistrationsResourceCountryOptionsBuilder;
     }
 
     impl FromValueOpt for TaxProductRegistrationsResourceCountryOptions {

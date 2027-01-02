@@ -42,7 +42,7 @@ impl DeleteCoupon {
 }
 
 impl StripeRequest for DeleteCoupon {
-    type Output = stripe_shared::DeletedCoupon;
+    type Output = stripe_product::DeletedCoupon;
 
     fn build(&self) -> RequestBuilder {
         let coupon = &self.coupon;
@@ -149,13 +149,13 @@ impl ListCoupon {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_shared::Coupon>> {
+    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_product::Coupon>> {
         stripe_client_core::ListPaginator::new_list("/coupons", &self.inner)
     }
 }
 
 impl StripeRequest for ListCoupon {
-    type Output = stripe_types::List<stripe_shared::Coupon>;
+    type Output = stripe_types::List<stripe_product::Coupon>;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Get, "/coupons").query(&self.inner)
@@ -223,7 +223,7 @@ impl RetrieveCoupon {
 }
 
 impl StripeRequest for RetrieveCoupon {
-    type Output = stripe_shared::Coupon;
+    type Output = stripe_product::Coupon;
 
     fn build(&self) -> RequestBuilder {
         let coupon = &self.coupon;
@@ -243,7 +243,7 @@ struct CreateCouponBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     currency_options: Option<std::collections::HashMap<stripe_types::Currency, CurrencyOption>>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    duration: Option<stripe_shared::CouponDuration>,
+    duration: Option<stripe_product::CouponDuration>,
     #[serde(skip_serializing_if = "Option::is_none")]
     duration_in_months: Option<i64>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -359,7 +359,7 @@ impl CreateCoupon {
         self
     }
     /// Specifies how long the discount will be in effect if used on a subscription. Defaults to `once`.
-    pub fn duration(mut self, duration: impl Into<stripe_shared::CouponDuration>) -> Self {
+    pub fn duration(mut self, duration: impl Into<stripe_product::CouponDuration>) -> Self {
         self.inner.duration = Some(duration.into());
         self
     }
@@ -438,7 +438,7 @@ impl CreateCoupon {
 }
 
 impl StripeRequest for CreateCoupon {
-    type Output = stripe_shared::Coupon;
+    type Output = stripe_product::Coupon;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Post, "/coupons").form(&self.inner)
@@ -539,7 +539,7 @@ impl UpdateCoupon {
 }
 
 impl StripeRequest for UpdateCoupon {
-    type Output = stripe_shared::Coupon;
+    type Output = stripe_product::Coupon;
 
     fn build(&self) -> RequestBuilder {
         let coupon = &self.coupon;

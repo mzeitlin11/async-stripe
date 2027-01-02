@@ -31,23 +31,115 @@ async-stripe-shared = {path = "../../generated/async-stripe-shared", version = "
 serialize = ["async-stripe-types/serialize","async-stripe-shared/serialize"]
 deserialize = ["async-stripe-types/deserialize","async-stripe-shared/deserialize", "dep:serde_json"]
 redact-generated-debug = ["async-stripe-types/redact-generated-debug","async-stripe-shared/redact-generated-debug"]
-account = []
-account_link = []
-account_session = []
-application_fee = []
-application_fee_refund = []
-apps_install = []
-apps_secret = []
-capability = []
-country_spec = []
-external_account = []
-login_link = []
-person = []
-topup = []
-transfer = []
-transfer_reversal = []
+__account_link_types = []
+__account_session_types = []
+__account_types = ["async-stripe-shared/__account_types"]
+__application_fee_refund_types = []
+__application_fee_types = []
+__application_types = ["async-stripe-shared/__application_types"]
+__apps_install_types = []
+__apps_secret_types = []
+__bank_account_types = ["async-stripe-shared/__bank_account_types"]
+__capability_types = ["async-stripe-shared/__capability_types"]
+__card_types = ["async-stripe-shared/__card_types"]
+__charge_types = ["async-stripe-shared/__charge_types"]
+__checkout_session_types = ["async-stripe-shared/__checkout_session_types"]
+__confirmation_token_types = ["async-stripe-shared/__confirmation_token_types"]
+__country_spec_types = []
+__customer_types = ["async-stripe-shared/__customer_types"]
+__external_account_types = ["async-stripe-shared/__external_account_types"]
+__financial_connections_session_types = ["async-stripe-shared/__financial_connections_session_types"]
+__identity_verification_report_types = ["async-stripe-shared/__identity_verification_report_types"]
+__identity_verification_session_types = ["async-stripe-shared/__identity_verification_session_types"]
+__invoice_types = ["async-stripe-shared/__invoice_types"]
+__issuing_authorization_types = ["async-stripe-shared/__issuing_authorization_types"]
+__issuing_card_types = ["async-stripe-shared/__issuing_card_types"]
+__issuing_cardholder_types = ["async-stripe-shared/__issuing_cardholder_types"]
+__login_link_types = []
+__payment_intent_types = ["async-stripe-shared/__payment_intent_types"]
+__payment_method_types = ["async-stripe-shared/__payment_method_types"]
+__payment_source_types = ["async-stripe-shared/__payment_source_types"]
+__person_types = ["async-stripe-shared/__person_types"]
+__source_mandate_notification_types = ["async-stripe-shared/__source_mandate_notification_types"]
+__source_types = ["async-stripe-shared/__source_types"]
+__tax_location_types = ["async-stripe-shared/__tax_location_types"]
+__tax_settings_types = ["async-stripe-shared/__tax_settings_types"]
+__terminal_location_types = ["async-stripe-shared/__terminal_location_types"]
+__terminal_reader_types = ["async-stripe-shared/__terminal_reader_types"]
+__token_types = ["async-stripe-shared/__token_types"]
+__topup_types = ["async-stripe-shared/__topup_types"]
+__transfer_reversal_types = []
+__transfer_types = []
+__treasury_inbound_transfer_types = ["async-stripe-shared/__treasury_inbound_transfer_types"]
+__treasury_outbound_payment_types = ["async-stripe-shared/__treasury_outbound_payment_types"]
+__treasury_outbound_transfer_types = ["async-stripe-shared/__treasury_outbound_transfer_types"]
+__treasury_received_credit_types = ["async-stripe-shared/__treasury_received_credit_types"]
+__treasury_received_debit_types = ["async-stripe-shared/__treasury_received_debit_types"]
+__treasury_transaction_entry_types = ["async-stripe-shared/__treasury_transaction_entry_types"]
+__treasury_transaction_types = ["async-stripe-shared/__treasury_transaction_types"]
+account = ["__account_types"]
+account_link = ["__account_link_types"]
+account_session = ["__account_session_types"]
+application_fee = ["__application_fee_types"]
+application_fee_refund = ["__application_fee_refund_types"]
+apps_install = ["__apps_install_types"]
+apps_secret = ["__apps_secret_types"]
+capability = ["__capability_types"]
+country_spec = ["__country_spec_types"]
+external_account = ["__external_account_types"]
+login_link = ["__login_link_types"]
+person = ["__person_types"]
+topup = ["__topup_types"]
+transfer = ["__transfer_types"]
+transfer_reversal = ["__transfer_reversal_types"]
 
-full = ["account",
+full = ["__account_link_types",
+"__account_session_types",
+"__account_types",
+"__application_fee_refund_types",
+"__application_fee_types",
+"__application_types",
+"__apps_install_types",
+"__apps_secret_types",
+"__bank_account_types",
+"__capability_types",
+"__card_types",
+"__charge_types",
+"__checkout_session_types",
+"__confirmation_token_types",
+"__country_spec_types",
+"__customer_types",
+"__external_account_types",
+"__financial_connections_session_types",
+"__identity_verification_report_types",
+"__identity_verification_session_types",
+"__invoice_types",
+"__issuing_authorization_types",
+"__issuing_card_types",
+"__issuing_cardholder_types",
+"__login_link_types",
+"__payment_intent_types",
+"__payment_method_types",
+"__payment_source_types",
+"__person_types",
+"__source_mandate_notification_types",
+"__source_types",
+"__tax_location_types",
+"__tax_settings_types",
+"__terminal_location_types",
+"__terminal_reader_types",
+"__token_types",
+"__topup_types",
+"__transfer_reversal_types",
+"__transfer_types",
+"__treasury_inbound_transfer_types",
+"__treasury_outbound_payment_types",
+"__treasury_outbound_transfer_types",
+"__treasury_received_credit_types",
+"__treasury_received_debit_types",
+"__treasury_transaction_entry_types",
+"__treasury_transaction_types",
+"account",
 "account_link",
 "account_session",
 "application_fee",
@@ -62,7 +154,6 @@ full = ["account",
 "topup",
 "transfer",
 "transfer_reversal"]
-
 
 [package.metadata.docs.rs]
 features = ["full"]

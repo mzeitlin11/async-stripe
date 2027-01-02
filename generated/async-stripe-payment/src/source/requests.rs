@@ -81,7 +81,7 @@ impl StripeRequest for DetachSource {
 #[cfg_attr(any(feature = "deserialize", feature = "serialize"), serde(untagged))]
 pub enum DetachSourceReturned {
     PaymentSource(stripe_shared::PaymentSource),
-    DeletedPaymentSource(stripe_shared::DeletedPaymentSource),
+    DeletedPaymentSource(stripe_payment::DeletedPaymentSource),
 }
 
 #[derive(Default)]
@@ -148,10 +148,6 @@ const _: () = {
                 DetachSourceReturned::PaymentSource(FromValueOpt::from_value(Value::Object(o))?)
             })
         }
-    }
-
-    impl stripe_types::ObjectDeser for DetachSourceReturned {
-        type Builder = DetachSourceReturnedBuilder;
     }
 };
 
@@ -326,7 +322,7 @@ impl SourceTransactionsSource {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_shared::SourceTransaction>>
+    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_payment::SourceTransaction>>
     {
         let source = &self.source;
 
@@ -338,7 +334,7 @@ impl SourceTransactionsSource {
 }
 
 impl StripeRequest for SourceTransactionsSource {
-    type Output = stripe_types::List<stripe_shared::SourceTransaction>;
+    type Output = stripe_types::List<stripe_payment::SourceTransaction>;
 
     fn build(&self) -> RequestBuilder {
         let source = &self.source;

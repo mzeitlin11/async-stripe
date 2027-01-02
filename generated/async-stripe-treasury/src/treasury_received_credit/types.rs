@@ -24,7 +24,7 @@ pub financial_account: Option<String>,
         /// A [hosted transaction receipt](https://docs.stripe.com/treasury/moving-money/regulatory-receipts) URL that is provided when money movement is considered regulated under Stripe's money transmission licenses.
 pub hosted_regulatory_receipt_url: Option<String>,
     /// Unique identifier for the object.
-pub id: stripe_treasury::TreasuryReceivedCreditId,
+pub id: stripe_shared::TreasuryReceivedCreditId,
 pub initiating_payment_method_details: stripe_treasury::TreasurySharedResourceInitiatingPaymentMethodDetailsInitiatingPaymentMethodDetails,
 pub linked_flows: stripe_treasury::TreasuryReceivedCreditsResourceLinkedFlows,
         /// If the object exists in live mode, the value is `true`.
@@ -39,7 +39,7 @@ pub reversal_details: Option<stripe_treasury::TreasuryReceivedCreditsResourceRev
     /// If a ReceivedCredit is declined, the failure reason can be found in the `failure_code` field.
 pub status: stripe_treasury::TreasuryReceivedCreditStatus,
     /// The Transaction associated with this object.
-pub transaction: Option<stripe_types::Expandable<stripe_treasury::TreasuryTransaction>>,
+pub transaction: Option<stripe_types::Expandable<stripe_shared::TreasuryTransactionId>>,
 
 }
 #[cfg(feature = "redact-generated-debug")]
@@ -57,14 +57,14 @@ description: Option<String>,
 failure_code: Option<Option<TreasuryReceivedCreditFailureCode>>,
 financial_account: Option<Option<String>>,
 hosted_regulatory_receipt_url: Option<Option<String>>,
-id: Option<stripe_treasury::TreasuryReceivedCreditId>,
+id: Option<stripe_shared::TreasuryReceivedCreditId>,
 initiating_payment_method_details: Option<stripe_treasury::TreasurySharedResourceInitiatingPaymentMethodDetailsInitiatingPaymentMethodDetails>,
 linked_flows: Option<stripe_treasury::TreasuryReceivedCreditsResourceLinkedFlows>,
 livemode: Option<bool>,
 network: Option<TreasuryReceivedCreditNetwork>,
 reversal_details: Option<Option<stripe_treasury::TreasuryReceivedCreditsResourceReversalDetails>>,
 status: Option<stripe_treasury::TreasuryReceivedCreditStatus>,
-transaction: Option<Option<stripe_types::Expandable<stripe_treasury::TreasuryTransaction>>>,
+transaction: Option<Option<stripe_types::Expandable<stripe_shared::TreasuryTransactionId>>>,
 
 }
 
@@ -79,8 +79,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -203,10 +203,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for TreasuryReceivedCredit {
-        type Builder = TreasuryReceivedCreditBuilder;
     }
 
     impl FromValueOpt for TreasuryReceivedCredit {
@@ -436,7 +432,8 @@ impl<'de> serde::Deserialize<'de> for TreasuryReceivedCreditNetwork {
     }
 }
 impl stripe_types::Object for TreasuryReceivedCredit {
-    type Id = stripe_treasury::TreasuryReceivedCreditId;
+    type Id = stripe_shared::TreasuryReceivedCreditId;
+    const OBJECT_TYPE: Option<&'static str> = Some("treasury.received_credit");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -445,7 +442,7 @@ impl stripe_types::Object for TreasuryReceivedCredit {
         self.id
     }
 }
-stripe_types::def_id!(TreasuryReceivedCreditId);
+impl stripe_types::ExpandsTo<TreasuryReceivedCredit> for stripe_shared::TreasuryReceivedCreditId {}
 #[derive(Clone, Eq, PartialEq)]
 #[non_exhaustive]
 pub enum TreasuryReceivedCreditStatus {

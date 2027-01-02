@@ -20,7 +20,7 @@ pub struct FinancialConnectionsAccount {
     /// A human-readable name that has been assigned to this account, either by the account holder or by the institution.
     pub display_name: Option<String>,
     /// Unique identifier for the object.
-    pub id: stripe_misc::FinancialConnectionsAccountId,
+    pub id: stripe_shared::FinancialConnectionsAccountId,
     /// The name of the institution that holds this account.
     pub institution_name: String,
     /// The last 4 digits of the account number. If present, this will be 4 numeric characters.
@@ -30,7 +30,7 @@ pub struct FinancialConnectionsAccount {
     pub livemode: bool,
     /// The ID of the [Financial Connections Account Ownership](https://docs.stripe.com/api/financial_connections/ownership) object associated with this account.
     pub ownership:
-        Option<stripe_types::Expandable<stripe_misc::FinancialConnectionsAccountOwnership>>,
+        Option<stripe_types::Expandable<stripe_shared::FinancialConnectionsAccountOwnershipId>>,
     /// The state of the most recent attempt to refresh the account owners.
     pub ownership_refresh: Option<stripe_misc::BankConnectionsResourceOwnershipRefresh>,
     /// The list of permissions granted by this account.
@@ -75,12 +75,13 @@ pub struct FinancialConnectionsAccountBuilder {
     category: Option<FinancialConnectionsAccountCategory>,
     created: Option<stripe_types::Timestamp>,
     display_name: Option<Option<String>>,
-    id: Option<stripe_misc::FinancialConnectionsAccountId>,
+    id: Option<stripe_shared::FinancialConnectionsAccountId>,
     institution_name: Option<String>,
     last4: Option<Option<String>>,
     livemode: Option<bool>,
-    ownership:
-        Option<Option<stripe_types::Expandable<stripe_misc::FinancialConnectionsAccountOwnership>>>,
+    ownership: Option<
+        Option<stripe_types::Expandable<stripe_shared::FinancialConnectionsAccountOwnershipId>>,
+    >,
     ownership_refresh: Option<Option<stripe_misc::BankConnectionsResourceOwnershipRefresh>>,
     permissions: Option<Option<Vec<FinancialConnectionsAccountPermissions>>>,
     status: Option<FinancialConnectionsAccountStatus>,
@@ -103,8 +104,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -245,10 +246,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for FinancialConnectionsAccount {
-        type Builder = FinancialConnectionsAccountBuilder;
     }
 
     impl FromValueOpt for FinancialConnectionsAccount {
@@ -859,7 +856,8 @@ impl<'de> serde::Deserialize<'de> for FinancialConnectionsAccountSupportedPaymen
     }
 }
 impl stripe_types::Object for FinancialConnectionsAccount {
-    type Id = stripe_misc::FinancialConnectionsAccountId;
+    type Id = stripe_shared::FinancialConnectionsAccountId;
+    const OBJECT_TYPE: Option<&'static str> = Some("financial_connections.account");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -868,4 +866,7 @@ impl stripe_types::Object for FinancialConnectionsAccount {
         self.id
     }
 }
-stripe_types::def_id!(FinancialConnectionsAccountId);
+impl stripe_types::ExpandsTo<FinancialConnectionsAccount>
+    for stripe_shared::FinancialConnectionsAccountId
+{
+}

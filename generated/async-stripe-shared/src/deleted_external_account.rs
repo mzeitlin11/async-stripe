@@ -1,13 +1,12 @@
 /// The resource representing a Stripe Polymorphic
 #[derive(Clone, Eq, PartialEq)]
 #[cfg_attr(not(feature = "redact-generated-debug"), derive(Debug))]
-#[cfg_attr(feature = "serialize", derive(serde::Serialize))]
 #[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
-#[cfg_attr(any(feature = "deserialize", feature = "serialize"), serde(tag = "object"))]
+#[cfg_attr(feature = "deserialize", serde(tag = "object"))]
 pub enum DeletedExternalAccount {
-    #[cfg_attr(any(feature = "deserialize", feature = "serialize"), serde(rename = "bank_account"))]
+    #[cfg_attr(feature = "deserialize", serde(rename = "bank_account"))]
     DeletedBankAccount(stripe_shared::DeletedBankAccount),
-    #[cfg_attr(any(feature = "deserialize", feature = "serialize"), serde(rename = "card"))]
+    #[cfg_attr(feature = "deserialize", serde(rename = "card"))]
     DeletedCard(stripe_shared::DeletedCard),
 }
 
@@ -71,9 +70,6 @@ const _: () = {
         }
     }
 
-    impl stripe_types::ObjectDeser for DeletedExternalAccount {
-        type Builder = DeletedExternalAccountBuilder;
-    }
     impl DeletedExternalAccount {
         fn construct(key: &str, o: miniserde::json::Object) -> Option<Self> {
             Some(match key {
@@ -108,8 +104,18 @@ impl std::fmt::Debug for DeletedExternalAccount {
         f.debug_struct("DeletedExternalAccount").finish_non_exhaustive()
     }
 }
+#[cfg(feature = "serialize")]
+impl serde::Serialize for DeletedExternalAccount {
+    fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        match self {
+            Self::DeletedBankAccount(object) => object.serialize(s),
+            Self::DeletedCard(object) => object.serialize(s),
+        }
+    }
+}
 impl stripe_types::Object for DeletedExternalAccount {
     type Id = smol_str::SmolStr;
+    const OBJECT_TYPE: Option<&'static str> = None;
     fn id(&self) -> &Self::Id {
         match self {
             Self::DeletedBankAccount(v) => v.id.inner(),

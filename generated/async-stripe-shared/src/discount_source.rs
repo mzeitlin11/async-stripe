@@ -4,7 +4,7 @@
 #[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
 pub struct DiscountSource {
     /// The coupon that was redeemed to create this discount.
-    pub coupon: Option<stripe_types::Expandable<stripe_shared::Coupon>>,
+    pub coupon: Option<stripe_types::Expandable<stripe_shared::CouponId>>,
     /// The source type of the discount.
     #[cfg_attr(any(feature = "deserialize", feature = "serialize"), serde(rename = "type"))]
     pub type_: DiscountSourceType,
@@ -17,7 +17,7 @@ impl std::fmt::Debug for DiscountSource {
 }
 #[doc(hidden)]
 pub struct DiscountSourceBuilder {
-    coupon: Option<Option<stripe_types::Expandable<stripe_shared::Coupon>>>,
+    coupon: Option<Option<stripe_types::Expandable<stripe_shared::CouponId>>>,
     type_: Option<DiscountSourceType>,
 }
 
@@ -32,8 +32,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -93,10 +93,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for DiscountSource {
-        type Builder = DiscountSourceBuilder;
     }
 
     impl FromValueOpt for DiscountSource {

@@ -132,13 +132,13 @@ impl ListCharge {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_shared::Charge>> {
+    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_core::Charge>> {
         stripe_client_core::ListPaginator::new_list("/charges", &self.inner)
     }
 }
 
 impl StripeRequest for ListCharge {
-    type Output = stripe_types::List<stripe_shared::Charge>;
+    type Output = stripe_types::List<stripe_core::Charge>;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Get, "/charges").query(&self.inner)
@@ -208,7 +208,7 @@ impl RetrieveCharge {
 }
 
 impl StripeRequest for RetrieveCharge {
-    type Output = stripe_shared::Charge;
+    type Output = stripe_core::Charge;
 
     fn build(&self) -> RequestBuilder {
         let charge = &self.charge;
@@ -299,13 +299,13 @@ impl SearchCharge {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::SearchList<stripe_shared::Charge>> {
+    ) -> stripe_client_core::ListPaginator<stripe_types::SearchList<stripe_core::Charge>> {
         stripe_client_core::ListPaginator::new_search_list("/charges/search", &self.inner)
     }
 }
 
 impl StripeRequest for SearchCharge {
-    type Output = stripe_types::SearchList<stripe_shared::Charge>;
+    type Output = stripe_types::SearchList<stripe_core::Charge>;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Get, "/charges/search").query(&self.inner)
@@ -635,7 +635,7 @@ impl CreateCharge {
 }
 
 impl StripeRequest for CreateCharge {
-    type Output = stripe_shared::Charge;
+    type Output = stripe_core::Charge;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Post, "/charges").form(&self.inner)
@@ -871,7 +871,7 @@ impl UpdateCharge {
 }
 
 impl StripeRequest for UpdateCharge {
-    type Output = stripe_shared::Charge;
+    type Output = stripe_core::Charge;
 
     fn build(&self) -> RequestBuilder {
         let charge = &self.charge;
@@ -1048,7 +1048,7 @@ impl CaptureCharge {
 }
 
 impl StripeRequest for CaptureCharge {
-    type Output = stripe_shared::Charge;
+    type Output = stripe_core::Charge;
 
     fn build(&self) -> RequestBuilder {
         let charge = &self.charge;

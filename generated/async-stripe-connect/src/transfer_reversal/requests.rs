@@ -92,7 +92,7 @@ impl ListIdTransferReversal {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_shared::TransferReversal>>
+    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_connect::TransferReversal>>
     {
         let id = &self.id;
 
@@ -104,7 +104,7 @@ impl ListIdTransferReversal {
 }
 
 impl StripeRequest for ListIdTransferReversal {
-    type Output = stripe_types::List<stripe_shared::TransferReversal>;
+    type Output = stripe_types::List<stripe_connect::TransferReversal>;
 
     fn build(&self) -> RequestBuilder {
         let id = &self.id;
@@ -179,7 +179,7 @@ impl RetrieveTransferReversal {
 }
 
 impl StripeRequest for RetrieveTransferReversal {
-    type Output = stripe_shared::TransferReversal;
+    type Output = stripe_connect::TransferReversal;
 
     fn build(&self) -> RequestBuilder {
         let id = &self.id;
@@ -302,7 +302,7 @@ impl CreateIdTransferReversal {
 }
 
 impl StripeRequest for CreateIdTransferReversal {
-    type Output = stripe_shared::TransferReversal;
+    type Output = stripe_connect::TransferReversal;
 
     fn build(&self) -> RequestBuilder {
         let id = &self.id;
@@ -393,7 +393,7 @@ impl UpdateTransferReversal {
 }
 
 impl StripeRequest for UpdateTransferReversal {
-    type Output = stripe_shared::TransferReversal;
+    type Output = stripe_connect::TransferReversal;
 
     fn build(&self) -> RequestBuilder {
         let id = &self.id;

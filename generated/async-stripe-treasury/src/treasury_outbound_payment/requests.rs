@@ -161,7 +161,7 @@ impl RetrieveTreasuryOutboundPaymentBuilder {
 #[derive(serde::Serialize)]
 pub struct RetrieveTreasuryOutboundPayment {
     inner: RetrieveTreasuryOutboundPaymentBuilder,
-    id: stripe_treasury::TreasuryOutboundPaymentId,
+    id: stripe_shared::TreasuryOutboundPaymentId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for RetrieveTreasuryOutboundPayment {
@@ -171,7 +171,7 @@ impl std::fmt::Debug for RetrieveTreasuryOutboundPayment {
 }
 impl RetrieveTreasuryOutboundPayment {
     /// Construct a new `RetrieveTreasuryOutboundPayment`.
-    pub fn new(id: impl Into<stripe_treasury::TreasuryOutboundPaymentId>) -> Self {
+    pub fn new(id: impl Into<stripe_shared::TreasuryOutboundPaymentId>) -> Self {
         Self { id: id.into(), inner: RetrieveTreasuryOutboundPaymentBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.
@@ -1601,7 +1601,7 @@ impl CancelTreasuryOutboundPaymentBuilder {
 #[derive(serde::Serialize)]
 pub struct CancelTreasuryOutboundPayment {
     inner: CancelTreasuryOutboundPaymentBuilder,
-    id: stripe_treasury::TreasuryOutboundPaymentId,
+    id: stripe_shared::TreasuryOutboundPaymentId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for CancelTreasuryOutboundPayment {
@@ -1611,7 +1611,7 @@ impl std::fmt::Debug for CancelTreasuryOutboundPayment {
 }
 impl CancelTreasuryOutboundPayment {
     /// Construct a new `CancelTreasuryOutboundPayment`.
-    pub fn new(id: impl Into<stripe_treasury::TreasuryOutboundPaymentId>) -> Self {
+    pub fn new(id: impl Into<stripe_shared::TreasuryOutboundPaymentId>) -> Self {
         Self { id: id.into(), inner: CancelTreasuryOutboundPaymentBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.

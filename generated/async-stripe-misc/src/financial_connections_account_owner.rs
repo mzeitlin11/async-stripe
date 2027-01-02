@@ -6,7 +6,7 @@ pub struct FinancialConnectionsAccountOwner {
     /// The email address of the owner.
     pub email: Option<String>,
     /// Unique identifier for the object.
-    pub id: stripe_misc::FinancialConnectionsAccountOwnerId,
+    pub id: stripe_shared::FinancialConnectionsAccountOwnerId,
     /// The full name of the owner.
     pub name: String,
     /// The ownership object that this owner belongs to.
@@ -27,7 +27,7 @@ impl std::fmt::Debug for FinancialConnectionsAccountOwner {
 #[doc(hidden)]
 pub struct FinancialConnectionsAccountOwnerBuilder {
     email: Option<Option<String>>,
-    id: Option<stripe_misc::FinancialConnectionsAccountOwnerId>,
+    id: Option<stripe_shared::FinancialConnectionsAccountOwnerId>,
     name: Option<String>,
     ownership: Option<String>,
     phone: Option<Option<String>>,
@@ -46,8 +46,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -130,10 +130,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for FinancialConnectionsAccountOwner {
-        type Builder = FinancialConnectionsAccountOwnerBuilder;
-    }
-
     impl FromValueOpt for FinancialConnectionsAccountOwner {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -158,7 +154,8 @@ impl serde::Serialize for FinancialConnectionsAccountOwner {
     }
 }
 impl stripe_types::Object for FinancialConnectionsAccountOwner {
-    type Id = stripe_misc::FinancialConnectionsAccountOwnerId;
+    type Id = stripe_shared::FinancialConnectionsAccountOwnerId;
+    const OBJECT_TYPE: Option<&'static str> = Some("financial_connections.account_owner");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -167,4 +164,7 @@ impl stripe_types::Object for FinancialConnectionsAccountOwner {
         self.id
     }
 }
-stripe_types::def_id!(FinancialConnectionsAccountOwnerId);
+impl stripe_types::ExpandsTo<FinancialConnectionsAccountOwner>
+    for stripe_shared::FinancialConnectionsAccountOwnerId
+{
+}

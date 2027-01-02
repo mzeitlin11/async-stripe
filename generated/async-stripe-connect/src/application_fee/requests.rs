@@ -116,13 +116,13 @@ impl ListApplicationFee {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_shared::ApplicationFee>> {
+    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_connect::ApplicationFee>> {
         stripe_client_core::ListPaginator::new_list("/application_fees", &self.inner)
     }
 }
 
 impl StripeRequest for ListApplicationFee {
-    type Output = stripe_types::List<stripe_shared::ApplicationFee>;
+    type Output = stripe_types::List<stripe_connect::ApplicationFee>;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Get, "/application_fees").query(&self.inner)
@@ -191,7 +191,7 @@ impl RetrieveApplicationFee {
 }
 
 impl StripeRequest for RetrieveApplicationFee {
-    type Output = stripe_shared::ApplicationFee;
+    type Output = stripe_connect::ApplicationFee;
 
     fn build(&self) -> RequestBuilder {
         let id = &self.id;

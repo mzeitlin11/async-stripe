@@ -5,7 +5,7 @@
 #[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
 pub struct TerminalReaderReaderResourceChoice {
     /// The identifier for the selected choice. Maximum 50 characters.
-    pub id: Option<stripe_terminal::TerminalReaderReaderResourceChoiceId>,
+    pub id: Option<stripe_shared::TerminalReaderReaderResourceChoiceId>,
     /// The button style for the choice. Can be `primary` or `secondary`.
     pub style: Option<TerminalReaderReaderResourceChoiceStyle>,
     /// The text to be selected. Maximum 30 characters.
@@ -19,7 +19,7 @@ impl std::fmt::Debug for TerminalReaderReaderResourceChoice {
 }
 #[doc(hidden)]
 pub struct TerminalReaderReaderResourceChoiceBuilder {
-    id: Option<Option<stripe_terminal::TerminalReaderReaderResourceChoiceId>>,
+    id: Option<Option<stripe_shared::TerminalReaderReaderResourceChoiceId>>,
     style: Option<Option<TerminalReaderReaderResourceChoiceStyle>>,
     text: Option<String>,
 }
@@ -35,8 +35,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -97,10 +97,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for TerminalReaderReaderResourceChoice {
-        type Builder = TerminalReaderReaderResourceChoiceBuilder;
     }
 
     impl FromValueOpt for TerminalReaderReaderResourceChoice {
@@ -198,7 +194,8 @@ impl<'de> serde::Deserialize<'de> for TerminalReaderReaderResourceChoiceStyle {
     }
 }
 impl stripe_types::Object for TerminalReaderReaderResourceChoice {
-    type Id = Option<stripe_terminal::TerminalReaderReaderResourceChoiceId>;
+    type Id = Option<stripe_shared::TerminalReaderReaderResourceChoiceId>;
+    const OBJECT_TYPE: Option<&'static str> = None;
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -207,4 +204,7 @@ impl stripe_types::Object for TerminalReaderReaderResourceChoice {
         self.id
     }
 }
-stripe_types::def_id!(TerminalReaderReaderResourceChoiceId);
+impl stripe_types::ExpandsTo<TerminalReaderReaderResourceChoice>
+    for stripe_shared::TerminalReaderReaderResourceChoiceId
+{
+}

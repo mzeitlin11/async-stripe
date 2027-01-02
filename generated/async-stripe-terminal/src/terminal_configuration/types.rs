@@ -12,7 +12,7 @@ pub struct TerminalConfiguration {
         Option<stripe_terminal::TerminalConfigurationConfigurationResourceDeviceTypeSpecificConfig>,
     pub cellular: Option<stripe_terminal::TerminalConfigurationConfigurationResourceCellularConfig>,
     /// Unique identifier for the object.
-    pub id: stripe_terminal::TerminalConfigurationId,
+    pub id: stripe_shared::TerminalConfigurationId,
     /// Whether this Configuration is the default for your account
     pub is_account_default: Option<bool>,
     /// If the object exists in live mode, the value is `true`.
@@ -60,7 +60,7 @@ pub struct TerminalConfigurationBuilder {
     >,
     cellular:
         Option<Option<stripe_terminal::TerminalConfigurationConfigurationResourceCellularConfig>>,
-    id: Option<stripe_terminal::TerminalConfigurationId>,
+    id: Option<stripe_shared::TerminalConfigurationId>,
     is_account_default: Option<Option<bool>>,
     livemode: Option<bool>,
     name: Option<Option<String>>,
@@ -110,8 +110,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -252,10 +252,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for TerminalConfiguration {
-        type Builder = TerminalConfigurationBuilder;
-    }
-
     impl FromValueOpt for TerminalConfiguration {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -293,7 +289,8 @@ impl serde::Serialize for TerminalConfiguration {
     }
 }
 impl stripe_types::Object for TerminalConfiguration {
-    type Id = stripe_terminal::TerminalConfigurationId;
+    type Id = stripe_shared::TerminalConfigurationId;
+    const OBJECT_TYPE: Option<&'static str> = Some("terminal.configuration");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -302,4 +299,4 @@ impl stripe_types::Object for TerminalConfiguration {
         self.id
     }
 }
-stripe_types::def_id!(TerminalConfigurationId);
+impl stripe_types::ExpandsTo<TerminalConfiguration> for stripe_shared::TerminalConfigurationId {}

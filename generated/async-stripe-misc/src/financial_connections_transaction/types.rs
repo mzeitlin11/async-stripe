@@ -13,7 +13,7 @@ pub struct FinancialConnectionsTransaction {
     /// The description of this transaction.
     pub description: String,
     /// Unique identifier for the object.
-    pub id: stripe_misc::FinancialConnectionsTransactionId,
+    pub id: stripe_shared::FinancialConnectionsTransactionId,
     /// If the object exists in live mode, the value is `true`.
     /// If the object exists in test mode, the value is `false`.
     pub livemode: bool,
@@ -40,7 +40,7 @@ pub struct FinancialConnectionsTransactionBuilder {
     amount: Option<i64>,
     currency: Option<stripe_types::Currency>,
     description: Option<String>,
-    id: Option<stripe_misc::FinancialConnectionsTransactionId>,
+    id: Option<stripe_shared::FinancialConnectionsTransactionId>,
     livemode: Option<bool>,
     status: Option<FinancialConnectionsTransactionStatus>,
     status_transitions:
@@ -61,8 +61,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -165,10 +165,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for FinancialConnectionsTransaction {
-        type Builder = FinancialConnectionsTransactionBuilder;
     }
 
     impl FromValueOpt for FinancialConnectionsTransaction {
@@ -290,7 +286,8 @@ impl<'de> serde::Deserialize<'de> for FinancialConnectionsTransactionStatus {
     }
 }
 impl stripe_types::Object for FinancialConnectionsTransaction {
-    type Id = stripe_misc::FinancialConnectionsTransactionId;
+    type Id = stripe_shared::FinancialConnectionsTransactionId;
+    const OBJECT_TYPE: Option<&'static str> = Some("financial_connections.transaction");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -299,4 +296,7 @@ impl stripe_types::Object for FinancialConnectionsTransaction {
         self.id
     }
 }
-stripe_types::def_id!(FinancialConnectionsTransactionId);
+impl stripe_types::ExpandsTo<FinancialConnectionsTransaction>
+    for stripe_shared::FinancialConnectionsTransactionId
+{
+}

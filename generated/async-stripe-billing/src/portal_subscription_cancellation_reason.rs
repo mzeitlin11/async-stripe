@@ -7,7 +7,7 @@ pub struct PortalSubscriptionCancellationReason {
     pub enabled: bool,
     /// The IDs of custom feedback options configured for this cancellation reason.
     pub feedback_options:
-        Option<Vec<stripe_types::Expandable<stripe_shared::BillingFeedbackOption>>>,
+        Option<Vec<stripe_types::Expandable<stripe_shared::BillingFeedbackOptionId>>>,
     /// Which cancellation reasons will be given as options to the customer.
     pub options: Vec<PortalSubscriptionCancellationReasonOptions>,
 }
@@ -21,7 +21,7 @@ impl std::fmt::Debug for PortalSubscriptionCancellationReason {
 pub struct PortalSubscriptionCancellationReasonBuilder {
     enabled: Option<bool>,
     feedback_options:
-        Option<Option<Vec<stripe_types::Expandable<stripe_shared::BillingFeedbackOption>>>>,
+        Option<Option<Vec<stripe_types::Expandable<stripe_shared::BillingFeedbackOptionId>>>>,
     options: Option<Vec<PortalSubscriptionCancellationReasonOptions>>,
 }
 
@@ -36,8 +36,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -100,10 +100,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for PortalSubscriptionCancellationReason {
-        type Builder = PortalSubscriptionCancellationReasonBuilder;
     }
 
     impl FromValueOpt for PortalSubscriptionCancellationReason {

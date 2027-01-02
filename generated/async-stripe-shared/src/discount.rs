@@ -12,7 +12,10 @@ pub struct Discount {
     /// Not present for subscription mode.
     pub checkout_session: Option<String>,
     /// The ID of the customer associated with this discount.
-    pub customer: Option<stripe_types::Expandable<stripe_shared::Customer>>,
+    ///
+    /// The object may have been deleted since, and then cannot be read if expanded.
+    /// See `ExpandError::Deleted`.
+    pub customer: Option<stripe_types::Expandable<stripe_shared::CustomerId>>,
     /// The ID of the account representing the customer associated with this discount.
     pub customer_account: Option<String>,
     /// If the coupon has a duration of `repeating`, the date that this discount will end.
@@ -27,7 +30,7 @@ pub struct Discount {
     /// The invoice item `id` (or invoice line item `id` for invoice line items of type='subscription') that the discount's coupon was applied to, if it was applied directly to a particular invoice item or invoice line item.
     pub invoice_item: Option<String>,
     /// The promotion code applied to create this discount.
-    pub promotion_code: Option<stripe_types::Expandable<stripe_shared::PromotionCode>>,
+    pub promotion_code: Option<stripe_types::Expandable<stripe_shared::PromotionCodeId>>,
     pub source: stripe_shared::DiscountSource,
     /// Date that the coupon was applied.
     pub start: stripe_types::Timestamp,
@@ -45,13 +48,13 @@ impl std::fmt::Debug for Discount {
 #[doc(hidden)]
 pub struct DiscountBuilder {
     checkout_session: Option<Option<String>>,
-    customer: Option<Option<stripe_types::Expandable<stripe_shared::Customer>>>,
+    customer: Option<Option<stripe_types::Expandable<stripe_shared::CustomerId>>>,
     customer_account: Option<Option<String>>,
     end: Option<Option<stripe_types::Timestamp>>,
     id: Option<stripe_shared::DiscountId>,
     invoice: Option<Option<String>>,
     invoice_item: Option<Option<String>>,
-    promotion_code: Option<Option<stripe_types::Expandable<stripe_shared::PromotionCode>>>,
+    promotion_code: Option<Option<stripe_types::Expandable<stripe_shared::PromotionCodeId>>>,
     source: Option<stripe_shared::DiscountSource>,
     start: Option<stripe_types::Timestamp>,
     subscription: Option<Option<String>>,
@@ -69,8 +72,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -176,10 +179,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for Discount {
-        type Builder = DiscountBuilder;
-    }
-
     impl FromValueOpt for Discount {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -210,6 +209,7 @@ impl serde::Serialize for Discount {
 }
 impl stripe_types::Object for Discount {
     type Id = stripe_shared::DiscountId;
+    const OBJECT_TYPE: Option<&'static str> = Some("discount");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -218,4 +218,4 @@ impl stripe_types::Object for Discount {
         self.id
     }
 }
-stripe_types::def_id!(DiscountId);
+impl stripe_types::ExpandsTo<Discount> for stripe_shared::DiscountId {}

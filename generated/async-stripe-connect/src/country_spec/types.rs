@@ -13,7 +13,7 @@ pub struct CountrySpec {
     /// The default currency for this country. This applies to both payment methods and bank accounts.
     pub default_currency: stripe_types::Currency,
     /// Unique identifier for the object. Represented as the ISO country code for this country.
-    pub id: stripe_connect::CountrySpecId,
+    pub id: stripe_shared::CountrySpecId,
     /// Currencies that can be accepted in the specific country (for transfers).
     pub supported_bank_account_currencies: std::collections::HashMap<String, Vec<String>>,
     /// Currencies that can be accepted in the specified country (for payments).
@@ -35,7 +35,7 @@ impl std::fmt::Debug for CountrySpec {
 #[doc(hidden)]
 pub struct CountrySpecBuilder {
     default_currency: Option<stripe_types::Currency>,
-    id: Option<stripe_connect::CountrySpecId>,
+    id: Option<stripe_shared::CountrySpecId>,
     supported_bank_account_currencies: Option<std::collections::HashMap<String, Vec<String>>>,
     supported_payment_currencies: Option<Vec<String>>,
     supported_payment_methods: Option<Vec<String>>,
@@ -54,8 +54,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -152,10 +152,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for CountrySpec {
-        type Builder = CountrySpecBuilder;
-    }
-
     impl FromValueOpt for CountrySpec {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -183,7 +179,8 @@ impl serde::Serialize for CountrySpec {
     }
 }
 impl stripe_types::Object for CountrySpec {
-    type Id = stripe_connect::CountrySpecId;
+    type Id = stripe_shared::CountrySpecId;
+    const OBJECT_TYPE: Option<&'static str> = Some("country_spec");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -192,4 +189,4 @@ impl stripe_types::Object for CountrySpec {
         self.id
     }
 }
-stripe_types::def_id!(CountrySpecId);
+impl stripe_types::ExpandsTo<CountrySpec> for stripe_shared::CountrySpecId {}

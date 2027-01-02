@@ -8,7 +8,7 @@ pub struct TaxLocation {
     /// This can include information about the venue, types of events held, services available, or any relevant details for better identification (for example, "A spacious auditorium suitable for large concerts and events.").
     pub description: Option<String>,
     /// Unique identifier for the object.
-    pub id: stripe_misc::TaxLocationId,
+    pub id: stripe_shared::TaxLocationId,
     /// If the object exists in live mode, the value is `true`.
     /// If the object exists in test mode, the value is `false`.
     pub livemode: bool,
@@ -26,7 +26,7 @@ impl std::fmt::Debug for TaxLocation {
 pub struct TaxLocationBuilder {
     address: Option<stripe_shared::Address>,
     description: Option<Option<String>>,
-    id: Option<stripe_misc::TaxLocationId>,
+    id: Option<stripe_shared::TaxLocationId>,
     livemode: Option<bool>,
     type_: Option<stripe_misc::TaxLocationType>,
 }
@@ -42,8 +42,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -112,10 +112,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for TaxLocation {
-        type Builder = TaxLocationBuilder;
-    }
-
     impl FromValueOpt for TaxLocation {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -138,7 +134,8 @@ impl serde::Serialize for TaxLocation {
     }
 }
 impl stripe_types::Object for TaxLocation {
-    type Id = stripe_misc::TaxLocationId;
+    type Id = stripe_shared::TaxLocationId;
+    const OBJECT_TYPE: Option<&'static str> = Some("tax.location");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -147,7 +144,7 @@ impl stripe_types::Object for TaxLocation {
         self.id
     }
 }
-stripe_types::def_id!(TaxLocationId);
+impl stripe_types::ExpandsTo<TaxLocation> for stripe_shared::TaxLocationId {}
 #[derive(Clone, Eq, PartialEq)]
 #[non_exhaustive]
 pub enum TaxLocationType {

@@ -40,7 +40,7 @@ impl DeleteTestHelpersTestClock {
 }
 
 impl StripeRequest for DeleteTestHelpersTestClock {
-    type Output = stripe_shared::DeletedTestHelpersTestClock;
+    type Output = stripe_billing::DeletedTestHelpersTestClock;
 
     fn build(&self) -> RequestBuilder {
         let test_clock = &self.test_clock;
@@ -139,14 +139,14 @@ impl ListTestHelpersTestClock {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_shared::TestHelpersTestClock>>
+    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_billing::TestHelpersTestClock>>
     {
         stripe_client_core::ListPaginator::new_list("/test_helpers/test_clocks", &self.inner)
     }
 }
 
 impl StripeRequest for ListTestHelpersTestClock {
-    type Output = stripe_types::List<stripe_shared::TestHelpersTestClock>;
+    type Output = stripe_types::List<stripe_billing::TestHelpersTestClock>;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Get, "/test_helpers/test_clocks").query(&self.inner)
@@ -214,7 +214,7 @@ impl RetrieveTestHelpersTestClock {
 }
 
 impl StripeRequest for RetrieveTestHelpersTestClock {
-    type Output = stripe_shared::TestHelpersTestClock;
+    type Output = stripe_billing::TestHelpersTestClock;
 
     fn build(&self) -> RequestBuilder {
         let test_clock = &self.test_clock;
@@ -299,7 +299,7 @@ impl CreateTestHelpersTestClock {
 }
 
 impl StripeRequest for CreateTestHelpersTestClock {
-    type Output = stripe_shared::TestHelpersTestClock;
+    type Output = stripe_billing::TestHelpersTestClock;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Post, "/test_helpers/test_clocks").form(&self.inner)
@@ -375,7 +375,7 @@ impl AdvanceTestHelpersTestClock {
 }
 
 impl StripeRequest for AdvanceTestHelpersTestClock {
-    type Output = stripe_shared::TestHelpersTestClock;
+    type Output = stripe_billing::TestHelpersTestClock;
 
     fn build(&self) -> RequestBuilder {
         let test_clock = &self.test_clock;

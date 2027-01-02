@@ -14,7 +14,7 @@ pub struct FinancialConnectionsSession {
     pub client_secret: Option<String>,
     pub filters: Option<stripe_misc::BankConnectionsResourceLinkAccountSessionFilters>,
     /// Unique identifier for the object.
-    pub id: stripe_misc::FinancialConnectionsSessionId,
+    pub id: stripe_shared::FinancialConnectionsSessionId,
     pub limits: Option<stripe_misc::BankConnectionsResourceLinkAccountSessionLimits>,
     /// If the object exists in live mode, the value is `true`.
     /// If the object exists in test mode, the value is `false`.
@@ -41,7 +41,7 @@ pub struct FinancialConnectionsSessionBuilder {
     bank_account_token: Option<Option<stripe_shared::Token>>,
     client_secret: Option<Option<String>>,
     filters: Option<Option<stripe_misc::BankConnectionsResourceLinkAccountSessionFilters>>,
-    id: Option<stripe_misc::FinancialConnectionsSessionId>,
+    id: Option<stripe_shared::FinancialConnectionsSessionId>,
     limits: Option<Option<stripe_misc::BankConnectionsResourceLinkAccountSessionLimits>>,
     livemode: Option<bool>,
     manual_entry: Option<Option<stripe_misc::BankConnectionsResourceLinkAccountSessionManualEntry>>,
@@ -61,8 +61,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -171,10 +171,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for FinancialConnectionsSession {
-        type Builder = FinancialConnectionsSessionBuilder;
-    }
-
     impl FromValueOpt for FinancialConnectionsSession {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -204,7 +200,8 @@ impl serde::Serialize for FinancialConnectionsSession {
     }
 }
 impl stripe_types::Object for FinancialConnectionsSession {
-    type Id = stripe_misc::FinancialConnectionsSessionId;
+    type Id = stripe_shared::FinancialConnectionsSessionId;
+    const OBJECT_TYPE: Option<&'static str> = Some("financial_connections.session");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -213,7 +210,10 @@ impl stripe_types::Object for FinancialConnectionsSession {
         self.id
     }
 }
-stripe_types::def_id!(FinancialConnectionsSessionId);
+impl stripe_types::ExpandsTo<FinancialConnectionsSession>
+    for stripe_shared::FinancialConnectionsSessionId
+{
+}
 #[derive(Clone, Eq, PartialEq)]
 #[non_exhaustive]
 pub enum FinancialConnectionsSessionPermissions {

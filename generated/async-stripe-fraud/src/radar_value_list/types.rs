@@ -14,7 +14,7 @@ pub struct RadarValueList {
     /// The name or email address of the user who created this value list.
     pub created_by: String,
     /// Unique identifier for the object.
-    pub id: stripe_fraud::RadarValueListId,
+    pub id: stripe_shared::RadarValueListId,
     /// The type of items in the value list.
     /// One of `card_fingerprint`, `card_bin`, `crypto_fingerprint`, `email`, `ip_address`, `country`, `string`, `case_sensitive_string`, `customer_id`, `account`, `sepa_debit_fingerprint`, or `us_bank_account_fingerprint`.
     pub item_type: stripe_fraud::RadarValueListItemType,
@@ -40,7 +40,7 @@ pub struct RadarValueListBuilder {
     alias: Option<String>,
     created: Option<stripe_types::Timestamp>,
     created_by: Option<String>,
-    id: Option<stripe_fraud::RadarValueListId>,
+    id: Option<stripe_shared::RadarValueListId>,
     item_type: Option<stripe_fraud::RadarValueListItemType>,
     list_items: Option<stripe_types::List<stripe_fraud::RadarValueListItem>>,
     livemode: Option<bool>,
@@ -59,8 +59,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -157,10 +157,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for RadarValueList {
-        type Builder = RadarValueListBuilder;
-    }
-
     impl FromValueOpt for RadarValueList {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -187,7 +183,8 @@ impl serde::Serialize for RadarValueList {
     }
 }
 impl stripe_types::Object for RadarValueList {
-    type Id = stripe_fraud::RadarValueListId;
+    type Id = stripe_shared::RadarValueListId;
+    const OBJECT_TYPE: Option<&'static str> = Some("radar.value_list");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -196,7 +193,7 @@ impl stripe_types::Object for RadarValueList {
         self.id
     }
 }
-stripe_types::def_id!(RadarValueListId);
+impl stripe_types::ExpandsTo<RadarValueList> for stripe_shared::RadarValueListId {}
 #[derive(Clone, Eq, PartialEq)]
 #[non_exhaustive]
 pub enum RadarValueListItemType {

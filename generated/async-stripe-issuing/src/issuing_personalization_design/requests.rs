@@ -19,7 +19,7 @@ struct ListIssuingPersonalizationDesignBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     starting_after: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    status: Option<stripe_shared::IssuingPersonalizationDesignStatus>,
+    status: Option<stripe_issuing::IssuingPersonalizationDesignStatus>,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for ListIssuingPersonalizationDesignBuilder {
@@ -130,7 +130,7 @@ impl ListIssuingPersonalizationDesign {
     /// Only return personalization designs with the given status.
     pub fn status(
         mut self,
-        status: impl Into<stripe_shared::IssuingPersonalizationDesignStatus>,
+        status: impl Into<stripe_issuing::IssuingPersonalizationDesignStatus>,
     ) -> Self {
         self.inner.status = Some(status.into());
         self
@@ -161,14 +161,14 @@ impl ListIssuingPersonalizationDesign {
     pub fn paginate(
         &self,
     ) -> stripe_client_core::ListPaginator<
-        stripe_types::List<stripe_shared::IssuingPersonalizationDesign>,
+        stripe_types::List<stripe_issuing::IssuingPersonalizationDesign>,
     > {
         stripe_client_core::ListPaginator::new_list("/issuing/personalization_designs", &self.inner)
     }
 }
 
 impl StripeRequest for ListIssuingPersonalizationDesign {
-    type Output = stripe_types::List<stripe_shared::IssuingPersonalizationDesign>;
+    type Output = stripe_types::List<stripe_issuing::IssuingPersonalizationDesign>;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Get, "/issuing/personalization_designs")
@@ -242,7 +242,7 @@ impl RetrieveIssuingPersonalizationDesign {
 }
 
 impl StripeRequest for RetrieveIssuingPersonalizationDesign {
-    type Output = stripe_shared::IssuingPersonalizationDesign;
+    type Output = stripe_issuing::IssuingPersonalizationDesign;
 
     fn build(&self) -> RequestBuilder {
         let personalization_design = &self.personalization_design;
@@ -382,7 +382,7 @@ impl CreateIssuingPersonalizationDesign {
 }
 
 impl StripeRequest for CreateIssuingPersonalizationDesign {
-    type Output = stripe_shared::IssuingPersonalizationDesign;
+    type Output = stripe_issuing::IssuingPersonalizationDesign;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Post, "/issuing/personalization_designs")
@@ -530,7 +530,7 @@ impl UpdateIssuingPersonalizationDesign {
 }
 
 impl StripeRequest for UpdateIssuingPersonalizationDesign {
-    type Output = stripe_shared::IssuingPersonalizationDesign;
+    type Output = stripe_issuing::IssuingPersonalizationDesign;
 
     fn build(&self) -> RequestBuilder {
         let personalization_design = &self.personalization_design;
@@ -606,7 +606,7 @@ impl ActivateIssuingPersonalizationDesign {
 }
 
 impl StripeRequest for ActivateIssuingPersonalizationDesign {
-    type Output = stripe_shared::IssuingPersonalizationDesign;
+    type Output = stripe_issuing::IssuingPersonalizationDesign;
 
     fn build(&self) -> RequestBuilder {
         let personalization_design = &self.personalization_design;
@@ -684,7 +684,7 @@ impl DeactivateIssuingPersonalizationDesign {
 }
 
 impl StripeRequest for DeactivateIssuingPersonalizationDesign {
-    type Output = stripe_shared::IssuingPersonalizationDesign;
+    type Output = stripe_issuing::IssuingPersonalizationDesign;
 
     fn build(&self) -> RequestBuilder {
         let personalization_design = &self.personalization_design;
@@ -977,7 +977,7 @@ impl RejectIssuingPersonalizationDesign {
 }
 
 impl StripeRequest for RejectIssuingPersonalizationDesign {
-    type Output = stripe_shared::IssuingPersonalizationDesign;
+    type Output = stripe_issuing::IssuingPersonalizationDesign;
 
     fn build(&self) -> RequestBuilder {
         let personalization_design = &self.personalization_design;

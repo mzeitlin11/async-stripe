@@ -12,4526 +12,2740 @@
 extern crate self as stripe_shared;
 
 miniserde::make_place!(Place);
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod account;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use account::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod account_annual_revenue;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use account_annual_revenue::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod account_bacs_debit_payments_settings;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use account_bacs_debit_payments_settings::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod account_branding_settings;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use account_branding_settings::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod account_business_profile;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use account_business_profile::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod account_capabilities;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use account_capabilities::*;
-#[doc(hidden)]
-pub mod account_capability_future_requirements;
-#[doc(inline)]
-pub use account_capability_future_requirements::*;
-#[doc(hidden)]
-pub mod account_capability_requirements;
-#[doc(inline)]
-pub use account_capability_requirements::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod account_card_issuing_settings;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use account_card_issuing_settings::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod account_card_payments_settings;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use account_card_payments_settings::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod account_dashboard_settings;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use account_dashboard_settings::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod account_decline_charge_on;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use account_decline_charge_on::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod account_future_requirements;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use account_future_requirements::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod account_group_membership;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use account_group_membership::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod account_invoices_settings;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use account_invoices_settings::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod account_monthly_estimated_revenue;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use account_monthly_estimated_revenue::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod account_payments_settings;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use account_payments_settings::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod account_payout_settings;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use account_payout_settings::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod account_paypay_payments_settings;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use account_paypay_payments_settings::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod account_paypay_site_accessible_settings;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use account_paypay_site_accessible_settings::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod account_paypay_site_in_development_settings;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use account_paypay_site_in_development_settings::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod account_paypay_site_restricted_settings;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use account_paypay_site_restricted_settings::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod account_paypay_site_settings;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use account_paypay_site_settings::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod account_requirements;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use account_requirements::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__capability_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__person_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod account_requirements_alternative;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__capability_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__person_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use account_requirements_alternative::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__capability_types",
+    feature = "__card_types",
+    feature = "__external_account_types",
+    feature = "__financial_connections_session_types",
+    feature = "__payment_source_types",
+    feature = "__person_types",
+    feature = "__source_types",
+    feature = "__token_types"
+))]
 #[doc(hidden)]
 pub mod account_requirements_error;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__capability_types",
+    feature = "__card_types",
+    feature = "__external_account_types",
+    feature = "__financial_connections_session_types",
+    feature = "__payment_source_types",
+    feature = "__person_types",
+    feature = "__source_types",
+    feature = "__token_types"
+))]
 #[doc(inline)]
 pub use account_requirements_error::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod account_sepa_debit_payments_settings;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use account_sepa_debit_payments_settings::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod account_settings;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use account_settings::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod account_terms_of_service;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use account_terms_of_service::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod account_tos_acceptance;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use account_tos_acceptance::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod account_treasury_settings;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use account_treasury_settings::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod account_unification_account_controller;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use account_unification_account_controller::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod account_unification_account_controller_fees;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use account_unification_account_controller_fees::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod account_unification_account_controller_losses;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use account_unification_account_controller_losses::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod account_unification_account_controller_stripe_dashboard;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use account_unification_account_controller_stripe_dashboard::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__charge_types",
+    feature = "__checkout_session_types",
+    feature = "__confirmation_token_types",
+    feature = "__customer_types",
+    feature = "__identity_verification_report_types",
+    feature = "__identity_verification_session_types",
+    feature = "__invoice_types",
+    feature = "__issuing_authorization_types",
+    feature = "__issuing_card_types",
+    feature = "__issuing_cardholder_types",
+    feature = "__payment_intent_types",
+    feature = "__payment_method_types",
+    feature = "__payment_source_types",
+    feature = "__person_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__tax_location_types",
+    feature = "__tax_settings_types",
+    feature = "__terminal_reader_types",
+    feature = "__topup_types",
+    feature = "__treasury_inbound_transfer_types",
+    feature = "__treasury_outbound_payment_types",
+    feature = "__treasury_outbound_transfer_types",
+    feature = "__treasury_received_credit_types",
+    feature = "__treasury_received_debit_types",
+    feature = "__treasury_transaction_entry_types",
+    feature = "__treasury_transaction_types"
+))]
 #[doc(hidden)]
 pub mod address;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__charge_types",
+    feature = "__checkout_session_types",
+    feature = "__confirmation_token_types",
+    feature = "__customer_types",
+    feature = "__identity_verification_report_types",
+    feature = "__identity_verification_session_types",
+    feature = "__invoice_types",
+    feature = "__issuing_authorization_types",
+    feature = "__issuing_card_types",
+    feature = "__issuing_cardholder_types",
+    feature = "__payment_intent_types",
+    feature = "__payment_method_types",
+    feature = "__payment_source_types",
+    feature = "__person_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__tax_location_types",
+    feature = "__tax_settings_types",
+    feature = "__terminal_reader_types",
+    feature = "__topup_types",
+    feature = "__treasury_inbound_transfer_types",
+    feature = "__treasury_outbound_payment_types",
+    feature = "__treasury_outbound_transfer_types",
+    feature = "__treasury_received_credit_types",
+    feature = "__treasury_received_debit_types",
+    feature = "__treasury_transaction_entry_types",
+    feature = "__treasury_transaction_types"
+))]
 #[doc(inline)]
 pub use address::*;
-#[doc(hidden)]
-pub mod address_api_resource_terminal;
-#[doc(inline)]
-pub use address_api_resource_terminal::*;
-#[doc(hidden)]
-pub mod amazon_pay_underlying_payment_method_funding_details;
-#[doc(inline)]
-pub use amazon_pay_underlying_payment_method_funding_details::*;
 #[doc(hidden)]
 pub mod api_errors;
 #[doc(inline)]
 pub use api_errors::*;
+#[cfg(feature = "__application_types")]
 #[doc(hidden)]
 pub mod application;
+#[cfg(feature = "__application_types")]
 #[doc(inline)]
 pub use application::*;
-#[doc(hidden)]
-pub mod application_fee;
-#[doc(inline)]
-pub use application_fee::*;
-#[doc(hidden)]
-pub mod automatic_tax;
-#[doc(inline)]
-pub use automatic_tax::*;
+#[cfg(any(
+    feature = "__balance_transaction_types",
+    feature = "__dispute_types",
+    feature = "__issuing_authorization_types",
+    feature = "__issuing_dispute_types",
+    feature = "__treasury_transaction_entry_types",
+    feature = "__treasury_transaction_types"
+))]
 #[doc(hidden)]
 pub mod balance_transaction;
+#[cfg(any(
+    feature = "__balance_transaction_types",
+    feature = "__dispute_types",
+    feature = "__issuing_authorization_types",
+    feature = "__issuing_dispute_types",
+    feature = "__treasury_transaction_entry_types",
+    feature = "__treasury_transaction_types"
+))]
 #[doc(inline)]
 pub use balance_transaction::*;
-#[doc(hidden)]
-pub mod balance_transaction_source;
-#[doc(inline)]
-pub use balance_transaction_source::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__external_account_types",
+    feature = "__financial_connections_session_types",
+    feature = "__payment_source_types",
+    feature = "__source_types",
+    feature = "__token_types"
+))]
 #[doc(hidden)]
 pub mod bank_account;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__external_account_types",
+    feature = "__financial_connections_session_types",
+    feature = "__payment_source_types",
+    feature = "__source_types",
+    feature = "__token_types"
+))]
 #[doc(inline)]
 pub use bank_account::*;
-#[doc(hidden)]
-pub mod billing_credit_balance_transaction;
-#[doc(inline)]
-pub use billing_credit_balance_transaction::*;
-#[doc(hidden)]
-pub mod billing_credit_grant;
-#[doc(inline)]
-pub use billing_credit_grant::*;
-#[doc(hidden)]
-pub mod billing_feedback_option;
-#[doc(inline)]
-pub use billing_feedback_option::*;
-#[doc(hidden)]
-pub mod billing_bill_resource_invoicing_lines_common_credited_items;
-#[doc(inline)]
-pub use billing_bill_resource_invoicing_lines_common_credited_items::*;
-#[doc(hidden)]
-pub mod billing_bill_resource_invoicing_lines_common_proration_details;
-#[doc(inline)]
-pub use billing_bill_resource_invoicing_lines_common_proration_details::*;
-#[doc(hidden)]
-pub mod billing_bill_resource_invoicing_lines_parents_invoice_line_item_invoice_item_parent;
-#[doc(inline)]
-pub use billing_bill_resource_invoicing_lines_parents_invoice_line_item_invoice_item_parent::*;
-#[doc(hidden)]
-pub mod billing_bill_resource_invoicing_lines_parents_invoice_line_item_parent;
-#[doc(inline)]
-pub use billing_bill_resource_invoicing_lines_parents_invoice_line_item_parent::*;
-#[doc(hidden)]
-pub mod billing_bill_resource_invoicing_lines_parents_invoice_line_item_subscription_item_parent;
-#[doc(inline)]
-pub use billing_bill_resource_invoicing_lines_parents_invoice_line_item_subscription_item_parent::*;
-#[doc(hidden)]
-pub mod billing_bill_resource_invoicing_parents_invoice_parent;
-#[doc(inline)]
-pub use billing_bill_resource_invoicing_parents_invoice_parent::*;
-#[doc(hidden)]
-pub mod billing_bill_resource_invoicing_parents_invoice_quote_parent;
-#[doc(inline)]
-pub use billing_bill_resource_invoicing_parents_invoice_quote_parent::*;
-#[doc(hidden)]
-pub mod billing_bill_resource_invoicing_parents_invoice_subscription_parent;
-#[doc(inline)]
-pub use billing_bill_resource_invoicing_parents_invoice_subscription_parent::*;
-#[doc(hidden)]
-pub mod billing_bill_resource_invoicing_pricing_pricing;
-#[doc(inline)]
-pub use billing_bill_resource_invoicing_pricing_pricing::*;
-#[doc(hidden)]
-pub mod billing_bill_resource_invoicing_pricing_pricing_price_details;
-#[doc(inline)]
-pub use billing_bill_resource_invoicing_pricing_pricing_price_details::*;
-#[doc(hidden)]
-pub mod billing_bill_resource_invoicing_taxes_tax;
-#[doc(inline)]
-pub use billing_bill_resource_invoicing_taxes_tax::*;
-#[doc(hidden)]
-pub mod billing_bill_resource_invoicing_taxes_tax_rate_details;
-#[doc(inline)]
-pub use billing_bill_resource_invoicing_taxes_tax_rate_details::*;
-#[doc(hidden)]
-pub mod billing_clocks_resource_status_details_advancing_status_details;
-#[doc(inline)]
-pub use billing_clocks_resource_status_details_advancing_status_details::*;
-#[doc(hidden)]
-pub mod billing_clocks_resource_status_details_status_details;
-#[doc(inline)]
-pub use billing_clocks_resource_status_details_status_details::*;
-#[doc(hidden)]
-pub mod billing_credit_grants_resource_amount;
-#[doc(inline)]
-pub use billing_credit_grants_resource_amount::*;
-#[doc(hidden)]
-pub mod billing_credit_grants_resource_applicability_config;
-#[doc(inline)]
-pub use billing_credit_grants_resource_applicability_config::*;
-#[doc(hidden)]
-pub mod billing_credit_grants_resource_applicable_price;
-#[doc(inline)]
-pub use billing_credit_grants_resource_applicable_price::*;
-#[doc(hidden)]
-pub mod billing_credit_grants_resource_balance_credit;
-#[doc(inline)]
-pub use billing_credit_grants_resource_balance_credit::*;
-#[doc(hidden)]
-pub mod billing_credit_grants_resource_balance_credits_application_invoice_voided;
-#[doc(inline)]
-pub use billing_credit_grants_resource_balance_credits_application_invoice_voided::*;
-#[doc(hidden)]
-pub mod billing_credit_grants_resource_balance_credits_applied;
-#[doc(inline)]
-pub use billing_credit_grants_resource_balance_credits_applied::*;
-#[doc(hidden)]
-pub mod billing_credit_grants_resource_balance_debit;
-#[doc(inline)]
-pub use billing_credit_grants_resource_balance_debit::*;
-#[doc(hidden)]
-pub mod billing_credit_grants_resource_monetary_amount;
-#[doc(inline)]
-pub use billing_credit_grants_resource_monetary_amount::*;
-#[doc(hidden)]
-pub mod billing_credit_grants_resource_scope;
-#[doc(inline)]
-pub use billing_credit_grants_resource_scope::*;
+#[cfg(any(
+    feature = "__charge_types",
+    feature = "__confirmation_token_types",
+    feature = "__customer_types",
+    feature = "__payment_method_types",
+    feature = "__terminal_reader_types"
+))]
 #[doc(hidden)]
 pub mod billing_details;
+#[cfg(any(
+    feature = "__charge_types",
+    feature = "__confirmation_token_types",
+    feature = "__customer_types",
+    feature = "__payment_method_types",
+    feature = "__terminal_reader_types"
+))]
 #[doc(inline)]
 pub use billing_details::*;
-#[doc(hidden)]
-pub mod cancellation_details;
-#[doc(inline)]
-pub use cancellation_details::*;
-#[doc(hidden)]
-pub mod capability;
-#[doc(inline)]
-pub use capability::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__external_account_types",
+    feature = "__financial_connections_session_types",
+    feature = "__payment_source_types",
+    feature = "__source_types",
+    feature = "__token_types"
+))]
 #[doc(hidden)]
 pub mod card;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__external_account_types",
+    feature = "__financial_connections_session_types",
+    feature = "__payment_source_types",
+    feature = "__source_types",
+    feature = "__token_types"
+))]
 #[doc(inline)]
 pub use card::*;
-#[doc(hidden)]
-pub mod card_generated_from_payment_method_details;
-#[doc(inline)]
-pub use card_generated_from_payment_method_details::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod card_issuing_account_terms_of_service;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use card_issuing_account_terms_of_service::*;
-#[doc(hidden)]
-pub mod card_mandate_payment_method_details;
-#[doc(inline)]
-pub use card_mandate_payment_method_details::*;
-#[doc(hidden)]
-pub mod card_mandate_payment_method_details_india;
-#[doc(inline)]
-pub use card_mandate_payment_method_details_india::*;
-#[doc(hidden)]
-pub mod cash_balance;
-#[doc(inline)]
-pub use cash_balance::*;
-#[doc(hidden)]
-pub mod charge;
-#[doc(inline)]
-pub use charge::*;
-#[doc(hidden)]
-pub mod charge_fraud_details;
-#[doc(inline)]
-pub use charge_fraud_details::*;
-#[doc(hidden)]
-pub mod charge_outcome;
-#[doc(inline)]
-pub use charge_outcome::*;
-#[doc(hidden)]
-pub mod charge_transfer_data;
-#[doc(inline)]
-pub use charge_transfer_data::*;
-#[doc(hidden)]
-pub mod checkout_session;
-#[doc(inline)]
-pub use checkout_session::*;
-#[doc(hidden)]
-pub mod checkout_acss_debit_mandate_options;
-#[doc(inline)]
-pub use checkout_acss_debit_mandate_options::*;
-#[doc(hidden)]
-pub mod checkout_acss_debit_payment_method_options;
-#[doc(inline)]
-pub use checkout_acss_debit_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_affirm_payment_method_options;
-#[doc(inline)]
-pub use checkout_affirm_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_afterpay_clearpay_payment_method_options;
-#[doc(inline)]
-pub use checkout_afterpay_clearpay_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_alipay_payment_method_options;
-#[doc(inline)]
-pub use checkout_alipay_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_alma_payment_method_options;
-#[doc(inline)]
-pub use checkout_alma_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_amazon_pay_payment_method_options;
-#[doc(inline)]
-pub use checkout_amazon_pay_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_au_becs_debit_payment_method_options;
-#[doc(inline)]
-pub use checkout_au_becs_debit_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_bacs_debit_payment_method_options;
-#[doc(inline)]
-pub use checkout_bacs_debit_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_bancontact_payment_method_options;
-#[doc(inline)]
-pub use checkout_bancontact_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_billie_payment_method_options;
-#[doc(inline)]
-pub use checkout_billie_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_boleto_payment_method_options;
-#[doc(inline)]
-pub use checkout_boleto_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_card_installments_options;
-#[doc(inline)]
-pub use checkout_card_installments_options::*;
-#[doc(hidden)]
-pub mod checkout_card_payment_method_options;
-#[doc(inline)]
-pub use checkout_card_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_cashapp_payment_method_options;
-#[doc(inline)]
-pub use checkout_cashapp_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_customer_balance_bank_transfer_payment_method_options;
-#[doc(inline)]
-pub use checkout_customer_balance_bank_transfer_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_customer_balance_payment_method_options;
-#[doc(inline)]
-pub use checkout_customer_balance_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_eps_payment_method_options;
-#[doc(inline)]
-pub use checkout_eps_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_financial_connections_payment_method_options;
-#[doc(inline)]
-pub use checkout_financial_connections_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_financial_connections_payment_method_options_filters;
-#[doc(inline)]
-pub use checkout_financial_connections_payment_method_options_filters::*;
-#[doc(hidden)]
-pub mod checkout_fpx_payment_method_options;
-#[doc(inline)]
-pub use checkout_fpx_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_giropay_payment_method_options;
-#[doc(inline)]
-pub use checkout_giropay_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_grab_pay_payment_method_options;
-#[doc(inline)]
-pub use checkout_grab_pay_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_ideal_payment_method_options;
-#[doc(inline)]
-pub use checkout_ideal_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_kakao_pay_payment_method_options;
-#[doc(inline)]
-pub use checkout_kakao_pay_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_klarna_payment_method_options;
-#[doc(inline)]
-pub use checkout_klarna_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_konbini_payment_method_options;
-#[doc(inline)]
-pub use checkout_konbini_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_kr_card_payment_method_options;
-#[doc(inline)]
-pub use checkout_kr_card_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_link_payment_method_options;
-#[doc(inline)]
-pub use checkout_link_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_link_wallet_options;
-#[doc(inline)]
-pub use checkout_link_wallet_options::*;
-#[doc(hidden)]
-pub mod checkout_mobilepay_payment_method_options;
-#[doc(inline)]
-pub use checkout_mobilepay_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_multibanco_payment_method_options;
-#[doc(inline)]
-pub use checkout_multibanco_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_naver_pay_payment_method_options;
-#[doc(inline)]
-pub use checkout_naver_pay_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_oxxo_payment_method_options;
-#[doc(inline)]
-pub use checkout_oxxo_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_p24_payment_method_options;
-#[doc(inline)]
-pub use checkout_p24_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_payco_payment_method_options;
-#[doc(inline)]
-pub use checkout_payco_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_payment_method_options_mandate_options_bacs_debit;
-#[doc(inline)]
-pub use checkout_payment_method_options_mandate_options_bacs_debit::*;
-#[doc(hidden)]
-pub mod checkout_payment_method_options_mandate_options_sepa_debit;
-#[doc(inline)]
-pub use checkout_payment_method_options_mandate_options_sepa_debit::*;
-#[doc(hidden)]
-pub mod checkout_paynow_payment_method_options;
-#[doc(inline)]
-pub use checkout_paynow_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_paypal_payment_method_options;
-#[doc(inline)]
-pub use checkout_paypal_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_payto_payment_method_options;
-#[doc(inline)]
-pub use checkout_payto_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_pix_payment_method_options;
-#[doc(inline)]
-pub use checkout_pix_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_revolut_pay_payment_method_options;
-#[doc(inline)]
-pub use checkout_revolut_pay_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_samsung_pay_payment_method_options;
-#[doc(inline)]
-pub use checkout_samsung_pay_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_satispay_payment_method_options;
-#[doc(inline)]
-pub use checkout_satispay_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_scalapay_payment_method_options;
-#[doc(inline)]
-pub use checkout_scalapay_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_sepa_debit_payment_method_options;
-#[doc(inline)]
-pub use checkout_sepa_debit_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_sequra_payment_method_options;
-#[doc(inline)]
-pub use checkout_sequra_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_session_payment_method_options;
-#[doc(inline)]
-pub use checkout_session_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_session_wallet_options;
-#[doc(inline)]
-pub use checkout_session_wallet_options::*;
-#[doc(hidden)]
-pub mod checkout_sofort_payment_method_options;
-#[doc(inline)]
-pub use checkout_sofort_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_sunbit_payment_method_options;
-#[doc(inline)]
-pub use checkout_sunbit_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_swish_payment_method_options;
-#[doc(inline)]
-pub use checkout_swish_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_twint_payment_method_options;
-#[doc(inline)]
-pub use checkout_twint_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_upi_payment_method_options;
-#[doc(inline)]
-pub use checkout_upi_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_us_bank_account_payment_method_options;
-#[doc(inline)]
-pub use checkout_us_bank_account_payment_method_options::*;
-#[doc(hidden)]
-pub mod checkout_wechat_pay_payment_method_options;
-#[doc(inline)]
-pub use checkout_wechat_pay_payment_method_options::*;
+#[cfg(any(
+    feature = "__checkout_session_types",
+    feature = "__customer_types",
+    feature = "__invoice_types",
+    feature = "__payment_link_types",
+    feature = "__quote_types",
+    feature = "__subscription_schedule_types",
+    feature = "__subscription_types"
+))]
 #[doc(hidden)]
 pub mod connect_account_reference;
+#[cfg(any(
+    feature = "__checkout_session_types",
+    feature = "__customer_types",
+    feature = "__invoice_types",
+    feature = "__payment_link_types",
+    feature = "__quote_types",
+    feature = "__subscription_schedule_types",
+    feature = "__subscription_types"
+))]
 #[doc(inline)]
 pub use connect_account_reference::*;
-#[doc(hidden)]
-pub mod connect_collection_transfer;
-#[doc(inline)]
-pub use connect_collection_transfer::*;
-#[doc(hidden)]
-pub mod coupon;
-#[doc(inline)]
-pub use coupon::*;
-#[doc(hidden)]
-pub mod coupon_applies_to;
-#[doc(inline)]
-pub use coupon_applies_to::*;
-#[doc(hidden)]
-pub mod coupon_currency_option;
-#[doc(inline)]
-pub use coupon_currency_option::*;
-#[doc(hidden)]
-pub mod credit_note;
-#[doc(inline)]
-pub use credit_note::*;
-#[doc(hidden)]
-pub mod credit_note_line_item;
-#[doc(inline)]
-pub use credit_note_line_item::*;
-#[doc(hidden)]
-pub mod credit_note_refund;
-#[doc(inline)]
-pub use credit_note_refund::*;
-#[doc(hidden)]
-pub mod credit_notes_payment_record_refund;
-#[doc(inline)]
-pub use credit_notes_payment_record_refund::*;
-#[doc(hidden)]
-pub mod credit_notes_pretax_credit_amount;
-#[doc(inline)]
-pub use credit_notes_pretax_credit_amount::*;
+#[cfg(any(
+    feature = "__checkout_session_types",
+    feature = "__customer_types",
+    feature = "__payment_link_types",
+    feature = "__price_types",
+    feature = "__quote_types",
+    feature = "__subscription_item_types",
+    feature = "__subscription_types"
+))]
 #[doc(hidden)]
 pub mod currency_option;
+#[cfg(any(
+    feature = "__checkout_session_types",
+    feature = "__customer_types",
+    feature = "__payment_link_types",
+    feature = "__price_types",
+    feature = "__quote_types",
+    feature = "__subscription_item_types",
+    feature = "__subscription_types"
+))]
 #[doc(inline)]
 pub use currency_option::*;
-#[doc(hidden)]
-pub mod custom_logo;
-#[doc(inline)]
-pub use custom_logo::*;
+#[cfg(any(
+    feature = "__checkout_session_types",
+    feature = "__customer_types",
+    feature = "__payment_link_types",
+    feature = "__price_types",
+    feature = "__quote_types",
+    feature = "__subscription_item_types",
+    feature = "__subscription_types"
+))]
 #[doc(hidden)]
 pub mod custom_unit_amount;
+#[cfg(any(
+    feature = "__checkout_session_types",
+    feature = "__customer_types",
+    feature = "__payment_link_types",
+    feature = "__price_types",
+    feature = "__quote_types",
+    feature = "__subscription_item_types",
+    feature = "__subscription_types"
+))]
 #[doc(inline)]
 pub use custom_unit_amount::*;
-#[doc(hidden)]
-pub mod customer;
-#[doc(inline)]
-pub use customer::*;
-#[doc(hidden)]
-pub mod customer_acceptance;
-#[doc(inline)]
-pub use customer_acceptance::*;
-#[doc(hidden)]
-pub mod customer_balance_customer_balance_settings;
-#[doc(inline)]
-pub use customer_balance_customer_balance_settings::*;
-#[doc(hidden)]
-pub mod customer_balance_resource_cash_balance_transaction_resource_adjusted_for_overdraft;
-#[doc(inline)]
-pub use customer_balance_resource_cash_balance_transaction_resource_adjusted_for_overdraft::*;
-#[doc(hidden)]
-pub mod customer_balance_resource_cash_balance_transaction_resource_applied_to_payment_transaction;
-#[doc(inline)]
-pub use customer_balance_resource_cash_balance_transaction_resource_applied_to_payment_transaction::*;
-#[doc(hidden)]
-pub mod customer_balance_resource_cash_balance_transaction_resource_funded_transaction;
-#[doc(inline)]
-pub use customer_balance_resource_cash_balance_transaction_resource_funded_transaction::*;
-#[doc(hidden)]
-pub mod customer_balance_resource_cash_balance_transaction_resource_funded_transaction_resource_bank_transfer;
-#[doc(inline)]
-pub use customer_balance_resource_cash_balance_transaction_resource_funded_transaction_resource_bank_transfer::*;
-#[doc(hidden)]
-pub mod customer_balance_resource_cash_balance_transaction_resource_funded_transaction_resource_bank_transfer_resource_eu_bank_transfer;
-#[doc(inline)]
-pub use customer_balance_resource_cash_balance_transaction_resource_funded_transaction_resource_bank_transfer_resource_eu_bank_transfer::*;
-#[doc(hidden)]
-pub mod customer_balance_resource_cash_balance_transaction_resource_funded_transaction_resource_bank_transfer_resource_gb_bank_transfer;
-#[doc(inline)]
-pub use customer_balance_resource_cash_balance_transaction_resource_funded_transaction_resource_bank_transfer_resource_gb_bank_transfer::*;
-#[doc(hidden)]
-pub mod customer_balance_resource_cash_balance_transaction_resource_funded_transaction_resource_bank_transfer_resource_jp_bank_transfer;
-#[doc(inline)]
-pub use customer_balance_resource_cash_balance_transaction_resource_funded_transaction_resource_bank_transfer_resource_jp_bank_transfer::*;
-#[doc(hidden)]
-pub mod customer_balance_resource_cash_balance_transaction_resource_funded_transaction_resource_bank_transfer_resource_us_bank_transfer;
-#[doc(inline)]
-pub use customer_balance_resource_cash_balance_transaction_resource_funded_transaction_resource_bank_transfer_resource_us_bank_transfer::*;
-#[doc(hidden)]
-pub mod customer_balance_resource_cash_balance_transaction_resource_refunded_from_payment_transaction;
-#[doc(inline)]
-pub use customer_balance_resource_cash_balance_transaction_resource_refunded_from_payment_transaction::*;
-#[doc(hidden)]
-pub mod customer_balance_resource_cash_balance_transaction_resource_transferred_to_balance;
-#[doc(inline)]
-pub use customer_balance_resource_cash_balance_transaction_resource_transferred_to_balance::*;
-#[doc(hidden)]
-pub mod customer_balance_resource_cash_balance_transaction_resource_unapplied_from_payment_transaction;
-#[doc(inline)]
-pub use customer_balance_resource_cash_balance_transaction_resource_unapplied_from_payment_transaction::*;
-#[doc(hidden)]
-pub mod customer_balance_transaction;
-#[doc(inline)]
-pub use customer_balance_transaction::*;
-#[doc(hidden)]
-pub mod customer_cash_balance_transaction;
-#[doc(inline)]
-pub use customer_cash_balance_transaction::*;
-#[doc(hidden)]
-pub mod customer_tax;
-#[doc(inline)]
-pub use customer_tax::*;
-#[doc(hidden)]
-pub mod customer_tax_location;
-#[doc(inline)]
-pub use customer_tax_location::*;
-#[doc(hidden)]
-pub mod deleted_account;
-#[doc(inline)]
-pub use deleted_account::*;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__external_account_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod deleted_bank_account;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__external_account_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use deleted_bank_account::*;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__external_account_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod deleted_card;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__external_account_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use deleted_card::*;
-#[doc(hidden)]
-pub mod deleted_coupon;
-#[doc(inline)]
-pub use deleted_coupon::*;
-#[doc(hidden)]
-pub mod deleted_customer;
-#[doc(inline)]
-pub use deleted_customer::*;
+#[cfg(any(feature = "__customer_types", feature = "__subscription_types"))]
 #[doc(hidden)]
 pub mod deleted_discount;
+#[cfg(any(feature = "__customer_types", feature = "__subscription_types"))]
 #[doc(inline)]
 pub use deleted_discount::*;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__external_account_types"
+))]
 #[doc(hidden)]
 pub mod deleted_external_account;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__external_account_types"
+))]
 #[doc(inline)]
 pub use deleted_external_account::*;
-#[doc(hidden)]
-pub mod deleted_invoice;
-#[doc(inline)]
-pub use deleted_invoice::*;
-#[doc(hidden)]
-pub mod deleted_payment_source;
-#[doc(inline)]
-pub use deleted_payment_source::*;
-#[doc(hidden)]
-pub mod deleted_person;
-#[doc(inline)]
-pub use deleted_person::*;
-#[doc(hidden)]
-pub mod deleted_plan;
-#[doc(inline)]
-pub use deleted_plan::*;
-#[doc(hidden)]
-pub mod deleted_product;
-#[doc(inline)]
-pub use deleted_product::*;
-#[doc(hidden)]
-pub mod deleted_subscription_item;
-#[doc(inline)]
-pub use deleted_subscription_item::*;
-#[doc(hidden)]
-pub mod deleted_tax_id;
-#[doc(inline)]
-pub use deleted_tax_id::*;
-#[doc(hidden)]
-pub mod deleted_test_helpers_test_clock;
-#[doc(inline)]
-pub use deleted_test_helpers_test_clock::*;
-#[doc(hidden)]
-pub mod destination_details_unimplemented;
-#[doc(inline)]
-pub use destination_details_unimplemented::*;
+#[cfg(any(
+    feature = "__checkout_session_types",
+    feature = "__customer_types",
+    feature = "__discount_types",
+    feature = "__payment_link_types",
+    feature = "__quote_types",
+    feature = "__subscription_types"
+))]
 #[doc(hidden)]
 pub mod discount;
+#[cfg(any(
+    feature = "__checkout_session_types",
+    feature = "__customer_types",
+    feature = "__discount_types",
+    feature = "__payment_link_types",
+    feature = "__quote_types",
+    feature = "__subscription_types"
+))]
 #[doc(inline)]
 pub use discount::*;
+#[cfg(any(
+    feature = "__checkout_session_types",
+    feature = "__customer_types",
+    feature = "__discount_types",
+    feature = "__payment_link_types",
+    feature = "__quote_types",
+    feature = "__subscription_types"
+))]
 #[doc(hidden)]
 pub mod discount_source;
+#[cfg(any(
+    feature = "__checkout_session_types",
+    feature = "__customer_types",
+    feature = "__discount_types",
+    feature = "__payment_link_types",
+    feature = "__quote_types",
+    feature = "__subscription_types"
+))]
 #[doc(inline)]
 pub use discount_source::*;
-#[doc(hidden)]
-pub mod discounts_resource_discount_amount;
-#[doc(inline)]
-pub use discounts_resource_discount_amount::*;
-#[doc(hidden)]
-pub mod discounts_resource_stackable_discount_with_discount_end;
-#[doc(inline)]
-pub use discounts_resource_stackable_discount_with_discount_end::*;
-#[doc(hidden)]
-pub mod dispute;
-#[doc(inline)]
-pub use dispute::*;
-#[doc(hidden)]
-pub mod dispute_appeal;
-#[doc(inline)]
-pub use dispute_appeal::*;
-#[doc(hidden)]
-pub mod dispute_appeal_card;
-#[doc(inline)]
-pub use dispute_appeal_card::*;
-#[doc(hidden)]
-pub mod dispute_enhanced_eligibility;
-#[doc(inline)]
-pub use dispute_enhanced_eligibility::*;
-#[doc(hidden)]
-pub mod dispute_enhanced_eligibility_mastercard_compliance;
-#[doc(inline)]
-pub use dispute_enhanced_eligibility_mastercard_compliance::*;
-#[doc(hidden)]
-pub mod dispute_enhanced_eligibility_visa_compelling_evidence3;
-#[doc(inline)]
-pub use dispute_enhanced_eligibility_visa_compelling_evidence3::*;
-#[doc(hidden)]
-pub mod dispute_enhanced_eligibility_visa_compliance;
-#[doc(inline)]
-pub use dispute_enhanced_eligibility_visa_compliance::*;
-#[doc(hidden)]
-pub mod dispute_enhanced_evidence;
-#[doc(inline)]
-pub use dispute_enhanced_evidence::*;
-#[doc(hidden)]
-pub mod dispute_enhanced_evidence_mastercard_compliance;
-#[doc(inline)]
-pub use dispute_enhanced_evidence_mastercard_compliance::*;
-#[doc(hidden)]
-pub mod dispute_enhanced_evidence_visa_compelling_evidence3;
-#[doc(inline)]
-pub use dispute_enhanced_evidence_visa_compelling_evidence3::*;
-#[doc(hidden)]
-pub mod dispute_enhanced_evidence_visa_compliance;
-#[doc(inline)]
-pub use dispute_enhanced_evidence_visa_compliance::*;
-#[doc(hidden)]
-pub mod dispute_evidence;
-#[doc(inline)]
-pub use dispute_evidence::*;
-#[doc(hidden)]
-pub mod dispute_evidence_details;
-#[doc(inline)]
-pub use dispute_evidence_details::*;
-#[doc(hidden)]
-pub mod dispute_payment_method_details;
-#[doc(inline)]
-pub use dispute_payment_method_details::*;
-#[doc(hidden)]
-pub mod dispute_payment_method_details_amazon_pay;
-#[doc(inline)]
-pub use dispute_payment_method_details_amazon_pay::*;
-#[doc(hidden)]
-pub mod dispute_payment_method_details_card;
-#[doc(inline)]
-pub use dispute_payment_method_details_card::*;
-#[doc(hidden)]
-pub mod dispute_payment_method_details_klarna;
-#[doc(inline)]
-pub use dispute_payment_method_details_klarna::*;
-#[doc(hidden)]
-pub mod dispute_payment_method_details_paypal;
-#[doc(inline)]
-pub use dispute_payment_method_details_paypal::*;
-#[doc(hidden)]
-pub mod dispute_transaction_shipping_address;
-#[doc(inline)]
-pub use dispute_transaction_shipping_address::*;
-#[doc(hidden)]
-pub mod dispute_visa_compelling_evidence3_disputed_transaction;
-#[doc(inline)]
-pub use dispute_visa_compelling_evidence3_disputed_transaction::*;
-#[doc(hidden)]
-pub mod dispute_visa_compelling_evidence3_prior_undisputed_transaction;
-#[doc(inline)]
-pub use dispute_visa_compelling_evidence3_prior_undisputed_transaction::*;
-#[doc(hidden)]
-pub mod email_sent;
-#[doc(inline)]
-pub use email_sent::*;
+#[cfg(any(feature = "__entitlements_feature_types", feature = "__product_feature_types"))]
 #[doc(hidden)]
 pub mod entitlements_feature;
+#[cfg(any(feature = "__entitlements_feature_types", feature = "__product_feature_types"))]
 #[doc(inline)]
 pub use entitlements_feature::*;
 #[doc(hidden)]
 pub mod error;
 #[doc(inline)]
 pub use error::*;
+#[cfg(feature = "__event_types")]
 #[doc(hidden)]
 pub mod event;
+#[cfg(feature = "__event_types")]
 #[doc(inline)]
 pub use event::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__external_account_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod external_account;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__external_account_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use external_account::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__external_account_types",
+    feature = "__financial_connections_session_types",
+    feature = "__payment_source_types",
+    feature = "__source_types",
+    feature = "__token_types"
+))]
 #[doc(hidden)]
 pub mod external_account_requirements;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__external_account_types",
+    feature = "__financial_connections_session_types",
+    feature = "__payment_source_types",
+    feature = "__source_types",
+    feature = "__token_types"
+))]
 #[doc(inline)]
 pub use external_account_requirements::*;
+#[cfg(any(
+    feature = "__balance_transaction_types",
+    feature = "__dispute_types",
+    feature = "__issuing_authorization_types",
+    feature = "__issuing_dispute_types",
+    feature = "__treasury_transaction_entry_types",
+    feature = "__treasury_transaction_types"
+))]
 #[doc(hidden)]
 pub mod fee;
+#[cfg(any(
+    feature = "__balance_transaction_types",
+    feature = "__dispute_types",
+    feature = "__issuing_authorization_types",
+    feature = "__issuing_dispute_types",
+    feature = "__treasury_transaction_entry_types",
+    feature = "__treasury_transaction_types"
+))]
 #[doc(inline)]
 pub use fee::*;
-#[doc(hidden)]
-pub mod application_fee_refund;
-#[doc(inline)]
-pub use application_fee_refund::*;
-#[doc(hidden)]
-pub mod feedback_options_status_transitions;
-#[doc(inline)]
-pub use feedback_options_status_transitions::*;
+#[cfg(any(
+    feature = "__file_types",
+    feature = "__reporting_report_run_types",
+    feature = "__scheduled_query_run_types"
+))]
 #[doc(hidden)]
 pub mod file;
+#[cfg(any(
+    feature = "__file_types",
+    feature = "__reporting_report_run_types",
+    feature = "__scheduled_query_run_types"
+))]
 #[doc(inline)]
 pub use file::*;
+#[cfg(any(
+    feature = "__file_link_types",
+    feature = "__file_types",
+    feature = "__reporting_report_run_types",
+    feature = "__scheduled_query_run_types"
+))]
 #[doc(hidden)]
 pub mod file_link;
+#[cfg(any(
+    feature = "__file_link_types",
+    feature = "__file_types",
+    feature = "__reporting_report_run_types",
+    feature = "__scheduled_query_run_types"
+))]
 #[doc(inline)]
 pub use file_link::*;
-#[doc(hidden)]
-pub mod funding_instructions;
-#[doc(inline)]
-pub use funding_instructions::*;
-#[doc(hidden)]
-pub mod funding_instructions_bank_transfer;
-#[doc(inline)]
-pub use funding_instructions_bank_transfer::*;
-#[doc(hidden)]
-pub mod funding_instructions_bank_transfer_aba_record;
-#[doc(inline)]
-pub use funding_instructions_bank_transfer_aba_record::*;
-#[doc(hidden)]
-pub mod funding_instructions_bank_transfer_financial_address;
-#[doc(inline)]
-pub use funding_instructions_bank_transfer_financial_address::*;
-#[doc(hidden)]
-pub mod funding_instructions_bank_transfer_iban_record;
-#[doc(inline)]
-pub use funding_instructions_bank_transfer_iban_record::*;
-#[doc(hidden)]
-pub mod funding_instructions_bank_transfer_sort_code_record;
-#[doc(inline)]
-pub use funding_instructions_bank_transfer_sort_code_record::*;
-#[doc(hidden)]
-pub mod funding_instructions_bank_transfer_spei_record;
-#[doc(inline)]
-pub use funding_instructions_bank_transfer_spei_record::*;
-#[doc(hidden)]
-pub mod funding_instructions_bank_transfer_swift_record;
-#[doc(inline)]
-pub use funding_instructions_bank_transfer_swift_record::*;
-#[doc(hidden)]
-pub mod funding_instructions_bank_transfer_zengin_record;
-#[doc(inline)]
-pub use funding_instructions_bank_transfer_zengin_record::*;
-#[doc(hidden)]
-pub mod internal_card;
-#[doc(inline)]
-pub use internal_card::*;
-#[doc(hidden)]
-pub mod invoice;
-#[doc(inline)]
-pub use invoice::*;
-#[doc(hidden)]
-pub mod invoice_installments_card;
-#[doc(inline)]
-pub use invoice_installments_card::*;
-#[doc(hidden)]
-pub mod invoice_item_threshold_reason;
-#[doc(inline)]
-pub use invoice_item_threshold_reason::*;
-#[doc(hidden)]
-pub mod invoice_line_item_period;
-#[doc(inline)]
-pub use invoice_line_item_period::*;
-#[doc(hidden)]
-pub mod invoice_mandate_options_card;
-#[doc(inline)]
-pub use invoice_mandate_options_card::*;
-#[doc(hidden)]
-pub mod invoice_mandate_options_payto;
-#[doc(inline)]
-pub use invoice_mandate_options_payto::*;
-#[doc(hidden)]
-pub mod invoice_payment;
-#[doc(inline)]
-pub use invoice_payment::*;
-#[doc(hidden)]
-pub mod invoice_payment_method_options_acss_debit;
-#[doc(inline)]
-pub use invoice_payment_method_options_acss_debit::*;
-#[doc(hidden)]
-pub mod invoice_payment_method_options_acss_debit_mandate_options;
-#[doc(inline)]
-pub use invoice_payment_method_options_acss_debit_mandate_options::*;
-#[doc(hidden)]
-pub mod invoice_payment_method_options_bancontact;
-#[doc(inline)]
-pub use invoice_payment_method_options_bancontact::*;
-#[doc(hidden)]
-pub mod invoice_payment_method_options_billie;
-#[doc(inline)]
-pub use invoice_payment_method_options_billie::*;
-#[doc(hidden)]
-pub mod invoice_payment_method_options_billie_company_details;
-#[doc(inline)]
-pub use invoice_payment_method_options_billie_company_details::*;
-#[doc(hidden)]
-pub mod invoice_payment_method_options_billie_company_details_registered_address;
-#[doc(inline)]
-pub use invoice_payment_method_options_billie_company_details_registered_address::*;
-#[doc(hidden)]
-pub mod invoice_payment_method_options_blik;
-#[doc(inline)]
-pub use invoice_payment_method_options_blik::*;
-#[doc(hidden)]
-pub mod invoice_payment_method_options_card;
-#[doc(inline)]
-pub use invoice_payment_method_options_card::*;
-#[doc(hidden)]
-pub mod invoice_payment_method_options_customer_balance;
-#[doc(inline)]
-pub use invoice_payment_method_options_customer_balance::*;
-#[doc(hidden)]
-pub mod invoice_payment_method_options_customer_balance_bank_transfer;
-#[doc(inline)]
-pub use invoice_payment_method_options_customer_balance_bank_transfer::*;
-#[doc(hidden)]
-pub mod invoice_payment_method_options_customer_balance_bank_transfer_eu_bank_transfer;
-#[doc(inline)]
-pub use invoice_payment_method_options_customer_balance_bank_transfer_eu_bank_transfer::*;
-#[doc(hidden)]
-pub mod invoice_payment_method_options_konbini;
-#[doc(inline)]
-pub use invoice_payment_method_options_konbini::*;
-#[doc(hidden)]
-pub mod invoice_payment_method_options_mandate_options_upi;
-#[doc(inline)]
-pub use invoice_payment_method_options_mandate_options_upi::*;
-#[doc(hidden)]
-pub mod invoice_payment_method_options_payto;
-#[doc(inline)]
-pub use invoice_payment_method_options_payto::*;
-#[doc(hidden)]
-pub mod invoice_payment_method_options_pix;
-#[doc(inline)]
-pub use invoice_payment_method_options_pix::*;
-#[doc(hidden)]
-pub mod invoice_payment_method_options_sepa_debit;
-#[doc(inline)]
-pub use invoice_payment_method_options_sepa_debit::*;
-#[doc(hidden)]
-pub mod invoice_payment_method_options_upi;
-#[doc(inline)]
-pub use invoice_payment_method_options_upi::*;
-#[doc(hidden)]
-pub mod invoice_payment_method_options_us_bank_account;
-#[doc(inline)]
-pub use invoice_payment_method_options_us_bank_account::*;
-#[doc(hidden)]
-pub mod invoice_payment_method_options_us_bank_account_linked_account_options;
-#[doc(inline)]
-pub use invoice_payment_method_options_us_bank_account_linked_account_options::*;
-#[doc(hidden)]
-pub mod invoice_payment_method_options_us_bank_account_linked_account_options_filters;
-#[doc(inline)]
-pub use invoice_payment_method_options_us_bank_account_linked_account_options_filters::*;
-#[doc(hidden)]
-pub mod invoice_rendering_pdf;
-#[doc(inline)]
-pub use invoice_rendering_pdf::*;
+#[cfg(any(feature = "__checkout_session_types", feature = "__payment_link_types"))]
 #[doc(hidden)]
 pub mod invoice_setting_checkout_rendering_options;
+#[cfg(any(feature = "__checkout_session_types", feature = "__payment_link_types"))]
 #[doc(inline)]
 pub use invoice_setting_checkout_rendering_options::*;
+#[cfg(any(
+    feature = "__checkout_session_types",
+    feature = "__customer_types",
+    feature = "__invoice_types",
+    feature = "__payment_link_types",
+    feature = "__quote_types",
+    feature = "__subscription_schedule_types",
+    feature = "__subscription_types"
+))]
 #[doc(hidden)]
 pub mod invoice_setting_custom_field;
+#[cfg(any(
+    feature = "__checkout_session_types",
+    feature = "__customer_types",
+    feature = "__invoice_types",
+    feature = "__payment_link_types",
+    feature = "__quote_types",
+    feature = "__subscription_schedule_types",
+    feature = "__subscription_types"
+))]
 #[doc(inline)]
 pub use invoice_setting_custom_field::*;
-#[doc(hidden)]
-pub mod invoice_setting_customer_rendering_options;
-#[doc(inline)]
-pub use invoice_setting_customer_rendering_options::*;
-#[doc(hidden)]
-pub mod invoice_setting_customer_setting;
-#[doc(inline)]
-pub use invoice_setting_customer_setting::*;
-#[doc(hidden)]
-pub mod invoice_setting_subscription_schedule_phase_setting;
-#[doc(inline)]
-pub use invoice_setting_subscription_schedule_phase_setting::*;
-#[doc(hidden)]
-pub mod invoice_setting_subscription_schedule_setting;
-#[doc(inline)]
-pub use invoice_setting_subscription_schedule_setting::*;
-#[doc(hidden)]
-pub mod invoice_threshold_reason;
-#[doc(inline)]
-pub use invoice_threshold_reason::*;
-#[doc(hidden)]
-pub mod invoices_payment_method_options;
-#[doc(inline)]
-pub use invoices_payment_method_options::*;
-#[doc(hidden)]
-pub mod invoices_payment_settings;
-#[doc(inline)]
-pub use invoices_payment_settings::*;
-#[doc(hidden)]
-pub mod invoices_payments_invoice_payment_associated_payment;
-#[doc(inline)]
-pub use invoices_payments_invoice_payment_associated_payment::*;
-#[doc(hidden)]
-pub mod invoices_payments_invoice_payment_status_transitions;
-#[doc(inline)]
-pub use invoices_payments_invoice_payment_status_transitions::*;
-#[doc(hidden)]
-pub mod invoices_resource_confirmation_secret;
-#[doc(inline)]
-pub use invoices_resource_confirmation_secret::*;
-#[doc(hidden)]
-pub mod invoices_resource_from_invoice;
-#[doc(inline)]
-pub use invoices_resource_from_invoice::*;
-#[doc(hidden)]
-pub mod invoices_resource_invoice_rendering;
-#[doc(inline)]
-pub use invoices_resource_invoice_rendering::*;
-#[doc(hidden)]
-pub mod invoices_resource_invoice_tax_id;
-#[doc(inline)]
-pub use invoices_resource_invoice_tax_id::*;
-#[doc(hidden)]
-pub mod invoices_resource_pretax_credit_amount;
-#[doc(inline)]
-pub use invoices_resource_pretax_credit_amount::*;
-#[doc(hidden)]
-pub mod invoices_resource_shipping_cost;
-#[doc(inline)]
-pub use invoices_resource_shipping_cost::*;
-#[doc(hidden)]
-pub mod invoices_resource_status_details;
-#[doc(inline)]
-pub use invoices_resource_status_details::*;
-#[doc(hidden)]
-pub mod invoices_resource_status_transitions;
-#[doc(inline)]
-pub use invoices_resource_status_transitions::*;
-#[doc(hidden)]
-pub mod invoices_resource_uncollectible_status_details;
-#[doc(inline)]
-pub use invoices_resource_uncollectible_status_details::*;
-#[doc(hidden)]
-pub mod issuing_authorization;
-#[doc(inline)]
-pub use issuing_authorization::*;
-#[doc(hidden)]
-pub mod issuing_card;
-#[doc(inline)]
-pub use issuing_card::*;
-#[doc(hidden)]
-pub mod issuing_cardholder;
-#[doc(inline)]
-pub use issuing_cardholder::*;
-#[doc(hidden)]
-pub mod issuing_dispute;
-#[doc(inline)]
-pub use issuing_dispute::*;
-#[doc(hidden)]
-pub mod issuing_personalization_design;
-#[doc(inline)]
-pub use issuing_personalization_design::*;
-#[doc(hidden)]
-pub mod issuing_physical_bundle;
-#[doc(inline)]
-pub use issuing_physical_bundle::*;
-#[doc(hidden)]
-pub mod issuing_token;
-#[doc(inline)]
-pub use issuing_token::*;
-#[doc(hidden)]
-pub mod issuing_transaction;
-#[doc(inline)]
-pub use issuing_transaction::*;
-#[doc(hidden)]
-pub mod issuing_authorization_amount_details;
-#[doc(inline)]
-pub use issuing_authorization_amount_details::*;
-#[doc(hidden)]
-pub mod issuing_authorization_authentication_exemption;
-#[doc(inline)]
-pub use issuing_authorization_authentication_exemption::*;
-#[doc(hidden)]
-pub mod issuing_authorization_fleet_cardholder_prompt_data;
-#[doc(inline)]
-pub use issuing_authorization_fleet_cardholder_prompt_data::*;
-#[doc(hidden)]
-pub mod issuing_authorization_fleet_data;
-#[doc(inline)]
-pub use issuing_authorization_fleet_data::*;
-#[doc(hidden)]
-pub mod issuing_authorization_fleet_fuel_price_data;
-#[doc(inline)]
-pub use issuing_authorization_fleet_fuel_price_data::*;
-#[doc(hidden)]
-pub mod issuing_authorization_fleet_non_fuel_price_data;
-#[doc(inline)]
-pub use issuing_authorization_fleet_non_fuel_price_data::*;
-#[doc(hidden)]
-pub mod issuing_authorization_fleet_reported_breakdown;
-#[doc(inline)]
-pub use issuing_authorization_fleet_reported_breakdown::*;
-#[doc(hidden)]
-pub mod issuing_authorization_fleet_tax_data;
-#[doc(inline)]
-pub use issuing_authorization_fleet_tax_data::*;
-#[doc(hidden)]
-pub mod issuing_authorization_fraud_challenge;
-#[doc(inline)]
-pub use issuing_authorization_fraud_challenge::*;
-#[doc(hidden)]
-pub mod issuing_authorization_fuel_data;
-#[doc(inline)]
-pub use issuing_authorization_fuel_data::*;
-#[doc(hidden)]
-pub mod issuing_authorization_merchant_data;
-#[doc(inline)]
-pub use issuing_authorization_merchant_data::*;
-#[doc(hidden)]
-pub mod issuing_authorization_network_data;
-#[doc(inline)]
-pub use issuing_authorization_network_data::*;
-#[doc(hidden)]
-pub mod issuing_authorization_pending_request;
-#[doc(inline)]
-pub use issuing_authorization_pending_request::*;
-#[doc(hidden)]
-pub mod issuing_authorization_request;
-#[doc(inline)]
-pub use issuing_authorization_request::*;
-#[doc(hidden)]
-pub mod issuing_authorization_three_d_secure;
-#[doc(inline)]
-pub use issuing_authorization_three_d_secure::*;
-#[doc(hidden)]
-pub mod issuing_authorization_treasury;
-#[doc(inline)]
-pub use issuing_authorization_treasury::*;
-#[doc(hidden)]
-pub mod issuing_authorization_verification_data;
-#[doc(inline)]
-pub use issuing_authorization_verification_data::*;
-#[doc(hidden)]
-pub mod issuing_card_apple_pay;
-#[doc(inline)]
-pub use issuing_card_apple_pay::*;
-#[doc(hidden)]
-pub mod issuing_card_authorization_controls;
-#[doc(inline)]
-pub use issuing_card_authorization_controls::*;
-#[doc(hidden)]
-pub mod issuing_card_fraud_warning;
-#[doc(inline)]
-pub use issuing_card_fraud_warning::*;
-#[doc(hidden)]
-pub mod issuing_card_google_pay;
-#[doc(inline)]
-pub use issuing_card_google_pay::*;
-#[doc(hidden)]
-pub mod issuing_card_lifecycle_conditions;
-#[doc(inline)]
-pub use issuing_card_lifecycle_conditions::*;
-#[doc(hidden)]
-pub mod issuing_card_lifecycle_controls;
-#[doc(inline)]
-pub use issuing_card_lifecycle_controls::*;
-#[doc(hidden)]
-pub mod issuing_card_shipping;
-#[doc(inline)]
-pub use issuing_card_shipping::*;
-#[doc(hidden)]
-pub mod issuing_card_shipping_address_validation;
-#[doc(inline)]
-pub use issuing_card_shipping_address_validation::*;
-#[doc(hidden)]
-pub mod issuing_card_shipping_customs;
-#[doc(inline)]
-pub use issuing_card_shipping_customs::*;
-#[doc(hidden)]
-pub mod issuing_card_spending_limit;
-#[doc(inline)]
-pub use issuing_card_spending_limit::*;
-#[doc(hidden)]
-pub mod issuing_card_wallets;
-#[doc(inline)]
-pub use issuing_card_wallets::*;
-#[doc(hidden)]
-pub mod issuing_cardholder_address;
-#[doc(inline)]
-pub use issuing_cardholder_address::*;
-#[doc(hidden)]
-pub mod issuing_cardholder_authorization_controls;
-#[doc(inline)]
-pub use issuing_cardholder_authorization_controls::*;
-#[doc(hidden)]
-pub mod issuing_cardholder_card_issuing;
-#[doc(inline)]
-pub use issuing_cardholder_card_issuing::*;
-#[doc(hidden)]
-pub mod issuing_cardholder_company;
-#[doc(inline)]
-pub use issuing_cardholder_company::*;
-#[doc(hidden)]
-pub mod issuing_cardholder_id_document;
-#[doc(inline)]
-pub use issuing_cardholder_id_document::*;
-#[doc(hidden)]
-pub mod issuing_cardholder_individual;
-#[doc(inline)]
-pub use issuing_cardholder_individual::*;
-#[doc(hidden)]
-pub mod issuing_cardholder_individual_dob;
-#[doc(inline)]
-pub use issuing_cardholder_individual_dob::*;
-#[doc(hidden)]
-pub mod issuing_cardholder_requirements;
-#[doc(inline)]
-pub use issuing_cardholder_requirements::*;
-#[doc(hidden)]
-pub mod issuing_cardholder_spending_limit;
-#[doc(inline)]
-pub use issuing_cardholder_spending_limit::*;
-#[doc(hidden)]
-pub mod issuing_cardholder_user_terms_acceptance;
-#[doc(inline)]
-pub use issuing_cardholder_user_terms_acceptance::*;
-#[doc(hidden)]
-pub mod issuing_cardholder_verification;
-#[doc(inline)]
-pub use issuing_cardholder_verification::*;
-#[doc(hidden)]
-pub mod issuing_dispute_canceled_evidence;
-#[doc(inline)]
-pub use issuing_dispute_canceled_evidence::*;
-#[doc(hidden)]
-pub mod issuing_dispute_duplicate_evidence;
-#[doc(inline)]
-pub use issuing_dispute_duplicate_evidence::*;
-#[doc(hidden)]
-pub mod issuing_dispute_evidence;
-#[doc(inline)]
-pub use issuing_dispute_evidence::*;
-#[doc(hidden)]
-pub mod issuing_dispute_fraudulent_evidence;
-#[doc(inline)]
-pub use issuing_dispute_fraudulent_evidence::*;
-#[doc(hidden)]
-pub mod issuing_dispute_merchandise_not_as_described_evidence;
-#[doc(inline)]
-pub use issuing_dispute_merchandise_not_as_described_evidence::*;
-#[doc(hidden)]
-pub mod issuing_dispute_no_valid_authorization_evidence;
-#[doc(inline)]
-pub use issuing_dispute_no_valid_authorization_evidence::*;
-#[doc(hidden)]
-pub mod issuing_dispute_not_received_evidence;
-#[doc(inline)]
-pub use issuing_dispute_not_received_evidence::*;
-#[doc(hidden)]
-pub mod issuing_dispute_other_evidence;
-#[doc(inline)]
-pub use issuing_dispute_other_evidence::*;
-#[doc(hidden)]
-pub mod issuing_dispute_service_not_as_described_evidence;
-#[doc(inline)]
-pub use issuing_dispute_service_not_as_described_evidence::*;
-#[doc(hidden)]
-pub mod issuing_dispute_treasury;
-#[doc(inline)]
-pub use issuing_dispute_treasury::*;
-#[doc(hidden)]
-pub mod issuing_network_token_address;
-#[doc(inline)]
-pub use issuing_network_token_address::*;
-#[doc(hidden)]
-pub mod issuing_network_token_device;
-#[doc(inline)]
-pub use issuing_network_token_device::*;
-#[doc(hidden)]
-pub mod issuing_network_token_mastercard;
-#[doc(inline)]
-pub use issuing_network_token_mastercard::*;
-#[doc(hidden)]
-pub mod issuing_network_token_network_data;
-#[doc(inline)]
-pub use issuing_network_token_network_data::*;
-#[doc(hidden)]
-pub mod issuing_network_token_visa;
-#[doc(inline)]
-pub use issuing_network_token_visa::*;
-#[doc(hidden)]
-pub mod issuing_network_token_wallet_provider;
-#[doc(inline)]
-pub use issuing_network_token_wallet_provider::*;
-#[doc(hidden)]
-pub mod issuing_personalization_design_carrier_text;
-#[doc(inline)]
-pub use issuing_personalization_design_carrier_text::*;
-#[doc(hidden)]
-pub mod issuing_personalization_design_preferences;
-#[doc(inline)]
-pub use issuing_personalization_design_preferences::*;
-#[doc(hidden)]
-pub mod issuing_personalization_design_rejection_reasons;
-#[doc(inline)]
-pub use issuing_personalization_design_rejection_reasons::*;
-#[doc(hidden)]
-pub mod issuing_physical_bundle_features;
-#[doc(inline)]
-pub use issuing_physical_bundle_features::*;
-#[doc(hidden)]
-pub mod issuing_transaction_amount_details;
-#[doc(inline)]
-pub use issuing_transaction_amount_details::*;
-#[doc(hidden)]
-pub mod issuing_transaction_fleet_cardholder_prompt_data;
-#[doc(inline)]
-pub use issuing_transaction_fleet_cardholder_prompt_data::*;
-#[doc(hidden)]
-pub mod issuing_transaction_fleet_data;
-#[doc(inline)]
-pub use issuing_transaction_fleet_data::*;
-#[doc(hidden)]
-pub mod issuing_transaction_fleet_fuel_price_data;
-#[doc(inline)]
-pub use issuing_transaction_fleet_fuel_price_data::*;
-#[doc(hidden)]
-pub mod issuing_transaction_fleet_non_fuel_price_data;
-#[doc(inline)]
-pub use issuing_transaction_fleet_non_fuel_price_data::*;
-#[doc(hidden)]
-pub mod issuing_transaction_fleet_reported_breakdown;
-#[doc(inline)]
-pub use issuing_transaction_fleet_reported_breakdown::*;
-#[doc(hidden)]
-pub mod issuing_transaction_fleet_tax_data;
-#[doc(inline)]
-pub use issuing_transaction_fleet_tax_data::*;
-#[doc(hidden)]
-pub mod issuing_transaction_flight_data;
-#[doc(inline)]
-pub use issuing_transaction_flight_data::*;
-#[doc(hidden)]
-pub mod issuing_transaction_flight_data_leg;
-#[doc(inline)]
-pub use issuing_transaction_flight_data_leg::*;
-#[doc(hidden)]
-pub mod issuing_transaction_fuel_data;
-#[doc(inline)]
-pub use issuing_transaction_fuel_data::*;
-#[doc(hidden)]
-pub mod issuing_transaction_lodging_data;
-#[doc(inline)]
-pub use issuing_transaction_lodging_data::*;
-#[doc(hidden)]
-pub mod issuing_transaction_network_data;
-#[doc(inline)]
-pub use issuing_transaction_network_data::*;
-#[doc(hidden)]
-pub mod issuing_transaction_purchase_details;
-#[doc(inline)]
-pub use issuing_transaction_purchase_details::*;
-#[doc(hidden)]
-pub mod issuing_transaction_receipt_data;
-#[doc(inline)]
-pub use issuing_transaction_receipt_data::*;
-#[doc(hidden)]
-pub mod issuing_transaction_treasury;
-#[doc(inline)]
-pub use issuing_transaction_treasury::*;
+#[cfg(any(
+    feature = "__checkout_session_types",
+    feature = "__payment_link_types",
+    feature = "__quote_types"
+))]
 #[doc(hidden)]
 pub mod checkout_session_item;
+#[cfg(any(
+    feature = "__checkout_session_types",
+    feature = "__payment_link_types",
+    feature = "__quote_types"
+))]
 #[doc(inline)]
 pub use checkout_session_item::*;
-#[doc(hidden)]
-pub mod klarna_address;
-#[doc(inline)]
-pub use klarna_address::*;
-#[doc(hidden)]
-pub mod klarna_payer_details;
-#[doc(inline)]
-pub use klarna_payer_details::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod legal_entity_company;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use legal_entity_company::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod legal_entity_company_verification;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use legal_entity_company_verification::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod legal_entity_company_verification_document;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use legal_entity_company_verification_document::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod legal_entity_directorship_declaration;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use legal_entity_directorship_declaration::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__person_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod legal_entity_dob;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__person_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use legal_entity_dob::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__person_types",
+    feature = "__source_types",
+    feature = "__terminal_location_types"
+))]
 #[doc(hidden)]
 pub mod legal_entity_japan_address;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__person_types",
+    feature = "__source_types",
+    feature = "__terminal_location_types"
+))]
 #[doc(inline)]
 pub use legal_entity_japan_address::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__person_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod legal_entity_person_verification;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__person_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use legal_entity_person_verification::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__person_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod legal_entity_person_verification_document;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__person_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use legal_entity_person_verification_document::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod legal_entity_registration_date;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use legal_entity_registration_date::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod legal_entity_representative_declaration;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use legal_entity_representative_declaration::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod legal_entity_ubo_declaration;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use legal_entity_ubo_declaration::*;
-#[doc(hidden)]
-pub mod level3;
-#[doc(inline)]
-pub use level3::*;
-#[doc(hidden)]
-pub mod level3_line_items;
-#[doc(inline)]
-pub use level3_line_items::*;
-#[doc(hidden)]
-pub mod invoice_line_item;
-#[doc(inline)]
-pub use invoice_line_item::*;
+#[cfg(any(
+    feature = "__checkout_session_types",
+    feature = "__payment_link_types",
+    feature = "__quote_types"
+))]
 #[doc(hidden)]
 pub mod line_items_adjustable_quantity;
+#[cfg(any(
+    feature = "__checkout_session_types",
+    feature = "__payment_link_types",
+    feature = "__quote_types"
+))]
 #[doc(inline)]
 pub use line_items_adjustable_quantity::*;
+#[cfg(any(
+    feature = "__checkout_session_types",
+    feature = "__payment_link_types",
+    feature = "__quote_types"
+))]
 #[doc(hidden)]
 pub mod line_items_discount_amount;
+#[cfg(any(
+    feature = "__checkout_session_types",
+    feature = "__payment_link_types",
+    feature = "__quote_types"
+))]
 #[doc(inline)]
 pub use line_items_discount_amount::*;
+#[cfg(any(
+    feature = "__checkout_session_types",
+    feature = "__credit_note_types",
+    feature = "__invoice_types",
+    feature = "__payment_link_types",
+    feature = "__quote_types"
+))]
 #[doc(hidden)]
 pub mod line_items_tax_amount;
+#[cfg(any(
+    feature = "__checkout_session_types",
+    feature = "__credit_note_types",
+    feature = "__invoice_types",
+    feature = "__payment_link_types",
+    feature = "__quote_types"
+))]
 #[doc(inline)]
 pub use line_items_tax_amount::*;
-#[doc(hidden)]
-pub mod linked_account_options_common;
-#[doc(inline)]
-pub use linked_account_options_common::*;
-#[doc(hidden)]
-pub mod mandate;
-#[doc(inline)]
-pub use mandate::*;
-#[doc(hidden)]
-pub mod mandate_acss_debit;
-#[doc(inline)]
-pub use mandate_acss_debit::*;
-#[doc(hidden)]
-pub mod mandate_amazon_pay;
-#[doc(inline)]
-pub use mandate_amazon_pay::*;
-#[doc(hidden)]
-pub mod mandate_au_becs_debit;
-#[doc(inline)]
-pub use mandate_au_becs_debit::*;
-#[doc(hidden)]
-pub mod mandate_bacs_debit;
-#[doc(inline)]
-pub use mandate_bacs_debit::*;
-#[doc(hidden)]
-pub mod mandate_blik;
-#[doc(inline)]
-pub use mandate_blik::*;
-#[doc(hidden)]
-pub mod mandate_cashapp;
-#[doc(inline)]
-pub use mandate_cashapp::*;
-#[doc(hidden)]
-pub mod mandate_kakao_pay;
-#[doc(inline)]
-pub use mandate_kakao_pay::*;
-#[doc(hidden)]
-pub mod mandate_klarna;
-#[doc(inline)]
-pub use mandate_klarna::*;
-#[doc(hidden)]
-pub mod mandate_kr_card;
-#[doc(inline)]
-pub use mandate_kr_card::*;
-#[doc(hidden)]
-pub mod mandate_link;
-#[doc(inline)]
-pub use mandate_link::*;
-#[doc(hidden)]
-pub mod mandate_multi_use;
-#[doc(inline)]
-pub use mandate_multi_use::*;
-#[doc(hidden)]
-pub mod mandate_naver_pay;
-#[doc(inline)]
-pub use mandate_naver_pay::*;
-#[doc(hidden)]
-pub mod mandate_nz_bank_account;
-#[doc(inline)]
-pub use mandate_nz_bank_account::*;
-#[doc(hidden)]
-pub mod mandate_options_payto;
-#[doc(inline)]
-pub use mandate_options_payto::*;
-#[doc(hidden)]
-pub mod mandate_options_upi;
-#[doc(inline)]
-pub use mandate_options_upi::*;
-#[doc(hidden)]
-pub mod mandate_payment_method_details;
-#[doc(inline)]
-pub use mandate_payment_method_details::*;
-#[doc(hidden)]
-pub mod mandate_paypal;
-#[doc(inline)]
-pub use mandate_paypal::*;
-#[doc(hidden)]
-pub mod mandate_payto;
-#[doc(inline)]
-pub use mandate_payto::*;
-#[doc(hidden)]
-pub mod mandate_pix;
-#[doc(inline)]
-pub use mandate_pix::*;
-#[doc(hidden)]
-pub mod mandate_revolut_pay;
-#[doc(inline)]
-pub use mandate_revolut_pay::*;
-#[doc(hidden)]
-pub mod mandate_sepa_debit;
-#[doc(inline)]
-pub use mandate_sepa_debit::*;
-#[doc(hidden)]
-pub mod mandate_single_use;
-#[doc(inline)]
-pub use mandate_single_use::*;
-#[doc(hidden)]
-pub mod mandate_twint;
-#[doc(inline)]
-pub use mandate_twint::*;
-#[doc(hidden)]
-pub mod mandate_upi;
-#[doc(inline)]
-pub use mandate_upi::*;
-#[doc(hidden)]
-pub mod mandate_us_bank_account;
-#[doc(inline)]
-pub use mandate_us_bank_account::*;
-#[doc(hidden)]
-pub mod networks;
-#[doc(inline)]
-pub use networks::*;
+#[cfg(feature = "__event_types")]
 #[doc(hidden)]
 pub mod notification_event_data;
+#[cfg(feature = "__event_types")]
 #[doc(inline)]
 pub use notification_event_data::*;
+#[cfg(feature = "__event_types")]
 #[doc(hidden)]
 pub mod notification_event_request;
+#[cfg(feature = "__event_types")]
 #[doc(inline)]
 pub use notification_event_request::*;
-#[doc(hidden)]
-pub mod offline_acceptance;
-#[doc(inline)]
-pub use offline_acceptance::*;
-#[doc(hidden)]
-pub mod online_acceptance;
-#[doc(inline)]
-pub use online_acceptance::*;
-#[doc(hidden)]
-pub mod package_dimensions;
-#[doc(inline)]
-pub use package_dimensions::*;
-#[doc(hidden)]
-pub mod payment_data;
-#[doc(inline)]
-pub use payment_data::*;
-#[doc(hidden)]
-pub mod payment_flows_amount_details;
-#[doc(inline)]
-pub use payment_flows_amount_details::*;
-#[doc(hidden)]
-pub mod payment_flows_amount_details_client_resource_tip;
-#[doc(inline)]
-pub use payment_flows_amount_details_client_resource_tip::*;
-#[doc(hidden)]
-pub mod payment_flows_amount_details_resource_error;
-#[doc(inline)]
-pub use payment_flows_amount_details_resource_error::*;
-#[doc(hidden)]
-pub mod payment_flows_amount_details_resource_line_items_list_resource_line_item_resource_payment_method_options;
-#[doc(inline)]
-pub use payment_flows_amount_details_resource_line_items_list_resource_line_item_resource_payment_method_options::*;
-#[doc(hidden)]
-pub mod payment_flows_amount_details_resource_line_items_list_resource_line_item_resource_tax;
-#[doc(inline)]
-pub use payment_flows_amount_details_resource_line_items_list_resource_line_item_resource_tax::*;
-#[doc(hidden)]
-pub mod payment_flows_amount_details_resource_shipping;
-#[doc(inline)]
-pub use payment_flows_amount_details_resource_shipping::*;
-#[doc(hidden)]
-pub mod payment_flows_amount_details_resource_tax;
-#[doc(inline)]
-pub use payment_flows_amount_details_resource_tax::*;
-#[doc(hidden)]
-pub mod payment_flows_automatic_payment_methods_payment_intent;
-#[doc(inline)]
-pub use payment_flows_automatic_payment_methods_payment_intent::*;
-#[doc(hidden)]
-pub mod payment_flows_automatic_payment_methods_setup_intent;
-#[doc(inline)]
-pub use payment_flows_automatic_payment_methods_setup_intent::*;
-#[doc(hidden)]
-pub mod payment_flows_industry_metadata_car_rental_data_resource_car_rental;
-#[doc(inline)]
-pub use payment_flows_industry_metadata_car_rental_data_resource_car_rental::*;
-#[doc(hidden)]
-pub mod payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_affiliate;
-#[doc(inline)]
-pub use payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_affiliate::*;
-#[doc(hidden)]
-pub mod payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_date_of_birth;
-#[doc(inline)]
-pub use payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_date_of_birth::*;
-#[doc(hidden)]
-pub mod payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_discounts;
-#[doc(inline)]
-pub use payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_discounts::*;
-#[doc(hidden)]
-pub mod payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_distance;
-#[doc(inline)]
-pub use payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_distance::*;
-#[doc(hidden)]
-pub mod payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_driver;
-#[doc(inline)]
-pub use payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_driver::*;
-#[doc(hidden)]
-pub mod payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_extra_charge;
-#[doc(inline)]
-pub use payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_extra_charge::*;
-#[doc(hidden)]
-pub mod payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_insurance;
-#[doc(inline)]
-pub use payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_insurance::*;
-#[doc(hidden)]
-pub mod payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_location;
-#[doc(inline)]
-pub use payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_location::*;
-#[doc(hidden)]
-pub mod payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_tax;
-#[doc(inline)]
-pub use payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_tax::*;
-#[doc(hidden)]
-pub mod payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_tax_item;
-#[doc(inline)]
-pub use payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_tax_item::*;
-#[doc(hidden)]
-pub mod payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_total;
-#[doc(inline)]
-pub use payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_total::*;
-#[doc(hidden)]
-pub mod payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_vehicle;
-#[doc(inline)]
-pub use payment_flows_industry_metadata_car_rental_data_resource_car_rental_supplementary_vehicle::*;
-#[doc(hidden)]
-pub mod payment_flows_industry_metadata_lodging_data_resource_lodging;
-#[doc(inline)]
-pub use payment_flows_industry_metadata_lodging_data_resource_lodging::*;
-#[doc(hidden)]
-pub mod payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_accommodation;
-#[doc(inline)]
-pub use payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_accommodation::*;
-#[doc(hidden)]
-pub mod payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_affiliate;
-#[doc(inline)]
-pub use payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_affiliate::*;
-#[doc(hidden)]
-pub mod payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_discount;
-#[doc(inline)]
-pub use payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_discount::*;
-#[doc(hidden)]
-pub mod payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_extra_charge;
-#[doc(inline)]
-pub use payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_extra_charge::*;
-#[doc(hidden)]
-pub mod payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_guest;
-#[doc(inline)]
-pub use payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_guest::*;
-#[doc(hidden)]
-pub mod payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_host;
-#[doc(inline)]
-pub use payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_host::*;
-#[doc(hidden)]
-pub mod payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_insurance;
-#[doc(inline)]
-pub use payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_insurance::*;
-#[doc(hidden)]
-pub mod payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_tax;
-#[doc(inline)]
-pub use payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_tax::*;
-#[doc(hidden)]
-pub mod payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_tax_item;
-#[doc(inline)]
-pub use payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_tax_item::*;
-#[doc(hidden)]
-pub mod payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_total;
-#[doc(inline)]
-pub use payment_flows_industry_metadata_lodging_data_resource_lodging_supplementary_total::*;
-#[doc(hidden)]
-pub mod payment_flows_payment_details;
-#[doc(inline)]
-pub use payment_flows_payment_details::*;
-#[doc(hidden)]
-pub mod payment_flows_payment_intent_async_workflows;
-#[doc(inline)]
-pub use payment_flows_payment_intent_async_workflows::*;
-#[doc(hidden)]
-pub mod payment_flows_payment_intent_async_workflows_resource_inputs;
-#[doc(inline)]
-pub use payment_flows_payment_intent_async_workflows_resource_inputs::*;
-#[doc(hidden)]
-pub mod payment_flows_payment_intent_async_workflows_resource_inputs_resource_tax;
-#[doc(inline)]
-pub use payment_flows_payment_intent_async_workflows_resource_inputs_resource_tax::*;
+#[cfg(any(
+    feature = "__charge_types",
+    feature = "__checkout_session_types",
+    feature = "__payment_intent_types",
+    feature = "__refund_types"
+))]
 #[doc(hidden)]
 pub mod payment_flows_payment_intent_presentment_details;
+#[cfg(any(
+    feature = "__charge_types",
+    feature = "__checkout_session_types",
+    feature = "__payment_intent_types",
+    feature = "__refund_types"
+))]
 #[doc(inline)]
 pub use payment_flows_payment_intent_presentment_details::*;
-#[doc(hidden)]
-pub mod payment_flows_private_payment_methods_alipay;
-#[doc(inline)]
-pub use payment_flows_private_payment_methods_alipay::*;
-#[doc(hidden)]
-pub mod payment_flows_private_payment_methods_alma_details_resource_installments;
-#[doc(inline)]
-pub use payment_flows_private_payment_methods_alma_details_resource_installments::*;
-#[doc(hidden)]
-pub mod payment_flows_private_payment_methods_billie_payment_method_options_resource_company_details;
-#[doc(inline)]
-pub use payment_flows_private_payment_methods_billie_payment_method_options_resource_company_details::*;
-#[doc(hidden)]
-pub mod payment_flows_private_payment_methods_billie_payment_method_options_resource_company_details_resource_company_details_registered_address;
-#[doc(inline)]
-pub use payment_flows_private_payment_methods_billie_payment_method_options_resource_company_details_resource_company_details_registered_address::*;
-#[doc(hidden)]
-pub mod payment_flows_private_payment_methods_card_details_api_resource_enterprise_features_extended_authorization_extended_authorization;
-#[doc(inline)]
-pub use payment_flows_private_payment_methods_card_details_api_resource_enterprise_features_extended_authorization_extended_authorization::*;
-#[doc(hidden)]
-pub mod payment_flows_private_payment_methods_card_details_api_resource_enterprise_features_incremental_authorization_incremental_authorization;
-#[doc(inline)]
-pub use payment_flows_private_payment_methods_card_details_api_resource_enterprise_features_incremental_authorization_incremental_authorization::*;
-#[doc(hidden)]
-pub mod payment_flows_private_payment_methods_card_details_api_resource_enterprise_features_overcapture_overcapture;
-#[doc(inline)]
-pub use payment_flows_private_payment_methods_card_details_api_resource_enterprise_features_overcapture_overcapture::*;
-#[doc(hidden)]
-pub mod payment_flows_private_payment_methods_card_details_api_resource_multicapture;
-#[doc(inline)]
-pub use payment_flows_private_payment_methods_card_details_api_resource_multicapture::*;
-#[doc(hidden)]
-pub mod payment_flows_private_payment_methods_card_payment_intent_amount_details_line_item_payment_method_options;
-#[doc(inline)]
-pub use payment_flows_private_payment_methods_card_payment_intent_amount_details_line_item_payment_method_options::*;
-#[doc(hidden)]
-pub mod payment_flows_private_payment_methods_card_present_amount_details_line_item_payment_method_options;
-#[doc(inline)]
-pub use payment_flows_private_payment_methods_card_present_amount_details_line_item_payment_method_options::*;
+#[cfg(any(
+    feature = "__charge_types",
+    feature = "__confirmation_token_types",
+    feature = "__customer_types",
+    feature = "__payment_attempt_record_types",
+    feature = "__payment_method_types",
+    feature = "__payment_record_types",
+    feature = "__terminal_reader_types"
+))]
 #[doc(hidden)]
 pub mod payment_flows_private_payment_methods_card_present_common_wallet;
+#[cfg(any(
+    feature = "__charge_types",
+    feature = "__confirmation_token_types",
+    feature = "__customer_types",
+    feature = "__payment_attempt_record_types",
+    feature = "__payment_method_types",
+    feature = "__payment_record_types",
+    feature = "__terminal_reader_types"
+))]
 #[doc(inline)]
 pub use payment_flows_private_payment_methods_card_present_common_wallet::*;
-#[doc(hidden)]
-pub mod payment_flows_private_payment_methods_financial_connections_common_linked_account_options_filters;
-#[doc(inline)]
-pub use payment_flows_private_payment_methods_financial_connections_common_linked_account_options_filters::*;
-#[doc(hidden)]
-pub mod payment_flows_private_payment_methods_kakao_pay_payment_method_options;
-#[doc(inline)]
-pub use payment_flows_private_payment_methods_kakao_pay_payment_method_options::*;
-#[doc(hidden)]
-pub mod payment_flows_private_payment_methods_klarna_dob;
-#[doc(inline)]
-pub use payment_flows_private_payment_methods_klarna_dob::*;
-#[doc(hidden)]
-pub mod payment_flows_private_payment_methods_klarna_payment_intent_amount_details_line_item_payment_method_options;
-#[doc(inline)]
-pub use payment_flows_private_payment_methods_klarna_payment_intent_amount_details_line_item_payment_method_options::*;
-#[doc(hidden)]
-pub mod payment_flows_private_payment_methods_konbini_details_resource_store;
-#[doc(inline)]
-pub use payment_flows_private_payment_methods_konbini_details_resource_store::*;
-#[doc(hidden)]
-pub mod payment_flows_private_payment_methods_naver_pay_payment_method_options;
-#[doc(inline)]
-pub use payment_flows_private_payment_methods_naver_pay_payment_method_options::*;
-#[doc(hidden)]
-pub mod payment_flows_private_payment_methods_payco_payment_method_options;
-#[doc(inline)]
-pub use payment_flows_private_payment_methods_payco_payment_method_options::*;
-#[doc(hidden)]
-pub mod payment_flows_private_payment_methods_paypal_amount_details_line_item_payment_method_options;
-#[doc(inline)]
-pub use payment_flows_private_payment_methods_paypal_amount_details_line_item_payment_method_options::*;
-#[doc(hidden)]
-pub mod payment_flows_private_payment_methods_samsung_pay_payment_method_options;
-#[doc(inline)]
-pub use payment_flows_private_payment_methods_samsung_pay_payment_method_options::*;
-#[doc(hidden)]
-pub mod payment_flows_private_payment_methods_satispay_setup_attempt_details;
-#[doc(inline)]
-pub use payment_flows_private_payment_methods_satispay_setup_attempt_details::*;
-#[doc(hidden)]
-pub mod payment_intent;
-#[doc(inline)]
-pub use payment_intent::*;
-#[doc(hidden)]
-pub mod payment_intent_amount_details_line_item;
-#[doc(inline)]
-pub use payment_intent_amount_details_line_item::*;
-#[doc(hidden)]
-pub mod payment_intent_card_processing;
-#[doc(inline)]
-pub use payment_intent_card_processing::*;
-#[doc(hidden)]
-pub mod payment_intent_next_action;
-#[doc(inline)]
-pub use payment_intent_next_action::*;
-#[doc(hidden)]
-pub mod payment_intent_next_action_alipay_handle_redirect;
-#[doc(inline)]
-pub use payment_intent_next_action_alipay_handle_redirect::*;
-#[doc(hidden)]
-pub mod payment_intent_next_action_blik_authorize;
-#[doc(inline)]
-pub use payment_intent_next_action_blik_authorize::*;
-#[doc(hidden)]
-pub mod payment_intent_next_action_boleto;
-#[doc(inline)]
-pub use payment_intent_next_action_boleto::*;
-#[doc(hidden)]
-pub mod payment_intent_next_action_card_await_notification;
-#[doc(inline)]
-pub use payment_intent_next_action_card_await_notification::*;
-#[doc(hidden)]
-pub mod payment_intent_next_action_cashapp_handle_redirect_or_display_qr_code;
-#[doc(inline)]
-pub use payment_intent_next_action_cashapp_handle_redirect_or_display_qr_code::*;
-#[doc(hidden)]
-pub mod payment_intent_next_action_cashapp_qr_code;
-#[doc(inline)]
-pub use payment_intent_next_action_cashapp_qr_code::*;
-#[doc(hidden)]
-pub mod payment_intent_next_action_display_bank_transfer_instructions;
-#[doc(inline)]
-pub use payment_intent_next_action_display_bank_transfer_instructions::*;
-#[doc(hidden)]
-pub mod payment_intent_next_action_display_multibanco_details;
-#[doc(inline)]
-pub use payment_intent_next_action_display_multibanco_details::*;
-#[doc(hidden)]
-pub mod payment_intent_next_action_display_oxxo_details;
-#[doc(inline)]
-pub use payment_intent_next_action_display_oxxo_details::*;
-#[doc(hidden)]
-pub mod payment_intent_next_action_klarna_display_qr_code;
-#[doc(inline)]
-pub use payment_intent_next_action_klarna_display_qr_code::*;
-#[doc(hidden)]
-pub mod payment_intent_next_action_konbini;
-#[doc(inline)]
-pub use payment_intent_next_action_konbini::*;
-#[doc(hidden)]
-pub mod payment_intent_next_action_konbini_familymart;
-#[doc(inline)]
-pub use payment_intent_next_action_konbini_familymart::*;
-#[doc(hidden)]
-pub mod payment_intent_next_action_konbini_lawson;
-#[doc(inline)]
-pub use payment_intent_next_action_konbini_lawson::*;
-#[doc(hidden)]
-pub mod payment_intent_next_action_konbini_ministop;
-#[doc(inline)]
-pub use payment_intent_next_action_konbini_ministop::*;
-#[doc(hidden)]
-pub mod payment_intent_next_action_konbini_seicomart;
-#[doc(inline)]
-pub use payment_intent_next_action_konbini_seicomart::*;
-#[doc(hidden)]
-pub mod payment_intent_next_action_konbini_stores;
-#[doc(inline)]
-pub use payment_intent_next_action_konbini_stores::*;
-#[doc(hidden)]
-pub mod payment_intent_next_action_paynow_display_qr_code;
-#[doc(inline)]
-pub use payment_intent_next_action_paynow_display_qr_code::*;
-#[doc(hidden)]
-pub mod payment_intent_next_action_pix_display_qr_code;
-#[doc(inline)]
-pub use payment_intent_next_action_pix_display_qr_code::*;
-#[doc(hidden)]
-pub mod payment_intent_next_action_promptpay_display_qr_code;
-#[doc(inline)]
-pub use payment_intent_next_action_promptpay_display_qr_code::*;
-#[doc(hidden)]
-pub mod payment_intent_next_action_redirect_to_url;
-#[doc(inline)]
-pub use payment_intent_next_action_redirect_to_url::*;
-#[doc(hidden)]
-pub mod payment_intent_next_action_swish_handle_redirect_or_display_qr_code;
-#[doc(inline)]
-pub use payment_intent_next_action_swish_handle_redirect_or_display_qr_code::*;
-#[doc(hidden)]
-pub mod payment_intent_next_action_swish_qr_code;
-#[doc(inline)]
-pub use payment_intent_next_action_swish_qr_code::*;
-#[doc(hidden)]
-pub mod payment_intent_next_action_upi_handle_redirect_or_display_qr_code;
-#[doc(inline)]
-pub use payment_intent_next_action_upi_handle_redirect_or_display_qr_code::*;
-#[doc(hidden)]
-pub mod payment_intent_next_action_upiqr_code;
-#[doc(inline)]
-pub use payment_intent_next_action_upiqr_code::*;
-#[doc(hidden)]
-pub mod payment_intent_next_action_verify_with_microdeposits;
-#[doc(inline)]
-pub use payment_intent_next_action_verify_with_microdeposits::*;
-#[doc(hidden)]
-pub mod payment_intent_next_action_wechat_pay_display_qr_code;
-#[doc(inline)]
-pub use payment_intent_next_action_wechat_pay_display_qr_code::*;
-#[doc(hidden)]
-pub mod payment_intent_next_action_wechat_pay_redirect_to_android_app;
-#[doc(inline)]
-pub use payment_intent_next_action_wechat_pay_redirect_to_android_app::*;
-#[doc(hidden)]
-pub mod payment_intent_next_action_wechat_pay_redirect_to_ios_app;
-#[doc(inline)]
-pub use payment_intent_next_action_wechat_pay_redirect_to_ios_app::*;
-#[doc(hidden)]
-pub mod payment_intent_payment_method_options;
-#[doc(inline)]
-pub use payment_intent_payment_method_options::*;
-#[doc(hidden)]
-pub mod payment_intent_payment_method_options_acss_debit;
-#[doc(inline)]
-pub use payment_intent_payment_method_options_acss_debit::*;
-#[doc(hidden)]
-pub mod payment_intent_payment_method_options_au_becs_debit;
-#[doc(inline)]
-pub use payment_intent_payment_method_options_au_becs_debit::*;
-#[doc(hidden)]
-pub mod payment_intent_payment_method_options_bacs_debit;
-#[doc(inline)]
-pub use payment_intent_payment_method_options_bacs_debit::*;
-#[doc(hidden)]
-pub mod payment_intent_payment_method_options_blik;
-#[doc(inline)]
-pub use payment_intent_payment_method_options_blik::*;
-#[doc(hidden)]
-pub mod payment_intent_payment_method_options_card;
-#[doc(inline)]
-pub use payment_intent_payment_method_options_card::*;
-#[doc(hidden)]
-pub mod payment_intent_payment_method_options_eps;
-#[doc(inline)]
-pub use payment_intent_payment_method_options_eps::*;
-#[doc(hidden)]
-pub mod payment_intent_payment_method_options_link;
-#[doc(inline)]
-pub use payment_intent_payment_method_options_link::*;
-#[doc(hidden)]
-pub mod payment_intent_payment_method_options_mandate_options_acss_debit;
-#[doc(inline)]
-pub use payment_intent_payment_method_options_mandate_options_acss_debit::*;
-#[doc(hidden)]
-pub mod payment_intent_payment_method_options_mandate_options_bacs_debit;
-#[doc(inline)]
-pub use payment_intent_payment_method_options_mandate_options_bacs_debit::*;
-#[doc(hidden)]
-pub mod payment_intent_payment_method_options_mandate_options_blik;
-#[doc(inline)]
-pub use payment_intent_payment_method_options_mandate_options_blik::*;
-#[doc(hidden)]
-pub mod payment_intent_payment_method_options_mandate_options_payto;
-#[doc(inline)]
-pub use payment_intent_payment_method_options_mandate_options_payto::*;
-#[doc(hidden)]
-pub mod payment_intent_payment_method_options_mandate_options_sepa_debit;
-#[doc(inline)]
-pub use payment_intent_payment_method_options_mandate_options_sepa_debit::*;
-#[doc(hidden)]
-pub mod payment_intent_payment_method_options_mobilepay;
-#[doc(inline)]
-pub use payment_intent_payment_method_options_mobilepay::*;
-#[doc(hidden)]
-pub mod payment_intent_payment_method_options_nz_bank_account;
-#[doc(inline)]
-pub use payment_intent_payment_method_options_nz_bank_account::*;
-#[doc(hidden)]
-pub mod payment_intent_payment_method_options_payto;
-#[doc(inline)]
-pub use payment_intent_payment_method_options_payto::*;
-#[doc(hidden)]
-pub mod payment_intent_payment_method_options_sepa_debit;
-#[doc(inline)]
-pub use payment_intent_payment_method_options_sepa_debit::*;
-#[doc(hidden)]
-pub mod payment_intent_payment_method_options_swish;
-#[doc(inline)]
-pub use payment_intent_payment_method_options_swish::*;
-#[doc(hidden)]
-pub mod payment_intent_payment_method_options_us_bank_account;
-#[doc(inline)]
-pub use payment_intent_payment_method_options_us_bank_account::*;
-#[doc(hidden)]
-pub mod payment_intent_processing;
-#[doc(inline)]
-pub use payment_intent_processing::*;
-#[doc(hidden)]
-pub mod payment_intent_processing_customer_notification;
-#[doc(inline)]
-pub use payment_intent_processing_customer_notification::*;
-#[doc(hidden)]
-pub mod payment_link;
-#[doc(inline)]
-pub use payment_link::*;
-#[doc(hidden)]
-pub mod payment_links_resource_after_completion;
-#[doc(inline)]
-pub use payment_links_resource_after_completion::*;
-#[doc(hidden)]
-pub mod payment_links_resource_automatic_tax;
-#[doc(inline)]
-pub use payment_links_resource_automatic_tax::*;
-#[doc(hidden)]
-pub mod payment_links_resource_business_name;
-#[doc(inline)]
-pub use payment_links_resource_business_name::*;
-#[doc(hidden)]
-pub mod payment_links_resource_card_payment_method_options;
-#[doc(inline)]
-pub use payment_links_resource_card_payment_method_options::*;
-#[doc(hidden)]
-pub mod payment_links_resource_card_restrictions;
-#[doc(inline)]
-pub use payment_links_resource_card_restrictions::*;
-#[doc(hidden)]
-pub mod payment_links_resource_completed_sessions;
-#[doc(inline)]
-pub use payment_links_resource_completed_sessions::*;
-#[doc(hidden)]
-pub mod payment_links_resource_completion_behavior_confirmation_page;
-#[doc(inline)]
-pub use payment_links_resource_completion_behavior_confirmation_page::*;
-#[doc(hidden)]
-pub mod payment_links_resource_completion_behavior_redirect;
-#[doc(inline)]
-pub use payment_links_resource_completion_behavior_redirect::*;
-#[doc(hidden)]
-pub mod payment_links_resource_consent_collection;
-#[doc(inline)]
-pub use payment_links_resource_consent_collection::*;
-#[doc(hidden)]
-pub mod payment_links_resource_custom_fields;
-#[doc(inline)]
-pub use payment_links_resource_custom_fields::*;
-#[doc(hidden)]
-pub mod payment_links_resource_custom_fields_dropdown;
-#[doc(inline)]
-pub use payment_links_resource_custom_fields_dropdown::*;
-#[doc(hidden)]
-pub mod payment_links_resource_custom_fields_dropdown_option;
-#[doc(inline)]
-pub use payment_links_resource_custom_fields_dropdown_option::*;
-#[doc(hidden)]
-pub mod payment_links_resource_custom_fields_label;
-#[doc(inline)]
-pub use payment_links_resource_custom_fields_label::*;
-#[doc(hidden)]
-pub mod payment_links_resource_custom_fields_numeric;
-#[doc(inline)]
-pub use payment_links_resource_custom_fields_numeric::*;
-#[doc(hidden)]
-pub mod payment_links_resource_custom_fields_text;
-#[doc(inline)]
-pub use payment_links_resource_custom_fields_text::*;
-#[doc(hidden)]
-pub mod payment_links_resource_custom_text;
-#[doc(inline)]
-pub use payment_links_resource_custom_text::*;
-#[doc(hidden)]
-pub mod payment_links_resource_custom_text_position;
-#[doc(inline)]
-pub use payment_links_resource_custom_text_position::*;
-#[doc(hidden)]
-pub mod payment_links_resource_individual_name;
-#[doc(inline)]
-pub use payment_links_resource_individual_name::*;
-#[doc(hidden)]
-pub mod payment_links_resource_invoice_creation;
-#[doc(inline)]
-pub use payment_links_resource_invoice_creation::*;
-#[doc(hidden)]
-pub mod payment_links_resource_invoice_settings;
-#[doc(inline)]
-pub use payment_links_resource_invoice_settings::*;
-#[doc(hidden)]
-pub mod payment_links_resource_name_collection;
-#[doc(inline)]
-pub use payment_links_resource_name_collection::*;
-#[doc(hidden)]
-pub mod payment_links_resource_optional_item;
-#[doc(inline)]
-pub use payment_links_resource_optional_item::*;
-#[doc(hidden)]
-pub mod payment_links_resource_optional_item_adjustable_quantity;
-#[doc(inline)]
-pub use payment_links_resource_optional_item_adjustable_quantity::*;
-#[doc(hidden)]
-pub mod payment_links_resource_payment_intent_data;
-#[doc(inline)]
-pub use payment_links_resource_payment_intent_data::*;
-#[doc(hidden)]
-pub mod payment_links_resource_payment_method_options;
-#[doc(inline)]
-pub use payment_links_resource_payment_method_options::*;
-#[doc(hidden)]
-pub mod payment_links_resource_payment_method_reuse_agreement;
-#[doc(inline)]
-pub use payment_links_resource_payment_method_reuse_agreement::*;
-#[doc(hidden)]
-pub mod payment_links_resource_phone_number_collection;
-#[doc(inline)]
-pub use payment_links_resource_phone_number_collection::*;
-#[doc(hidden)]
-pub mod payment_links_resource_restrictions;
-#[doc(inline)]
-pub use payment_links_resource_restrictions::*;
-#[doc(hidden)]
-pub mod payment_links_resource_shipping_address_collection;
-#[doc(inline)]
-pub use payment_links_resource_shipping_address_collection::*;
-#[doc(hidden)]
-pub mod payment_links_resource_shipping_option;
-#[doc(inline)]
-pub use payment_links_resource_shipping_option::*;
-#[doc(hidden)]
-pub mod payment_links_resource_subscription_data;
-#[doc(inline)]
-pub use payment_links_resource_subscription_data::*;
-#[doc(hidden)]
-pub mod payment_links_resource_subscription_data_invoice_settings;
-#[doc(inline)]
-pub use payment_links_resource_subscription_data_invoice_settings::*;
-#[doc(hidden)]
-pub mod payment_links_resource_tax_id_collection;
-#[doc(inline)]
-pub use payment_links_resource_tax_id_collection::*;
-#[doc(hidden)]
-pub mod payment_links_resource_transfer_data;
-#[doc(inline)]
-pub use payment_links_resource_transfer_data::*;
-#[doc(hidden)]
-pub mod payment_method;
-#[doc(inline)]
-pub use payment_method::*;
-#[doc(hidden)]
-pub mod payment_method_acss_debit;
-#[doc(inline)]
-pub use payment_method_acss_debit::*;
-#[doc(hidden)]
-pub mod payment_method_affirm;
-#[doc(inline)]
-pub use payment_method_affirm::*;
-#[doc(hidden)]
-pub mod payment_method_afterpay_clearpay;
-#[doc(inline)]
-pub use payment_method_afterpay_clearpay::*;
-#[doc(hidden)]
-pub mod payment_method_alma;
-#[doc(inline)]
-pub use payment_method_alma::*;
-#[doc(hidden)]
-pub mod payment_method_amazon_pay;
-#[doc(inline)]
-pub use payment_method_amazon_pay::*;
-#[doc(hidden)]
-pub mod payment_method_au_becs_debit;
-#[doc(inline)]
-pub use payment_method_au_becs_debit::*;
-#[doc(hidden)]
-pub mod payment_method_bacs_debit;
-#[doc(inline)]
-pub use payment_method_bacs_debit::*;
-#[doc(hidden)]
-pub mod payment_method_bancontact;
-#[doc(inline)]
-pub use payment_method_bancontact::*;
-#[doc(hidden)]
-pub mod payment_method_billie;
-#[doc(inline)]
-pub use payment_method_billie::*;
-#[doc(hidden)]
-pub mod payment_method_bizum;
-#[doc(inline)]
-pub use payment_method_bizum::*;
-#[doc(hidden)]
-pub mod payment_method_blik;
-#[doc(inline)]
-pub use payment_method_blik::*;
-#[doc(hidden)]
-pub mod payment_method_boleto;
-#[doc(inline)]
-pub use payment_method_boleto::*;
-#[doc(hidden)]
-pub mod payment_method_card;
-#[doc(inline)]
-pub use payment_method_card::*;
-#[doc(hidden)]
-pub mod payment_method_card_checks;
-#[doc(inline)]
-pub use payment_method_card_checks::*;
-#[doc(hidden)]
-pub mod payment_method_card_generated_card;
-#[doc(inline)]
-pub use payment_method_card_generated_card::*;
-#[doc(hidden)]
-pub mod payment_method_card_present;
-#[doc(inline)]
-pub use payment_method_card_present::*;
-#[doc(hidden)]
-pub mod payment_method_card_present_networks;
-#[doc(inline)]
-pub use payment_method_card_present_networks::*;
-#[doc(hidden)]
-pub mod payment_method_card_wallet;
-#[doc(inline)]
-pub use payment_method_card_wallet::*;
-#[doc(hidden)]
-pub mod payment_method_card_wallet_amex_express_checkout;
-#[doc(inline)]
-pub use payment_method_card_wallet_amex_express_checkout::*;
-#[doc(hidden)]
-pub mod payment_method_card_wallet_apple_pay;
-#[doc(inline)]
-pub use payment_method_card_wallet_apple_pay::*;
-#[doc(hidden)]
-pub mod payment_method_card_wallet_google_pay;
-#[doc(inline)]
-pub use payment_method_card_wallet_google_pay::*;
-#[doc(hidden)]
-pub mod payment_method_card_wallet_link;
-#[doc(inline)]
-pub use payment_method_card_wallet_link::*;
-#[doc(hidden)]
-pub mod payment_method_card_wallet_masterpass;
-#[doc(inline)]
-pub use payment_method_card_wallet_masterpass::*;
-#[doc(hidden)]
-pub mod payment_method_card_wallet_samsung_pay;
-#[doc(inline)]
-pub use payment_method_card_wallet_samsung_pay::*;
-#[doc(hidden)]
-pub mod payment_method_card_wallet_visa_checkout;
-#[doc(inline)]
-pub use payment_method_card_wallet_visa_checkout::*;
-#[doc(hidden)]
-pub mod payment_method_cashapp;
-#[doc(inline)]
-pub use payment_method_cashapp::*;
+#[cfg(any(
+    feature = "__checkout_session_types",
+    feature = "__payment_intent_types",
+    feature = "__setup_intent_types"
+))]
 #[doc(hidden)]
 pub mod payment_method_config_biz_payment_method_configuration_details;
+#[cfg(any(
+    feature = "__checkout_session_types",
+    feature = "__payment_intent_types",
+    feature = "__setup_intent_types"
+))]
 #[doc(inline)]
 pub use payment_method_config_biz_payment_method_configuration_details::*;
-#[doc(hidden)]
-pub mod payment_method_crypto;
-#[doc(inline)]
-pub use payment_method_crypto::*;
-#[doc(hidden)]
-pub mod payment_method_custom;
-#[doc(inline)]
-pub use payment_method_custom::*;
-#[doc(hidden)]
-pub mod payment_method_customer_balance;
-#[doc(inline)]
-pub use payment_method_customer_balance::*;
-#[doc(hidden)]
-pub mod payment_method_details;
-#[doc(inline)]
-pub use payment_method_details::*;
+#[cfg(any(
+    feature = "__charge_types",
+    feature = "__payment_attempt_record_types",
+    feature = "__payment_record_types"
+))]
 #[doc(hidden)]
 pub mod payment_method_details_ach_credit_transfer;
+#[cfg(any(
+    feature = "__charge_types",
+    feature = "__payment_attempt_record_types",
+    feature = "__payment_record_types"
+))]
 #[doc(inline)]
 pub use payment_method_details_ach_credit_transfer::*;
+#[cfg(any(
+    feature = "__charge_types",
+    feature = "__payment_attempt_record_types",
+    feature = "__payment_record_types"
+))]
 #[doc(hidden)]
 pub mod payment_method_details_ach_debit;
+#[cfg(any(
+    feature = "__charge_types",
+    feature = "__payment_attempt_record_types",
+    feature = "__payment_record_types"
+))]
 #[doc(inline)]
 pub use payment_method_details_ach_debit::*;
-#[doc(hidden)]
-pub mod payment_method_details_acss_debit;
-#[doc(inline)]
-pub use payment_method_details_acss_debit::*;
-#[doc(hidden)]
-pub mod payment_method_details_affirm;
-#[doc(inline)]
-pub use payment_method_details_affirm::*;
-#[doc(hidden)]
-pub mod payment_method_details_afterpay_clearpay;
-#[doc(inline)]
-pub use payment_method_details_afterpay_clearpay::*;
-#[doc(hidden)]
-pub mod payment_method_details_alipay;
-#[doc(inline)]
-pub use payment_method_details_alipay::*;
-#[doc(hidden)]
-pub mod payment_method_details_alma;
-#[doc(inline)]
-pub use payment_method_details_alma::*;
-#[doc(hidden)]
-pub mod payment_method_details_amazon_pay;
-#[doc(inline)]
-pub use payment_method_details_amazon_pay::*;
-#[doc(hidden)]
-pub mod payment_method_details_au_becs_debit;
-#[doc(inline)]
-pub use payment_method_details_au_becs_debit::*;
-#[doc(hidden)]
-pub mod payment_method_details_bacs_debit;
-#[doc(inline)]
-pub use payment_method_details_bacs_debit::*;
-#[doc(hidden)]
-pub mod payment_method_details_bancontact;
-#[doc(inline)]
-pub use payment_method_details_bancontact::*;
-#[doc(hidden)]
-pub mod payment_method_details_billie;
-#[doc(inline)]
-pub use payment_method_details_billie::*;
-#[doc(hidden)]
-pub mod payment_method_details_bizum;
-#[doc(inline)]
-pub use payment_method_details_bizum::*;
-#[doc(hidden)]
-pub mod payment_method_details_blik;
-#[doc(inline)]
-pub use payment_method_details_blik::*;
-#[doc(hidden)]
-pub mod payment_method_details_boleto;
-#[doc(inline)]
-pub use payment_method_details_boleto::*;
-#[doc(hidden)]
-pub mod payment_method_details_card;
-#[doc(inline)]
-pub use payment_method_details_card::*;
-#[doc(hidden)]
-pub mod payment_method_details_card_checks;
-#[doc(inline)]
-pub use payment_method_details_card_checks::*;
-#[doc(hidden)]
-pub mod payment_method_details_card_installments;
-#[doc(inline)]
-pub use payment_method_details_card_installments::*;
+#[cfg(any(
+    feature = "__charge_types",
+    feature = "__confirmation_token_types",
+    feature = "__payment_intent_types"
+))]
 #[doc(hidden)]
 pub mod payment_method_details_card_installments_plan;
+#[cfg(any(
+    feature = "__charge_types",
+    feature = "__confirmation_token_types",
+    feature = "__payment_intent_types"
+))]
 #[doc(inline)]
 pub use payment_method_details_card_installments_plan::*;
-#[doc(hidden)]
-pub mod payment_method_details_card_network_token;
-#[doc(inline)]
-pub use payment_method_details_card_network_token::*;
+#[cfg(any(
+    feature = "__charge_types",
+    feature = "__confirmation_token_types",
+    feature = "__customer_types",
+    feature = "__payment_attempt_record_types",
+    feature = "__payment_method_types",
+    feature = "__payment_record_types",
+    feature = "__terminal_reader_types"
+))]
 #[doc(hidden)]
 pub mod payment_method_details_card_present;
+#[cfg(any(
+    feature = "__charge_types",
+    feature = "__confirmation_token_types",
+    feature = "__customer_types",
+    feature = "__payment_attempt_record_types",
+    feature = "__payment_method_types",
+    feature = "__payment_record_types",
+    feature = "__terminal_reader_types"
+))]
 #[doc(inline)]
 pub use payment_method_details_card_present::*;
+#[cfg(any(
+    feature = "__charge_types",
+    feature = "__confirmation_token_types",
+    feature = "__customer_types",
+    feature = "__payment_attempt_record_types",
+    feature = "__payment_method_types",
+    feature = "__payment_record_types",
+    feature = "__setup_attempt_types",
+    feature = "__terminal_reader_types"
+))]
 #[doc(hidden)]
 pub mod payment_method_details_card_present_offline;
+#[cfg(any(
+    feature = "__charge_types",
+    feature = "__confirmation_token_types",
+    feature = "__customer_types",
+    feature = "__payment_attempt_record_types",
+    feature = "__payment_method_types",
+    feature = "__payment_record_types",
+    feature = "__setup_attempt_types",
+    feature = "__terminal_reader_types"
+))]
 #[doc(inline)]
 pub use payment_method_details_card_present_offline::*;
+#[cfg(any(
+    feature = "__charge_types",
+    feature = "__confirmation_token_types",
+    feature = "__customer_types",
+    feature = "__payment_attempt_record_types",
+    feature = "__payment_method_types",
+    feature = "__payment_record_types",
+    feature = "__terminal_reader_types"
+))]
 #[doc(hidden)]
 pub mod payment_method_details_card_present_receipt;
+#[cfg(any(
+    feature = "__charge_types",
+    feature = "__confirmation_token_types",
+    feature = "__customer_types",
+    feature = "__payment_attempt_record_types",
+    feature = "__payment_method_types",
+    feature = "__payment_record_types",
+    feature = "__terminal_reader_types"
+))]
 #[doc(inline)]
 pub use payment_method_details_card_present_receipt::*;
-#[doc(hidden)]
-pub mod payment_method_details_card_wallet;
-#[doc(inline)]
-pub use payment_method_details_card_wallet::*;
-#[doc(hidden)]
-pub mod payment_method_details_card_wallet_amex_express_checkout;
-#[doc(inline)]
-pub use payment_method_details_card_wallet_amex_express_checkout::*;
-#[doc(hidden)]
-pub mod payment_method_details_card_wallet_apple_pay;
-#[doc(inline)]
-pub use payment_method_details_card_wallet_apple_pay::*;
-#[doc(hidden)]
-pub mod payment_method_details_card_wallet_google_pay;
-#[doc(inline)]
-pub use payment_method_details_card_wallet_google_pay::*;
-#[doc(hidden)]
-pub mod payment_method_details_card_wallet_link;
-#[doc(inline)]
-pub use payment_method_details_card_wallet_link::*;
-#[doc(hidden)]
-pub mod payment_method_details_card_wallet_masterpass;
-#[doc(inline)]
-pub use payment_method_details_card_wallet_masterpass::*;
-#[doc(hidden)]
-pub mod payment_method_details_card_wallet_samsung_pay;
-#[doc(inline)]
-pub use payment_method_details_card_wallet_samsung_pay::*;
-#[doc(hidden)]
-pub mod payment_method_details_card_wallet_visa_checkout;
-#[doc(inline)]
-pub use payment_method_details_card_wallet_visa_checkout::*;
-#[doc(hidden)]
-pub mod payment_method_details_cashapp;
-#[doc(inline)]
-pub use payment_method_details_cashapp::*;
+#[cfg(any(
+    feature = "__charge_types",
+    feature = "__payment_attempt_record_types",
+    feature = "__payment_record_types"
+))]
 #[doc(hidden)]
 pub mod payment_method_details_crypto;
+#[cfg(any(
+    feature = "__charge_types",
+    feature = "__payment_attempt_record_types",
+    feature = "__payment_record_types"
+))]
 #[doc(inline)]
 pub use payment_method_details_crypto::*;
+#[cfg(any(
+    feature = "__charge_types",
+    feature = "__payment_attempt_record_types",
+    feature = "__payment_record_types"
+))]
 #[doc(hidden)]
 pub mod payment_method_details_customer_balance;
+#[cfg(any(
+    feature = "__charge_types",
+    feature = "__payment_attempt_record_types",
+    feature = "__payment_record_types"
+))]
 #[doc(inline)]
 pub use payment_method_details_customer_balance::*;
-#[doc(hidden)]
-pub mod payment_method_details_eps;
-#[doc(inline)]
-pub use payment_method_details_eps::*;
+#[cfg(any(
+    feature = "__charge_types",
+    feature = "__payment_attempt_record_types",
+    feature = "__payment_record_types"
+))]
 #[doc(hidden)]
 pub mod payment_method_details_fpx;
+#[cfg(any(
+    feature = "__charge_types",
+    feature = "__payment_attempt_record_types",
+    feature = "__payment_record_types"
+))]
 #[doc(inline)]
 pub use payment_method_details_fpx::*;
-#[doc(hidden)]
-pub mod payment_method_details_giropay;
-#[doc(inline)]
-pub use payment_method_details_giropay::*;
+#[cfg(any(
+    feature = "__charge_types",
+    feature = "__payment_attempt_record_types",
+    feature = "__payment_record_types"
+))]
 #[doc(hidden)]
 pub mod payment_method_details_grabpay;
+#[cfg(any(
+    feature = "__charge_types",
+    feature = "__payment_attempt_record_types",
+    feature = "__payment_record_types"
+))]
 #[doc(inline)]
 pub use payment_method_details_grabpay::*;
-#[doc(hidden)]
-pub mod payment_method_details_ideal;
-#[doc(inline)]
-pub use payment_method_details_ideal::*;
+#[cfg(any(
+    feature = "__charge_types",
+    feature = "__payment_attempt_record_types",
+    feature = "__payment_record_types"
+))]
 #[doc(hidden)]
 pub mod payment_method_details_interac_present;
+#[cfg(any(
+    feature = "__charge_types",
+    feature = "__payment_attempt_record_types",
+    feature = "__payment_record_types"
+))]
 #[doc(inline)]
 pub use payment_method_details_interac_present::*;
+#[cfg(any(
+    feature = "__charge_types",
+    feature = "__payment_attempt_record_types",
+    feature = "__payment_record_types"
+))]
 #[doc(hidden)]
 pub mod payment_method_details_interac_present_receipt;
+#[cfg(any(
+    feature = "__charge_types",
+    feature = "__payment_attempt_record_types",
+    feature = "__payment_record_types"
+))]
 #[doc(inline)]
 pub use payment_method_details_interac_present_receipt::*;
-#[doc(hidden)]
-pub mod payment_method_details_kakao_pay;
-#[doc(inline)]
-pub use payment_method_details_kakao_pay::*;
-#[doc(hidden)]
-pub mod payment_method_details_klarna;
-#[doc(inline)]
-pub use payment_method_details_klarna::*;
-#[doc(hidden)]
-pub mod payment_method_details_konbini;
-#[doc(inline)]
-pub use payment_method_details_konbini::*;
+#[cfg(any(
+    feature = "__charge_types",
+    feature = "__payment_attempt_record_types",
+    feature = "__payment_record_types"
+))]
 #[doc(hidden)]
 pub mod payment_method_details_kr_card;
+#[cfg(any(
+    feature = "__charge_types",
+    feature = "__payment_attempt_record_types",
+    feature = "__payment_record_types"
+))]
 #[doc(inline)]
 pub use payment_method_details_kr_card::*;
-#[doc(hidden)]
-pub mod payment_method_details_link;
-#[doc(inline)]
-pub use payment_method_details_link::*;
-#[doc(hidden)]
-pub mod payment_method_details_link_funding_source;
-#[doc(inline)]
-pub use payment_method_details_link_funding_source::*;
-#[doc(hidden)]
-pub mod payment_method_details_link_funding_source_card;
-#[doc(inline)]
-pub use payment_method_details_link_funding_source_card::*;
-#[doc(hidden)]
-pub mod payment_method_details_mb_way;
-#[doc(inline)]
-pub use payment_method_details_mb_way::*;
-#[doc(hidden)]
-pub mod payment_method_details_mobilepay;
-#[doc(inline)]
-pub use payment_method_details_mobilepay::*;
-#[doc(hidden)]
-pub mod payment_method_details_multibanco;
-#[doc(inline)]
-pub use payment_method_details_multibanco::*;
-#[doc(hidden)]
-pub mod payment_method_details_naver_pay;
-#[doc(inline)]
-pub use payment_method_details_naver_pay::*;
-#[doc(hidden)]
-pub mod payment_method_details_nz_bank_account;
-#[doc(inline)]
-pub use payment_method_details_nz_bank_account::*;
-#[doc(hidden)]
-pub mod payment_method_details_oxxo;
-#[doc(inline)]
-pub use payment_method_details_oxxo::*;
-#[doc(hidden)]
-pub mod payment_method_details_p24;
-#[doc(inline)]
-pub use payment_method_details_p24::*;
-#[doc(hidden)]
-pub mod payment_method_details_passthrough_card;
-#[doc(inline)]
-pub use payment_method_details_passthrough_card::*;
-#[doc(hidden)]
-pub mod payment_method_details_pay_by_bank;
-#[doc(inline)]
-pub use payment_method_details_pay_by_bank::*;
-#[doc(hidden)]
-pub mod payment_method_details_payco;
-#[doc(inline)]
-pub use payment_method_details_payco::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_acss_debit;
-#[doc(inline)]
-pub use payment_method_details_payment_record_acss_debit::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_affirm;
-#[doc(inline)]
-pub use payment_method_details_payment_record_affirm::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_afterpay_clearpay;
-#[doc(inline)]
-pub use payment_method_details_payment_record_afterpay_clearpay::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_alipay;
-#[doc(inline)]
-pub use payment_method_details_payment_record_alipay::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_alma;
-#[doc(inline)]
-pub use payment_method_details_payment_record_alma::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_amazon_pay;
-#[doc(inline)]
-pub use payment_method_details_payment_record_amazon_pay::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_au_becs_debit;
-#[doc(inline)]
-pub use payment_method_details_payment_record_au_becs_debit::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_bacs_debit;
-#[doc(inline)]
-pub use payment_method_details_payment_record_bacs_debit::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_bancontact;
-#[doc(inline)]
-pub use payment_method_details_payment_record_bancontact::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_billie;
-#[doc(inline)]
-pub use payment_method_details_payment_record_billie::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_bizum;
-#[doc(inline)]
-pub use payment_method_details_payment_record_bizum::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_blik;
-#[doc(inline)]
-pub use payment_method_details_payment_record_blik::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_boleto;
-#[doc(inline)]
-pub use payment_method_details_payment_record_boleto::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_cashapp;
-#[doc(inline)]
-pub use payment_method_details_payment_record_cashapp::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_eps;
-#[doc(inline)]
-pub use payment_method_details_payment_record_eps::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_giropay;
-#[doc(inline)]
-pub use payment_method_details_payment_record_giropay::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_ideal;
-#[doc(inline)]
-pub use payment_method_details_payment_record_ideal::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_kakao_pay;
-#[doc(inline)]
-pub use payment_method_details_payment_record_kakao_pay::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_klarna;
-#[doc(inline)]
-pub use payment_method_details_payment_record_klarna::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_konbini;
-#[doc(inline)]
-pub use payment_method_details_payment_record_konbini::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_link;
-#[doc(inline)]
-pub use payment_method_details_payment_record_link::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_mb_way;
-#[doc(inline)]
-pub use payment_method_details_payment_record_mb_way::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_mobilepay;
-#[doc(inline)]
-pub use payment_method_details_payment_record_mobilepay::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_momo;
-#[doc(inline)]
-pub use payment_method_details_payment_record_momo::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_multibanco;
-#[doc(inline)]
-pub use payment_method_details_payment_record_multibanco::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_naver_pay;
-#[doc(inline)]
-pub use payment_method_details_payment_record_naver_pay::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_nz_bank_account;
-#[doc(inline)]
-pub use payment_method_details_payment_record_nz_bank_account::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_oxxo;
-#[doc(inline)]
-pub use payment_method_details_payment_record_oxxo::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_p24;
-#[doc(inline)]
-pub use payment_method_details_payment_record_p24::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_pay_by_bank;
-#[doc(inline)]
-pub use payment_method_details_payment_record_pay_by_bank::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_payco;
-#[doc(inline)]
-pub use payment_method_details_payment_record_payco::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_paynow;
-#[doc(inline)]
-pub use payment_method_details_payment_record_paynow::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_paypay;
-#[doc(inline)]
-pub use payment_method_details_payment_record_paypay::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_payto;
-#[doc(inline)]
-pub use payment_method_details_payment_record_payto::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_pix;
-#[doc(inline)]
-pub use payment_method_details_payment_record_pix::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_promptpay;
-#[doc(inline)]
-pub use payment_method_details_payment_record_promptpay::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_revolut_pay;
-#[doc(inline)]
-pub use payment_method_details_payment_record_revolut_pay::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_samsung_pay;
-#[doc(inline)]
-pub use payment_method_details_payment_record_samsung_pay::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_satispay;
-#[doc(inline)]
-pub use payment_method_details_payment_record_satispay::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_scalapay;
-#[doc(inline)]
-pub use payment_method_details_payment_record_scalapay::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_sepa_debit;
-#[doc(inline)]
-pub use payment_method_details_payment_record_sepa_debit::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_sequra;
-#[doc(inline)]
-pub use payment_method_details_payment_record_sequra::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_sofort;
-#[doc(inline)]
-pub use payment_method_details_payment_record_sofort::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_sunbit;
-#[doc(inline)]
-pub use payment_method_details_payment_record_sunbit::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_swish;
-#[doc(inline)]
-pub use payment_method_details_payment_record_swish::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_twint;
-#[doc(inline)]
-pub use payment_method_details_payment_record_twint::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_upi;
-#[doc(inline)]
-pub use payment_method_details_payment_record_upi::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_us_bank_account;
-#[doc(inline)]
-pub use payment_method_details_payment_record_us_bank_account::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_wechat_pay;
-#[doc(inline)]
-pub use payment_method_details_payment_record_wechat_pay::*;
-#[doc(hidden)]
-pub mod payment_method_details_payment_record_zip;
-#[doc(inline)]
-pub use payment_method_details_payment_record_zip::*;
-#[doc(hidden)]
-pub mod payment_method_details_paynow;
-#[doc(inline)]
-pub use payment_method_details_paynow::*;
+#[cfg(any(
+    feature = "__charge_types",
+    feature = "__payment_attempt_record_types",
+    feature = "__payment_record_types"
+))]
 #[doc(hidden)]
 pub mod payment_method_details_paypal;
+#[cfg(any(
+    feature = "__charge_types",
+    feature = "__payment_attempt_record_types",
+    feature = "__payment_record_types"
+))]
 #[doc(inline)]
 pub use payment_method_details_paypal::*;
-#[doc(hidden)]
-pub mod payment_method_details_paypay;
-#[doc(inline)]
-pub use payment_method_details_paypay::*;
-#[doc(hidden)]
-pub mod payment_method_details_payto;
-#[doc(inline)]
-pub use payment_method_details_payto::*;
-#[doc(hidden)]
-pub mod payment_method_details_pix;
-#[doc(inline)]
-pub use payment_method_details_pix::*;
-#[doc(hidden)]
-pub mod payment_method_details_promptpay;
-#[doc(inline)]
-pub use payment_method_details_promptpay::*;
-#[doc(hidden)]
-pub mod payment_method_details_revolut_pay;
-#[doc(inline)]
-pub use payment_method_details_revolut_pay::*;
-#[doc(hidden)]
-pub mod payment_method_details_samsung_pay;
-#[doc(inline)]
-pub use payment_method_details_samsung_pay::*;
-#[doc(hidden)]
-pub mod payment_method_details_satispay;
-#[doc(inline)]
-pub use payment_method_details_satispay::*;
-#[doc(hidden)]
-pub mod payment_method_details_scalapay;
-#[doc(inline)]
-pub use payment_method_details_scalapay::*;
+#[cfg(any(
+    feature = "__charge_types",
+    feature = "__payment_attempt_record_types",
+    feature = "__payment_record_types"
+))]
 #[doc(hidden)]
 pub mod payment_method_details_sepa_credit_transfer;
+#[cfg(any(
+    feature = "__charge_types",
+    feature = "__payment_attempt_record_types",
+    feature = "__payment_record_types"
+))]
 #[doc(inline)]
 pub use payment_method_details_sepa_credit_transfer::*;
-#[doc(hidden)]
-pub mod payment_method_details_sepa_debit;
-#[doc(inline)]
-pub use payment_method_details_sepa_debit::*;
-#[doc(hidden)]
-pub mod payment_method_details_sequra;
-#[doc(inline)]
-pub use payment_method_details_sequra::*;
-#[doc(hidden)]
-pub mod payment_method_details_sofort;
-#[doc(inline)]
-pub use payment_method_details_sofort::*;
+#[cfg(any(
+    feature = "__charge_types",
+    feature = "__payment_attempt_record_types",
+    feature = "__payment_record_types"
+))]
 #[doc(hidden)]
 pub mod payment_method_details_stripe_account;
+#[cfg(any(
+    feature = "__charge_types",
+    feature = "__payment_attempt_record_types",
+    feature = "__payment_record_types"
+))]
 #[doc(inline)]
 pub use payment_method_details_stripe_account::*;
-#[doc(hidden)]
-pub mod payment_method_details_sunbit;
-#[doc(inline)]
-pub use payment_method_details_sunbit::*;
-#[doc(hidden)]
-pub mod payment_method_details_swish;
-#[doc(inline)]
-pub use payment_method_details_swish::*;
-#[doc(hidden)]
-pub mod payment_method_details_twint;
-#[doc(inline)]
-pub use payment_method_details_twint::*;
-#[doc(hidden)]
-pub mod payment_method_details_upi;
-#[doc(inline)]
-pub use payment_method_details_upi::*;
-#[doc(hidden)]
-pub mod payment_method_details_us_bank_account;
-#[doc(inline)]
-pub use payment_method_details_us_bank_account::*;
+#[cfg(any(
+    feature = "__charge_types",
+    feature = "__payment_attempt_record_types",
+    feature = "__payment_record_types"
+))]
 #[doc(hidden)]
 pub mod payment_method_details_wechat;
+#[cfg(any(
+    feature = "__charge_types",
+    feature = "__payment_attempt_record_types",
+    feature = "__payment_record_types"
+))]
 #[doc(inline)]
 pub use payment_method_details_wechat::*;
-#[doc(hidden)]
-pub mod payment_method_details_wechat_pay;
-#[doc(inline)]
-pub use payment_method_details_wechat_pay::*;
-#[doc(hidden)]
-pub mod payment_method_details_zip;
-#[doc(inline)]
-pub use payment_method_details_zip::*;
-#[doc(hidden)]
-pub mod payment_method_eps;
-#[doc(inline)]
-pub use payment_method_eps::*;
-#[doc(hidden)]
-pub mod payment_method_fpx;
-#[doc(inline)]
-pub use payment_method_fpx::*;
-#[doc(hidden)]
-pub mod payment_method_giropay;
-#[doc(inline)]
-pub use payment_method_giropay::*;
-#[doc(hidden)]
-pub mod payment_method_grabpay;
-#[doc(inline)]
-pub use payment_method_grabpay::*;
-#[doc(hidden)]
-pub mod payment_method_ideal;
-#[doc(inline)]
-pub use payment_method_ideal::*;
-#[doc(hidden)]
-pub mod payment_method_interac_present;
-#[doc(inline)]
-pub use payment_method_interac_present::*;
-#[doc(hidden)]
-pub mod payment_method_kakao_pay;
-#[doc(inline)]
-pub use payment_method_kakao_pay::*;
-#[doc(hidden)]
-pub mod payment_method_klarna;
-#[doc(inline)]
-pub use payment_method_klarna::*;
-#[doc(hidden)]
-pub mod payment_method_konbini;
-#[doc(inline)]
-pub use payment_method_konbini::*;
-#[doc(hidden)]
-pub mod payment_method_kr_card;
-#[doc(inline)]
-pub use payment_method_kr_card::*;
-#[doc(hidden)]
-pub mod payment_method_link;
-#[doc(inline)]
-pub use payment_method_link::*;
-#[doc(hidden)]
-pub mod payment_method_mb_way;
-#[doc(inline)]
-pub use payment_method_mb_way::*;
-#[doc(hidden)]
-pub mod payment_method_mobilepay;
-#[doc(inline)]
-pub use payment_method_mobilepay::*;
-#[doc(hidden)]
-pub mod payment_method_multibanco;
-#[doc(inline)]
-pub use payment_method_multibanco::*;
-#[doc(hidden)]
-pub mod payment_method_naver_pay;
-#[doc(inline)]
-pub use payment_method_naver_pay::*;
-#[doc(hidden)]
-pub mod payment_method_nz_bank_account;
-#[doc(inline)]
-pub use payment_method_nz_bank_account::*;
-#[doc(hidden)]
-pub mod payment_method_options_affirm;
-#[doc(inline)]
-pub use payment_method_options_affirm::*;
-#[doc(hidden)]
-pub mod payment_method_options_afterpay_clearpay;
-#[doc(inline)]
-pub use payment_method_options_afterpay_clearpay::*;
-#[doc(hidden)]
-pub mod payment_method_options_alipay;
-#[doc(inline)]
-pub use payment_method_options_alipay::*;
-#[doc(hidden)]
-pub mod payment_method_options_alma;
-#[doc(inline)]
-pub use payment_method_options_alma::*;
-#[doc(hidden)]
-pub mod payment_method_options_amazon_pay;
-#[doc(inline)]
-pub use payment_method_options_amazon_pay::*;
-#[doc(hidden)]
-pub mod payment_method_options_bancontact;
-#[doc(inline)]
-pub use payment_method_options_bancontact::*;
-#[doc(hidden)]
-pub mod payment_method_options_billie;
-#[doc(inline)]
-pub use payment_method_options_billie::*;
-#[doc(hidden)]
-pub mod payment_method_options_bizum;
-#[doc(inline)]
-pub use payment_method_options_bizum::*;
-#[doc(hidden)]
-pub mod payment_method_options_boleto;
-#[doc(inline)]
-pub use payment_method_options_boleto::*;
-#[doc(hidden)]
-pub mod payment_method_options_card_installments;
-#[doc(inline)]
-pub use payment_method_options_card_installments::*;
-#[doc(hidden)]
-pub mod payment_method_options_card_mandate_options;
-#[doc(inline)]
-pub use payment_method_options_card_mandate_options::*;
-#[doc(hidden)]
-pub mod payment_method_options_card_present;
-#[doc(inline)]
-pub use payment_method_options_card_present::*;
-#[doc(hidden)]
-pub mod payment_method_options_card_present_routing;
-#[doc(inline)]
-pub use payment_method_options_card_present_routing::*;
-#[doc(hidden)]
-pub mod payment_method_options_cashapp;
-#[doc(inline)]
-pub use payment_method_options_cashapp::*;
-#[doc(hidden)]
-pub mod payment_method_options_crypto;
-#[doc(inline)]
-pub use payment_method_options_crypto::*;
-#[doc(hidden)]
-pub mod payment_method_options_customer_balance;
-#[doc(inline)]
-pub use payment_method_options_customer_balance::*;
-#[doc(hidden)]
-pub mod payment_method_options_customer_balance_bank_transfer;
-#[doc(inline)]
-pub use payment_method_options_customer_balance_bank_transfer::*;
+#[cfg(any(feature = "__checkout_session_types", feature = "__payment_intent_types"))]
 #[doc(hidden)]
 pub mod payment_method_options_customer_balance_eu_bank_account;
+#[cfg(any(feature = "__checkout_session_types", feature = "__payment_intent_types"))]
 #[doc(inline)]
 pub use payment_method_options_customer_balance_eu_bank_account::*;
-#[doc(hidden)]
-pub mod payment_method_options_fpx;
-#[doc(inline)]
-pub use payment_method_options_fpx::*;
-#[doc(hidden)]
-pub mod payment_method_options_giropay;
-#[doc(inline)]
-pub use payment_method_options_giropay::*;
-#[doc(hidden)]
-pub mod payment_method_options_grabpay;
-#[doc(inline)]
-pub use payment_method_options_grabpay::*;
-#[doc(hidden)]
-pub mod payment_method_options_ideal;
-#[doc(inline)]
-pub use payment_method_options_ideal::*;
-#[doc(hidden)]
-pub mod payment_method_options_interac_present;
-#[doc(inline)]
-pub use payment_method_options_interac_present::*;
-#[doc(hidden)]
-pub mod payment_method_options_klarna;
-#[doc(inline)]
-pub use payment_method_options_klarna::*;
-#[doc(hidden)]
-pub mod payment_method_options_konbini;
-#[doc(inline)]
-pub use payment_method_options_konbini::*;
-#[doc(hidden)]
-pub mod payment_method_options_kr_card;
-#[doc(inline)]
-pub use payment_method_options_kr_card::*;
+#[cfg(any(
+    feature = "__checkout_session_types",
+    feature = "__payment_intent_types",
+    feature = "__setup_intent_types"
+))]
 #[doc(hidden)]
 pub mod payment_method_options_mandate_options_pix;
+#[cfg(any(
+    feature = "__checkout_session_types",
+    feature = "__payment_intent_types",
+    feature = "__setup_intent_types"
+))]
 #[doc(inline)]
 pub use payment_method_options_mandate_options_pix::*;
-#[doc(hidden)]
-pub mod payment_method_options_mandate_options_upi;
-#[doc(inline)]
-pub use payment_method_options_mandate_options_upi::*;
-#[doc(hidden)]
-pub mod payment_method_options_mb_way;
-#[doc(inline)]
-pub use payment_method_options_mb_way::*;
-#[doc(hidden)]
-pub mod payment_method_options_multibanco;
-#[doc(inline)]
-pub use payment_method_options_multibanco::*;
-#[doc(hidden)]
-pub mod payment_method_options_oxxo;
-#[doc(inline)]
-pub use payment_method_options_oxxo::*;
-#[doc(hidden)]
-pub mod payment_method_options_p24;
-#[doc(inline)]
-pub use payment_method_options_p24::*;
-#[doc(hidden)]
-pub mod payment_method_options_pay_by_bank;
-#[doc(inline)]
-pub use payment_method_options_pay_by_bank::*;
-#[doc(hidden)]
-pub mod payment_method_options_paynow;
-#[doc(inline)]
-pub use payment_method_options_paynow::*;
-#[doc(hidden)]
-pub mod payment_method_options_paypal;
-#[doc(inline)]
-pub use payment_method_options_paypal::*;
-#[doc(hidden)]
-pub mod payment_method_options_paypay;
-#[doc(inline)]
-pub use payment_method_options_paypay::*;
-#[doc(hidden)]
-pub mod payment_method_options_pix;
-#[doc(inline)]
-pub use payment_method_options_pix::*;
-#[doc(hidden)]
-pub mod payment_method_options_promptpay;
-#[doc(inline)]
-pub use payment_method_options_promptpay::*;
-#[doc(hidden)]
-pub mod payment_method_options_revolut_pay;
-#[doc(inline)]
-pub use payment_method_options_revolut_pay::*;
-#[doc(hidden)]
-pub mod payment_method_options_satispay;
-#[doc(inline)]
-pub use payment_method_options_satispay::*;
-#[doc(hidden)]
-pub mod payment_method_options_scalapay;
-#[doc(inline)]
-pub use payment_method_options_scalapay::*;
-#[doc(hidden)]
-pub mod payment_method_options_sequra;
-#[doc(inline)]
-pub use payment_method_options_sequra::*;
-#[doc(hidden)]
-pub mod payment_method_options_sofort;
-#[doc(inline)]
-pub use payment_method_options_sofort::*;
-#[doc(hidden)]
-pub mod payment_method_options_sunbit;
-#[doc(inline)]
-pub use payment_method_options_sunbit::*;
-#[doc(hidden)]
-pub mod payment_method_options_twint;
-#[doc(inline)]
-pub use payment_method_options_twint::*;
-#[doc(hidden)]
-pub mod payment_method_options_upi;
-#[doc(inline)]
-pub use payment_method_options_upi::*;
-#[doc(hidden)]
-pub mod payment_method_options_us_bank_account_mandate_options;
-#[doc(inline)]
-pub use payment_method_options_us_bank_account_mandate_options::*;
-#[doc(hidden)]
-pub mod payment_method_options_wechat_pay;
-#[doc(inline)]
-pub use payment_method_options_wechat_pay::*;
-#[doc(hidden)]
-pub mod payment_method_options_zip;
-#[doc(inline)]
-pub use payment_method_options_zip::*;
-#[doc(hidden)]
-pub mod payment_method_oxxo;
-#[doc(inline)]
-pub use payment_method_oxxo::*;
-#[doc(hidden)]
-pub mod payment_method_p24;
-#[doc(inline)]
-pub use payment_method_p24::*;
-#[doc(hidden)]
-pub mod payment_method_pay_by_bank;
-#[doc(inline)]
-pub use payment_method_pay_by_bank::*;
-#[doc(hidden)]
-pub mod payment_method_payco;
-#[doc(inline)]
-pub use payment_method_payco::*;
-#[doc(hidden)]
-pub mod payment_method_paynow;
-#[doc(inline)]
-pub use payment_method_paynow::*;
-#[doc(hidden)]
-pub mod payment_method_paypal;
-#[doc(inline)]
-pub use payment_method_paypal::*;
-#[doc(hidden)]
-pub mod payment_method_paypay;
-#[doc(inline)]
-pub use payment_method_paypay::*;
-#[doc(hidden)]
-pub mod payment_method_payto;
-#[doc(inline)]
-pub use payment_method_payto::*;
-#[doc(hidden)]
-pub mod payment_method_pix;
-#[doc(inline)]
-pub use payment_method_pix::*;
-#[doc(hidden)]
-pub mod payment_method_promptpay;
-#[doc(inline)]
-pub use payment_method_promptpay::*;
-#[doc(hidden)]
-pub mod payment_method_revolut_pay;
-#[doc(inline)]
-pub use payment_method_revolut_pay::*;
-#[doc(hidden)]
-pub mod payment_method_samsung_pay;
-#[doc(inline)]
-pub use payment_method_samsung_pay::*;
-#[doc(hidden)]
-pub mod payment_method_satispay;
-#[doc(inline)]
-pub use payment_method_satispay::*;
-#[doc(hidden)]
-pub mod payment_method_scalapay;
-#[doc(inline)]
-pub use payment_method_scalapay::*;
-#[doc(hidden)]
-pub mod payment_method_sepa_debit;
-#[doc(inline)]
-pub use payment_method_sepa_debit::*;
-#[doc(hidden)]
-pub mod payment_method_sequra;
-#[doc(inline)]
-pub use payment_method_sequra::*;
-#[doc(hidden)]
-pub mod payment_method_sofort;
-#[doc(inline)]
-pub use payment_method_sofort::*;
-#[doc(hidden)]
-pub mod payment_method_sunbit;
-#[doc(inline)]
-pub use payment_method_sunbit::*;
-#[doc(hidden)]
-pub mod payment_method_swish;
-#[doc(inline)]
-pub use payment_method_swish::*;
-#[doc(hidden)]
-pub mod payment_method_twint;
-#[doc(inline)]
-pub use payment_method_twint::*;
-#[doc(hidden)]
-pub mod payment_method_upi;
-#[doc(inline)]
-pub use payment_method_upi::*;
-#[doc(hidden)]
-pub mod payment_method_us_bank_account;
-#[doc(inline)]
-pub use payment_method_us_bank_account::*;
-#[doc(hidden)]
-pub mod payment_method_us_bank_account_blocked;
-#[doc(inline)]
-pub use payment_method_us_bank_account_blocked::*;
-#[doc(hidden)]
-pub mod payment_method_us_bank_account_status_details;
-#[doc(inline)]
-pub use payment_method_us_bank_account_status_details::*;
-#[doc(hidden)]
-pub mod payment_method_wechat_pay;
-#[doc(inline)]
-pub use payment_method_wechat_pay::*;
-#[doc(hidden)]
-pub mod payment_method_zip;
-#[doc(inline)]
-pub use payment_method_zip::*;
-#[doc(hidden)]
-pub mod payment_pages_checkout_session_adaptive_pricing;
-#[doc(inline)]
-pub use payment_pages_checkout_session_adaptive_pricing::*;
-#[doc(hidden)]
-pub mod payment_pages_checkout_session_after_expiration;
-#[doc(inline)]
-pub use payment_pages_checkout_session_after_expiration::*;
-#[doc(hidden)]
-pub mod payment_pages_checkout_session_after_expiration_recovery;
-#[doc(inline)]
-pub use payment_pages_checkout_session_after_expiration_recovery::*;
-#[doc(hidden)]
-pub mod payment_pages_checkout_session_automatic_tax;
-#[doc(inline)]
-pub use payment_pages_checkout_session_automatic_tax::*;
-#[doc(hidden)]
-pub mod payment_pages_checkout_session_branding_settings;
-#[doc(inline)]
-pub use payment_pages_checkout_session_branding_settings::*;
-#[doc(hidden)]
-pub mod payment_pages_checkout_session_branding_settings_icon;
-#[doc(inline)]
-pub use payment_pages_checkout_session_branding_settings_icon::*;
-#[doc(hidden)]
-pub mod payment_pages_checkout_session_branding_settings_logo;
-#[doc(inline)]
-pub use payment_pages_checkout_session_branding_settings_logo::*;
-#[doc(hidden)]
-pub mod payment_pages_checkout_session_business_name;
-#[doc(inline)]
-pub use payment_pages_checkout_session_business_name::*;
-#[doc(hidden)]
-pub mod payment_pages_checkout_session_checkout_address_details;
-#[doc(inline)]
-pub use payment_pages_checkout_session_checkout_address_details::*;
-#[doc(hidden)]
-pub mod payment_pages_checkout_session_collected_information;
-#[doc(inline)]
-pub use payment_pages_checkout_session_collected_information::*;
-#[doc(hidden)]
-pub mod payment_pages_checkout_session_consent;
-#[doc(inline)]
-pub use payment_pages_checkout_session_consent::*;
-#[doc(hidden)]
-pub mod payment_pages_checkout_session_consent_collection;
-#[doc(inline)]
-pub use payment_pages_checkout_session_consent_collection::*;
-#[doc(hidden)]
-pub mod payment_pages_checkout_session_currency_conversion;
-#[doc(inline)]
-pub use payment_pages_checkout_session_currency_conversion::*;
-#[doc(hidden)]
-pub mod payment_pages_checkout_session_custom_fields;
-#[doc(inline)]
-pub use payment_pages_checkout_session_custom_fields::*;
-#[doc(hidden)]
-pub mod payment_pages_checkout_session_custom_fields_dropdown;
-#[doc(inline)]
-pub use payment_pages_checkout_session_custom_fields_dropdown::*;
-#[doc(hidden)]
-pub mod payment_pages_checkout_session_custom_fields_label;
-#[doc(inline)]
-pub use payment_pages_checkout_session_custom_fields_label::*;
-#[doc(hidden)]
-pub mod payment_pages_checkout_session_custom_fields_numeric;
-#[doc(inline)]
-pub use payment_pages_checkout_session_custom_fields_numeric::*;
-#[doc(hidden)]
-pub mod payment_pages_checkout_session_custom_fields_option;
-#[doc(inline)]
-pub use payment_pages_checkout_session_custom_fields_option::*;
-#[doc(hidden)]
-pub mod payment_pages_checkout_session_custom_fields_text;
-#[doc(inline)]
-pub use payment_pages_checkout_session_custom_fields_text::*;
-#[doc(hidden)]
-pub mod payment_pages_checkout_session_custom_text;
-#[doc(inline)]
-pub use payment_pages_checkout_session_custom_text::*;
-#[doc(hidden)]
-pub mod payment_pages_checkout_session_custom_text_position;
-#[doc(inline)]
-pub use payment_pages_checkout_session_custom_text_position::*;
-#[doc(hidden)]
-pub mod payment_pages_checkout_session_customer_details;
-#[doc(inline)]
-pub use payment_pages_checkout_session_customer_details::*;
-#[doc(hidden)]
-pub mod payment_pages_checkout_session_discount;
-#[doc(inline)]
-pub use payment_pages_checkout_session_discount::*;
-#[doc(hidden)]
-pub mod payment_pages_checkout_session_individual_name;
-#[doc(inline)]
-pub use payment_pages_checkout_session_individual_name::*;
-#[doc(hidden)]
-pub mod payment_pages_checkout_session_invoice_creation;
-#[doc(inline)]
-pub use payment_pages_checkout_session_invoice_creation::*;
-#[doc(hidden)]
-pub mod payment_pages_checkout_session_invoice_settings;
-#[doc(inline)]
-pub use payment_pages_checkout_session_invoice_settings::*;
+#[cfg(any(feature = "__checkout_session_types", feature = "__payment_link_types"))]
 #[doc(hidden)]
 pub mod payment_pages_checkout_session_managed_payments;
+#[cfg(any(feature = "__checkout_session_types", feature = "__payment_link_types"))]
 #[doc(inline)]
 pub use payment_pages_checkout_session_managed_payments::*;
-#[doc(hidden)]
-pub mod payment_pages_checkout_session_name_collection;
-#[doc(inline)]
-pub use payment_pages_checkout_session_name_collection::*;
-#[doc(hidden)]
-pub mod payment_pages_checkout_session_optional_item;
-#[doc(inline)]
-pub use payment_pages_checkout_session_optional_item::*;
-#[doc(hidden)]
-pub mod payment_pages_checkout_session_optional_item_adjustable_quantity;
-#[doc(inline)]
-pub use payment_pages_checkout_session_optional_item_adjustable_quantity::*;
-#[doc(hidden)]
-pub mod payment_pages_checkout_session_payment_method_reuse_agreement;
-#[doc(inline)]
-pub use payment_pages_checkout_session_payment_method_reuse_agreement::*;
-#[doc(hidden)]
-pub mod payment_pages_checkout_session_permissions;
-#[doc(inline)]
-pub use payment_pages_checkout_session_permissions::*;
-#[doc(hidden)]
-pub mod payment_pages_checkout_session_phone_number_collection;
-#[doc(inline)]
-pub use payment_pages_checkout_session_phone_number_collection::*;
-#[doc(hidden)]
-pub mod payment_pages_checkout_session_saved_payment_method_options;
-#[doc(inline)]
-pub use payment_pages_checkout_session_saved_payment_method_options::*;
-#[doc(hidden)]
-pub mod payment_pages_checkout_session_shipping_address_collection;
-#[doc(inline)]
-pub use payment_pages_checkout_session_shipping_address_collection::*;
-#[doc(hidden)]
-pub mod payment_pages_checkout_session_shipping_cost;
-#[doc(inline)]
-pub use payment_pages_checkout_session_shipping_cost::*;
-#[doc(hidden)]
-pub mod payment_pages_checkout_session_shipping_option;
-#[doc(inline)]
-pub use payment_pages_checkout_session_shipping_option::*;
-#[doc(hidden)]
-pub mod payment_pages_checkout_session_tax_id;
-#[doc(inline)]
-pub use payment_pages_checkout_session_tax_id::*;
-#[doc(hidden)]
-pub mod payment_pages_checkout_session_tax_id_collection;
-#[doc(inline)]
-pub use payment_pages_checkout_session_tax_id_collection::*;
-#[doc(hidden)]
-pub mod payment_pages_checkout_session_total_details;
-#[doc(inline)]
-pub use payment_pages_checkout_session_total_details::*;
-#[doc(hidden)]
-pub mod payment_pages_checkout_session_total_details_resource_breakdown;
-#[doc(inline)]
-pub use payment_pages_checkout_session_total_details_resource_breakdown::*;
-#[doc(hidden)]
-pub mod payment_pages_private_card_payment_method_options_resource_restrictions;
-#[doc(inline)]
-pub use payment_pages_private_card_payment_method_options_resource_restrictions::*;
-#[doc(hidden)]
-pub mod payment_record;
-#[doc(inline)]
-pub use payment_record::*;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod payment_source;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use payment_source::*;
-#[doc(hidden)]
-pub mod payments_primitives_payment_records_resource_address;
-#[doc(inline)]
-pub use payments_primitives_payment_records_resource_address::*;
-#[doc(hidden)]
-pub mod payments_primitives_payment_records_resource_amount;
-#[doc(inline)]
-pub use payments_primitives_payment_records_resource_amount::*;
-#[doc(hidden)]
-pub mod payments_primitives_payment_records_resource_billing_details;
-#[doc(inline)]
-pub use payments_primitives_payment_records_resource_billing_details::*;
-#[doc(hidden)]
-pub mod payments_primitives_payment_records_resource_customer_details;
-#[doc(inline)]
-pub use payments_primitives_payment_records_resource_customer_details::*;
-#[doc(hidden)]
-pub mod payments_primitives_payment_records_resource_payment_method_alma_details_resource_installments;
-#[doc(inline)]
-pub use payments_primitives_payment_records_resource_payment_method_alma_details_resource_installments::*;
-#[doc(hidden)]
-pub mod payments_primitives_payment_records_resource_payment_method_amazon_pay_details_resource_funding;
-#[doc(inline)]
-pub use payments_primitives_payment_records_resource_payment_method_amazon_pay_details_resource_funding::*;
-#[doc(hidden)]
-pub mod payments_primitives_payment_records_resource_payment_method_amazon_pay_details_resource_funding_resource_funding_card;
-#[doc(inline)]
-pub use payments_primitives_payment_records_resource_payment_method_amazon_pay_details_resource_funding_resource_funding_card::*;
-#[doc(hidden)]
-pub mod payments_primitives_payment_records_resource_payment_method_card_details;
-#[doc(inline)]
-pub use payments_primitives_payment_records_resource_payment_method_card_details::*;
-#[doc(hidden)]
-pub mod payments_primitives_payment_records_resource_payment_method_card_details_resource_checks;
-#[doc(inline)]
-pub use payments_primitives_payment_records_resource_payment_method_card_details_resource_checks::*;
-#[doc(hidden)]
-pub mod payments_primitives_payment_records_resource_payment_method_card_details_resource_installment_plan;
-#[doc(inline)]
-pub use payments_primitives_payment_records_resource_payment_method_card_details_resource_installment_plan::*;
-#[doc(hidden)]
-pub mod payments_primitives_payment_records_resource_payment_method_card_details_resource_installments;
-#[doc(inline)]
-pub use payments_primitives_payment_records_resource_payment_method_card_details_resource_installments::*;
-#[doc(hidden)]
-pub mod payments_primitives_payment_records_resource_payment_method_card_details_resource_network_token;
-#[doc(inline)]
-pub use payments_primitives_payment_records_resource_payment_method_card_details_resource_network_token::*;
-#[doc(hidden)]
-pub mod payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure;
-#[doc(inline)]
-pub use payments_primitives_payment_records_resource_payment_method_card_details_resource_three_d_secure::*;
-#[doc(hidden)]
-pub mod payments_primitives_payment_records_resource_payment_method_card_details_resource_wallet;
-#[doc(inline)]
-pub use payments_primitives_payment_records_resource_payment_method_card_details_resource_wallet::*;
-#[doc(hidden)]
-pub mod payments_primitives_payment_records_resource_payment_method_card_details_resource_wallet_resource_apple_pay;
-#[doc(inline)]
-pub use payments_primitives_payment_records_resource_payment_method_card_details_resource_wallet_resource_apple_pay::*;
-#[doc(hidden)]
-pub mod payments_primitives_payment_records_resource_payment_method_card_details_resource_wallet_resource_google_pay;
-#[doc(inline)]
-pub use payments_primitives_payment_records_resource_payment_method_card_details_resource_wallet_resource_google_pay::*;
-#[doc(hidden)]
-pub mod payments_primitives_payment_records_resource_payment_method_card_details_resource_wallet_resource_link;
-#[doc(inline)]
-pub use payments_primitives_payment_records_resource_payment_method_card_details_resource_wallet_resource_link::*;
-#[doc(hidden)]
-pub mod payments_primitives_payment_records_resource_payment_method_custom_details;
-#[doc(inline)]
-pub use payments_primitives_payment_records_resource_payment_method_custom_details::*;
-#[doc(hidden)]
-pub mod payments_primitives_payment_records_resource_payment_method_details;
-#[doc(inline)]
-pub use payments_primitives_payment_records_resource_payment_method_details::*;
-#[doc(hidden)]
-pub mod payments_primitives_payment_records_resource_payment_method_klarna_details_resource_payer_details;
-#[doc(inline)]
-pub use payments_primitives_payment_records_resource_payment_method_klarna_details_resource_payer_details::*;
-#[doc(hidden)]
-pub mod payments_primitives_payment_records_resource_payment_method_klarna_details_resource_payer_details_resource_payer_details_address;
-#[doc(inline)]
-pub use payments_primitives_payment_records_resource_payment_method_klarna_details_resource_payer_details_resource_payer_details_address::*;
-#[doc(hidden)]
-pub mod payments_primitives_payment_records_resource_payment_method_konbini_details_resource_store;
-#[doc(inline)]
-pub use payments_primitives_payment_records_resource_payment_method_konbini_details_resource_store::*;
-#[doc(hidden)]
-pub mod payments_primitives_payment_records_resource_payment_method_mobilepay_details_resource_card;
-#[doc(inline)]
-pub use payments_primitives_payment_records_resource_payment_method_mobilepay_details_resource_card::*;
-#[doc(hidden)]
-pub mod payments_primitives_payment_records_resource_payment_method_revolut_pay_details_resource_funding;
-#[doc(inline)]
-pub use payments_primitives_payment_records_resource_payment_method_revolut_pay_details_resource_funding::*;
-#[doc(hidden)]
-pub mod payments_primitives_payment_records_resource_payment_method_revolut_pay_details_resource_funding_resource_funding_card;
-#[doc(inline)]
-pub use payments_primitives_payment_records_resource_payment_method_revolut_pay_details_resource_funding_resource_funding_card::*;
-#[doc(hidden)]
-pub mod payments_primitives_payment_records_resource_processor_details;
-#[doc(inline)]
-pub use payments_primitives_payment_records_resource_processor_details::*;
-#[doc(hidden)]
-pub mod payments_primitives_payment_records_resource_processor_details_resource_custom_details;
-#[doc(inline)]
-pub use payments_primitives_payment_records_resource_processor_details_resource_custom_details::*;
-#[doc(hidden)]
-pub mod payments_primitives_payment_records_resource_shipping_details;
-#[doc(inline)]
-pub use payments_primitives_payment_records_resource_shipping_details::*;
+#[cfg(any(
+    feature = "__payout_types",
+    feature = "__treasury_received_credit_types",
+    feature = "__treasury_transaction_entry_types",
+    feature = "__treasury_transaction_types"
+))]
 #[doc(hidden)]
 pub mod payout;
+#[cfg(any(
+    feature = "__payout_types",
+    feature = "__treasury_received_credit_types",
+    feature = "__treasury_transaction_entry_types",
+    feature = "__treasury_transaction_types"
+))]
 #[doc(inline)]
 pub use payout::*;
+#[cfg(any(
+    feature = "__payout_types",
+    feature = "__treasury_received_credit_types",
+    feature = "__treasury_transaction_entry_types",
+    feature = "__treasury_transaction_types"
+))]
 #[doc(hidden)]
 pub mod payouts_trace_id;
+#[cfg(any(
+    feature = "__payout_types",
+    feature = "__treasury_received_credit_types",
+    feature = "__treasury_transaction_entry_types",
+    feature = "__treasury_transaction_types"
+))]
 #[doc(inline)]
 pub use payouts_trace_id::*;
+#[cfg(any(
+    feature = "__charge_types",
+    feature = "__payment_attempt_record_types",
+    feature = "__payment_record_types"
+))]
 #[doc(hidden)]
 pub mod paypal_seller_protection;
+#[cfg(any(
+    feature = "__charge_types",
+    feature = "__payment_attempt_record_types",
+    feature = "__payment_record_types"
+))]
 #[doc(inline)]
 pub use paypal_seller_protection::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__person_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod person;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__person_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use person::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__person_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod person_additional_tos_acceptance;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__person_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use person_additional_tos_acceptance::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__person_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod person_additional_tos_acceptances;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__person_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use person_additional_tos_acceptances::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__person_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod person_ethnicity_details;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__person_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use person_ethnicity_details::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__person_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod person_future_requirements;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__person_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use person_future_requirements::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__person_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod person_race_details;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__person_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use person_race_details::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__person_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod person_relationship;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__person_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use person_relationship::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__person_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod person_requirements;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__person_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use person_requirements::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__person_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod person_us_cfpb_data;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__person_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use person_us_cfpb_data::*;
-#[doc(hidden)]
-pub mod plan;
-#[doc(inline)]
-pub use plan::*;
-#[doc(hidden)]
-pub mod plan_tier;
-#[doc(inline)]
-pub use plan_tier::*;
-#[doc(hidden)]
-pub mod platform_earning_fee_source;
-#[doc(inline)]
-pub use platform_earning_fee_source::*;
+#[cfg(any(
+    feature = "__checkout_session_types",
+    feature = "__customer_types",
+    feature = "__payment_link_types",
+    feature = "__price_types",
+    feature = "__quote_types",
+    feature = "__subscription_item_types",
+    feature = "__subscription_types"
+))]
 #[doc(hidden)]
 pub mod price;
+#[cfg(any(
+    feature = "__checkout_session_types",
+    feature = "__customer_types",
+    feature = "__payment_link_types",
+    feature = "__price_types",
+    feature = "__quote_types",
+    feature = "__subscription_item_types",
+    feature = "__subscription_types"
+))]
 #[doc(inline)]
 pub use price::*;
+#[cfg(any(
+    feature = "__checkout_session_types",
+    feature = "__customer_types",
+    feature = "__payment_link_types",
+    feature = "__price_types",
+    feature = "__quote_types",
+    feature = "__subscription_item_types",
+    feature = "__subscription_types"
+))]
 #[doc(hidden)]
 pub mod price_tier;
+#[cfg(any(
+    feature = "__checkout_session_types",
+    feature = "__customer_types",
+    feature = "__payment_link_types",
+    feature = "__price_types",
+    feature = "__quote_types",
+    feature = "__subscription_item_types",
+    feature = "__subscription_types"
+))]
 #[doc(inline)]
 pub use price_tier::*;
-#[doc(hidden)]
-pub mod product;
-#[doc(inline)]
-pub use product::*;
-#[doc(hidden)]
-pub mod product_marketing_feature;
-#[doc(inline)]
-pub use product_marketing_feature::*;
-#[doc(hidden)]
-pub mod promotion_code;
-#[doc(inline)]
-pub use promotion_code::*;
-#[doc(hidden)]
-pub mod promotion_code_currency_option;
-#[doc(inline)]
-pub use promotion_code_currency_option::*;
-#[doc(hidden)]
-pub mod promotion_codes_resource_promotion;
-#[doc(inline)]
-pub use promotion_codes_resource_promotion::*;
-#[doc(hidden)]
-pub mod promotion_codes_resource_restrictions;
-#[doc(inline)]
-pub use promotion_codes_resource_restrictions::*;
-#[doc(hidden)]
-pub mod radar_rule;
-#[doc(inline)]
-pub use radar_rule::*;
+#[cfg(any(
+    feature = "__charge_types",
+    feature = "__customer_types",
+    feature = "__payment_method_types",
+    feature = "__terminal_reader_types"
+))]
 #[doc(hidden)]
 pub mod radar_radar_options;
+#[cfg(any(
+    feature = "__charge_types",
+    feature = "__customer_types",
+    feature = "__payment_method_types",
+    feature = "__terminal_reader_types"
+))]
 #[doc(inline)]
 pub use radar_radar_options::*;
-#[doc(hidden)]
-pub mod radar_review_resource_location;
-#[doc(inline)]
-pub use radar_review_resource_location::*;
-#[doc(hidden)]
-pub mod radar_review_resource_session;
-#[doc(inline)]
-pub use radar_review_resource_session::*;
+#[cfg(any(
+    feature = "__checkout_session_types",
+    feature = "__customer_types",
+    feature = "__payment_link_types",
+    feature = "__price_types",
+    feature = "__quote_types",
+    feature = "__subscription_item_types",
+    feature = "__subscription_types"
+))]
 #[doc(hidden)]
 pub mod recurring;
+#[cfg(any(
+    feature = "__checkout_session_types",
+    feature = "__customer_types",
+    feature = "__payment_link_types",
+    feature = "__price_types",
+    feature = "__quote_types",
+    feature = "__subscription_item_types",
+    feature = "__subscription_types"
+))]
 #[doc(inline)]
 pub use recurring::*;
-#[doc(hidden)]
-pub mod refund;
-#[doc(inline)]
-pub use refund::*;
-#[doc(hidden)]
-pub mod refund_destination_details;
-#[doc(inline)]
-pub use refund_destination_details::*;
-#[doc(hidden)]
-pub mod refund_destination_details_afterpay_clearpay;
-#[doc(inline)]
-pub use refund_destination_details_afterpay_clearpay::*;
-#[doc(hidden)]
-pub mod refund_destination_details_bizum;
-#[doc(inline)]
-pub use refund_destination_details_bizum::*;
-#[doc(hidden)]
-pub mod refund_destination_details_blik;
-#[doc(inline)]
-pub use refund_destination_details_blik::*;
-#[doc(hidden)]
-pub mod refund_destination_details_br_bank_transfer;
-#[doc(inline)]
-pub use refund_destination_details_br_bank_transfer::*;
-#[doc(hidden)]
-pub mod refund_destination_details_card;
-#[doc(inline)]
-pub use refund_destination_details_card::*;
-#[doc(hidden)]
-pub mod refund_destination_details_crypto;
-#[doc(inline)]
-pub use refund_destination_details_crypto::*;
-#[doc(hidden)]
-pub mod refund_destination_details_eu_bank_transfer;
-#[doc(inline)]
-pub use refund_destination_details_eu_bank_transfer::*;
-#[doc(hidden)]
-pub mod refund_destination_details_gb_bank_transfer;
-#[doc(inline)]
-pub use refund_destination_details_gb_bank_transfer::*;
-#[doc(hidden)]
-pub mod refund_destination_details_jp_bank_transfer;
-#[doc(inline)]
-pub use refund_destination_details_jp_bank_transfer::*;
-#[doc(hidden)]
-pub mod refund_destination_details_klarna;
-#[doc(inline)]
-pub use refund_destination_details_klarna::*;
-#[doc(hidden)]
-pub mod refund_destination_details_mb_way;
-#[doc(inline)]
-pub use refund_destination_details_mb_way::*;
-#[doc(hidden)]
-pub mod refund_destination_details_multibanco;
-#[doc(inline)]
-pub use refund_destination_details_multibanco::*;
-#[doc(hidden)]
-pub mod refund_destination_details_mx_bank_transfer;
-#[doc(inline)]
-pub use refund_destination_details_mx_bank_transfer::*;
-#[doc(hidden)]
-pub mod refund_destination_details_p24;
-#[doc(inline)]
-pub use refund_destination_details_p24::*;
-#[doc(hidden)]
-pub mod refund_destination_details_paypal;
-#[doc(inline)]
-pub use refund_destination_details_paypal::*;
-#[doc(hidden)]
-pub mod refund_destination_details_swish;
-#[doc(inline)]
-pub use refund_destination_details_swish::*;
-#[doc(hidden)]
-pub mod refund_destination_details_th_bank_transfer;
-#[doc(inline)]
-pub use refund_destination_details_th_bank_transfer::*;
-#[doc(hidden)]
-pub mod refund_destination_details_upi;
-#[doc(inline)]
-pub use refund_destination_details_upi::*;
-#[doc(hidden)]
-pub mod refund_destination_details_us_bank_transfer;
-#[doc(inline)]
-pub use refund_destination_details_us_bank_transfer::*;
-#[doc(hidden)]
-pub mod refund_next_action;
-#[doc(inline)]
-pub use refund_next_action::*;
-#[doc(hidden)]
-pub mod refund_next_action_display_details;
-#[doc(inline)]
-pub use refund_next_action_display_details::*;
-#[doc(hidden)]
-pub mod reserve_transaction;
-#[doc(inline)]
-pub use reserve_transaction::*;
-#[doc(hidden)]
-pub mod review;
-#[doc(inline)]
-pub use review::*;
-#[doc(hidden)]
-pub mod revolut_pay_underlying_payment_method_funding_details;
-#[doc(inline)]
-pub use revolut_pay_underlying_payment_method_funding_details::*;
-#[doc(hidden)]
-pub mod schedules_phase_automatic_tax;
-#[doc(inline)]
-pub use schedules_phase_automatic_tax::*;
-#[doc(hidden)]
-pub mod sepa_debit_generated_from;
-#[doc(inline)]
-pub use sepa_debit_generated_from::*;
-#[doc(hidden)]
-pub mod setup_attempt;
-#[doc(inline)]
-pub use setup_attempt::*;
-#[doc(hidden)]
-pub mod setup_attempt_payment_method_details;
-#[doc(inline)]
-pub use setup_attempt_payment_method_details::*;
-#[doc(hidden)]
-pub mod setup_attempt_payment_method_details_acss_debit;
-#[doc(inline)]
-pub use setup_attempt_payment_method_details_acss_debit::*;
-#[doc(hidden)]
-pub mod setup_attempt_payment_method_details_amazon_pay;
-#[doc(inline)]
-pub use setup_attempt_payment_method_details_amazon_pay::*;
-#[doc(hidden)]
-pub mod setup_attempt_payment_method_details_au_becs_debit;
-#[doc(inline)]
-pub use setup_attempt_payment_method_details_au_becs_debit::*;
-#[doc(hidden)]
-pub mod setup_attempt_payment_method_details_bacs_debit;
-#[doc(inline)]
-pub use setup_attempt_payment_method_details_bacs_debit::*;
-#[doc(hidden)]
-pub mod setup_attempt_payment_method_details_bancontact;
-#[doc(inline)]
-pub use setup_attempt_payment_method_details_bancontact::*;
-#[doc(hidden)]
-pub mod setup_attempt_payment_method_details_blik;
-#[doc(inline)]
-pub use setup_attempt_payment_method_details_blik::*;
-#[doc(hidden)]
-pub mod setup_attempt_payment_method_details_boleto;
-#[doc(inline)]
-pub use setup_attempt_payment_method_details_boleto::*;
-#[doc(hidden)]
-pub mod setup_attempt_payment_method_details_card;
-#[doc(inline)]
-pub use setup_attempt_payment_method_details_card::*;
-#[doc(hidden)]
-pub mod setup_attempt_payment_method_details_card_checks;
-#[doc(inline)]
-pub use setup_attempt_payment_method_details_card_checks::*;
-#[doc(hidden)]
-pub mod setup_attempt_payment_method_details_card_present;
-#[doc(inline)]
-pub use setup_attempt_payment_method_details_card_present::*;
-#[doc(hidden)]
-pub mod setup_attempt_payment_method_details_card_wallet;
-#[doc(inline)]
-pub use setup_attempt_payment_method_details_card_wallet::*;
-#[doc(hidden)]
-pub mod setup_attempt_payment_method_details_cashapp;
-#[doc(inline)]
-pub use setup_attempt_payment_method_details_cashapp::*;
-#[doc(hidden)]
-pub mod setup_attempt_payment_method_details_ideal;
-#[doc(inline)]
-pub use setup_attempt_payment_method_details_ideal::*;
-#[doc(hidden)]
-pub mod setup_attempt_payment_method_details_kakao_pay;
-#[doc(inline)]
-pub use setup_attempt_payment_method_details_kakao_pay::*;
-#[doc(hidden)]
-pub mod setup_attempt_payment_method_details_klarna;
-#[doc(inline)]
-pub use setup_attempt_payment_method_details_klarna::*;
-#[doc(hidden)]
-pub mod setup_attempt_payment_method_details_kr_card;
-#[doc(inline)]
-pub use setup_attempt_payment_method_details_kr_card::*;
-#[doc(hidden)]
-pub mod setup_attempt_payment_method_details_link;
-#[doc(inline)]
-pub use setup_attempt_payment_method_details_link::*;
-#[doc(hidden)]
-pub mod setup_attempt_payment_method_details_naver_pay;
-#[doc(inline)]
-pub use setup_attempt_payment_method_details_naver_pay::*;
-#[doc(hidden)]
-pub mod setup_attempt_payment_method_details_nz_bank_account;
-#[doc(inline)]
-pub use setup_attempt_payment_method_details_nz_bank_account::*;
-#[doc(hidden)]
-pub mod setup_attempt_payment_method_details_paypal;
-#[doc(inline)]
-pub use setup_attempt_payment_method_details_paypal::*;
-#[doc(hidden)]
-pub mod setup_attempt_payment_method_details_payto;
-#[doc(inline)]
-pub use setup_attempt_payment_method_details_payto::*;
-#[doc(hidden)]
-pub mod setup_attempt_payment_method_details_pix;
-#[doc(inline)]
-pub use setup_attempt_payment_method_details_pix::*;
-#[doc(hidden)]
-pub mod setup_attempt_payment_method_details_revolut_pay;
-#[doc(inline)]
-pub use setup_attempt_payment_method_details_revolut_pay::*;
-#[doc(hidden)]
-pub mod setup_attempt_payment_method_details_sepa_debit;
-#[doc(inline)]
-pub use setup_attempt_payment_method_details_sepa_debit::*;
-#[doc(hidden)]
-pub mod setup_attempt_payment_method_details_sofort;
-#[doc(inline)]
-pub use setup_attempt_payment_method_details_sofort::*;
-#[doc(hidden)]
-pub mod setup_attempt_payment_method_details_twint;
-#[doc(inline)]
-pub use setup_attempt_payment_method_details_twint::*;
-#[doc(hidden)]
-pub mod setup_attempt_payment_method_details_upi;
-#[doc(inline)]
-pub use setup_attempt_payment_method_details_upi::*;
-#[doc(hidden)]
-pub mod setup_attempt_payment_method_details_us_bank_account;
-#[doc(inline)]
-pub use setup_attempt_payment_method_details_us_bank_account::*;
-#[doc(hidden)]
-pub mod setup_intent;
-#[doc(inline)]
-pub use setup_intent::*;
-#[doc(hidden)]
-pub mod setup_intent_next_action;
-#[doc(inline)]
-pub use setup_intent_next_action::*;
-#[doc(hidden)]
-pub mod setup_intent_next_action_pix_display_qr_code;
-#[doc(inline)]
-pub use setup_intent_next_action_pix_display_qr_code::*;
-#[doc(hidden)]
-pub mod setup_intent_next_action_redirect_to_url;
-#[doc(inline)]
-pub use setup_intent_next_action_redirect_to_url::*;
-#[doc(hidden)]
-pub mod setup_intent_next_action_verify_with_microdeposits;
-#[doc(inline)]
-pub use setup_intent_next_action_verify_with_microdeposits::*;
-#[doc(hidden)]
-pub mod setup_intent_payment_method_options;
-#[doc(inline)]
-pub use setup_intent_payment_method_options::*;
-#[doc(hidden)]
-pub mod setup_intent_payment_method_options_acss_debit;
-#[doc(inline)]
-pub use setup_intent_payment_method_options_acss_debit::*;
-#[doc(hidden)]
-pub mod setup_intent_payment_method_options_amazon_pay;
-#[doc(inline)]
-pub use setup_intent_payment_method_options_amazon_pay::*;
-#[doc(hidden)]
-pub mod setup_intent_payment_method_options_bacs_debit;
-#[doc(inline)]
-pub use setup_intent_payment_method_options_bacs_debit::*;
-#[doc(hidden)]
-pub mod setup_intent_payment_method_options_bizum;
-#[doc(inline)]
-pub use setup_intent_payment_method_options_bizum::*;
-#[doc(hidden)]
-pub mod setup_intent_payment_method_options_blik;
-#[doc(inline)]
-pub use setup_intent_payment_method_options_blik::*;
-#[doc(hidden)]
-pub mod setup_intent_payment_method_options_card;
-#[doc(inline)]
-pub use setup_intent_payment_method_options_card::*;
-#[doc(hidden)]
-pub mod setup_intent_payment_method_options_card_mandate_options;
-#[doc(inline)]
-pub use setup_intent_payment_method_options_card_mandate_options::*;
-#[doc(hidden)]
-pub mod setup_intent_payment_method_options_card_present;
-#[doc(inline)]
-pub use setup_intent_payment_method_options_card_present::*;
-#[doc(hidden)]
-pub mod setup_intent_payment_method_options_klarna;
-#[doc(inline)]
-pub use setup_intent_payment_method_options_klarna::*;
-#[doc(hidden)]
-pub mod setup_intent_payment_method_options_link;
-#[doc(inline)]
-pub use setup_intent_payment_method_options_link::*;
-#[doc(hidden)]
-pub mod setup_intent_payment_method_options_mandate_options_acss_debit;
-#[doc(inline)]
-pub use setup_intent_payment_method_options_mandate_options_acss_debit::*;
-#[doc(hidden)]
-pub mod setup_intent_payment_method_options_mandate_options_bacs_debit;
-#[doc(inline)]
-pub use setup_intent_payment_method_options_mandate_options_bacs_debit::*;
-#[doc(hidden)]
-pub mod setup_intent_payment_method_options_mandate_options_blik;
-#[doc(inline)]
-pub use setup_intent_payment_method_options_mandate_options_blik::*;
-#[doc(hidden)]
-pub mod setup_intent_payment_method_options_mandate_options_payto;
-#[doc(inline)]
-pub use setup_intent_payment_method_options_mandate_options_payto::*;
-#[doc(hidden)]
-pub mod setup_intent_payment_method_options_mandate_options_sepa_debit;
-#[doc(inline)]
-pub use setup_intent_payment_method_options_mandate_options_sepa_debit::*;
-#[doc(hidden)]
-pub mod setup_intent_payment_method_options_paypal;
-#[doc(inline)]
-pub use setup_intent_payment_method_options_paypal::*;
-#[doc(hidden)]
-pub mod setup_intent_payment_method_options_payto;
-#[doc(inline)]
-pub use setup_intent_payment_method_options_payto::*;
-#[doc(hidden)]
-pub mod setup_intent_payment_method_options_pix;
-#[doc(inline)]
-pub use setup_intent_payment_method_options_pix::*;
-#[doc(hidden)]
-pub mod setup_intent_payment_method_options_sepa_debit;
-#[doc(inline)]
-pub use setup_intent_payment_method_options_sepa_debit::*;
-#[doc(hidden)]
-pub mod setup_intent_payment_method_options_upi;
-#[doc(inline)]
-pub use setup_intent_payment_method_options_upi::*;
-#[doc(hidden)]
-pub mod setup_intent_payment_method_options_us_bank_account;
-#[doc(inline)]
-pub use setup_intent_payment_method_options_us_bank_account::*;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__charge_types",
+    feature = "__customer_types",
+    feature = "__invoice_types",
+    feature = "__payment_intent_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(hidden)]
 pub mod shipping;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__charge_types",
+    feature = "__customer_types",
+    feature = "__invoice_types",
+    feature = "__payment_intent_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(inline)]
 pub use shipping::*;
-#[doc(hidden)]
-pub mod shipping_rate;
-#[doc(inline)]
-pub use shipping_rate::*;
-#[doc(hidden)]
-pub mod shipping_rate_currency_option;
-#[doc(inline)]
-pub use shipping_rate_currency_option::*;
-#[doc(hidden)]
-pub mod shipping_rate_delivery_estimate;
-#[doc(inline)]
-pub use shipping_rate_delivery_estimate::*;
-#[doc(hidden)]
-pub mod shipping_rate_delivery_estimate_bound;
-#[doc(inline)]
-pub use shipping_rate_delivery_estimate_bound::*;
-#[doc(hidden)]
-pub mod shipping_rate_fixed_amount;
-#[doc(inline)]
-pub use shipping_rate_fixed_amount::*;
+#[cfg(any(
+    feature = "__customer_types",
+    feature = "__payment_intent_types",
+    feature = "__setup_intent_types",
+    feature = "__subscription_types"
+))]
 #[doc(hidden)]
 pub mod smor_resource_managed_payments;
+#[cfg(any(
+    feature = "__customer_types",
+    feature = "__payment_intent_types",
+    feature = "__setup_intent_types",
+    feature = "__subscription_types"
+))]
 #[doc(inline)]
 pub use smor_resource_managed_payments::*;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(hidden)]
 pub mod source;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(inline)]
 pub use source::*;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(hidden)]
 pub mod source_code_verification_flow;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(inline)]
 pub use source_code_verification_flow::*;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(hidden)]
 pub mod source_order;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(inline)]
 pub use source_order::*;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(hidden)]
 pub mod source_order_item;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(inline)]
 pub use source_order_item::*;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(hidden)]
 pub mod source_owner;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(inline)]
 pub use source_owner::*;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(hidden)]
 pub mod source_receiver_flow;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(inline)]
 pub use source_receiver_flow::*;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(hidden)]
 pub mod source_redirect_flow;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(inline)]
 pub use source_redirect_flow::*;
-#[doc(hidden)]
-pub mod source_transaction;
-#[doc(inline)]
-pub use source_transaction::*;
-#[doc(hidden)]
-pub mod source_transaction_ach_credit_transfer_data;
-#[doc(inline)]
-pub use source_transaction_ach_credit_transfer_data::*;
-#[doc(hidden)]
-pub mod source_transaction_chf_credit_transfer_data;
-#[doc(inline)]
-pub use source_transaction_chf_credit_transfer_data::*;
-#[doc(hidden)]
-pub mod source_transaction_gbp_credit_transfer_data;
-#[doc(inline)]
-pub use source_transaction_gbp_credit_transfer_data::*;
-#[doc(hidden)]
-pub mod source_transaction_paper_check_data;
-#[doc(inline)]
-pub use source_transaction_paper_check_data::*;
-#[doc(hidden)]
-pub mod source_transaction_sepa_credit_transfer_data;
-#[doc(inline)]
-pub use source_transaction_sepa_credit_transfer_data::*;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(hidden)]
 pub mod source_type_ach_credit_transfer;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(inline)]
 pub use source_type_ach_credit_transfer::*;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(hidden)]
 pub mod source_type_ach_debit;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(inline)]
 pub use source_type_ach_debit::*;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(hidden)]
 pub mod source_type_acss_debit;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(inline)]
 pub use source_type_acss_debit::*;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(hidden)]
 pub mod source_type_alipay;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(inline)]
 pub use source_type_alipay::*;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(hidden)]
 pub mod source_type_au_becs_debit;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(inline)]
 pub use source_type_au_becs_debit::*;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(hidden)]
 pub mod source_type_bancontact;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(inline)]
 pub use source_type_bancontact::*;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(hidden)]
 pub mod source_type_card;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(inline)]
 pub use source_type_card::*;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(hidden)]
 pub mod source_type_card_present;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(inline)]
 pub use source_type_card_present::*;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(hidden)]
 pub mod source_type_eps;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(inline)]
 pub use source_type_eps::*;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(hidden)]
 pub mod source_type_giropay;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(inline)]
 pub use source_type_giropay::*;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(hidden)]
 pub mod source_type_ideal;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(inline)]
 pub use source_type_ideal::*;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(hidden)]
 pub mod source_type_klarna;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(inline)]
 pub use source_type_klarna::*;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(hidden)]
 pub mod source_type_multibanco;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(inline)]
 pub use source_type_multibanco::*;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(hidden)]
 pub mod source_type_p24;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(inline)]
 pub use source_type_p24::*;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(hidden)]
 pub mod source_type_sepa_credit_transfer;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(inline)]
 pub use source_type_sepa_credit_transfer::*;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(hidden)]
 pub mod source_type_sepa_debit;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(inline)]
 pub use source_type_sepa_debit::*;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(hidden)]
 pub mod source_type_sofort;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(inline)]
 pub use source_type_sofort::*;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(hidden)]
 pub mod source_type_three_d_secure;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(inline)]
 pub use source_type_three_d_secure::*;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(hidden)]
 pub mod source_type_wechat;
+#[cfg(any(
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_mandate_notification_types",
+    feature = "__source_types",
+    feature = "__topup_types"
+))]
 #[doc(inline)]
 pub use source_type_wechat::*;
-#[doc(hidden)]
-pub mod stackable_discount_with_discount_settings;
-#[doc(inline)]
-pub use stackable_discount_with_discount_settings::*;
-#[doc(hidden)]
-pub mod stackable_discount_with_discount_settings_and_discount_end;
-#[doc(inline)]
-pub use stackable_discount_with_discount_settings_and_discount_end::*;
-#[doc(hidden)]
-pub mod subscription;
-#[doc(inline)]
-pub use subscription::*;
-#[doc(hidden)]
-pub mod subscription_automatic_tax;
-#[doc(inline)]
-pub use subscription_automatic_tax::*;
-#[doc(hidden)]
-pub mod subscription_billing_thresholds;
-#[doc(inline)]
-pub use subscription_billing_thresholds::*;
-#[doc(hidden)]
-pub mod subscription_item;
-#[doc(inline)]
-pub use subscription_item::*;
-#[doc(hidden)]
-pub mod subscription_item_billing_thresholds;
-#[doc(inline)]
-pub use subscription_item_billing_thresholds::*;
-#[doc(hidden)]
-pub mod subscription_payment_method_options_billie;
-#[doc(inline)]
-pub use subscription_payment_method_options_billie::*;
-#[doc(hidden)]
-pub mod subscription_payment_method_options_billie_company_details;
-#[doc(inline)]
-pub use subscription_payment_method_options_billie_company_details::*;
-#[doc(hidden)]
-pub mod subscription_payment_method_options_billie_company_details_registered_address;
-#[doc(inline)]
-pub use subscription_payment_method_options_billie_company_details_registered_address::*;
-#[doc(hidden)]
-pub mod subscription_payment_method_options_blik;
-#[doc(inline)]
-pub use subscription_payment_method_options_blik::*;
-#[doc(hidden)]
-pub mod subscription_payment_method_options_card;
-#[doc(inline)]
-pub use subscription_payment_method_options_card::*;
-#[doc(hidden)]
-pub mod subscription_payment_method_options_mandate_options_blik;
-#[doc(inline)]
-pub use subscription_payment_method_options_mandate_options_blik::*;
-#[doc(hidden)]
-pub mod subscription_payment_method_options_mandate_options_pix;
-#[doc(inline)]
-pub use subscription_payment_method_options_mandate_options_pix::*;
-#[doc(hidden)]
-pub mod subscription_payment_method_options_pix;
-#[doc(inline)]
-pub use subscription_payment_method_options_pix::*;
-#[doc(hidden)]
-pub mod subscription_payment_method_options_sepa_debit;
-#[doc(inline)]
-pub use subscription_payment_method_options_sepa_debit::*;
-#[doc(hidden)]
-pub mod subscription_payment_method_options_upi;
-#[doc(inline)]
-pub use subscription_payment_method_options_upi::*;
-#[doc(hidden)]
-pub mod subscription_pending_invoice_item_interval;
-#[doc(inline)]
-pub use subscription_pending_invoice_item_interval::*;
-#[doc(hidden)]
-pub mod subscription_schedule;
-#[doc(inline)]
-pub use subscription_schedule::*;
-#[doc(hidden)]
-pub mod subscription_schedule_add_invoice_item;
-#[doc(inline)]
-pub use subscription_schedule_add_invoice_item::*;
-#[doc(hidden)]
-pub mod subscription_schedule_add_invoice_item_period;
-#[doc(inline)]
-pub use subscription_schedule_add_invoice_item_period::*;
-#[doc(hidden)]
-pub mod subscription_schedule_configuration_item;
-#[doc(inline)]
-pub use subscription_schedule_configuration_item::*;
-#[doc(hidden)]
-pub mod subscription_schedule_current_phase;
-#[doc(inline)]
-pub use subscription_schedule_current_phase::*;
-#[doc(hidden)]
-pub mod subscription_schedule_phase_configuration;
-#[doc(inline)]
-pub use subscription_schedule_phase_configuration::*;
-#[doc(hidden)]
-pub mod subscription_schedules_resource_default_settings;
-#[doc(inline)]
-pub use subscription_schedules_resource_default_settings::*;
-#[doc(hidden)]
-pub mod subscription_schedules_resource_default_settings_automatic_tax;
-#[doc(inline)]
-pub use subscription_schedules_resource_default_settings_automatic_tax::*;
-#[doc(hidden)]
-pub mod subscription_schedules_resource_invoice_item_period_resource_period_end;
-#[doc(inline)]
-pub use subscription_schedules_resource_invoice_item_period_resource_period_end::*;
-#[doc(hidden)]
-pub mod subscription_schedules_resource_invoice_item_period_resource_period_start;
-#[doc(inline)]
-pub use subscription_schedules_resource_invoice_item_period_resource_period_start::*;
-#[doc(hidden)]
-pub mod subscription_schedules_resource_pause_schedule;
-#[doc(inline)]
-pub use subscription_schedules_resource_pause_schedule::*;
-#[doc(hidden)]
-pub mod subscription_schedules_resource_pause_schedule_bill_for;
-#[doc(inline)]
-pub use subscription_schedules_resource_pause_schedule_bill_for::*;
-#[doc(hidden)]
-pub mod subscription_schedules_resource_pause_schedule_outstanding_usage_through;
-#[doc(inline)]
-pub use subscription_schedules_resource_pause_schedule_outstanding_usage_through::*;
-#[doc(hidden)]
-pub mod subscription_schedules_resource_pause_schedule_pause;
-#[doc(inline)]
-pub use subscription_schedules_resource_pause_schedule_pause::*;
-#[doc(hidden)]
-pub mod subscription_schedules_resource_pause_schedule_pause_settings;
-#[doc(inline)]
-pub use subscription_schedules_resource_pause_schedule_pause_settings::*;
-#[doc(hidden)]
-pub mod subscription_schedules_resource_pause_schedule_pause_status;
-#[doc(inline)]
-pub use subscription_schedules_resource_pause_schedule_pause_status::*;
-#[doc(hidden)]
-pub mod subscription_schedules_resource_pause_schedule_resume;
-#[doc(inline)]
-pub use subscription_schedules_resource_pause_schedule_resume::*;
-#[doc(hidden)]
-pub mod subscription_schedules_resource_pause_schedule_resume_settings;
-#[doc(inline)]
-pub use subscription_schedules_resource_pause_schedule_resume_settings::*;
-#[doc(hidden)]
-pub mod subscription_schedules_resource_pause_schedule_resume_status;
-#[doc(inline)]
-pub use subscription_schedules_resource_pause_schedule_resume_status::*;
-#[doc(hidden)]
-pub mod subscription_schedules_resource_pause_schedule_status_error;
-#[doc(inline)]
-pub use subscription_schedules_resource_pause_schedule_status_error::*;
-#[doc(hidden)]
-pub mod subscription_schedules_resource_pause_schedule_unused_time_from;
-#[doc(inline)]
-pub use subscription_schedules_resource_pause_schedule_unused_time_from::*;
-#[doc(hidden)]
-pub mod subscription_transfer_data;
-#[doc(inline)]
-pub use subscription_transfer_data::*;
-#[doc(hidden)]
-pub mod subscriptions_resource_billing_cycle_anchor_config;
-#[doc(inline)]
-pub use subscriptions_resource_billing_cycle_anchor_config::*;
-#[doc(hidden)]
-pub mod subscriptions_resource_billing_mode;
-#[doc(inline)]
-pub use subscriptions_resource_billing_mode::*;
-#[doc(hidden)]
-pub mod subscriptions_resource_billing_mode_flexible;
-#[doc(inline)]
-pub use subscriptions_resource_billing_mode_flexible::*;
-#[doc(hidden)]
-pub mod subscriptions_resource_billing_schedules;
-#[doc(inline)]
-pub use subscriptions_resource_billing_schedules::*;
-#[doc(hidden)]
-pub mod subscriptions_resource_billing_schedules_applies_to;
-#[doc(inline)]
-pub use subscriptions_resource_billing_schedules_applies_to::*;
-#[doc(hidden)]
-pub mod subscriptions_resource_billing_schedules_bill_until;
-#[doc(inline)]
-pub use subscriptions_resource_billing_schedules_bill_until::*;
-#[doc(hidden)]
-pub mod subscriptions_resource_billing_schedules_bill_until_duration;
-#[doc(inline)]
-pub use subscriptions_resource_billing_schedules_bill_until_duration::*;
-#[doc(hidden)]
-pub mod subscriptions_resource_pause_collection;
-#[doc(inline)]
-pub use subscriptions_resource_pause_collection::*;
-#[doc(hidden)]
-pub mod subscriptions_resource_paused_status_details_public;
-#[doc(inline)]
-pub use subscriptions_resource_paused_status_details_public::*;
-#[doc(hidden)]
-pub mod subscriptions_resource_paused_status_details_subscription;
-#[doc(inline)]
-pub use subscriptions_resource_paused_status_details_subscription::*;
-#[doc(hidden)]
-pub mod subscriptions_resource_payment_method_options;
-#[doc(inline)]
-pub use subscriptions_resource_payment_method_options::*;
-#[doc(hidden)]
-pub mod subscriptions_resource_payment_settings;
-#[doc(inline)]
-pub use subscriptions_resource_payment_settings::*;
-#[doc(hidden)]
-pub mod subscriptions_resource_pending_update;
-#[doc(inline)]
-pub use subscriptions_resource_pending_update::*;
-#[doc(hidden)]
-pub mod subscriptions_resource_status_details_public;
-#[doc(inline)]
-pub use subscriptions_resource_status_details_public::*;
-#[doc(hidden)]
-pub mod subscriptions_resource_subscription_invoice_settings;
-#[doc(inline)]
-pub use subscriptions_resource_subscription_invoice_settings::*;
-#[doc(hidden)]
-pub mod subscriptions_resource_subscription_presentment_details;
-#[doc(inline)]
-pub use subscriptions_resource_subscription_presentment_details::*;
-#[doc(hidden)]
-pub mod subscriptions_resource_trial_settings_end_behavior;
-#[doc(inline)]
-pub use subscriptions_resource_trial_settings_end_behavior::*;
-#[doc(hidden)]
-pub mod subscriptions_resource_trial_settings_trial_settings;
-#[doc(inline)]
-pub use subscriptions_resource_trial_settings_trial_settings::*;
-#[doc(hidden)]
-pub mod subscriptions_trials_resource_current_trial;
-#[doc(inline)]
-pub use subscriptions_trials_resource_current_trial::*;
-#[doc(hidden)]
-pub mod subscriptions_trials_resource_end_behavior;
-#[doc(inline)]
-pub use subscriptions_trials_resource_end_behavior::*;
-#[doc(hidden)]
-pub mod subscriptions_trials_resource_trial_settings;
-#[doc(inline)]
-pub use subscriptions_trials_resource_trial_settings::*;
-#[doc(hidden)]
-pub mod tax_code;
-#[doc(inline)]
-pub use tax_code::*;
-#[doc(hidden)]
-pub mod tax_code_requirements;
-#[doc(inline)]
-pub use tax_code_requirements::*;
-#[doc(hidden)]
-pub mod tax_deducted_at_source;
-#[doc(inline)]
-pub use tax_deducted_at_source::*;
-#[doc(hidden)]
-pub mod tax_i_ds_owner;
-#[doc(inline)]
-pub use tax_i_ds_owner::*;
-#[doc(hidden)]
-pub mod tax_id;
-#[doc(inline)]
-pub use tax_id::*;
-#[doc(hidden)]
-pub mod tax_id_verification;
-#[doc(inline)]
-pub use tax_id_verification::*;
-#[doc(hidden)]
-pub mod tax_product_tax_details_resource_tax_details;
-#[doc(inline)]
-pub use tax_product_tax_details_resource_tax_details::*;
+#[cfg(any(
+    feature = "__checkout_session_types",
+    feature = "__credit_note_line_item_types",
+    feature = "__credit_note_types",
+    feature = "__customer_types",
+    feature = "__invoice_item_types",
+    feature = "__invoice_types",
+    feature = "__payment_link_types",
+    feature = "__quote_types",
+    feature = "__subscription_item_types",
+    feature = "__subscription_schedule_types",
+    feature = "__subscription_types",
+    feature = "__tax_rate_types"
+))]
 #[doc(hidden)]
 pub mod tax_rate;
+#[cfg(any(
+    feature = "__checkout_session_types",
+    feature = "__credit_note_line_item_types",
+    feature = "__credit_note_types",
+    feature = "__customer_types",
+    feature = "__invoice_item_types",
+    feature = "__invoice_types",
+    feature = "__payment_link_types",
+    feature = "__quote_types",
+    feature = "__subscription_item_types",
+    feature = "__subscription_schedule_types",
+    feature = "__subscription_types",
+    feature = "__tax_rate_types"
+))]
 #[doc(inline)]
 pub use tax_rate::*;
+#[cfg(any(
+    feature = "__checkout_session_types",
+    feature = "__credit_note_line_item_types",
+    feature = "__credit_note_types",
+    feature = "__customer_types",
+    feature = "__invoice_item_types",
+    feature = "__invoice_types",
+    feature = "__payment_link_types",
+    feature = "__quote_types",
+    feature = "__subscription_item_types",
+    feature = "__subscription_schedule_types",
+    feature = "__subscription_types",
+    feature = "__tax_calculation_types",
+    feature = "__tax_rate_types"
+))]
 #[doc(hidden)]
 pub mod tax_rate_flat_amount;
+#[cfg(any(
+    feature = "__checkout_session_types",
+    feature = "__credit_note_line_item_types",
+    feature = "__credit_note_types",
+    feature = "__customer_types",
+    feature = "__invoice_item_types",
+    feature = "__invoice_types",
+    feature = "__payment_link_types",
+    feature = "__quote_types",
+    feature = "__subscription_item_types",
+    feature = "__subscription_schedule_types",
+    feature = "__subscription_types",
+    feature = "__tax_calculation_types",
+    feature = "__tax_rate_types"
+))]
 #[doc(inline)]
 pub use tax_rate_flat_amount::*;
-#[doc(hidden)]
-pub mod test_helpers_test_clock;
-#[doc(inline)]
-pub use test_helpers_test_clock::*;
-#[doc(hidden)]
-pub mod three_d_secure_details;
-#[doc(inline)]
-pub use three_d_secure_details::*;
-#[doc(hidden)]
-pub mod three_d_secure_details_charge;
-#[doc(inline)]
-pub use three_d_secure_details_charge::*;
-#[doc(hidden)]
-pub mod three_d_secure_usage;
-#[doc(inline)]
-pub use three_d_secure_usage::*;
+#[cfg(any(feature = "__financial_connections_session_types", feature = "__token_types"))]
 #[doc(hidden)]
 pub mod token;
+#[cfg(any(feature = "__financial_connections_session_types", feature = "__token_types"))]
 #[doc(inline)]
 pub use token::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__external_account_types",
+    feature = "__financial_connections_session_types",
+    feature = "__payment_source_types",
+    feature = "__source_types",
+    feature = "__token_types"
+))]
 #[doc(hidden)]
 pub mod token_card_networks;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__external_account_types",
+    feature = "__financial_connections_session_types",
+    feature = "__payment_source_types",
+    feature = "__source_types",
+    feature = "__token_types"
+))]
 #[doc(inline)]
 pub use token_card_networks::*;
-#[doc(hidden)]
-pub mod topup;
-#[doc(inline)]
-pub use topup::*;
-#[doc(hidden)]
-pub mod topup_resource_payment_method_options;
-#[doc(inline)]
-pub use topup_resource_payment_method_options::*;
-#[doc(hidden)]
-pub mod topup_resource_us_bank_account;
-#[doc(inline)]
-pub use topup_resource_us_bank_account::*;
-#[doc(hidden)]
-pub mod transfer;
-#[doc(inline)]
-pub use transfer::*;
-#[doc(hidden)]
-pub mod transfer_data;
-#[doc(inline)]
-pub use transfer_data::*;
-#[doc(hidden)]
-pub mod transfer_reversal;
-#[doc(inline)]
-pub use transfer_reversal::*;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(hidden)]
 pub mod transfer_schedule;
+#[cfg(any(
+    feature = "__account_types",
+    feature = "__bank_account_types",
+    feature = "__card_types",
+    feature = "__payment_source_types",
+    feature = "__source_types"
+))]
 #[doc(inline)]
 pub use transfer_schedule::*;
+#[cfg(any(
+    feature = "__checkout_session_types",
+    feature = "__customer_types",
+    feature = "__payment_link_types",
+    feature = "__price_types",
+    feature = "__quote_types",
+    feature = "__subscription_item_types",
+    feature = "__subscription_types"
+))]
 #[doc(hidden)]
 pub mod transform_quantity;
+#[cfg(any(
+    feature = "__checkout_session_types",
+    feature = "__customer_types",
+    feature = "__payment_link_types",
+    feature = "__price_types",
+    feature = "__quote_types",
+    feature = "__subscription_item_types",
+    feature = "__subscription_types"
+))]
 #[doc(inline)]
 pub use transform_quantity::*;
-#[doc(hidden)]
-pub mod transform_usage;
-#[doc(inline)]
-pub use transform_usage::*;
-#[doc(hidden)]
-pub mod us_bank_account_networks;
-#[doc(inline)]
-pub use us_bank_account_networks::*;
+mod ids;
+pub use ids::*;
 pub mod api_version;
 pub use api_version::ApiVersion;
 pub mod version;

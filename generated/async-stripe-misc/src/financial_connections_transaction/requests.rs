@@ -180,7 +180,7 @@ impl RetrieveFinancialConnectionsTransactionBuilder {
 #[derive(serde::Serialize)]
 pub struct RetrieveFinancialConnectionsTransaction {
     inner: RetrieveFinancialConnectionsTransactionBuilder,
-    transaction: stripe_misc::FinancialConnectionsTransactionId,
+    transaction: stripe_shared::FinancialConnectionsTransactionId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for RetrieveFinancialConnectionsTransaction {
@@ -190,7 +190,7 @@ impl std::fmt::Debug for RetrieveFinancialConnectionsTransaction {
 }
 impl RetrieveFinancialConnectionsTransaction {
     /// Construct a new `RetrieveFinancialConnectionsTransaction`.
-    pub fn new(transaction: impl Into<stripe_misc::FinancialConnectionsTransactionId>) -> Self {
+    pub fn new(transaction: impl Into<stripe_shared::FinancialConnectionsTransactionId>) -> Self {
         Self {
             transaction: transaction.into(),
             inner: RetrieveFinancialConnectionsTransactionBuilder::new(),

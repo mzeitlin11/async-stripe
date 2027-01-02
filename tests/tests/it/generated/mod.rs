@@ -5,7 +5,7 @@ pub fn check_fixtures(resources: &serde_json::Value) {
     check_object::<stripe_connect::AccountLink>(resources, "account_link");
     check_object::<stripe_connect::AccountSession>(resources, "account_session");
     check_object::<stripe_misc::ApplePayDomain>(resources, "apple_pay_domain");
-    check_object::<stripe_connect::Application>(resources, "application");
+    check_object::<stripe_billing::Application>(resources, "application");
     check_object::<stripe_connect::ApplicationFee>(resources, "application_fee");
     check_object::<stripe_connect::AppsInstall>(resources, "apps.install");
     check_object::<stripe_connect::AppsSecret>(resources, "apps.secret");
@@ -69,11 +69,11 @@ pub fn check_fixtures(resources: &serde_json::Value) {
     check_object::<stripe_core::CustomerSession>(resources, "customer_session");
     check_object::<stripe_connect::DeletedAccount>(resources, "deleted_account");
     check_object::<stripe_misc::DeletedApplePayDomain>(resources, "deleted_apple_pay_domain");
-    check_object::<stripe_payment::DeletedBankAccount>(resources, "deleted_bank_account");
-    check_object::<stripe_payment::DeletedCard>(resources, "deleted_card");
+    check_object::<stripe_connect::DeletedBankAccount>(resources, "deleted_bank_account");
+    check_object::<stripe_connect::DeletedCard>(resources, "deleted_card");
     check_object::<stripe_product::DeletedCoupon>(resources, "deleted_coupon");
     check_object::<stripe_core::DeletedCustomer>(resources, "deleted_customer");
-    check_object::<stripe_product::DeletedDiscount>(resources, "deleted_discount");
+    check_object::<stripe_billing::DeletedDiscount>(resources, "deleted_discount");
     check_object::<stripe_billing::DeletedInvoice>(resources, "deleted_invoice");
     check_object::<stripe_billing::DeletedInvoiceitem>(resources, "deleted_invoiceitem");
     check_object::<stripe_connect::DeletedPerson>(resources, "deleted_person");
@@ -101,7 +101,7 @@ pub fn check_fixtures(resources: &serde_json::Value) {
         "deleted_test_helpers.test_clock",
     );
     check_object::<stripe_misc::DeletedWebhookEndpoint>(resources, "deleted_webhook_endpoint");
-    check_object::<stripe_product::Discount>(resources, "discount");
+    check_object::<stripe_checkout::Discount>(resources, "discount");
     check_object::<stripe_core::Dispute>(resources, "dispute");
     check_object::<stripe_misc::EntitlementsActiveEntitlement>(
         resources,
@@ -143,7 +143,7 @@ pub fn check_fixtures(resources: &serde_json::Value) {
         "financial_connections.transaction",
     );
     check_object::<stripe_misc::ForwardingRequest>(resources, "forwarding.request");
-    check_object::<stripe_issuing::FundingInstructions>(resources, "funding_instructions");
+    check_object::<stripe_core::FundingInstructions>(resources, "funding_instructions");
     check_object::<stripe_misc::IdentityVerificationReport>(
         resources,
         "identity.verification_report",
@@ -170,7 +170,7 @@ pub fn check_fixtures(resources: &serde_json::Value) {
     check_object::<stripe_issuing::IssuingPhysicalBundle>(resources, "issuing.physical_bundle");
     check_object::<stripe_issuing::IssuingToken>(resources, "issuing.token");
     check_object::<stripe_issuing::IssuingTransaction>(resources, "issuing.transaction");
-    check_object::<stripe_billing::CheckoutSessionItem>(resources, "item");
+    check_object::<stripe_checkout::CheckoutSessionItem>(resources, "item");
     check_object::<stripe_billing::InvoiceLineItem>(resources, "line_item");
     check_object::<stripe_connect::LoginLink>(resources, "login_link");
     check_object::<stripe_core::Mandate>(resources, "mandate");

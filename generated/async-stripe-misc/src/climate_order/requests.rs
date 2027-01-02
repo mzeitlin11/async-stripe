@@ -131,7 +131,7 @@ impl RetrieveClimateOrderBuilder {
 #[derive(serde::Serialize)]
 pub struct RetrieveClimateOrder {
     inner: RetrieveClimateOrderBuilder,
-    order: stripe_misc::ClimateOrderId,
+    order: stripe_shared::ClimateOrderId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for RetrieveClimateOrder {
@@ -141,7 +141,7 @@ impl std::fmt::Debug for RetrieveClimateOrder {
 }
 impl RetrieveClimateOrder {
     /// Construct a new `RetrieveClimateOrder`.
-    pub fn new(order: impl Into<stripe_misc::ClimateOrderId>) -> Self {
+    pub fn new(order: impl Into<stripe_shared::ClimateOrderId>) -> Self {
         Self { order: order.into(), inner: RetrieveClimateOrderBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.
@@ -326,7 +326,7 @@ impl UpdateClimateOrderBuilder {
 #[derive(serde::Serialize)]
 pub struct UpdateClimateOrder {
     inner: UpdateClimateOrderBuilder,
-    order: stripe_misc::ClimateOrderId,
+    order: stripe_shared::ClimateOrderId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for UpdateClimateOrder {
@@ -336,7 +336,7 @@ impl std::fmt::Debug for UpdateClimateOrder {
 }
 impl UpdateClimateOrder {
     /// Construct a new `UpdateClimateOrder`.
-    pub fn new(order: impl Into<stripe_misc::ClimateOrderId>) -> Self {
+    pub fn new(order: impl Into<stripe_shared::ClimateOrderId>) -> Self {
         Self { order: order.into(), inner: UpdateClimateOrderBuilder::new() }
     }
     /// Publicly sharable reference for the end beneficiary of carbon removal.
@@ -416,7 +416,7 @@ impl CancelClimateOrderBuilder {
 #[derive(serde::Serialize)]
 pub struct CancelClimateOrder {
     inner: CancelClimateOrderBuilder,
-    order: stripe_misc::ClimateOrderId,
+    order: stripe_shared::ClimateOrderId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for CancelClimateOrder {
@@ -426,7 +426,7 @@ impl std::fmt::Debug for CancelClimateOrder {
 }
 impl CancelClimateOrder {
     /// Construct a new `CancelClimateOrder`.
-    pub fn new(order: impl Into<stripe_misc::ClimateOrderId>) -> Self {
+    pub fn new(order: impl Into<stripe_shared::ClimateOrderId>) -> Self {
         Self { order: order.into(), inner: CancelClimateOrderBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.

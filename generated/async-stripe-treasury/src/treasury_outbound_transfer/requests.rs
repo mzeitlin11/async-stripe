@@ -145,7 +145,7 @@ impl RetrieveTreasuryOutboundTransferBuilder {
 #[derive(serde::Serialize)]
 pub struct RetrieveTreasuryOutboundTransfer {
     inner: RetrieveTreasuryOutboundTransferBuilder,
-    outbound_transfer: stripe_treasury::TreasuryOutboundTransferId,
+    outbound_transfer: stripe_shared::TreasuryOutboundTransferId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for RetrieveTreasuryOutboundTransfer {
@@ -155,7 +155,7 @@ impl std::fmt::Debug for RetrieveTreasuryOutboundTransfer {
 }
 impl RetrieveTreasuryOutboundTransfer {
     /// Construct a new `RetrieveTreasuryOutboundTransfer`.
-    pub fn new(outbound_transfer: impl Into<stripe_treasury::TreasuryOutboundTransferId>) -> Self {
+    pub fn new(outbound_transfer: impl Into<stripe_shared::TreasuryOutboundTransferId>) -> Self {
         Self {
             outbound_transfer: outbound_transfer.into(),
             inner: RetrieveTreasuryOutboundTransferBuilder::new(),
@@ -1230,7 +1230,7 @@ impl CancelTreasuryOutboundTransferBuilder {
 #[derive(serde::Serialize)]
 pub struct CancelTreasuryOutboundTransfer {
     inner: CancelTreasuryOutboundTransferBuilder,
-    outbound_transfer: stripe_treasury::TreasuryOutboundTransferId,
+    outbound_transfer: stripe_shared::TreasuryOutboundTransferId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for CancelTreasuryOutboundTransfer {
@@ -1240,7 +1240,7 @@ impl std::fmt::Debug for CancelTreasuryOutboundTransfer {
 }
 impl CancelTreasuryOutboundTransfer {
     /// Construct a new `CancelTreasuryOutboundTransfer`.
-    pub fn new(outbound_transfer: impl Into<stripe_treasury::TreasuryOutboundTransferId>) -> Self {
+    pub fn new(outbound_transfer: impl Into<stripe_shared::TreasuryOutboundTransferId>) -> Self {
         Self {
             outbound_transfer: outbound_transfer.into(),
             inner: CancelTreasuryOutboundTransferBuilder::new(),

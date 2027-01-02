@@ -31,18 +31,29 @@ async-stripe-shared = {path = "../../generated/async-stripe-shared", version = "
 serialize = ["async-stripe-types/serialize","async-stripe-shared/serialize"]
 deserialize = ["async-stripe-types/deserialize","async-stripe-shared/deserialize", "dep:serde_json"]
 redact-generated-debug = ["async-stripe-types/redact-generated-debug","async-stripe-shared/redact-generated-debug"]
-radar_early_fraud_warning = []
-radar_payment_evaluation = []
-radar_value_list = []
-radar_value_list_item = []
-review = []
+__charge_types = ["async-stripe-shared/__charge_types"]
+__radar_early_fraud_warning_types = []
+__radar_payment_evaluation_types = []
+__radar_value_list_item_types = []
+__radar_value_list_types = []
+__review_types = []
+radar_early_fraud_warning = ["__radar_early_fraud_warning_types"]
+radar_payment_evaluation = ["__radar_payment_evaluation_types"]
+radar_value_list = ["__radar_value_list_types"]
+radar_value_list_item = ["__radar_value_list_item_types"]
+review = ["__review_types"]
 
-full = ["radar_early_fraud_warning",
+full = ["__charge_types",
+"__radar_early_fraud_warning_types",
+"__radar_payment_evaluation_types",
+"__radar_value_list_item_types",
+"__radar_value_list_types",
+"__review_types",
+"radar_early_fraud_warning",
 "radar_payment_evaluation",
 "radar_value_list",
 "radar_value_list_item",
 "review"]
-
 
 [package.metadata.docs.rs]
 features = ["full"]

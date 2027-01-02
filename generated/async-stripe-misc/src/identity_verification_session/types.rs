@@ -27,13 +27,13 @@ pub struct IdentityVerificationSession {
     /// Time at which the object was created. Measured in seconds since the Unix epoch.
     pub created: stripe_types::Timestamp,
     /// Unique identifier for the object.
-    pub id: stripe_misc::IdentityVerificationSessionId,
+    pub id: stripe_shared::IdentityVerificationSessionId,
     /// If present, this property tells you the last error encountered when processing the verification.
     pub last_error: Option<stripe_misc::GelatoSessionLastError>,
     /// ID of the most recent VerificationReport.
     /// [Learn more about accessing detailed verification results.](https://docs.stripe.com/identity/verification-sessions#results).
     pub last_verification_report:
-        Option<stripe_types::Expandable<stripe_misc::IdentityVerificationReport>>,
+        Option<stripe_types::Expandable<stripe_shared::IdentityVerificationReportId>>,
     /// If the object exists in live mode, the value is `true`.
     /// If the object exists in test mode, the value is `false`.
     pub livemode: bool,
@@ -79,10 +79,10 @@ pub struct IdentityVerificationSessionBuilder {
     client_reference_id: Option<Option<String>>,
     client_secret: Option<Option<String>>,
     created: Option<stripe_types::Timestamp>,
-    id: Option<stripe_misc::IdentityVerificationSessionId>,
+    id: Option<stripe_shared::IdentityVerificationSessionId>,
     last_error: Option<Option<stripe_misc::GelatoSessionLastError>>,
     last_verification_report:
-        Option<Option<stripe_types::Expandable<stripe_misc::IdentityVerificationReport>>>,
+        Option<Option<stripe_types::Expandable<stripe_shared::IdentityVerificationReportId>>>,
     livemode: Option<bool>,
     metadata: Option<std::collections::HashMap<String, String>>,
     options: Option<Option<stripe_misc::GelatoVerificationSessionOptions>>,
@@ -109,8 +109,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -251,10 +251,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for IdentityVerificationSession {
-        type Builder = IdentityVerificationSessionBuilder;
-    }
-
     impl FromValueOpt for IdentityVerificationSession {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -382,7 +378,8 @@ impl<'de> serde::Deserialize<'de> for IdentityVerificationSessionType {
     }
 }
 impl stripe_types::Object for IdentityVerificationSession {
-    type Id = stripe_misc::IdentityVerificationSessionId;
+    type Id = stripe_shared::IdentityVerificationSessionId;
+    const OBJECT_TYPE: Option<&'static str> = Some("identity.verification_session");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -391,7 +388,10 @@ impl stripe_types::Object for IdentityVerificationSession {
         self.id
     }
 }
-stripe_types::def_id!(IdentityVerificationSessionId);
+impl stripe_types::ExpandsTo<IdentityVerificationSession>
+    for stripe_shared::IdentityVerificationSessionId
+{
+}
 #[derive(Clone, Eq, PartialEq)]
 #[non_exhaustive]
 pub enum IdentityVerificationSessionStatus {

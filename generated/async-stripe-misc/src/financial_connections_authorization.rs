@@ -4,7 +4,7 @@
 #[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
 pub struct FinancialConnectionsAuthorization {
     /// Unique identifier for the object.
-    pub id: stripe_misc::FinancialConnectionsAuthorizationId,
+    pub id: stripe_shared::FinancialConnectionsAuthorizationId,
     /// The name of the institution that this authorization belongs to.
     pub institution_name: String,
     /// If the object exists in live mode, the value is `true`.
@@ -22,7 +22,7 @@ impl std::fmt::Debug for FinancialConnectionsAuthorization {
 }
 #[doc(hidden)]
 pub struct FinancialConnectionsAuthorizationBuilder {
-    id: Option<stripe_misc::FinancialConnectionsAuthorizationId>,
+    id: Option<stripe_shared::FinancialConnectionsAuthorizationId>,
     institution_name: Option<String>,
     livemode: Option<bool>,
     status: Option<FinancialConnectionsAuthorizationStatus>,
@@ -40,8 +40,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -114,10 +114,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for FinancialConnectionsAuthorization {
-        type Builder = FinancialConnectionsAuthorizationBuilder;
     }
 
     impl FromValueOpt for FinancialConnectionsAuthorization {
@@ -230,7 +226,8 @@ impl<'de> serde::Deserialize<'de> for FinancialConnectionsAuthorizationStatus {
     }
 }
 impl stripe_types::Object for FinancialConnectionsAuthorization {
-    type Id = stripe_misc::FinancialConnectionsAuthorizationId;
+    type Id = stripe_shared::FinancialConnectionsAuthorizationId;
+    const OBJECT_TYPE: Option<&'static str> = Some("financial_connections.authorization");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -239,4 +236,7 @@ impl stripe_types::Object for FinancialConnectionsAuthorization {
         self.id
     }
 }
-stripe_types::def_id!(FinancialConnectionsAuthorizationId);
+impl stripe_types::ExpandsTo<FinancialConnectionsAuthorization>
+    for stripe_shared::FinancialConnectionsAuthorizationId
+{
+}

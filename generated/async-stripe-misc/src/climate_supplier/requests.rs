@@ -130,7 +130,7 @@ impl RetrieveClimateSupplierBuilder {
 #[derive(serde::Serialize)]
 pub struct RetrieveClimateSupplier {
     inner: RetrieveClimateSupplierBuilder,
-    supplier: stripe_misc::ClimateSupplierId,
+    supplier: stripe_shared::ClimateSupplierId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for RetrieveClimateSupplier {
@@ -140,7 +140,7 @@ impl std::fmt::Debug for RetrieveClimateSupplier {
 }
 impl RetrieveClimateSupplier {
     /// Construct a new `RetrieveClimateSupplier`.
-    pub fn new(supplier: impl Into<stripe_misc::ClimateSupplierId>) -> Self {
+    pub fn new(supplier: impl Into<stripe_shared::ClimateSupplierId>) -> Self {
         Self { supplier: supplier.into(), inner: RetrieveClimateSupplierBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.

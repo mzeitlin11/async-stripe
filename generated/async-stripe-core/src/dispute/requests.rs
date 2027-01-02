@@ -123,13 +123,13 @@ impl ListDispute {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_shared::Dispute>> {
+    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_core::Dispute>> {
         stripe_client_core::ListPaginator::new_list("/disputes", &self.inner)
     }
 }
 
 impl StripeRequest for ListDispute {
-    type Output = stripe_types::List<stripe_shared::Dispute>;
+    type Output = stripe_types::List<stripe_core::Dispute>;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Get, "/disputes").query(&self.inner)
@@ -197,7 +197,7 @@ impl RetrieveDispute {
 }
 
 impl StripeRequest for RetrieveDispute {
-    type Output = stripe_shared::Dispute;
+    type Output = stripe_core::Dispute;
 
     fn build(&self) -> RequestBuilder {
         let dispute = &self.dispute;
@@ -213,7 +213,7 @@ struct UpdateDisputeBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     expand: Option<Vec<String>>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    intended_submission_method: Option<stripe_shared::DisputeIntendedSubmissionMethod>,
+    intended_submission_method: Option<stripe_core::DisputeIntendedSubmissionMethod>,
     #[serde(skip_serializing_if = "Option::is_none")]
     metadata: Option<std::collections::HashMap<String, String>>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -793,7 +793,7 @@ impl UpdateDispute {
     /// Intended submission method for the dispute.
     pub fn intended_submission_method(
         mut self,
-        intended_submission_method: impl Into<stripe_shared::DisputeIntendedSubmissionMethod>,
+        intended_submission_method: impl Into<stripe_core::DisputeIntendedSubmissionMethod>,
     ) -> Self {
         self.inner.intended_submission_method = Some(intended_submission_method.into());
         self
@@ -836,7 +836,7 @@ impl UpdateDispute {
 }
 
 impl StripeRequest for UpdateDispute {
-    type Output = stripe_shared::Dispute;
+    type Output = stripe_core::Dispute;
 
     fn build(&self) -> RequestBuilder {
         let dispute = &self.dispute;
@@ -908,7 +908,7 @@ impl CloseDispute {
 }
 
 impl StripeRequest for CloseDispute {
-    type Output = stripe_shared::Dispute;
+    type Output = stripe_core::Dispute;
 
     fn build(&self) -> RequestBuilder {
         let dispute = &self.dispute;

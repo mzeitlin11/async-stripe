@@ -106,13 +106,13 @@ impl ListSetupAttempt {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_shared::SetupAttempt>> {
+    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_core::SetupAttempt>> {
         stripe_client_core::ListPaginator::new_list("/setup_attempts", &self.inner)
     }
 }
 
 impl StripeRequest for ListSetupAttempt {
-    type Output = stripe_types::List<stripe_shared::SetupAttempt>;
+    type Output = stripe_types::List<stripe_core::SetupAttempt>;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Get, "/setup_attempts").query(&self.inner)

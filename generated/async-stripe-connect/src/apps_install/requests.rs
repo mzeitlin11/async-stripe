@@ -271,7 +271,7 @@ impl RetrieveAppsInstallBuilder {
 #[derive(serde::Serialize)]
 pub struct RetrieveAppsInstall {
     inner: RetrieveAppsInstallBuilder,
-    id: stripe_connect::AppsInstallId,
+    id: stripe_shared::AppsInstallId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for RetrieveAppsInstall {
@@ -281,7 +281,7 @@ impl std::fmt::Debug for RetrieveAppsInstall {
 }
 impl RetrieveAppsInstall {
     /// Construct a new `RetrieveAppsInstall`.
-    pub fn new(id: impl Into<stripe_connect::AppsInstallId>) -> Self {
+    pub fn new(id: impl Into<stripe_shared::AppsInstallId>) -> Self {
         Self { id: id.into(), inner: RetrieveAppsInstallBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.
@@ -525,7 +525,7 @@ impl UpdateAppsInstallBuilder {
 #[derive(serde::Serialize)]
 pub struct UpdateAppsInstall {
     inner: UpdateAppsInstallBuilder,
-    id: stripe_connect::AppsInstallId,
+    id: stripe_shared::AppsInstallId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for UpdateAppsInstall {
@@ -535,7 +535,7 @@ impl std::fmt::Debug for UpdateAppsInstall {
 }
 impl UpdateAppsInstall {
     /// Construct a new `UpdateAppsInstall`.
-    pub fn new(id: impl Into<stripe_connect::AppsInstallId>) -> Self {
+    pub fn new(id: impl Into<stripe_shared::AppsInstallId>) -> Self {
         Self { id: id.into(), inner: UpdateAppsInstallBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.
@@ -594,7 +594,7 @@ impl UninstallAppsInstallBuilder {
 #[derive(serde::Serialize)]
 pub struct UninstallAppsInstall {
     inner: UninstallAppsInstallBuilder,
-    id: stripe_connect::AppsInstallId,
+    id: stripe_shared::AppsInstallId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for UninstallAppsInstall {
@@ -604,7 +604,7 @@ impl std::fmt::Debug for UninstallAppsInstall {
 }
 impl UninstallAppsInstall {
     /// Construct a new `UninstallAppsInstall`.
-    pub fn new(id: impl Into<stripe_connect::AppsInstallId>) -> Self {
+    pub fn new(id: impl Into<stripe_shared::AppsInstallId>) -> Self {
         Self { id: id.into(), inner: UninstallAppsInstallBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.

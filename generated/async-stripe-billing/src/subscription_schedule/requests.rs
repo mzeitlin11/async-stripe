@@ -156,14 +156,14 @@ impl ListSubscriptionSchedule {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_shared::SubscriptionSchedule>>
+    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_billing::SubscriptionSchedule>>
     {
         stripe_client_core::ListPaginator::new_list("/subscription_schedules", &self.inner)
     }
 }
 
 impl StripeRequest for ListSubscriptionSchedule {
-    type Output = stripe_types::List<stripe_shared::SubscriptionSchedule>;
+    type Output = stripe_types::List<stripe_billing::SubscriptionSchedule>;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Get, "/subscription_schedules").query(&self.inner)
@@ -232,7 +232,7 @@ impl RetrieveSubscriptionSchedule {
 }
 
 impl StripeRequest for RetrieveSubscriptionSchedule {
-    type Output = stripe_shared::SubscriptionSchedule;
+    type Output = stripe_billing::SubscriptionSchedule;
 
     fn build(&self) -> RequestBuilder {
         let schedule = &self.schedule;
@@ -253,7 +253,7 @@ struct CreateSubscriptionScheduleBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     default_settings: Option<CreateSubscriptionScheduleDefaultSettings>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    end_behavior: Option<stripe_shared::SubscriptionScheduleEndBehavior>,
+    end_behavior: Option<stripe_billing::SubscriptionScheduleEndBehavior>,
     #[serde(skip_serializing_if = "Option::is_none")]
     expand: Option<Vec<String>>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -3752,7 +3752,7 @@ impl CreateSubscriptionSchedule {
     /// `cancel` will end the subscription schedule and cancel the underlying subscription.
     pub fn end_behavior(
         mut self,
-        end_behavior: impl Into<stripe_shared::SubscriptionScheduleEndBehavior>,
+        end_behavior: impl Into<stripe_billing::SubscriptionScheduleEndBehavior>,
     ) -> Self {
         self.inner.end_behavior = Some(end_behavior.into());
         self
@@ -3832,7 +3832,7 @@ impl CreateSubscriptionSchedule {
 }
 
 impl StripeRequest for CreateSubscriptionSchedule {
-    type Output = stripe_shared::SubscriptionSchedule;
+    type Output = stripe_billing::SubscriptionSchedule;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Post, "/subscription_schedules").form(&self.inner)
@@ -3845,7 +3845,7 @@ struct UpdateSubscriptionScheduleBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     default_settings: Option<UpdateSubscriptionScheduleDefaultSettings>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    end_behavior: Option<stripe_shared::SubscriptionScheduleEndBehavior>,
+    end_behavior: Option<stripe_billing::SubscriptionScheduleEndBehavior>,
     #[serde(skip_serializing_if = "Option::is_none")]
     expand: Option<Vec<String>>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -7252,7 +7252,7 @@ impl UpdateSubscriptionSchedule {
     /// `cancel` will end the subscription schedule and cancel the underlying subscription.
     pub fn end_behavior(
         mut self,
-        end_behavior: impl Into<stripe_shared::SubscriptionScheduleEndBehavior>,
+        end_behavior: impl Into<stripe_billing::SubscriptionScheduleEndBehavior>,
     ) -> Self {
         self.inner.end_behavior = Some(end_behavior.into());
         self
@@ -7321,7 +7321,7 @@ impl UpdateSubscriptionSchedule {
 }
 
 impl StripeRequest for UpdateSubscriptionSchedule {
-    type Output = stripe_shared::SubscriptionSchedule;
+    type Output = stripe_billing::SubscriptionSchedule;
 
     fn build(&self) -> RequestBuilder {
         let schedule = &self.schedule;
@@ -7408,7 +7408,7 @@ impl CancelSubscriptionSchedule {
 }
 
 impl StripeRequest for CancelSubscriptionSchedule {
-    type Output = stripe_shared::SubscriptionSchedule;
+    type Output = stripe_billing::SubscriptionSchedule;
 
     fn build(&self) -> RequestBuilder {
         let schedule = &self.schedule;
@@ -7490,7 +7490,7 @@ impl ReleaseSubscriptionSchedule {
 }
 
 impl StripeRequest for ReleaseSubscriptionSchedule {
-    type Output = stripe_shared::SubscriptionSchedule;
+    type Output = stripe_billing::SubscriptionSchedule;
 
     fn build(&self) -> RequestBuilder {
         let schedule = &self.schedule;

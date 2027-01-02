@@ -4,7 +4,10 @@
 #[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
 pub struct ProductCatalogImplEndpointsTrialOfferResourceTransition {
     /// The new price to use at the end of the trial offer period.
-    pub price: stripe_types::Expandable<stripe_shared::Price>,
+    ///
+    /// The object may have been deleted since, and then cannot be read if expanded.
+    /// See `ExpandError::Deleted`.
+    pub price: stripe_types::Expandable<stripe_shared::PriceId>,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for ProductCatalogImplEndpointsTrialOfferResourceTransition {
@@ -15,7 +18,7 @@ impl std::fmt::Debug for ProductCatalogImplEndpointsTrialOfferResourceTransition
 }
 #[doc(hidden)]
 pub struct ProductCatalogImplEndpointsTrialOfferResourceTransitionBuilder {
-    price: Option<stripe_types::Expandable<stripe_shared::Price>>,
+    price: Option<stripe_types::Expandable<stripe_shared::PriceId>>,
 }
 
 #[allow(
@@ -29,8 +32,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -88,10 +91,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for ProductCatalogImplEndpointsTrialOfferResourceTransition {
-        type Builder = ProductCatalogImplEndpointsTrialOfferResourceTransitionBuilder;
     }
 
     impl FromValueOpt for ProductCatalogImplEndpointsTrialOfferResourceTransition {

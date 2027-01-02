@@ -19,7 +19,7 @@ pub struct BillingMeter {
     /// The time window which meter events have been pre-aggregated for, if any.
     pub event_time_window: Option<stripe_billing::BillingMeterEventTimeWindow>,
     /// Unique identifier for the object.
-    pub id: stripe_billing::BillingMeterId,
+    pub id: stripe_shared::BillingMeterId,
     /// If the object exists in live mode, the value is `true`.
     /// If the object exists in test mode, the value is `false`.
     pub livemode: bool,
@@ -44,7 +44,7 @@ pub struct BillingMeterBuilder {
     display_name: Option<String>,
     event_name: Option<String>,
     event_time_window: Option<Option<stripe_billing::BillingMeterEventTimeWindow>>,
-    id: Option<stripe_billing::BillingMeterId>,
+    id: Option<stripe_shared::BillingMeterId>,
     livemode: Option<bool>,
     status: Option<stripe_billing::BillingMeterStatus>,
     status_transitions: Option<stripe_billing::BillingMeterResourceBillingMeterStatusTransitions>,
@@ -63,8 +63,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -173,10 +173,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for BillingMeter {
-        type Builder = BillingMeterBuilder;
-    }
-
     impl FromValueOpt for BillingMeter {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -206,7 +202,8 @@ impl serde::Serialize for BillingMeter {
     }
 }
 impl stripe_types::Object for BillingMeter {
-    type Id = stripe_billing::BillingMeterId;
+    type Id = stripe_shared::BillingMeterId;
+    const OBJECT_TYPE: Option<&'static str> = Some("billing.meter");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -215,7 +212,7 @@ impl stripe_types::Object for BillingMeter {
         self.id
     }
 }
-stripe_types::def_id!(BillingMeterId);
+impl stripe_types::ExpandsTo<BillingMeter> for stripe_shared::BillingMeterId {}
 #[derive(Clone, Eq, PartialEq)]
 #[non_exhaustive]
 pub enum BillingMeterEventTimeWindow {

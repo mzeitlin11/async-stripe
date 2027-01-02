@@ -47,7 +47,7 @@ impl DeleteAccount {
 }
 
 impl StripeRequest for DeleteAccount {
-    type Output = stripe_shared::DeletedAccount;
+    type Output = stripe_connect::DeletedAccount;
 
     fn build(&self) -> RequestBuilder {
         let account = &self.account;
@@ -370,7 +370,7 @@ impl CapabilitiesAccount {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_shared::Capability>> {
+    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_connect::Capability>> {
         let account = &self.account;
 
         stripe_client_core::ListPaginator::new_list(
@@ -381,7 +381,7 @@ impl CapabilitiesAccount {
 }
 
 impl StripeRequest for CapabilitiesAccount {
-    type Output = stripe_types::List<stripe_shared::Capability>;
+    type Output = stripe_types::List<stripe_connect::Capability>;
 
     fn build(&self) -> RequestBuilder {
         let account = &self.account;

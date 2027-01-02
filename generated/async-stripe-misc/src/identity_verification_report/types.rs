@@ -23,7 +23,7 @@ pub struct IdentityVerificationReport {
     pub document: Option<stripe_misc::GelatoDocumentReport>,
     pub email: Option<stripe_misc::GelatoEmailReport>,
     /// Unique identifier for the object.
-    pub id: stripe_misc::IdentityVerificationReportId,
+    pub id: stripe_shared::IdentityVerificationReportId,
     pub id_number: Option<stripe_misc::GelatoIdNumberReport>,
     /// If the object exists in live mode, the value is `true`.
     /// If the object exists in test mode, the value is `false`.
@@ -51,7 +51,7 @@ pub struct IdentityVerificationReportBuilder {
     created: Option<stripe_types::Timestamp>,
     document: Option<Option<stripe_misc::GelatoDocumentReport>>,
     email: Option<Option<stripe_misc::GelatoEmailReport>>,
-    id: Option<stripe_misc::IdentityVerificationReportId>,
+    id: Option<stripe_shared::IdentityVerificationReportId>,
     id_number: Option<Option<stripe_misc::GelatoIdNumberReport>>,
     livemode: Option<bool>,
     options: Option<Option<stripe_misc::GelatoVerificationReportOptions>>,
@@ -73,8 +73,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -185,10 +185,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for IdentityVerificationReport {
-        type Builder = IdentityVerificationReportBuilder;
     }
 
     impl FromValueOpt for IdentityVerificationReport {
@@ -312,7 +308,8 @@ impl<'de> serde::Deserialize<'de> for IdentityVerificationReportType {
     }
 }
 impl stripe_types::Object for IdentityVerificationReport {
-    type Id = stripe_misc::IdentityVerificationReportId;
+    type Id = stripe_shared::IdentityVerificationReportId;
+    const OBJECT_TYPE: Option<&'static str> = Some("identity.verification_report");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -321,4 +318,7 @@ impl stripe_types::Object for IdentityVerificationReport {
         self.id
     }
 }
-stripe_types::def_id!(IdentityVerificationReportId);
+impl stripe_types::ExpandsTo<IdentityVerificationReport>
+    for stripe_shared::IdentityVerificationReportId
+{
+}

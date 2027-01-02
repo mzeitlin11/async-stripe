@@ -153,7 +153,7 @@ impl RetrievePaymentMethodDomainBuilder {
 #[derive(serde::Serialize)]
 pub struct RetrievePaymentMethodDomain {
     inner: RetrievePaymentMethodDomainBuilder,
-    payment_method_domain: stripe_payment::PaymentMethodDomainId,
+    payment_method_domain: stripe_shared::PaymentMethodDomainId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for RetrievePaymentMethodDomain {
@@ -163,7 +163,7 @@ impl std::fmt::Debug for RetrievePaymentMethodDomain {
 }
 impl RetrievePaymentMethodDomain {
     /// Construct a new `RetrievePaymentMethodDomain`.
-    pub fn new(payment_method_domain: impl Into<stripe_payment::PaymentMethodDomainId>) -> Self {
+    pub fn new(payment_method_domain: impl Into<stripe_shared::PaymentMethodDomainId>) -> Self {
         Self {
             payment_method_domain: payment_method_domain.into(),
             inner: RetrievePaymentMethodDomainBuilder::new(),
@@ -307,7 +307,7 @@ impl UpdatePaymentMethodDomainBuilder {
 #[derive(serde::Serialize)]
 pub struct UpdatePaymentMethodDomain {
     inner: UpdatePaymentMethodDomainBuilder,
-    payment_method_domain: stripe_payment::PaymentMethodDomainId,
+    payment_method_domain: stripe_shared::PaymentMethodDomainId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for UpdatePaymentMethodDomain {
@@ -317,7 +317,7 @@ impl std::fmt::Debug for UpdatePaymentMethodDomain {
 }
 impl UpdatePaymentMethodDomain {
     /// Construct a new `UpdatePaymentMethodDomain`.
-    pub fn new(payment_method_domain: impl Into<stripe_payment::PaymentMethodDomainId>) -> Self {
+    pub fn new(payment_method_domain: impl Into<stripe_shared::PaymentMethodDomainId>) -> Self {
         Self {
             payment_method_domain: payment_method_domain.into(),
             inner: UpdatePaymentMethodDomainBuilder::new(),
@@ -395,7 +395,7 @@ impl ValidatePaymentMethodDomainBuilder {
 #[derive(serde::Serialize)]
 pub struct ValidatePaymentMethodDomain {
     inner: ValidatePaymentMethodDomainBuilder,
-    payment_method_domain: stripe_payment::PaymentMethodDomainId,
+    payment_method_domain: stripe_shared::PaymentMethodDomainId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for ValidatePaymentMethodDomain {
@@ -405,7 +405,7 @@ impl std::fmt::Debug for ValidatePaymentMethodDomain {
 }
 impl ValidatePaymentMethodDomain {
     /// Construct a new `ValidatePaymentMethodDomain`.
-    pub fn new(payment_method_domain: impl Into<stripe_payment::PaymentMethodDomainId>) -> Self {
+    pub fn new(payment_method_domain: impl Into<stripe_shared::PaymentMethodDomainId>) -> Self {
         Self {
             payment_method_domain: payment_method_domain.into(),
             inner: ValidatePaymentMethodDomainBuilder::new(),

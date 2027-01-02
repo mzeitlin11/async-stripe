@@ -4,7 +4,7 @@
 #[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
 pub struct BankConnectionsResourceTransactionRefresh {
     /// Unique identifier for the object.
-    pub id: stripe_misc::BankConnectionsResourceTransactionRefreshId,
+    pub id: stripe_shared::BankConnectionsResourceTransactionRefreshId,
     /// The time at which the last refresh attempt was initiated. Measured in seconds since the Unix epoch.
     pub last_attempted_at: stripe_types::Timestamp,
     /// Time at which the next transaction refresh can be initiated.
@@ -22,7 +22,7 @@ impl std::fmt::Debug for BankConnectionsResourceTransactionRefresh {
 }
 #[doc(hidden)]
 pub struct BankConnectionsResourceTransactionRefreshBuilder {
-    id: Option<stripe_misc::BankConnectionsResourceTransactionRefreshId>,
+    id: Option<stripe_shared::BankConnectionsResourceTransactionRefreshId>,
     last_attempted_at: Option<stripe_types::Timestamp>,
     next_refresh_available_at: Option<Option<stripe_types::Timestamp>>,
     status: Option<BankConnectionsResourceTransactionRefreshStatus>,
@@ -39,8 +39,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -112,10 +112,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for BankConnectionsResourceTransactionRefresh {
-        type Builder = BankConnectionsResourceTransactionRefreshBuilder;
     }
 
     impl FromValueOpt for BankConnectionsResourceTransactionRefresh {
@@ -218,7 +214,8 @@ impl<'de> serde::Deserialize<'de> for BankConnectionsResourceTransactionRefreshS
     }
 }
 impl stripe_types::Object for BankConnectionsResourceTransactionRefresh {
-    type Id = stripe_misc::BankConnectionsResourceTransactionRefreshId;
+    type Id = stripe_shared::BankConnectionsResourceTransactionRefreshId;
+    const OBJECT_TYPE: Option<&'static str> = None;
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -227,4 +224,7 @@ impl stripe_types::Object for BankConnectionsResourceTransactionRefresh {
         self.id
     }
 }
-stripe_types::def_id!(BankConnectionsResourceTransactionRefreshId);
+impl stripe_types::ExpandsTo<BankConnectionsResourceTransactionRefresh>
+    for stripe_shared::BankConnectionsResourceTransactionRefreshId
+{
+}

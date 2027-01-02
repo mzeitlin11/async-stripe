@@ -6,7 +6,7 @@ pub struct TreasuryTransactionsResourceFlowDetails {
     pub credit_reversal: Option<stripe_treasury::TreasuryCreditReversal>,
     pub debit_reversal: Option<stripe_treasury::TreasuryDebitReversal>,
     pub inbound_transfer: Option<stripe_treasury::TreasuryInboundTransfer>,
-    pub issuing_authorization: Option<stripe_shared::IssuingAuthorization>,
+    pub issuing_authorization: Option<stripe_issuing::IssuingAuthorization>,
     pub outbound_payment: Option<stripe_treasury::TreasuryOutboundPayment>,
     pub outbound_transfer: Option<stripe_treasury::TreasuryOutboundTransfer>,
     pub received_credit: Option<stripe_treasury::TreasuryReceivedCredit>,
@@ -26,7 +26,7 @@ pub struct TreasuryTransactionsResourceFlowDetailsBuilder {
     credit_reversal: Option<Option<stripe_treasury::TreasuryCreditReversal>>,
     debit_reversal: Option<Option<stripe_treasury::TreasuryDebitReversal>>,
     inbound_transfer: Option<Option<stripe_treasury::TreasuryInboundTransfer>>,
-    issuing_authorization: Option<Option<stripe_shared::IssuingAuthorization>>,
+    issuing_authorization: Option<Option<stripe_issuing::IssuingAuthorization>>,
     outbound_payment: Option<Option<stripe_treasury::TreasuryOutboundPayment>>,
     outbound_transfer: Option<Option<stripe_treasury::TreasuryOutboundTransfer>>,
     received_credit: Option<Option<stripe_treasury::TreasuryReceivedCredit>>,
@@ -45,8 +45,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -141,10 +141,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for TreasuryTransactionsResourceFlowDetails {
-        type Builder = TreasuryTransactionsResourceFlowDetailsBuilder;
     }
 
     impl FromValueOpt for TreasuryTransactionsResourceFlowDetails {

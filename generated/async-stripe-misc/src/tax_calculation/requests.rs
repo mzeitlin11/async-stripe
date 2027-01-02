@@ -26,7 +26,7 @@ impl RetrieveTaxCalculationBuilder {
 #[derive(serde::Serialize)]
 pub struct RetrieveTaxCalculation {
     inner: RetrieveTaxCalculationBuilder,
-    calculation: stripe_misc::TaxCalculationId,
+    calculation: stripe_shared::TaxCalculationId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for RetrieveTaxCalculation {
@@ -36,7 +36,7 @@ impl std::fmt::Debug for RetrieveTaxCalculation {
 }
 impl RetrieveTaxCalculation {
     /// Construct a new `RetrieveTaxCalculation`.
-    pub fn new(calculation: impl Into<stripe_misc::TaxCalculationId>) -> Self {
+    pub fn new(calculation: impl Into<stripe_shared::TaxCalculationId>) -> Self {
         Self { calculation: calculation.into(), inner: RetrieveTaxCalculationBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.
@@ -102,7 +102,7 @@ impl ListLineItemsTaxCalculationBuilder {
 #[derive(serde::Serialize)]
 pub struct ListLineItemsTaxCalculation {
     inner: ListLineItemsTaxCalculationBuilder,
-    calculation: stripe_misc::TaxCalculationId,
+    calculation: stripe_shared::TaxCalculationId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for ListLineItemsTaxCalculation {
@@ -112,7 +112,7 @@ impl std::fmt::Debug for ListLineItemsTaxCalculation {
 }
 impl ListLineItemsTaxCalculation {
     /// Construct a new `ListLineItemsTaxCalculation`.
-    pub fn new(calculation: impl Into<stripe_misc::TaxCalculationId>) -> Self {
+    pub fn new(calculation: impl Into<stripe_shared::TaxCalculationId>) -> Self {
         Self { calculation: calculation.into(), inner: ListLineItemsTaxCalculationBuilder::new() }
     }
     /// A cursor for use in pagination.

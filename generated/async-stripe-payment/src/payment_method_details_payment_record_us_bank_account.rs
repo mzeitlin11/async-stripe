@@ -1,0 +1,355 @@
+#[derive(Clone)]
+#[cfg_attr(not(feature = "redact-generated-debug"), derive(Debug))]
+#[cfg_attr(feature = "serialize", derive(serde::Serialize))]
+#[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
+pub struct PaymentMethodDetailsPaymentRecordUsBankAccount {
+    /// The type of entity that holds the account. This can be either 'individual' or 'company'.
+    pub account_holder_type:
+        Option<PaymentMethodDetailsPaymentRecordUsBankAccountAccountHolderType>,
+    /// The type of the bank account. This can be either 'checking' or 'savings'.
+    pub account_type: Option<PaymentMethodDetailsPaymentRecordUsBankAccountAccountType>,
+    /// Name of the bank associated with the bank account.
+    pub bank_name: Option<String>,
+    /// Estimated date to debit the customer's bank account. A date string in YYYY-MM-DD format.
+    pub expected_debit_date: Option<String>,
+    /// Uniquely identifies this particular bank account.
+    /// You can use this attribute to check whether two bank accounts are the same.
+    pub fingerprint: Option<String>,
+    /// Last four digits of the bank account number.
+    pub last4: Option<String>,
+    /// ID of the mandate used to make this payment.
+    pub mandate: Option<stripe_types::Expandable<stripe_shared::MandateId>>,
+    /// The ACH payment reference for this transaction.
+    pub payment_reference: Option<String>,
+    /// The routing number for the bank account.
+    pub routing_number: Option<String>,
+}
+#[cfg(feature = "redact-generated-debug")]
+impl std::fmt::Debug for PaymentMethodDetailsPaymentRecordUsBankAccount {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.debug_struct("PaymentMethodDetailsPaymentRecordUsBankAccount").finish_non_exhaustive()
+    }
+}
+#[doc(hidden)]
+pub struct PaymentMethodDetailsPaymentRecordUsBankAccountBuilder {
+    account_holder_type:
+        Option<Option<PaymentMethodDetailsPaymentRecordUsBankAccountAccountHolderType>>,
+    account_type: Option<Option<PaymentMethodDetailsPaymentRecordUsBankAccountAccountType>>,
+    bank_name: Option<Option<String>>,
+    expected_debit_date: Option<Option<String>>,
+    fingerprint: Option<Option<String>>,
+    last4: Option<Option<String>>,
+    mandate: Option<Option<stripe_types::Expandable<stripe_shared::MandateId>>>,
+    payment_reference: Option<Option<String>>,
+    routing_number: Option<Option<String>>,
+}
+
+#[allow(
+    unused_variables,
+    irrefutable_let_patterns,
+    clippy::let_unit_value,
+    clippy::match_single_binding,
+    clippy::single_match
+)]
+const _: () = {
+    use miniserde::de::{Map, Visitor};
+    use miniserde::json::Value;
+    use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
+    use stripe_types::miniserde_helpers::FromValueOpt;
+
+    make_place!(Place);
+
+    impl Deserialize for PaymentMethodDetailsPaymentRecordUsBankAccount {
+        fn begin(out: &mut Option<Self>) -> &mut dyn Visitor {
+            Place::new(out)
+        }
+    }
+
+    struct Builder<'a> {
+        out: &'a mut Option<PaymentMethodDetailsPaymentRecordUsBankAccount>,
+        builder: PaymentMethodDetailsPaymentRecordUsBankAccountBuilder,
+    }
+
+    impl Visitor for Place<PaymentMethodDetailsPaymentRecordUsBankAccount> {
+        fn map(&mut self) -> Result<Box<dyn Map + '_>> {
+            Ok(Box::new(Builder {
+                out: &mut self.out,
+                builder: PaymentMethodDetailsPaymentRecordUsBankAccountBuilder::deser_default(),
+            }))
+        }
+    }
+
+    impl MapBuilder for PaymentMethodDetailsPaymentRecordUsBankAccountBuilder {
+        type Out = PaymentMethodDetailsPaymentRecordUsBankAccount;
+        fn key(&mut self, k: &str) -> Result<&mut dyn Visitor> {
+            Ok(match k {
+                "account_holder_type" => Deserialize::begin(&mut self.account_holder_type),
+                "account_type" => Deserialize::begin(&mut self.account_type),
+                "bank_name" => Deserialize::begin(&mut self.bank_name),
+                "expected_debit_date" => Deserialize::begin(&mut self.expected_debit_date),
+                "fingerprint" => Deserialize::begin(&mut self.fingerprint),
+                "last4" => Deserialize::begin(&mut self.last4),
+                "mandate" => Deserialize::begin(&mut self.mandate),
+                "payment_reference" => Deserialize::begin(&mut self.payment_reference),
+                "routing_number" => Deserialize::begin(&mut self.routing_number),
+                _ => <dyn Visitor>::ignore(),
+            })
+        }
+
+        fn deser_default() -> Self {
+            Self {
+                account_holder_type: Some(None),
+                account_type: Some(None),
+                bank_name: Some(None),
+                expected_debit_date: Some(None),
+                fingerprint: Some(None),
+                last4: Some(None),
+                mandate: Some(None),
+                payment_reference: Some(None),
+                routing_number: Some(None),
+            }
+        }
+
+        fn take_out(&mut self) -> Option<Self::Out> {
+            match core::mem::replace(self, Self::deser_default()) {
+                Self {
+                    account_holder_type: Some(account_holder_type),
+                    account_type: Some(account_type),
+                    bank_name: Some(bank_name),
+                    expected_debit_date: Some(expected_debit_date),
+                    fingerprint: Some(fingerprint),
+                    last4: Some(last4),
+                    mandate: Some(mandate),
+                    payment_reference: Some(payment_reference),
+                    routing_number: Some(routing_number),
+                } => Some(Self::Out {
+                    account_holder_type,
+                    account_type,
+                    bank_name,
+                    expected_debit_date,
+                    fingerprint,
+                    last4,
+                    mandate,
+                    payment_reference,
+                    routing_number,
+                }),
+                builder => {
+                    *self = builder;
+                    None
+                }
+            }
+        }
+    }
+
+    impl Map for Builder<'_> {
+        fn key(&mut self, k: &str) -> Result<&mut dyn Visitor> {
+            self.builder.key(k)
+        }
+
+        fn finish(&mut self) -> Result<()> {
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
+            Ok(())
+        }
+    }
+
+    impl FromValueOpt for PaymentMethodDetailsPaymentRecordUsBankAccount {
+        fn from_value(v: Value) -> Option<Self> {
+            stripe_types::miniserde_helpers::from_value_via_deserialize(v)
+        }
+    }
+};
+/// The type of entity that holds the account. This can be either 'individual' or 'company'.
+#[derive(Clone, Eq, PartialEq)]
+#[non_exhaustive]
+pub enum PaymentMethodDetailsPaymentRecordUsBankAccountAccountHolderType {
+    Company,
+    Individual,
+    /// An unrecognized value from Stripe. Should not be used as a request parameter.
+    Unknown(String),
+}
+impl PaymentMethodDetailsPaymentRecordUsBankAccountAccountHolderType {
+    pub fn as_str(&self) -> &str {
+        use PaymentMethodDetailsPaymentRecordUsBankAccountAccountHolderType::*;
+        match self {
+            Company => "company",
+            Individual => "individual",
+            Unknown(v) => v,
+        }
+    }
+}
+
+impl std::str::FromStr for PaymentMethodDetailsPaymentRecordUsBankAccountAccountHolderType {
+    type Err = std::convert::Infallible;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        use PaymentMethodDetailsPaymentRecordUsBankAccountAccountHolderType::*;
+        match s {
+            "company" => Ok(Company),
+            "individual" => Ok(Individual),
+            v => {
+                tracing::warn!(
+                    "Unknown value '{}' for enum '{}'",
+                    v,
+                    "PaymentMethodDetailsPaymentRecordUsBankAccountAccountHolderType"
+                );
+                Ok(Unknown(v.to_owned()))
+            }
+        }
+    }
+}
+impl std::fmt::Display for PaymentMethodDetailsPaymentRecordUsBankAccountAccountHolderType {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+#[cfg(not(feature = "redact-generated-debug"))]
+impl std::fmt::Debug for PaymentMethodDetailsPaymentRecordUsBankAccountAccountHolderType {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+#[cfg(feature = "redact-generated-debug")]
+impl std::fmt::Debug for PaymentMethodDetailsPaymentRecordUsBankAccountAccountHolderType {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.debug_struct(stringify!(PaymentMethodDetailsPaymentRecordUsBankAccountAccountHolderType))
+            .finish_non_exhaustive()
+    }
+}
+#[cfg(feature = "serialize")]
+impl serde::Serialize for PaymentMethodDetailsPaymentRecordUsBankAccountAccountHolderType {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        serializer.serialize_str(self.as_str())
+    }
+}
+impl miniserde::Deserialize for PaymentMethodDetailsPaymentRecordUsBankAccountAccountHolderType {
+    fn begin(out: &mut Option<Self>) -> &mut dyn miniserde::de::Visitor {
+        crate::Place::new(out)
+    }
+}
+
+impl miniserde::de::Visitor
+    for crate::Place<PaymentMethodDetailsPaymentRecordUsBankAccountAccountHolderType>
+{
+    fn string(&mut self, s: &str) -> miniserde::Result<()> {
+        use std::str::FromStr;
+        self.out = Some(
+            PaymentMethodDetailsPaymentRecordUsBankAccountAccountHolderType::from_str(s)
+                .expect("infallible"),
+        );
+        Ok(())
+    }
+}
+
+stripe_types::impl_from_val_with_from_str!(
+    PaymentMethodDetailsPaymentRecordUsBankAccountAccountHolderType
+);
+#[cfg(feature = "deserialize")]
+impl<'de> serde::Deserialize<'de>
+    for PaymentMethodDetailsPaymentRecordUsBankAccountAccountHolderType
+{
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        use std::str::FromStr;
+        let s: std::borrow::Cow<'de, str> = serde::Deserialize::deserialize(deserializer)?;
+        Ok(Self::from_str(&s).expect("infallible"))
+    }
+}
+/// The type of the bank account. This can be either 'checking' or 'savings'.
+#[derive(Clone, Eq, PartialEq)]
+#[non_exhaustive]
+pub enum PaymentMethodDetailsPaymentRecordUsBankAccountAccountType {
+    Checking,
+    Savings,
+    /// An unrecognized value from Stripe. Should not be used as a request parameter.
+    Unknown(String),
+}
+impl PaymentMethodDetailsPaymentRecordUsBankAccountAccountType {
+    pub fn as_str(&self) -> &str {
+        use PaymentMethodDetailsPaymentRecordUsBankAccountAccountType::*;
+        match self {
+            Checking => "checking",
+            Savings => "savings",
+            Unknown(v) => v,
+        }
+    }
+}
+
+impl std::str::FromStr for PaymentMethodDetailsPaymentRecordUsBankAccountAccountType {
+    type Err = std::convert::Infallible;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        use PaymentMethodDetailsPaymentRecordUsBankAccountAccountType::*;
+        match s {
+            "checking" => Ok(Checking),
+            "savings" => Ok(Savings),
+            v => {
+                tracing::warn!(
+                    "Unknown value '{}' for enum '{}'",
+                    v,
+                    "PaymentMethodDetailsPaymentRecordUsBankAccountAccountType"
+                );
+                Ok(Unknown(v.to_owned()))
+            }
+        }
+    }
+}
+impl std::fmt::Display for PaymentMethodDetailsPaymentRecordUsBankAccountAccountType {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+#[cfg(not(feature = "redact-generated-debug"))]
+impl std::fmt::Debug for PaymentMethodDetailsPaymentRecordUsBankAccountAccountType {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+#[cfg(feature = "redact-generated-debug")]
+impl std::fmt::Debug for PaymentMethodDetailsPaymentRecordUsBankAccountAccountType {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.debug_struct(stringify!(PaymentMethodDetailsPaymentRecordUsBankAccountAccountType))
+            .finish_non_exhaustive()
+    }
+}
+#[cfg(feature = "serialize")]
+impl serde::Serialize for PaymentMethodDetailsPaymentRecordUsBankAccountAccountType {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        serializer.serialize_str(self.as_str())
+    }
+}
+impl miniserde::Deserialize for PaymentMethodDetailsPaymentRecordUsBankAccountAccountType {
+    fn begin(out: &mut Option<Self>) -> &mut dyn miniserde::de::Visitor {
+        crate::Place::new(out)
+    }
+}
+
+impl miniserde::de::Visitor
+    for crate::Place<PaymentMethodDetailsPaymentRecordUsBankAccountAccountType>
+{
+    fn string(&mut self, s: &str) -> miniserde::Result<()> {
+        use std::str::FromStr;
+        self.out = Some(
+            PaymentMethodDetailsPaymentRecordUsBankAccountAccountType::from_str(s)
+                .expect("infallible"),
+        );
+        Ok(())
+    }
+}
+
+stripe_types::impl_from_val_with_from_str!(
+    PaymentMethodDetailsPaymentRecordUsBankAccountAccountType
+);
+#[cfg(feature = "deserialize")]
+impl<'de> serde::Deserialize<'de> for PaymentMethodDetailsPaymentRecordUsBankAccountAccountType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        use std::str::FromStr;
+        let s: std::borrow::Cow<'de, str> = serde::Deserialize::deserialize(deserializer)?;
+        Ok(Self::from_str(&s).expect("infallible"))
+    }
+}

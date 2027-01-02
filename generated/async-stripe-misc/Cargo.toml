@@ -31,32 +31,156 @@ async-stripe-shared = {path = "../../generated/async-stripe-shared", version = "
 serialize = ["async-stripe-types/serialize","async-stripe-shared/serialize"]
 deserialize = ["async-stripe-types/deserialize","async-stripe-shared/deserialize", "dep:serde_json"]
 redact-generated-debug = ["async-stripe-types/redact-generated-debug","async-stripe-shared/redact-generated-debug"]
-apple_pay_domain = []
-climate_order = []
-climate_product = []
-climate_supplier = []
-entitlements_active_entitlement = []
-entitlements_feature = []
-ephemeral_key = []
-exchange_rate = []
-financial_connections_account = []
-financial_connections_session = []
-financial_connections_transaction = []
-forwarding_request = []
-identity_verification_report = []
-identity_verification_session = []
-reporting_report_run = []
-reporting_report_type = []
-scheduled_query_run = []
-tax_association = []
-tax_calculation = []
-tax_location = []
-tax_registration = []
-tax_settings = []
-tax_transaction = []
-webhook_endpoint = []
+__account_types = ["async-stripe-shared/__account_types"]
+__apple_pay_domain_types = []
+__bank_account_types = ["async-stripe-shared/__bank_account_types"]
+__card_types = ["async-stripe-shared/__card_types"]
+__charge_types = ["async-stripe-shared/__charge_types"]
+__checkout_session_types = ["async-stripe-shared/__checkout_session_types"]
+__climate_order_types = []
+__climate_product_types = []
+__climate_supplier_types = []
+__confirmation_token_types = ["async-stripe-shared/__confirmation_token_types"]
+__credit_note_line_item_types = ["async-stripe-shared/__credit_note_line_item_types"]
+__credit_note_types = ["async-stripe-shared/__credit_note_types"]
+__customer_types = ["async-stripe-shared/__customer_types"]
+__entitlements_active_entitlement_summary_types = []
+__entitlements_active_entitlement_types = []
+__entitlements_feature_types = ["async-stripe-shared/__entitlements_feature_types"]
+__ephemeral_key_types = []
+__exchange_rate_types = []
+__financial_connections_account_types = []
+__financial_connections_authorization_types = []
+__financial_connections_session_types = ["async-stripe-shared/__financial_connections_session_types"]
+__financial_connections_transaction_types = []
+__forwarding_request_types = []
+__identity_verification_report_types = ["async-stripe-shared/__identity_verification_report_types"]
+__identity_verification_session_types = ["async-stripe-shared/__identity_verification_session_types"]
+__invoice_item_types = ["async-stripe-shared/__invoice_item_types"]
+__invoice_types = ["async-stripe-shared/__invoice_types"]
+__issuing_authorization_types = ["async-stripe-shared/__issuing_authorization_types"]
+__issuing_card_types = ["async-stripe-shared/__issuing_card_types"]
+__issuing_cardholder_types = ["async-stripe-shared/__issuing_cardholder_types"]
+__payment_intent_types = ["async-stripe-shared/__payment_intent_types"]
+__payment_link_types = ["async-stripe-shared/__payment_link_types"]
+__payment_method_types = ["async-stripe-shared/__payment_method_types"]
+__payment_source_types = ["async-stripe-shared/__payment_source_types"]
+__person_types = ["async-stripe-shared/__person_types"]
+__product_feature_types = ["async-stripe-shared/__product_feature_types"]
+__quote_types = ["async-stripe-shared/__quote_types"]
+__reporting_report_run_types = ["async-stripe-shared/__reporting_report_run_types"]
+__reporting_report_type_types = []
+__scheduled_query_run_types = ["async-stripe-shared/__scheduled_query_run_types"]
+__source_mandate_notification_types = ["async-stripe-shared/__source_mandate_notification_types"]
+__source_types = ["async-stripe-shared/__source_types"]
+__subscription_item_types = ["async-stripe-shared/__subscription_item_types"]
+__subscription_schedule_types = ["async-stripe-shared/__subscription_schedule_types"]
+__subscription_types = ["async-stripe-shared/__subscription_types"]
+__tax_association_types = []
+__tax_calculation_types = ["async-stripe-shared/__tax_calculation_types"]
+__tax_location_types = ["async-stripe-shared/__tax_location_types"]
+__tax_rate_types = ["async-stripe-shared/__tax_rate_types"]
+__tax_registration_types = []
+__tax_settings_types = ["async-stripe-shared/__tax_settings_types"]
+__tax_transaction_types = []
+__terminal_reader_types = ["async-stripe-shared/__terminal_reader_types"]
+__topup_types = ["async-stripe-shared/__topup_types"]
+__treasury_inbound_transfer_types = ["async-stripe-shared/__treasury_inbound_transfer_types"]
+__treasury_outbound_payment_types = ["async-stripe-shared/__treasury_outbound_payment_types"]
+__treasury_outbound_transfer_types = ["async-stripe-shared/__treasury_outbound_transfer_types"]
+__treasury_received_credit_types = ["async-stripe-shared/__treasury_received_credit_types"]
+__treasury_received_debit_types = ["async-stripe-shared/__treasury_received_debit_types"]
+__treasury_transaction_entry_types = ["async-stripe-shared/__treasury_transaction_entry_types"]
+__treasury_transaction_types = ["async-stripe-shared/__treasury_transaction_types"]
+__webhook_endpoint_types = []
+apple_pay_domain = ["__apple_pay_domain_types"]
+climate_order = ["__climate_order_types"]
+climate_product = ["__climate_product_types"]
+climate_supplier = ["__climate_supplier_types"]
+entitlements_active_entitlement = ["__entitlements_active_entitlement_types"]
+entitlements_feature = ["__entitlements_feature_types"]
+ephemeral_key = ["__ephemeral_key_types"]
+exchange_rate = ["__exchange_rate_types"]
+financial_connections_account = ["__financial_connections_account_types"]
+financial_connections_session = ["__financial_connections_session_types"]
+financial_connections_transaction = ["__financial_connections_transaction_types"]
+forwarding_request = ["__forwarding_request_types"]
+identity_verification_report = ["__identity_verification_report_types"]
+identity_verification_session = ["__identity_verification_session_types"]
+reporting_report_run = ["__reporting_report_run_types"]
+reporting_report_type = ["__reporting_report_type_types"]
+scheduled_query_run = ["__scheduled_query_run_types"]
+tax_association = ["__tax_association_types"]
+tax_calculation = ["__tax_calculation_types"]
+tax_location = ["__tax_location_types"]
+tax_registration = ["__tax_registration_types"]
+tax_settings = ["__tax_settings_types"]
+tax_transaction = ["__tax_transaction_types"]
+webhook_endpoint = ["__webhook_endpoint_types"]
 
-full = ["apple_pay_domain",
+full = ["__account_types",
+"__apple_pay_domain_types",
+"__bank_account_types",
+"__card_types",
+"__charge_types",
+"__checkout_session_types",
+"__climate_order_types",
+"__climate_product_types",
+"__climate_supplier_types",
+"__confirmation_token_types",
+"__credit_note_line_item_types",
+"__credit_note_types",
+"__customer_types",
+"__entitlements_active_entitlement_summary_types",
+"__entitlements_active_entitlement_types",
+"__entitlements_feature_types",
+"__ephemeral_key_types",
+"__exchange_rate_types",
+"__financial_connections_account_types",
+"__financial_connections_authorization_types",
+"__financial_connections_session_types",
+"__financial_connections_transaction_types",
+"__forwarding_request_types",
+"__identity_verification_report_types",
+"__identity_verification_session_types",
+"__invoice_item_types",
+"__invoice_types",
+"__issuing_authorization_types",
+"__issuing_card_types",
+"__issuing_cardholder_types",
+"__payment_intent_types",
+"__payment_link_types",
+"__payment_method_types",
+"__payment_source_types",
+"__person_types",
+"__product_feature_types",
+"__quote_types",
+"__reporting_report_run_types",
+"__reporting_report_type_types",
+"__scheduled_query_run_types",
+"__source_mandate_notification_types",
+"__source_types",
+"__subscription_item_types",
+"__subscription_schedule_types",
+"__subscription_types",
+"__tax_association_types",
+"__tax_calculation_types",
+"__tax_location_types",
+"__tax_rate_types",
+"__tax_registration_types",
+"__tax_settings_types",
+"__tax_transaction_types",
+"__terminal_reader_types",
+"__topup_types",
+"__treasury_inbound_transfer_types",
+"__treasury_outbound_payment_types",
+"__treasury_outbound_transfer_types",
+"__treasury_received_credit_types",
+"__treasury_received_debit_types",
+"__treasury_transaction_entry_types",
+"__treasury_transaction_types",
+"__webhook_endpoint_types",
+"apple_pay_domain",
 "climate_order",
 "climate_product",
 "climate_supplier",
@@ -80,7 +204,6 @@ full = ["apple_pay_domain",
 "tax_settings",
 "tax_transaction",
 "webhook_endpoint"]
-
 
 [package.metadata.docs.rs]
 features = ["full"]

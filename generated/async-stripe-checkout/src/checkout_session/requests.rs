@@ -27,7 +27,7 @@ struct ListCheckoutSessionBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     starting_after: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    status: Option<stripe_shared::CheckoutSessionStatus>,
+    status: Option<stripe_checkout::CheckoutSessionStatus>,
     #[serde(skip_serializing_if = "Option::is_none")]
     subscription: Option<String>,
 }
@@ -151,7 +151,7 @@ impl ListCheckoutSession {
         self
     }
     /// Only return the Checkout Sessions matching the given status.
-    pub fn status(mut self, status: impl Into<stripe_shared::CheckoutSessionStatus>) -> Self {
+    pub fn status(mut self, status: impl Into<stripe_checkout::CheckoutSessionStatus>) -> Self {
         self.inner.status = Some(status.into());
         self
     }
@@ -185,13 +185,14 @@ impl ListCheckoutSession {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_shared::CheckoutSession>> {
+    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_checkout::CheckoutSession>>
+    {
         stripe_client_core::ListPaginator::new_list("/checkout/sessions", &self.inner)
     }
 }
 
 impl StripeRequest for ListCheckoutSession {
-    type Output = stripe_types::List<stripe_shared::CheckoutSession>;
+    type Output = stripe_types::List<stripe_checkout::CheckoutSession>;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Get, "/checkout/sessions").query(&self.inner)
@@ -259,7 +260,7 @@ impl RetrieveCheckoutSession {
 }
 
 impl StripeRequest for RetrieveCheckoutSession {
-    type Output = stripe_shared::CheckoutSession;
+    type Output = stripe_checkout::CheckoutSession;
 
     fn build(&self) -> RequestBuilder {
         let session = &self.session;
@@ -391,7 +392,7 @@ struct CreateCheckoutSessionBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     automatic_tax: Option<CreateCheckoutSessionAutomaticTax>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    billing_address_collection: Option<stripe_shared::CheckoutSessionBillingAddressCollection>,
+    billing_address_collection: Option<stripe_checkout::CheckoutSessionBillingAddressCollection>,
     #[serde(skip_serializing_if = "Option::is_none")]
     branding_settings: Option<CreateCheckoutSessionBrandingSettings>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -431,19 +432,19 @@ struct CreateCheckoutSessionBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     line_items: Option<Vec<CreateCheckoutSessionLineItems>>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    locale: Option<stripe_shared::CheckoutSessionLocale>,
+    locale: Option<stripe_checkout::CheckoutSessionLocale>,
     #[serde(skip_serializing_if = "Option::is_none")]
     managed_payments: Option<CreateCheckoutSessionManagedPayments>,
     #[serde(skip_serializing_if = "Option::is_none")]
     metadata: Option<std::collections::HashMap<String, String>>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    mode: Option<stripe_shared::CheckoutSessionMode>,
+    mode: Option<stripe_checkout::CheckoutSessionMode>,
     #[serde(skip_serializing_if = "Option::is_none")]
     name_collection: Option<CreateCheckoutSessionNameCollection>,
     #[serde(skip_serializing_if = "Option::is_none")]
     optional_items: Option<Vec<CreateCheckoutSessionOptionalItems>>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    origin_context: Option<stripe_shared::CheckoutSessionOriginContext>,
+    origin_context: Option<stripe_checkout::CheckoutSessionOriginContext>,
     #[serde(skip_serializing_if = "Option::is_none")]
     payment_intent_data: Option<CreateCheckoutSessionPaymentIntentData>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -459,7 +460,7 @@ struct CreateCheckoutSessionBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     phone_number_collection: Option<CreateCheckoutSessionPhoneNumberCollection>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    redirect_on_completion: Option<stripe_shared::CheckoutSessionRedirectOnCompletion>,
+    redirect_on_completion: Option<stripe_checkout::CheckoutSessionRedirectOnCompletion>,
     #[serde(skip_serializing_if = "Option::is_none")]
     return_url: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -471,7 +472,7 @@ struct CreateCheckoutSessionBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     shipping_options: Option<Vec<CreateCheckoutSessionShippingOptions>>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    submit_type: Option<stripe_shared::CheckoutSessionSubmitType>,
+    submit_type: Option<stripe_checkout::CheckoutSessionSubmitType>,
     #[serde(skip_serializing_if = "Option::is_none")]
     subscription_data: Option<CreateCheckoutSessionSubscriptionData>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -479,7 +480,7 @@ struct CreateCheckoutSessionBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     tax_id_collection: Option<CreateCheckoutSessionTaxIdCollection>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    ui_mode: Option<stripe_shared::CheckoutSessionUiMode>,
+    ui_mode: Option<stripe_checkout::CheckoutSessionUiMode>,
     #[serde(skip_serializing_if = "Option::is_none")]
     wallet_options: Option<CreateCheckoutSessionWalletOptions>,
 }
@@ -17351,7 +17352,7 @@ impl CreateCheckoutSession {
     /// Specify whether Checkout should collect the customer's billing address. Defaults to `auto`.
     pub fn billing_address_collection(
         mut self,
-        billing_address_collection: impl Into<stripe_shared::CheckoutSessionBillingAddressCollection>,
+        billing_address_collection: impl Into<stripe_checkout::CheckoutSessionBillingAddressCollection>,
     ) -> Self {
         self.inner.billing_address_collection = Some(billing_address_collection.into());
         self
@@ -17524,7 +17525,7 @@ impl CreateCheckoutSession {
     }
     /// The IETF language tag of the locale Checkout is displayed in.
     /// If blank or `auto`, the browser's locale is used.
-    pub fn locale(mut self, locale: impl Into<stripe_shared::CheckoutSessionLocale>) -> Self {
+    pub fn locale(mut self, locale: impl Into<stripe_checkout::CheckoutSessionLocale>) -> Self {
         self.inner.locale = Some(locale.into());
         self
     }
@@ -17549,7 +17550,7 @@ impl CreateCheckoutSession {
     }
     /// The mode of the Checkout Session.
     /// Pass `subscription` if the Checkout Session includes at least one recurring item.
-    pub fn mode(mut self, mode: impl Into<stripe_shared::CheckoutSessionMode>) -> Self {
+    pub fn mode(mut self, mode: impl Into<stripe_checkout::CheckoutSessionMode>) -> Self {
         self.inner.mode = Some(mode.into());
         self
     }
@@ -17588,7 +17589,7 @@ impl CreateCheckoutSession {
     /// You can't set this parameter if `ui_mode` is `elements`.
     pub fn origin_context(
         mut self,
-        origin_context: impl Into<stripe_shared::CheckoutSessionOriginContext>,
+        origin_context: impl Into<stripe_checkout::CheckoutSessionOriginContext>,
     ) -> Self {
         self.inner.origin_context = Some(origin_context.into());
         self
@@ -17664,7 +17665,7 @@ impl CreateCheckoutSession {
     /// Defaults to `always`.
     pub fn redirect_on_completion(
         mut self,
-        redirect_on_completion: impl Into<stripe_shared::CheckoutSessionRedirectOnCompletion>,
+        redirect_on_completion: impl Into<stripe_checkout::CheckoutSessionRedirectOnCompletion>,
     ) -> Self {
         self.inner.redirect_on_completion = Some(redirect_on_completion.into());
         self
@@ -17717,7 +17718,7 @@ impl CreateCheckoutSession {
     /// You can't set this parameter if `ui_mode` is `elements`.
     pub fn submit_type(
         mut self,
-        submit_type: impl Into<stripe_shared::CheckoutSessionSubmitType>,
+        submit_type: impl Into<stripe_checkout::CheckoutSessionSubmitType>,
     ) -> Self {
         self.inner.submit_type = Some(submit_type.into());
         self
@@ -17748,7 +17749,7 @@ impl CreateCheckoutSession {
         self
     }
     /// The UI mode of the Session. Defaults to `hosted_page`.
-    pub fn ui_mode(mut self, ui_mode: impl Into<stripe_shared::CheckoutSessionUiMode>) -> Self {
+    pub fn ui_mode(mut self, ui_mode: impl Into<stripe_checkout::CheckoutSessionUiMode>) -> Self {
         self.inner.ui_mode = Some(ui_mode.into());
         self
     }
@@ -17785,7 +17786,7 @@ impl CreateCheckoutSession {
 }
 
 impl StripeRequest for CreateCheckoutSession {
-    type Output = stripe_shared::CheckoutSession;
+    type Output = stripe_checkout::CheckoutSession;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Post, "/checkout/sessions").form(&self.inner)
@@ -19186,7 +19187,7 @@ impl UpdateCheckoutSession {
 }
 
 impl StripeRequest for UpdateCheckoutSession {
-    type Output = stripe_shared::CheckoutSession;
+    type Output = stripe_checkout::CheckoutSession;
 
     fn build(&self) -> RequestBuilder {
         let session = &self.session;
@@ -19258,7 +19259,7 @@ impl ExpireCheckoutSession {
 }
 
 impl StripeRequest for ExpireCheckoutSession {
-    type Output = stripe_shared::CheckoutSession;
+    type Output = stripe_checkout::CheckoutSession;
 
     fn build(&self) -> RequestBuilder {
         let session = &self.session;

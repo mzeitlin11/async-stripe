@@ -170,7 +170,7 @@ impl RetrieveForwardingRequestBuilder {
 #[derive(serde::Serialize)]
 pub struct RetrieveForwardingRequest {
     inner: RetrieveForwardingRequestBuilder,
-    id: stripe_misc::ForwardingRequestId,
+    id: stripe_shared::ForwardingRequestId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for RetrieveForwardingRequest {
@@ -180,7 +180,7 @@ impl std::fmt::Debug for RetrieveForwardingRequest {
 }
 impl RetrieveForwardingRequest {
     /// Construct a new `RetrieveForwardingRequest`.
-    pub fn new(id: impl Into<stripe_misc::ForwardingRequestId>) -> Self {
+    pub fn new(id: impl Into<stripe_shared::ForwardingRequestId>) -> Self {
         Self { id: id.into(), inner: RetrieveForwardingRequestBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.

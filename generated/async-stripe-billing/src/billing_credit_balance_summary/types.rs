@@ -8,7 +8,10 @@ pub struct BillingCreditBalanceSummary {
     /// If a customer only has credit grants in a single currency, then this will have a single balance entry.
     pub balances: Vec<stripe_billing::CreditBalance>,
     /// The customer the balance is for.
-    pub customer: stripe_types::Expandable<stripe_shared::Customer>,
+    ///
+    /// The object may have been deleted since, and then cannot be read if expanded.
+    /// See `ExpandError::Deleted`.
+    pub customer: stripe_types::Expandable<stripe_shared::CustomerId>,
     /// The account the balance is for.
     pub customer_account: Option<String>,
     /// If the object exists in live mode, the value is `true`.
@@ -24,7 +27,7 @@ impl std::fmt::Debug for BillingCreditBalanceSummary {
 #[doc(hidden)]
 pub struct BillingCreditBalanceSummaryBuilder {
     balances: Option<Vec<stripe_billing::CreditBalance>>,
-    customer: Option<stripe_types::Expandable<stripe_shared::Customer>>,
+    customer: Option<stripe_types::Expandable<stripe_shared::CustomerId>>,
     customer_account: Option<Option<String>>,
     livemode: Option<bool>,
 }
@@ -40,8 +43,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -106,10 +109,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for BillingCreditBalanceSummary {
-        type Builder = BillingCreditBalanceSummaryBuilder;
     }
 
     impl FromValueOpt for BillingCreditBalanceSummary {

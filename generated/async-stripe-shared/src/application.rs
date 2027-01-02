@@ -30,8 +30,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -91,10 +91,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for Application {
-        type Builder = ApplicationBuilder;
-    }
-
     impl FromValueOpt for Application {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -115,6 +111,7 @@ impl serde::Serialize for Application {
 }
 impl stripe_types::Object for Application {
     type Id = stripe_shared::ApplicationId;
+    const OBJECT_TYPE: Option<&'static str> = Some("application");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -123,4 +120,4 @@ impl stripe_types::Object for Application {
         self.id
     }
 }
-stripe_types::def_id!(ApplicationId);
+impl stripe_types::ExpandsTo<Application> for stripe_shared::ApplicationId {}

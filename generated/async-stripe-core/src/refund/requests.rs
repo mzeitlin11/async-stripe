@@ -125,13 +125,13 @@ impl ListRefund {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_shared::Refund>> {
+    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_core::Refund>> {
         stripe_client_core::ListPaginator::new_list("/refunds", &self.inner)
     }
 }
 
 impl StripeRequest for ListRefund {
-    type Output = stripe_types::List<stripe_shared::Refund>;
+    type Output = stripe_types::List<stripe_core::Refund>;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Get, "/refunds").query(&self.inner)
@@ -199,7 +199,7 @@ impl RetrieveRefund {
 }
 
 impl StripeRequest for RetrieveRefund {
-    type Output = stripe_shared::Refund;
+    type Output = stripe_core::Refund;
 
     fn build(&self) -> RequestBuilder {
         let refund = &self.refund;
@@ -524,7 +524,7 @@ impl CreateRefund {
 }
 
 impl StripeRequest for CreateRefund {
-    type Output = stripe_shared::Refund;
+    type Output = stripe_core::Refund;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Post, "/refunds").form(&self.inner)
@@ -608,7 +608,7 @@ impl UpdateRefund {
 }
 
 impl StripeRequest for UpdateRefund {
-    type Output = stripe_shared::Refund;
+    type Output = stripe_core::Refund;
 
     fn build(&self) -> RequestBuilder {
         let refund = &self.refund;
@@ -680,7 +680,7 @@ impl CancelRefund {
 }
 
 impl StripeRequest for CancelRefund {
-    type Output = stripe_shared::Refund;
+    type Output = stripe_core::Refund;
 
     fn build(&self) -> RequestBuilder {
         let refund = &self.refund;
@@ -750,7 +750,7 @@ impl ExpireRefund {
 }
 
 impl StripeRequest for ExpireRefund {
-    type Output = stripe_shared::Refund;
+    type Output = stripe_core::Refund;
 
     fn build(&self) -> RequestBuilder {
         let refund = &self.refund;

@@ -14,7 +14,7 @@ pub struct SourceMandateNotification {
     /// Time at which the object was created. Measured in seconds since the Unix epoch.
     pub created: stripe_types::Timestamp,
     /// Unique identifier for the object.
-    pub id: stripe_payment::SourceMandateNotificationId,
+    pub id: stripe_shared::SourceMandateNotificationId,
     /// If the object exists in live mode, the value is `true`.
     /// If the object exists in test mode, the value is `false`.
     pub livemode: bool,
@@ -41,7 +41,7 @@ pub struct SourceMandateNotificationBuilder {
     amount: Option<Option<i64>>,
     bacs_debit: Option<Option<stripe_payment::SourceMandateNotificationBacsDebitData>>,
     created: Option<stripe_types::Timestamp>,
-    id: Option<stripe_payment::SourceMandateNotificationId>,
+    id: Option<stripe_shared::SourceMandateNotificationId>,
     livemode: Option<bool>,
     reason: Option<String>,
     sepa_debit: Option<Option<stripe_payment::SourceMandateNotificationSepaDebitData>>,
@@ -61,8 +61,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -167,10 +167,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for SourceMandateNotification {
-        type Builder = SourceMandateNotificationBuilder;
-    }
-
     impl FromValueOpt for SourceMandateNotification {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -199,7 +195,8 @@ impl serde::Serialize for SourceMandateNotification {
     }
 }
 impl stripe_types::Object for SourceMandateNotification {
-    type Id = stripe_payment::SourceMandateNotificationId;
+    type Id = stripe_shared::SourceMandateNotificationId;
+    const OBJECT_TYPE: Option<&'static str> = Some("source_mandate_notification");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -208,4 +205,7 @@ impl stripe_types::Object for SourceMandateNotification {
         self.id
     }
 }
-stripe_types::def_id!(SourceMandateNotificationId);
+impl stripe_types::ExpandsTo<SourceMandateNotification>
+    for stripe_shared::SourceMandateNotificationId
+{
+}

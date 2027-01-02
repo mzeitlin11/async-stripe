@@ -42,7 +42,7 @@ impl DeleteProduct {
 }
 
 impl StripeRequest for DeleteProduct {
-    type Output = stripe_shared::DeletedProduct;
+    type Output = stripe_product::DeletedProduct;
 
     fn build(&self) -> RequestBuilder {
         let id = &self.id;
@@ -71,7 +71,7 @@ struct ListProductBuilder {
     starting_after: Option<String>,
     #[serde(rename = "type")]
     #[serde(skip_serializing_if = "Option::is_none")]
-    type_: Option<stripe_shared::ProductType>,
+    type_: Option<stripe_product::ProductType>,
     #[serde(skip_serializing_if = "Option::is_none")]
     url: Option<String>,
 }
@@ -163,7 +163,7 @@ impl ListProduct {
         self
     }
     /// Only return products of this type.
-    pub fn type_(mut self, type_: impl Into<stripe_shared::ProductType>) -> Self {
+    pub fn type_(mut self, type_: impl Into<stripe_product::ProductType>) -> Self {
         self.inner.type_ = Some(type_.into());
         self
     }
@@ -197,13 +197,13 @@ impl ListProduct {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_shared::Product>> {
+    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_product::Product>> {
         stripe_client_core::ListPaginator::new_list("/products", &self.inner)
     }
 }
 
 impl StripeRequest for ListProduct {
-    type Output = stripe_types::List<stripe_shared::Product>;
+    type Output = stripe_types::List<stripe_product::Product>;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Get, "/products").query(&self.inner)
@@ -272,7 +272,7 @@ impl RetrieveProduct {
 }
 
 impl StripeRequest for RetrieveProduct {
-    type Output = stripe_shared::Product;
+    type Output = stripe_product::Product;
 
     fn build(&self) -> RequestBuilder {
         let id = &self.id;
@@ -363,13 +363,13 @@ impl SearchProduct {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::SearchList<stripe_shared::Product>> {
+    ) -> stripe_client_core::ListPaginator<stripe_types::SearchList<stripe_product::Product>> {
         stripe_client_core::ListPaginator::new_search_list("/products/search", &self.inner)
     }
 }
 
 impl StripeRequest for SearchProduct {
-    type Output = stripe_types::SearchList<stripe_shared::Product>;
+    type Output = stripe_types::SearchList<stripe_product::Product>;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Get, "/products/search").query(&self.inner)
@@ -408,7 +408,7 @@ struct CreateProductBuilder {
     tax_details: Option<TaxDetails>,
     #[serde(rename = "type")]
     #[serde(skip_serializing_if = "Option::is_none")]
-    type_: Option<stripe_shared::ProductType>,
+    type_: Option<stripe_product::ProductType>,
     #[serde(skip_serializing_if = "Option::is_none")]
     unit_label: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -989,7 +989,7 @@ impl CreateProduct {
     /// Defaults to `service` if not explicitly specified, enabling use of this product with Subscriptions and Plans.
     /// Set this parameter to `good` to use this product with Orders and SKUs.
     /// On API versions before `2018-02-05`, this field defaults to `good` for compatibility reasons.
-    pub fn type_(mut self, type_: impl Into<stripe_shared::ProductType>) -> Self {
+    pub fn type_(mut self, type_: impl Into<stripe_product::ProductType>) -> Self {
         self.inner.type_ = Some(type_.into());
         self
     }
@@ -1024,7 +1024,7 @@ impl CreateProduct {
 }
 
 impl StripeRequest for CreateProduct {
-    type Output = stripe_shared::Product;
+    type Output = stripe_product::Product;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Post, "/products").form(&self.inner)
@@ -1228,7 +1228,7 @@ impl UpdateProduct {
 }
 
 impl StripeRequest for UpdateProduct {
-    type Output = stripe_shared::Product;
+    type Output = stripe_product::Product;
 
     fn build(&self) -> RequestBuilder {
         let id = &self.id;

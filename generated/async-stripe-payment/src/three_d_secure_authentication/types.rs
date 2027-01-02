@@ -23,7 +23,7 @@ pub struct ThreeDSecureAuthentication {
     pub flow_preference: Option<stripe_payment::ThreeDSecureStandaloneResourceFlowPreference>,
     pub future_usage: Option<stripe_payment::ThreeDSecureStandaloneResourceFutureUsage>,
     /// Unique identifier for the object.
-    pub id: stripe_payment::ThreeDSecureAuthenticationId,
+    pub id: stripe_shared::ThreeDSecureAuthenticationId,
     /// If the object exists in live mode, the value is `true`.
     /// If the object exists in test mode, the value is `false`.
     pub livemode: bool,
@@ -36,7 +36,7 @@ pub struct ThreeDSecureAuthentication {
     pub outcome: Option<ThreeDSecureAuthenticationOutcome>,
     pub outcome_details: Option<stripe_payment::ThreeDSecureStandaloneResourceOutcomeDetails>,
     /// ID of the payment method (a PaymentMethod object) to attach to this 3DS Authentication.
-    pub payment_method: stripe_types::Expandable<stripe_shared::PaymentMethod>,
+    pub payment_method: stripe_types::Expandable<stripe_shared::PaymentMethodId>,
     /// The reason for invoking this 3DS Authentication.
     pub reason: Option<stripe_payment::ThreeDSecureAuthenticationReason>,
     pub shipping_address: Option<stripe_payment::ThreeDSecureStandaloneResourceShippingAddress>,
@@ -61,13 +61,13 @@ pub struct ThreeDSecureAuthenticationBuilder {
     fingerprinting_url: Option<Option<String>>,
     flow_preference: Option<Option<stripe_payment::ThreeDSecureStandaloneResourceFlowPreference>>,
     future_usage: Option<Option<stripe_payment::ThreeDSecureStandaloneResourceFutureUsage>>,
-    id: Option<stripe_payment::ThreeDSecureAuthenticationId>,
+    id: Option<stripe_shared::ThreeDSecureAuthenticationId>,
     livemode: Option<bool>,
     message_category: Option<stripe_payment::ThreeDSecureAuthenticationMessageCategory>,
     metadata: Option<Option<std::collections::HashMap<String, String>>>,
     outcome: Option<Option<ThreeDSecureAuthenticationOutcome>>,
     outcome_details: Option<Option<stripe_payment::ThreeDSecureStandaloneResourceOutcomeDetails>>,
-    payment_method: Option<stripe_types::Expandable<stripe_shared::PaymentMethod>>,
+    payment_method: Option<stripe_types::Expandable<stripe_shared::PaymentMethodId>>,
     reason: Option<Option<stripe_payment::ThreeDSecureAuthenticationReason>>,
     shipping_address: Option<Option<stripe_payment::ThreeDSecureStandaloneResourceShippingAddress>>,
     status: Option<stripe_payment::ThreeDSecureAuthenticationStatus>,
@@ -84,8 +84,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -224,10 +224,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for ThreeDSecureAuthentication {
-        type Builder = ThreeDSecureAuthenticationBuilder;
     }
 
     impl FromValueOpt for ThreeDSecureAuthentication {
@@ -382,7 +378,8 @@ impl<'de> serde::Deserialize<'de> for ThreeDSecureAuthenticationOutcome {
     }
 }
 impl stripe_types::Object for ThreeDSecureAuthentication {
-    type Id = stripe_payment::ThreeDSecureAuthenticationId;
+    type Id = stripe_shared::ThreeDSecureAuthenticationId;
+    const OBJECT_TYPE: Option<&'static str> = Some("three_d_secure.authentication");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -391,7 +388,10 @@ impl stripe_types::Object for ThreeDSecureAuthentication {
         self.id
     }
 }
-stripe_types::def_id!(ThreeDSecureAuthenticationId);
+impl stripe_types::ExpandsTo<ThreeDSecureAuthentication>
+    for stripe_shared::ThreeDSecureAuthenticationId
+{
+}
 #[derive(Clone, Eq, PartialEq)]
 #[non_exhaustive]
 pub enum ThreeDSecureAuthenticationDirectoryServer {

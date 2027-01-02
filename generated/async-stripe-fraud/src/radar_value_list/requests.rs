@@ -8,7 +8,7 @@ use stripe_client_core::{
 #[cfg_attr(not(feature = "redact-generated-debug"), derive(Debug))]
 #[derive(serde::Serialize)]
 pub struct DeleteRadarValueList {
-    value_list: stripe_fraud::RadarValueListId,
+    value_list: stripe_shared::RadarValueListId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for DeleteRadarValueList {
@@ -18,7 +18,7 @@ impl std::fmt::Debug for DeleteRadarValueList {
 }
 impl DeleteRadarValueList {
     /// Construct a new `DeleteRadarValueList`.
-    pub fn new(value_list: impl Into<stripe_fraud::RadarValueListId>) -> Self {
+    pub fn new(value_list: impl Into<stripe_shared::RadarValueListId>) -> Self {
         Self { value_list: value_list.into() }
     }
 }
@@ -206,7 +206,7 @@ impl RetrieveRadarValueListBuilder {
 #[derive(serde::Serialize)]
 pub struct RetrieveRadarValueList {
     inner: RetrieveRadarValueListBuilder,
-    value_list: stripe_fraud::RadarValueListId,
+    value_list: stripe_shared::RadarValueListId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for RetrieveRadarValueList {
@@ -216,7 +216,7 @@ impl std::fmt::Debug for RetrieveRadarValueList {
 }
 impl RetrieveRadarValueList {
     /// Construct a new `RetrieveRadarValueList`.
-    pub fn new(value_list: impl Into<stripe_fraud::RadarValueListId>) -> Self {
+    pub fn new(value_list: impl Into<stripe_shared::RadarValueListId>) -> Self {
         Self { value_list: value_list.into(), inner: RetrieveRadarValueListBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.
@@ -381,7 +381,7 @@ impl UpdateRadarValueListBuilder {
 #[derive(serde::Serialize)]
 pub struct UpdateRadarValueList {
     inner: UpdateRadarValueListBuilder,
-    value_list: stripe_fraud::RadarValueListId,
+    value_list: stripe_shared::RadarValueListId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for UpdateRadarValueList {
@@ -391,7 +391,7 @@ impl std::fmt::Debug for UpdateRadarValueList {
 }
 impl UpdateRadarValueList {
     /// Construct a new `UpdateRadarValueList`.
-    pub fn new(value_list: impl Into<stripe_fraud::RadarValueListId>) -> Self {
+    pub fn new(value_list: impl Into<stripe_shared::RadarValueListId>) -> Self {
         Self { value_list: value_list.into(), inner: UpdateRadarValueListBuilder::new() }
     }
     /// The name of the value list for use in rules.

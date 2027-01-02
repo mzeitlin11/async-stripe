@@ -64,7 +64,7 @@ impl RetrieveCashBalance {
 }
 
 impl StripeRequest for RetrieveCashBalance {
-    type Output = stripe_shared::CashBalance;
+    type Output = stripe_core::CashBalance;
 
     fn build(&self) -> RequestBuilder {
         let customer = &self.customer;
@@ -246,7 +246,7 @@ impl UpdateCashBalance {
 }
 
 impl StripeRequest for UpdateCashBalance {
-    type Output = stripe_shared::CashBalance;
+    type Output = stripe_core::CashBalance;
 
     fn build(&self) -> RequestBuilder {
         let customer = &self.customer;

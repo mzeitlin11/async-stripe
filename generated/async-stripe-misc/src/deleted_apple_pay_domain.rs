@@ -5,7 +5,7 @@ pub struct DeletedApplePayDomain {
     #[allow(dead_code)]
     deleted: stripe_types::AlwaysTrue,
     /// Unique identifier for the object.
-    pub id: stripe_misc::ApplePayDomainId,
+    pub id: stripe_shared::ApplePayDomainId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for DeletedApplePayDomain {
@@ -16,7 +16,7 @@ impl std::fmt::Debug for DeletedApplePayDomain {
 #[doc(hidden)]
 pub struct DeletedApplePayDomainBuilder {
     deleted: Option<stripe_types::AlwaysTrue>,
-    id: Option<stripe_misc::ApplePayDomainId>,
+    id: Option<stripe_shared::ApplePayDomainId>,
 }
 
 #[allow(
@@ -30,8 +30,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -91,10 +91,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for DeletedApplePayDomain {
-        type Builder = DeletedApplePayDomainBuilder;
-    }
-
     impl FromValueOpt for DeletedApplePayDomain {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -114,7 +110,8 @@ impl serde::Serialize for DeletedApplePayDomain {
     }
 }
 impl stripe_types::Object for DeletedApplePayDomain {
-    type Id = stripe_misc::ApplePayDomainId;
+    type Id = stripe_shared::ApplePayDomainId;
+    const OBJECT_TYPE: Option<&'static str> = Some("apple_pay_domain");
     fn id(&self) -> &Self::Id {
         &self.id
     }

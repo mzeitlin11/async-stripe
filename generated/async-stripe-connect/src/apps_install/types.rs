@@ -31,7 +31,7 @@ pub struct AppsInstall {
     /// The endpoint URLs requested by the latest app version that the installer has not authorized.
     pub endpoints_pending: Vec<String>,
     /// Unique identifier for the object.
-    pub id: stripe_connect::AppsInstallId,
+    pub id: stripe_shared::AppsInstallId,
     /// If the object exists in live mode, the value is `true`.
     /// If the object exists in test mode, the value is `false`.
     pub livemode: bool,
@@ -63,7 +63,7 @@ pub struct AppsInstallBuilder {
     created_by: Option<Option<String>>,
     endpoints_granted: Option<Vec<String>>,
     endpoints_pending: Option<Vec<String>>,
-    id: Option<stripe_connect::AppsInstallId>,
+    id: Option<stripe_shared::AppsInstallId>,
     livemode: Option<bool>,
     permissions_granted: Option<Vec<String>>,
     permissions_pending: Option<Vec<String>>,
@@ -81,8 +81,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -209,10 +209,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for AppsInstall {
-        type Builder = AppsInstallBuilder;
     }
 
     impl FromValueOpt for AppsInstall {
@@ -347,7 +343,8 @@ impl<'de> serde::Deserialize<'de> for AppsInstallChannel {
     }
 }
 impl stripe_types::Object for AppsInstall {
-    type Id = stripe_connect::AppsInstallId;
+    type Id = stripe_shared::AppsInstallId;
+    const OBJECT_TYPE: Option<&'static str> = Some("apps.install");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -356,7 +353,7 @@ impl stripe_types::Object for AppsInstall {
         self.id
     }
 }
-stripe_types::def_id!(AppsInstallId);
+impl stripe_types::ExpandsTo<AppsInstall> for stripe_shared::AppsInstallId {}
 #[derive(Clone, Eq, PartialEq)]
 #[non_exhaustive]
 pub enum AppsInstallStatus {

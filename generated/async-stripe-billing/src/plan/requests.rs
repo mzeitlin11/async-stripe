@@ -40,7 +40,7 @@ impl DeletePlan {
 }
 
 impl StripeRequest for DeletePlan {
-    type Output = stripe_shared::DeletedPlan;
+    type Output = stripe_billing::DeletedPlan;
 
     fn build(&self) -> RequestBuilder {
         let plan = &self.plan;
@@ -169,13 +169,13 @@ impl ListPlan {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_shared::Plan>> {
+    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_billing::Plan>> {
         stripe_client_core::ListPaginator::new_list("/plans", &self.inner)
     }
 }
 
 impl StripeRequest for ListPlan {
-    type Output = stripe_types::List<stripe_shared::Plan>;
+    type Output = stripe_types::List<stripe_billing::Plan>;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Get, "/plans").query(&self.inner)
@@ -243,7 +243,7 @@ impl RetrievePlan {
 }
 
 impl StripeRequest for RetrievePlan {
-    type Output = stripe_shared::Plan;
+    type Output = stripe_billing::Plan;
 
     fn build(&self) -> RequestBuilder {
         let plan = &self.plan;
@@ -261,13 +261,13 @@ struct CreatePlanBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     amount_decimal: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    billing_scheme: Option<stripe_shared::PlanBillingScheme>,
+    billing_scheme: Option<stripe_billing::PlanBillingScheme>,
     currency: stripe_types::Currency,
     #[serde(skip_serializing_if = "Option::is_none")]
     expand: Option<Vec<String>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     id: Option<String>,
-    interval: stripe_shared::PlanInterval,
+    interval: stripe_billing::PlanInterval,
     #[serde(skip_serializing_if = "Option::is_none")]
     interval_count: Option<u64>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -281,13 +281,13 @@ struct CreatePlanBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     tiers: Option<Vec<CreatePlanTiers>>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    tiers_mode: Option<stripe_shared::PlanTiersMode>,
+    tiers_mode: Option<stripe_billing::PlanTiersMode>,
     #[serde(skip_serializing_if = "Option::is_none")]
     transform_usage: Option<CreatePlanTransformUsage>,
     #[serde(skip_serializing_if = "Option::is_none")]
     trial_period_days: Option<u32>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    usage_type: Option<stripe_shared::PlanUsageType>,
+    usage_type: Option<stripe_billing::PlanUsageType>,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for CreatePlanBuilder {
@@ -298,7 +298,7 @@ impl std::fmt::Debug for CreatePlanBuilder {
 impl CreatePlanBuilder {
     fn new(
         currency: impl Into<stripe_types::Currency>,
-        interval: impl Into<stripe_shared::PlanInterval>,
+        interval: impl Into<stripe_billing::PlanInterval>,
     ) -> Self {
         Self {
             active: None,
@@ -599,7 +599,7 @@ impl CreatePlan {
     /// Construct a new `CreatePlan`.
     pub fn new(
         currency: impl Into<stripe_types::Currency>,
-        interval: impl Into<stripe_shared::PlanInterval>,
+        interval: impl Into<stripe_billing::PlanInterval>,
     ) -> Self {
         Self { inner: CreatePlanBuilder::new(currency.into(), interval.into()) }
     }
@@ -625,7 +625,7 @@ impl CreatePlan {
     /// `tiered` indicates that the unit pricing will be computed using a tiering strategy as defined using the `tiers` and `tiers_mode` attributes.
     pub fn billing_scheme(
         mut self,
-        billing_scheme: impl Into<stripe_shared::PlanBillingScheme>,
+        billing_scheme: impl Into<stripe_billing::PlanBillingScheme>,
     ) -> Self {
         self.inner.billing_scheme = Some(billing_scheme.into());
         self
@@ -684,7 +684,7 @@ impl CreatePlan {
     }
     /// Defines if the tiering price should be `graduated` or `volume` based.
     /// In `volume`-based tiering, the maximum quantity within a period determines the per unit price, in `graduated` tiering pricing can successively change as the quantity grows.
-    pub fn tiers_mode(mut self, tiers_mode: impl Into<stripe_shared::PlanTiersMode>) -> Self {
+    pub fn tiers_mode(mut self, tiers_mode: impl Into<stripe_billing::PlanTiersMode>) -> Self {
         self.inner.tiers_mode = Some(tiers_mode.into());
         self
     }
@@ -704,7 +704,7 @@ impl CreatePlan {
     /// `licensed` automatically bills the `quantity` set when adding it to a subscription.
     /// `metered` aggregates the total usage based on usage records.
     /// Defaults to `licensed`.
-    pub fn usage_type(mut self, usage_type: impl Into<stripe_shared::PlanUsageType>) -> Self {
+    pub fn usage_type(mut self, usage_type: impl Into<stripe_billing::PlanUsageType>) -> Self {
         self.inner.usage_type = Some(usage_type.into());
         self
     }
@@ -728,7 +728,7 @@ impl CreatePlan {
 }
 
 impl StripeRequest for CreatePlan {
-    type Output = stripe_shared::Plan;
+    type Output = stripe_billing::Plan;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Post, "/plans").form(&self.inner)
@@ -847,7 +847,7 @@ impl UpdatePlan {
 }
 
 impl StripeRequest for UpdatePlan {
-    type Output = stripe_shared::Plan;
+    type Output = stripe_billing::Plan;
 
     fn build(&self) -> RequestBuilder {
         let plan = &self.plan;

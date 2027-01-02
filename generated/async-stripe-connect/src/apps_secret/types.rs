@@ -22,7 +22,7 @@ pub struct AppsSecret {
     /// The Unix timestamp for the expiry time of the secret, after which the secret deletes.
     pub expires_at: Option<stripe_types::Timestamp>,
     /// Unique identifier for the object.
-    pub id: stripe_connect::AppsSecretId,
+    pub id: stripe_shared::AppsSecretId,
     /// If the object exists in live mode, the value is `true`.
     /// If the object exists in test mode, the value is `false`.
     pub livemode: bool,
@@ -43,7 +43,7 @@ pub struct AppsSecretBuilder {
     created: Option<stripe_types::Timestamp>,
     deleted: Option<Option<bool>>,
     expires_at: Option<Option<stripe_types::Timestamp>>,
-    id: Option<stripe_connect::AppsSecretId>,
+    id: Option<stripe_shared::AppsSecretId>,
     livemode: Option<bool>,
     name: Option<String>,
     payload: Option<Option<String>>,
@@ -61,8 +61,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -155,10 +155,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for AppsSecret {
-        type Builder = AppsSecretBuilder;
-    }
-
     impl FromValueOpt for AppsSecret {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -184,7 +180,8 @@ impl serde::Serialize for AppsSecret {
     }
 }
 impl stripe_types::Object for AppsSecret {
-    type Id = stripe_connect::AppsSecretId;
+    type Id = stripe_shared::AppsSecretId;
+    const OBJECT_TYPE: Option<&'static str> = Some("apps.secret");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -193,4 +190,4 @@ impl stripe_types::Object for AppsSecret {
         self.id
     }
 }
-stripe_types::def_id!(AppsSecretId);
+impl stripe_types::ExpandsTo<AppsSecret> for stripe_shared::AppsSecretId {}

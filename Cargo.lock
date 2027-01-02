@@ -490,8 +490,22 @@ name = "async-stripe"
 version = "1.0.0-rc.10"
 dependencies = [
  "async-std",
+ "async-stripe-billing",
+ "async-stripe-checkout",
  "async-stripe-client-core",
+ "async-stripe-connect",
+ "async-stripe-core",
+ "async-stripe-fraud",
+ "async-stripe-issuing",
+ "async-stripe-misc",
+ "async-stripe-payment",
+ "async-stripe-product",
+ "async-stripe-reserve",
  "async-stripe-shared",
+ "async-stripe-terminal",
+ "async-stripe-treasury",
+ "async-stripe-types",
+ "async-stripe-webhook",
  "bytes 1.12.2",
  "http-body-util",
  "http-types",
@@ -572,7 +586,9 @@ dependencies = [
 name = "async-stripe-core"
 version = "1.0.0-rc.10"
 dependencies = [
+ "async-stripe-billing",
  "async-stripe-client-core",
+ "async-stripe-payment",
  "async-stripe-shared",
  "async-stripe-types",
  "miniserde",
@@ -707,6 +723,7 @@ name = "async-stripe-terminal"
 version = "1.0.0-rc.10"
 dependencies = [
  "async-stripe-client-core",
+ "async-stripe-payment",
  "async-stripe-shared",
  "async-stripe-types",
  "miniserde",
@@ -752,6 +769,7 @@ name = "async-stripe-treasury"
 version = "1.0.0-rc.10"
 dependencies = [
  "async-stripe-client-core",
+ "async-stripe-issuing",
  "async-stripe-shared",
  "async-stripe-types",
  "miniserde",
@@ -781,8 +799,10 @@ dependencies = [
  "async-stripe-connect",
  "async-stripe-core",
  "async-stripe-fraud",
+ "async-stripe-issuing",
  "async-stripe-misc",
  "async-stripe-payment",
+ "async-stripe-product",
  "async-stripe-reserve",
  "async-stripe-shared",
  "async-stripe-terminal",
@@ -950,6 +970,38 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5"
 
 [[package]]
+name = "bench-app-customer"
+version = "0.0.0"
+dependencies = [
+ "async-stripe",
+ "tokio",
+]
+
+[[package]]
+name = "bench-app-saas"
+version = "0.0.0"
+dependencies = [
+ "async-stripe",
+ "tokio",
+]
+
+[[package]]
+name = "bench-app-ten-resources"
+version = "0.0.0"
+dependencies = [
+ "async-stripe",
+ "futures-util",
+ "tokio",
+]
+
+[[package]]
+name = "bench-app-webhook"
+version = "0.0.0"
+dependencies = [
+ "async-stripe-webhook",
+]
+
+[[package]]
 name = "bench-deser-many"
 version = "0.0.0"
 dependencies = [
@@ -970,7 +1022,7 @@ dependencies = [
 name = "bench-minimal"
 version = "0.0.0"
 dependencies = [
- "async-stripe-shared",
+ "async-stripe-core",
  "miniserde",
 ]
 
@@ -978,7 +1030,9 @@ dependencies = [
 name = "bench-poly"
 version = "0.0.0"
 dependencies = [
- "async-stripe-shared",
+ "async-stripe-connect",
+ "async-stripe-core",
+ "async-stripe-payment",
  "miniserde",
 ]
 
@@ -1683,13 +1737,6 @@ name = "endpoints"
 version = "0.1.0"
 dependencies = [
  "async-stripe",
- "async-stripe-billing",
- "async-stripe-checkout",
- "async-stripe-connect",
- "async-stripe-core",
- "async-stripe-payment",
- "async-stripe-product",
- "async-stripe-types",
  "futures-util",
  "tokio",
 ]
@@ -1715,13 +1762,6 @@ name = "errors"
 version = "0.1.0"
 dependencies = [
  "async-stripe",
- "async-stripe-billing",
- "async-stripe-checkout",
- "async-stripe-connect",
- "async-stripe-core",
- "async-stripe-payment",
- "async-stripe-product",
- "async-stripe-types",
  "futures-util",
  "tokio",
  "tracing",
@@ -2951,7 +2991,6 @@ name = "pagination"
 version = "0.1.0"
 dependencies = [
  "async-stripe",
- "async-stripe-core",
  "futures-util",
  "tokio",
 ]
@@ -4629,8 +4668,6 @@ name = "webhook-actix"
 version = "0.1.0"
 dependencies = [
  "actix-web",
- "async-stripe-checkout",
- "async-stripe-connect",
  "async-stripe-webhook",
 ]
 
@@ -4647,7 +4684,6 @@ dependencies = [
 name = "webhook-rocket"
 version = "0.1.0"
 dependencies = [
- "async-stripe-checkout",
  "async-stripe-webhook",
  "rocket",
 ]

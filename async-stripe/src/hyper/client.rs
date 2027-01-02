@@ -162,7 +162,7 @@ impl Client {
                         })?;
                         last_error = from_str(str)
                             .map(|e: stripe_shared::Error| {
-                                StripeError::Stripe(e.error, status.as_u16())
+                                StripeError::Stripe(Box::new(e.error), status.as_u16())
                             })
                             .unwrap_or_else(|_| {
                                 StripeError::JSONDeserialize(

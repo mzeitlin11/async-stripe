@@ -24,7 +24,7 @@ pub struct Event {
     pub created: stripe_types::Timestamp,
     pub data: EventData,
     /// Unique identifier for the object.
-    pub id: stripe_shared::event::EventId,
+    pub id: stripe_shared::EventId,
     /// Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.
     pub livemode: bool,
     /// String representing the object's type. Always has the value "event".
@@ -49,7 +49,8 @@ pub enum EventObjectType {
     Event,
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone)]
+#[cfg_attr(not(feature = "redact-generated-debug"), derive(Debug))]
 #[cfg_attr(feature = "serialize", derive(serde::Serialize))]
 #[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
 pub struct EventData {
@@ -69,6 +70,13 @@ pub struct EventData {
     pub previous_attributes: Option<miniserde::json::Value>,
 }
 
+#[cfg(feature = "redact-generated-debug")]
+impl std::fmt::Debug for EventData {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("EventData").field("object", &self.object).finish_non_exhaustive()
+    }
+}
+
 // Custom Deserialize implementation for Event using the Shadow Struct pattern.
 // This allows us to use the `type` field to determine how to deserialize `data.object`.
 #[cfg(feature = "deserialize")]
@@ -85,7 +93,7 @@ impl<'de> serde::Deserialize<'de> for Event {
             pub account: Option<String>,
             pub api_version: Option<ApiVersion>,
             pub created: stripe_types::Timestamp,
-            pub id: stripe_shared::event::EventId,
+            pub id: stripe_shared::EventId,
             pub livemode: bool,
             #[serde(rename = "object")]
             #[allow(dead_code)]
@@ -112,7 +120,7 @@ impl<'de> serde::Deserialize<'de> for Event {
                 if e.contains(':') {
                     Error::custom(format!("data.object.{e}"))
                 } else {
-                    // For errors without paths (like "unknown event type"), just prefix with "data.object: "
+                    // For errors without paths, just prefix with "data.object: "
                     Error::custom(format!("data.object: {e}"))
                 }
             })?;
@@ -407,7 +415,7 @@ mod tests {
     use serde_json::{Value, json};
 
     use super::*;
-    use crate::{AccountExternalAccountCreated, EventType};
+    use crate::EventType;
 
     const WEBHOOK_SECRET: &str = "secret";
 
@@ -571,12 +579,13 @@ mod tests {
 
     #[cfg(feature = "deserialize")]
     mod optional_json {
-        use stripe_shared::{
-            NotificationEventData, PaymentIntentNextAction, SetupIntentNextAction,
-        };
+        use stripe_shared::NotificationEventData;
 
         use super::*;
+        #[cfg(all(feature = "payment_intent", feature = "setup_intent"))]
+        use crate::{PaymentIntentNextAction, SetupIntentNextAction};
 
+        #[cfg(all(feature = "payment_intent", feature = "setup_intent"))]
         fn redirect_action() -> Value {
             json!({
                 "type": "redirect_to_url",
@@ -616,6 +625,7 @@ mod tests {
         }
 
         #[test]
+        #[cfg(all(feature = "payment_intent", feature = "setup_intent"))]
         fn next_actions_default_missing_sdk_data() {
             let payload = redirect_action().to_string();
             let payment: PaymentIntentNextAction = serde_json::from_str(&payload).unwrap();
@@ -633,6 +643,7 @@ mod tests {
         }
 
         #[test]
+        #[cfg(all(feature = "payment_intent", feature = "setup_intent"))]
         fn next_actions_preserve_explicit_sdk_data() {
             for sdk in [Value::Null, json!({"sdk": "opaque data"})] {
                 let mut payload = redirect_action();
@@ -661,6 +672,7 @@ mod tests {
         }
 
         #[test]
+        #[cfg(all(feature = "payment_intent", feature = "setup_intent"))]
         fn webhook_accepts_redirect_next_action_without_sdk_data() {
             let fixtures: Value =
                 serde_json::from_str(include_str!("../../openapi/fixtures.json")).unwrap();
@@ -734,6 +746,7 @@ mod tests {
     }
 
     #[test]
+    #[cfg(feature = "external_account")]
     fn trace_logs_event_id_without_payload_when_event_object_parsing_fails() {
         let payload = r#"{
             "id":"evt_object_parse",
@@ -884,6 +897,7 @@ mod tests {
     }
 
     #[track_caller]
+    #[allow(dead_code, reason = "Every test that uses this needs a feature")]
     fn parse_mock_webhook_event(event_type: EventType, data: Value) -> EventObject {
         let now = unix_now();
         let payload = mock_webhook_event(&event_type, data).to_string();
@@ -896,7 +910,7 @@ mod tests {
     }
 
     #[test]
-    #[cfg(feature = "async-stripe-billing")]
+    #[cfg(feature = "invoice_item")]
     fn test_webhook_construct_event() {
         let object = json!({
             "id": "ii_123",
@@ -942,7 +956,7 @@ mod tests {
         assert_eq!(invoice.quantity, 3);
     }
 
-    #[cfg(feature = "async-stripe-billing")]
+    #[cfg(feature = "billing_portal_session")]
     #[test]
     // https://github.com/arlyon/async-stripe/issues/455
     fn test_billing_portal_session() {
@@ -964,7 +978,27 @@ mod tests {
     }
 
     #[test]
+    fn other_events_are_unknown() {
+        let data = json!({ "object": "new", "id": "new_123" });
+        let mut payload = mock_webhook_event(&EventType::AccountUpdated, data.clone());
+        payload["type"] = json!("new.created");
+        let id = |event: Event| {
+            let EventObject::Unknown(miniserde::json::Value::Object(object)) = event.data.object
+            else {
+                panic!("expected unknown event");
+            };
+            miniserde::json::to_string(&object["id"])
+        };
+        assert_eq!(id(Webhook::insecure(&payload.to_string()).unwrap()), r#""new_123""#);
+        #[cfg(feature = "deserialize")]
+        assert_eq!(id(serde_json::from_value(payload).unwrap()), r#""new_123""#);
+    }
+
+    #[test]
+    #[cfg(feature = "external_account")]
     fn deserialize_polymorphic() {
+        use crate::AccountExternalAccountCreated;
+
         let object = json!({
             "object": "bank_account",
             "country": "us",
@@ -985,7 +1019,13 @@ mod tests {
     }
 
     #[test]
-    #[cfg(all(feature = "async-stripe-reserve", feature = "serialize", feature = "deserialize"))]
+    #[cfg(all(
+        feature = "reserve_hold",
+        feature = "reserve_plan",
+        feature = "reserve_release",
+        feature = "serialize",
+        feature = "deserialize"
+    ))]
     fn reserve_events_round_trip_with_serde() {
         let fixtures: Value =
             serde_json::from_str(include_str!("../../openapi/fixtures.json")).unwrap();
@@ -1063,5 +1103,25 @@ mod tests {
                 assert_eq!(event.type_, event_type);
             }
         }
+    }
+
+    #[test]
+    #[cfg(feature = "redact-generated-debug")]
+    fn debug_output_can_be_redacted() {
+        let customer =
+            json!({ "id": "cus_1", "object": "customer", "email": "secret@example.com" });
+        let customer: stripe_types::Expandable<stripe_shared::CustomerId> =
+            miniserde::json::from_str(&customer.to_string()).unwrap();
+        assert!(!format!("{customer:?}").contains("secret"));
+
+        let mut event = mock_webhook_event(
+            &EventType::AccountExternalAccountCreated,
+            json!({ "object": "bank_account", "id": "ba_test", "country": "us",
+                "currency": "usd", "last4": "6789", "status": "verified" }),
+        );
+        event["data"]["previous_attributes"] = json!({ "email": "secret@example.com" });
+        let event = Webhook::insecure(&event.to_string()).unwrap();
+        assert!(event.data.previous_attributes.is_some());
+        assert!(!format!("{event:?}").contains("secret"));
     }
 }

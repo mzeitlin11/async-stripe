@@ -4,8 +4,8 @@
 //! This example demonstrates how to handle different HTTP status codes returned by the Stripe API.
 //! Different status codes indicate different types of failures and should be handled differently.
 
+use stripe::payment_intent::RetrievePaymentIntent;
 use stripe::{Client, StripeError};
-use stripe_core::payment_intent::RetrievePaymentIntent;
 use tracing::{error, info, warn};
 
 #[tokio::main]

@@ -6,16 +6,16 @@
 //! This example shows how to create a subscription for
 //! a particular product and recurring price.
 
-use stripe::{Client, StripeError};
-use stripe_billing::subscription::{CreateSubscription, CreateSubscriptionItems};
-use stripe_core::customer::CreateCustomer;
-use stripe_payment::payment_method::{
+use stripe::Currency;
+use stripe::customer::CreateCustomer;
+use stripe::payment_method::{
     AttachPaymentMethod, CreatePaymentMethod, CreatePaymentMethodCard,
     CreatePaymentMethodCardDetailsParams, CreatePaymentMethodType,
 };
-use stripe_product::price::{CreatePrice, CreatePriceRecurring, CreatePriceRecurringInterval};
-use stripe_product::product::CreateProduct;
-use stripe_types::{Currency, Expandable};
+use stripe::price::{CreatePrice, CreatePriceRecurring, CreatePriceRecurringInterval};
+use stripe::product::CreateProduct;
+use stripe::subscription::{CreateSubscription, CreateSubscriptionItems};
+use stripe::{Client, StripeError};
 
 pub async fn run_subscriptions_example(client: &Client) -> Result<(), StripeError> {
     let customer = CreateCustomer::new()
@@ -87,10 +87,7 @@ pub async fn run_subscriptions_example(client: &Client) -> Result<(), StripeErro
     println!(
         "created a {} subscription for {:?} for {} {} per {} at https://dashboard.stripe.com/test/subscriptions/{}",
         subscription.status,
-        match &subscription.items.data[0].price.product {
-            Expandable::Object(p) => &p.name,
-            _ => panic!("product not found"),
-        },
+        subscription.items.data[0].price.product.object().expect("product was expanded")?.name,
         subscription.items.data[0].price.unit_amount.unwrap() / 100,
         subscription.items.data[0].price.currency,
         subscription.items.data[0].price.recurring.as_ref().unwrap().interval,

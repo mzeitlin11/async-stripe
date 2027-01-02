@@ -126,6 +126,33 @@ jobs:
       - name: Test all webhook features
         run: cargo test --locked -p async-stripe-webhook --all-features
 
+  # The other jobs enable every resource, so only this one notices if a feature
+  # does not provide a type that it needs.
+  each-resource:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@v7
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ env.rust_min }}
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Check each resource alone
+        run: |
+          for package in async-stripe async-stripe-webhook; do
+            cargo check --locked --quiet -p "$package"
+            features=$(cargo metadata --locked --no-deps --format-version 1 |
+              jq -r --arg name "$package" '.packages[] | select(.name == $name) | .features.full[]')
+            for feature in $features; do
+              echo "$package: $feature"
+              cargo check --locked --quiet -p "$package" --features "$feature"
+            done
+          done
+
   test-clients:
     name: Test Clients
     runs-on: ubuntu-latest

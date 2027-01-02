@@ -17,18 +17,18 @@ bytes = "1.6.0"
 tokio = { version = "1.24.1", features = ["rt", "macros"] }
 async-stripe-types = { path = "../async-stripe-types", features = ["serialize"] }
 async-stripe-client-core = { path = "../async-stripe-client-core" }
-async-stripe-connect = { path = "../generated/async-stripe-connect", features = ["account", "transfer_reversal", "serialize", "deserialize"] }
-async-stripe-billing = { path = "../generated/async-stripe-billing", features = ["invoice", "plan", "subscription", "subscription_item", "serialize"] }
-async-stripe-core = { path = "../generated/async-stripe-core", features = ["customer", "charge", "token", "serialize"] }
-async-stripe-checkout = { path = "../generated/async-stripe-checkout", features = ["checkout_session", "serialize"] }
-async-stripe-product = { path = "../generated/async-stripe-product", features = ["product", "price", "promotion_code", "serialize"] }
-async-stripe-payment = { path = "../generated/async-stripe-payment", features = ["serialize", "three_d_secure_authentication"] }
-async-stripe-treasury = { path = "../generated/async-stripe-treasury", features = ["serialize"] }
-async-stripe-terminal = { path = "../generated/async-stripe-terminal", features = ["serialize"] }
-async-stripe-fraud = { path = "../generated/async-stripe-fraud", features = ["serialize"] }
-async-stripe-issuing = { path = "../generated/async-stripe-issuing", features = ["serialize"] }
-async-stripe-misc = { path = "../generated/async-stripe-misc", features = ["serialize"] }
-async-stripe-reserve = { path = "../generated/async-stripe-reserve", features = ["serialize"] }
+async-stripe-connect = { path = "../generated/async-stripe-connect", features = ["full", "serialize", "deserialize"] }
+async-stripe-billing = { path = "../generated/async-stripe-billing", features = ["full", "serialize"] }
+async-stripe-core = { path = "../generated/async-stripe-core", features = ["full", "serialize"] }
+async-stripe-checkout = { path = "../generated/async-stripe-checkout", features = ["full", "serialize"] }
+async-stripe-product = { path = "../generated/async-stripe-product", features = ["full", "serialize"] }
+async-stripe-payment = { path = "../generated/async-stripe-payment", features = ["full", "serialize"] }
+async-stripe-treasury = { path = "../generated/async-stripe-treasury", features = ["full", "serialize"] }
+async-stripe-terminal = { path = "../generated/async-stripe-terminal", features = ["full", "serialize"] }
+async-stripe-fraud = { path = "../generated/async-stripe-fraud", features = ["full", "serialize"] }
+async-stripe-issuing = { path = "../generated/async-stripe-issuing", features = ["full", "serialize"] }
+async-stripe-misc = { path = "../generated/async-stripe-misc", features = ["full", "serialize"] }
+async-stripe-reserve = { path = "../generated/async-stripe-reserve", features = ["full", "serialize"] }
 
 async-stripe = { path = "../async-stripe", default-features = false, features = ["blocking", "async-std-surf"] }
 

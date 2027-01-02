@@ -25,19 +25,19 @@ The Stripe API has a massive surface area, and the code generation process creat
 - **Same API Surface**: You don't need to change how you use the library
 
 <Callout type="warn" title="Limited Error Reporting">
-`miniserde` provides minimal error messages when deserialization fails. If you encounter a deserialization error and need detailed diagnostics about which field failed and why, enable the `deserialize` feature to use `serde` instead, which provides comprehensive error context. You can also paste the raw json event into the [Stripe Event Parser](/docs/performance#try-it-out) to see exactly where the error occurred.
+`miniserde` provides minimal error messages when deserialization fails. If you need to know which field failed and why, read the JSON yourself with the `deserialize` feature, which implements `serde::Deserialize` for every type. The library itself always reads responses with `miniserde`. You can also paste the raw json event into the [Stripe Event Parser](/docs/performance#try-it-out) to see exactly where the error occurred.
 </Callout>
 
 ## Using `serde::Deserialize`
 
-If you need to use `serde::Deserialize` on Stripe response types within your own application (for example, to store them in a database or serialize them for caching), you can enable the `deserialize` feature on any of the `stripe-*` crates.
+If you need to use `serde::Deserialize` on Stripe response types within your own application (for example, to store them in a database or serialize them for caching), you can enable the `deserialize` feature.
 
 ```toml
 [dependencies]
-stripe-core = { version = "1.0.0-rc.0", features = ["customer", "deserialize"] }
+async-stripe = { version = "1.0.0-rc.0", features = ["customer", "deserialize"] }
 ```
 
-This adds `serde::Deserialize` implementations to all Stripe types in that crate, allowing you to use them with any `serde`-compatible serialization format (JSON, TOML, MessagePack, etc.).
+This adds `serde::Deserialize` implementations to all Stripe types in responses, allowing you to use them with any `serde`-compatible serialization format (JSON, TOML, MessagePack, etc.).
 
 ## Performance Considerations
 

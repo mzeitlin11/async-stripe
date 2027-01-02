@@ -9,8 +9,8 @@
 use std::str::FromStr;
 
 use futures_util::TryStreamExt;
+use stripe::{CheckoutSessionId, checkout_session::RetrieveCheckoutSession};
 use stripe::{Client, PaginationExt, StripeError};
-use stripe_checkout::{CheckoutSessionId, checkout_session::RetrieveCheckoutSession};
 
 pub async fn print_all_line_items(client: &Client, session_id: &str) -> Result<(), StripeError> {
     // Retrieve the session, expanding line_items

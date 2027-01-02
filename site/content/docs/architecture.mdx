@@ -16,9 +16,11 @@ The library is split into three layers:
 
 ### Available Crates
 
+`async-stripe` exports everything from the resource crates, and is the only one you need for making requests. The others are there for advanced uses, and may change in any release.
+
 | Crate Name | Description |
 |------------|-------------|
-| `async-stripe` | **Required**. The core client entry point. Handles HTTP transport, authentication, and configuration. |
+| `async-stripe` | **Required**. Handles HTTP transport, authentication, and configuration, and exports every resource. |
 | `async-stripe-billing` | Subscription logic: Invoices, Plans, Quotes, Subscriptions, Credit Notes, Billing Meters, and Portal. |
 | `async-stripe-checkout` | Stripe Checkout Sessions and related types. |
 | `async-stripe-connect` | Connect Accounts, capabilities, transfers, and external accounts. |
@@ -34,14 +36,9 @@ The library is split into three layers:
 
 ## Feature Flags
 
-To use specific resources, you must add the crate and enable the specific feature for the object you need. This granular control ensures you don't compile code for Stripe products you don't use.
+To use a resource, enable its feature on `async-stripe`. This granular control ensures you don't compile code for Stripe products you don't use.
 
 ```toml
 [dependencies]
-# The main client
-async-stripe = { version = "1.0.0-rc.0", features = ["runtime-tokio-hyper"] }
-
-# Resource crates with specific objects enabled
-stripe-core = { version = "1.0.0-rc.0", features = ["customer", "balance"] }
-stripe-billing = { version = "1.0.0-rc.0", features = ["invoice", "subscription"] }
+async-stripe = { version = "1.0.0-rc.0", features = ["customer", "balance", "invoice", "subscription"] }
 ```

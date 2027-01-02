@@ -33,6 +33,36 @@
 //! > docs for that item. You can also find all the raw examples in the `examples` directory.
 //! > Please have a look at those for inspiration or ideas on how to get started.
 //!
+//! ## Resources
+//!
+//! Each resource has a feature, such as `customer`, which provides its requests in a module
+//! and the types they use at the root of this crate:
+//!
+//! ```
+//! # #[cfg(feature = "customer")]
+//! use stripe::{Customer, customer::CreateCustomer};
+//! ```
+//!
+//! The `full` feature enables all of them.
+//!
+//! ## Expanding objects
+//!
+//! A field that can be expanded into another resource always has its ID. Reading the whole object
+//! also needs the feature of that resource:
+//!
+//! ```
+//! # #[cfg(all(feature = "charge", feature = "customer"))]
+//! fn customer_email(charge: &stripe::Charge) -> Result<Option<String>, stripe::StripeError> {
+//!     let customer = charge.customer.as_ref().and_then(|c| c.object());
+//!     Ok(customer.transpose()?.and_then(|customer| customer.email))
+//! }
+//! ```
+//!
+//! With the `webhook` feature, `stripe::webhook` verifies and parses webhook events for the
+//! enabled resources. If you do not make any requests, use the `async-stripe-webhook` crate
+//! instead. To avoid compiling the requests of resources that you only receive in events, depend
+//! on both crates without this feature, and enable those resources only on `async-stripe-webhook`.
+//!
 //! ## Idempotency / Request Strategies
 //!
 //! This library provides a few basic request strategies for making requests to the Stripe API.
@@ -66,9 +96,17 @@ mod hyper;
 pub use error::StripeError;
 #[cfg(feature = "__hyper")]
 pub use hyper::*;
+pub use miniserde::json::Value as JsonValue;
 pub use stripe_client_core::{
-    CustomizedStripeRequest, IdempotencyKey, IdempotentKeyError, ListPaginator, PaginationExt,
-    RequestStrategy, StripeRequest,
+    ConfigOverride, CustomizableStripeRequest, CustomizedStripeRequest, IdempotencyKey,
+    IdempotentKeyError, ListPaginator, Outcome, PaginationExt, RequestBuilder, RequestStrategy,
+    StripeBlockingClient, StripeClient, StripeClientErr, StripeMethod, StripeRequest,
 };
-pub use stripe_shared::api_errors::*;
-pub use stripe_shared::{AccountId, ApplicationId};
+pub use stripe_types::{
+    Currency, ExpandError, Expandable, ExpandsTo, List, Object, RangeBoundsTs, RangeQueryTs,
+    SearchList, Timestamp,
+};
+#[cfg(feature = "webhook")]
+pub use stripe_webhook as webhook;
+
+include!("generated/mod.rs");

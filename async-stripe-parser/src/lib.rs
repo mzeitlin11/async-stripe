@@ -7,11 +7,12 @@ pub fn list_types() -> Vec<String> {
 }
 
 /// Generic function to parse and validate a payload of type T using serde.
-/// Returns Ok(()) if the payload is valid, or an error message with path information if parsing fails.
-fn parse_type_serde<T: serde::de::DeserializeOwned>(payload: &str) -> Result<(), String> {
+/// Returns the value, or an error message with path information if parsing fails.
+fn parse_type_serde<T: serde::de::DeserializeOwned>(payload: &str) -> Result<T, String> {
     let mut deserializer = serde_json::Deserializer::from_str(payload);
-    let _: T = serde_path_to_error::deserialize(&mut deserializer).map_err(|e| format!("{e}"))?;
-    deserializer.end().map_err(|e| e.to_string())
+    let value = serde_path_to_error::deserialize(&mut deserializer).map_err(|e| format!("{e}"))?;
+    deserializer.end().map_err(|e| e.to_string())?;
+    Ok(value)
 }
 
 /// Parses and validates a payload based on the type name.
@@ -23,7 +24,15 @@ fn parse_type_serde<T: serde::de::DeserializeOwned>(payload: &str) -> Result<(),
 #[wasm_bindgen]
 pub fn parse(type_name: &str, payload: &str) -> Result<(), String> {
     match type_name {
-        "Event" => parse_type_serde::<stripe_webhook::Event>(payload),
+        "Event" => {
+            let event = parse_type_serde::<stripe_webhook::Event>(payload)?;
+            match event.data.object {
+                stripe_webhook::EventObject::Unknown(_) => {
+                    Err(format!("data.object: unknown event type '{}'", event.type_))
+                }
+                _ => Ok(()),
+            }
+        }
         _ => Err(format!("Unknown type: {type_name}")),
     }
 }
@@ -31,6 +40,16 @@ pub fn parse(type_name: &str, payload: &str) -> Result<(), String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn unknown_events_are_reported() {
+        let payload = valid_event_payload()
+            .replace("entitlements.active_entitlement_summary.updated", "new.created");
+        assert_eq!(
+            parse("Event", &payload).unwrap_err(),
+            "data.object: unknown event type 'new.created'"
+        );
+    }
 
     #[test]
     fn test_list_types() {

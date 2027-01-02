@@ -12,11 +12,11 @@
 //! brand color. See more: <https://dashboard.stripe.com/connect/accounts/overview>
 
 use stripe::StripeError;
-use stripe_connect::account::{
+use stripe::account::{
     CreateAccount, CreateAccountCapabilities, CreateAccountCapabilitiesCardPayments,
     CreateAccountCapabilitiesTransfers, CreateAccountType,
 };
-use stripe_connect::account_link::{CreateAccountLink, CreateAccountLinkType};
+use stripe::account_link::{CreateAccountLink, CreateAccountLinkType};
 
 pub async fn run_connect_example(client: &stripe::Client) -> Result<(), StripeError> {
     let account = CreateAccount::new()

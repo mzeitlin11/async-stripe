@@ -42,10 +42,17 @@ Always verify webhook signatures in production. Processing unverified webhooks i
 
 ### Using the Webhook Module
 
-The `stripe_webhook` crate provides the `Webhook::construct_event` function to verify and parse webhook events in one step:
+Enable the `webhook` feature, along with one for each resource whose events you handle:
+
+```toml
+[dependencies]
+async-stripe = { version = "1.0.0-rc.0", features = ["webhook", "checkout_session"] }
+```
+
+`Webhook::construct_event` then verifies and parses webhook events in one step:
 
 ```rust
-use stripe_webhook::{Event, Webhook};
+use stripe::webhook::{Event, Webhook};
 
 let event = Webhook::construct_event(
     &payload,           // Raw request body as string
@@ -53,6 +60,22 @@ let event = Webhook::construct_event(
     "whsec_xxxxx"      // Your webhook signing secret
 )?;
 ```
+
+<Callout type="info" title="Only handling webhooks?">
+If you do not make any requests, depend on `async-stripe-webhook` instead. It does not compile an HTTP client or any requests, and has a feature with the same name for each resource that has events. Everything in `stripe::webhook` is at the root of `stripe_webhook`.
+</Callout>
+
+#### Resources you only receive in events
+
+A feature of `async-stripe` also compiles every request for that resource. If you make requests, but only receive events for some resources, depend on both crates to avoid that. Leave out the `webhook` feature, and enable every resource whose events you handle on `async-stripe-webhook`:
+
+```toml
+[dependencies]
+async-stripe = { version = "1.0.0-rc.0", features = ["checkout_session"] }
+async-stripe-webhook = { version = "1.0.0-rc.0", features = ["checkout_session", "invoice"] }
+```
+
+Import from `stripe_webhook` instead of `stripe::webhook` in that case. The types are the same in both crates.
 
 ## Framework Examples
 
@@ -136,7 +159,7 @@ stripe trigger payment_intent.succeeded
 For early-stage local testing where you don't want to set up the Stripe CLI or need to test with manually crafted payloads, you can use the `insecure()` method to bypass signature verification:
 
 ```rust
-use stripe_webhook::{Event, Webhook};
+use stripe::webhook::{Event, Webhook};
 
 // ONLY use this in development/testing environments
 let event = Webhook::insecure(payload)?;
@@ -155,19 +178,20 @@ For production-like testing, always use the Stripe CLI with proper webhook secre
 
 ## Event Types
 
-The `EventObject` enum contains variants for all Stripe webhook events. Common event types include:
+The `EventObject` enum contains variants for all Stripe webhook events. Each one needs the feature of the resource it contains, which is not always how its name starts. For example:
 
-- `CheckoutSessionCompleted` - A Checkout Session was successfully completed
-- `PaymentIntentSucceeded` - A PaymentIntent successfully completed
-- `PaymentIntentFailed` - A PaymentIntent failed
-- `CustomerCreated` - A new customer was created
-- `InvoicePaid` - An invoice was successfully paid
-- `SubscriptionCreated` / `SubscriptionUpdated` / `SubscriptionDeleted` - Subscription lifecycle events
+| Variant | Feature |
+|---------|---------|
+| `CheckoutSessionCompleted` | `checkout_session` |
+| `PaymentIntentSucceeded` | `payment_intent` |
+| `InvoicePaid` | `invoice` |
+| `CustomerSubscriptionUpdated` | `subscription` |
+| `ChargeDisputeCreated` | `dispute` |
 
-For a complete list of all available event types, see the [Stripe Event Types documentation](https://stripe.com/docs/api/events/types).
+If the compiler cannot find a variant, its feature is probably missing. See [every event and its feature](https://github.com/arlyon/async-stripe/blob/master/webhook_events.md), or the [Stripe Event Types documentation](https://stripe.com/docs/api/events/types) for what they mean.
 
 <Callout type="info">
-Not all Stripe events may be represented in the `EventObject` enum yet. Use the catch-all pattern `_` to handle unknown events gracefully.
+An event that is newer than this library, or whose feature is not enabled, is `EventObject::Unknown` with its JSON. Use the catch-all pattern `_` to handle these gracefully.
 </Callout>
 
 ## Best Practices

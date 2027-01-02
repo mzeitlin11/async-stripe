@@ -19,8 +19,7 @@ use rocket::data::{self, Data, FromData, ToByteUnit};
 use rocket::http::Status;
 use rocket::outcome::Outcome;
 use rocket::request::{FromRequest, Request};
-use stripe_checkout::CheckoutSession;
-use stripe_webhook::{EventObject, Webhook};
+use stripe_webhook::{CheckoutSession, EventObject, Webhook};
 
 #[launch]
 async fn rocket() -> _ {

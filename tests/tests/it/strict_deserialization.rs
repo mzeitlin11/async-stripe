@@ -1,8 +1,8 @@
 use miniserde::json::from_str;
 use serde_json::{Value, json};
 use stripe::ClientBuilder;
-use stripe_core::Customer;
 use stripe_core::customer::{ListCustomer, RetrieveCustomerReturned};
+use stripe_core::{Customer, PaymentSource};
 use stripe_types::{List, SearchList};
 use wiremock::matchers::{method, path};
 use wiremock::{Mock, MockServer, ResponseTemplate};
@@ -86,13 +86,18 @@ fn strict_deserialization_preserves_valid_object_union_items() {
 #[test]
 fn strict_deserialization_rejects_invalid_nested_vector_items() {
     let mut value = customer("cus_parent");
-    value["sources"] = json!({
-        "object": "list",
-        "url": "/v1/customers/cus_parent/sources",
-        "has_more": false,
-        "data": [{"object": "card", "id": "card_bad"}]
-    });
+    value["subscriptions"] = page(vec![json!({"object": "subscription", "id": "sub_bad"})]);
     assert!(from_str::<Customer>(&value.to_string()).is_err());
+}
+
+#[test]
+fn strict_deserialization_rejects_invalid_expandable_items_when_read() {
+    let mut value = customer("cus_parent");
+    value["sources"] = page(vec![json!({"object": "card", "id": "card_bad"})]);
+    let customer: Customer = from_str(&value.to_string()).unwrap();
+    let sources = customer.sources.unwrap().data;
+    assert_eq!(sources[0].id().as_str(), "card_bad");
+    assert!(sources[0].object::<PaymentSource>().unwrap().is_err());
 }
 
 #[test]

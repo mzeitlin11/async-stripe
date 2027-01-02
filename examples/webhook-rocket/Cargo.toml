@@ -6,5 +6,4 @@ publish = false
 
 [dependencies]
 rocket = "0.5.0"
-async-stripe-webhook = { path = "../../async-stripe-webhook", features = ["async-stripe-checkout"] }
-async-stripe-checkout = { path = "../../generated/async-stripe-checkout" }
+async-stripe-webhook = { path = "../../async-stripe-webhook", features = ["checkout_session"] }

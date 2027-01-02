@@ -4,39 +4,45 @@ use tabled::{Table, Tabled};
 use super::PrintContext;
 use crate::output::GeneratedWorkspace;
 
-/// Write a table describing where all generated requests live.
+/// Write a table of the feature of every resource, and where its code is.
 pub fn write_crate_table(
-    context: PrintContext<'_>,
+    PrintContext { definitions, layout, .. }: PrintContext<'_>,
     output: &mut GeneratedWorkspace,
 ) -> anyhow::Result<()> {
     #[derive(Tabled)]
-    struct CrateDisplay {
-        #[tabled(rename = "Name")]
-        name_cell: String,
+    struct Row {
+        #[tabled(rename = "Feature")]
+        feature: String,
+        #[tabled(rename = "Resource")]
+        resource: String,
         #[tabled(rename = "Crate")]
         krate: String,
-        #[tabled(rename = "Feature Gate")]
-        feature_gate: String,
     }
 
-    let mut comps = vec![];
-    for (&id, component) in &context.definitions.rust.components {
-        if component.requests.is_empty() {
-            continue;
-        }
-        let ident = context.definitions.names.component(id);
-        comps.push(CrateDisplay {
-            krate: context.layout.component(id).request_crate.crate_name(),
-            feature_gate: context.definitions.names.module(id),
-            name_cell: match &component.doc_url {
+    let mut resources = definitions.resources().into_iter().collect::<Vec<_>>();
+    resources.sort_unstable_by_key(|&id| definitions.names.module(id));
+    let rows = resources.into_iter().map(|id| {
+        let component = definitions.rust.component(id);
+        let feature = definitions.names.module(id);
+        let ident = definitions.names.component(id);
+        let placement = layout.component(id);
+        let (feature, krate) = if component.requests.is_empty() {
+            (format!("`{feature}` (events only)"), placement.types_crate)
+        } else {
+            (format!("`{feature}`"), placement.request_crate())
+        };
+        Row {
+            feature,
+            resource: match &component.doc_url {
                 Some(url) => format!("[{ident}]({url})"),
                 None => ident.to_string(),
             },
-        })
-    }
-    // Cloning when sorting definitely inefficient, but not a hot path at all
-    comps.sort_unstable_by_key(|c| (c.krate.clone(), c.name_cell.clone()));
-    let mut table = Table::new(comps);
+            krate: krate.crate_name(),
+        }
+    });
+    let mut table = Table::new(rows);
     table.with(Style::markdown());
-    output.write("crate_info.md", table.to_string())
+    let intro =
+        "Each resource has a feature in `async-stripe`, which exports it from the crate it is in.";
+    output.write("crate_info.md", format!("{intro}\n\n{table}"))
 }

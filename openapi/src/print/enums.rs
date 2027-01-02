@@ -53,7 +53,10 @@ impl FilePrinter<'_> {
         out: &mut String,
     ) {
         let mut serde_derive = SerdeDeriveState::default();
-        serde_derive.serialize(ShouldDerive::Gated).deserialize(ShouldDerive::Gated);
+        serde_derive.deserialize(ShouldDerive::Gated);
+        if matches!(options, ComponentUnion::MaybeDeleted { .. }) {
+            serde_derive.serialize(ShouldDerive::Gated);
+        }
 
         let enum_name = self.item_name(item);
 
@@ -91,6 +94,24 @@ impl FilePrinter<'_> {
         "#
         );
         write_redacted_debug_impl(out, enum_name);
+        // Objects write their own tag, and deriving this would add another
+        if let ComponentUnion::Tagged(variants) = options {
+            let mut arms = String::new();
+            for (_, PayloadVariant { ident, .. }) in variants {
+                let _ = writeln!(arms, "Self::{ident}(object) => object.serialize(s),");
+            }
+            let _ = writedoc!(
+                out,
+                r#"
+                #[cfg(feature = "serialize")]
+                impl serde::Serialize for {enum_name} {{
+                    fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {{
+                        match self {{ {arms} }}
+                    }}
+                }}
+            "#
+            );
+        }
     }
 
     pub(super) fn write_string_enum(

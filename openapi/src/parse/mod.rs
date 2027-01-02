@@ -266,7 +266,10 @@ mod tests {
             Type::Map(MapKey::String, Box::new(Type::Scalar(Scalar::String)))
         );
         assert_eq!(typ("anything"), Type::Scalar(Scalar::Json));
-        assert_eq!(typ("customer"), Type::Expandable(model_of(&api, "customer")).nullable());
+        assert_eq!(
+            typ("customer"),
+            Type::Expandable { id_type: id_of(&api, "customer"), maybe_deleted: false }.nullable()
+        );
     }
 
     #[test]

@@ -4,38 +4,41 @@ mod overrides;
 
 use std::collections::{BTreeMap, HashSet};
 
+use anyhow::{bail, ensure};
 use indexmap::IndexMap;
 
+use crate::component_catalog::ComponentId;
 use crate::names::{component_ident, field_ident, literal_ident, request_ident};
 use crate::rust_api::{
     ComponentDeclarations, ComponentUnion, EventVariant, PayloadVariant, RustApi, RustField,
     RustItem, RustItemKind, RustItemRole, RustRequest, RustScalar, RustType, StringVariant,
 };
 use crate::stripe_api::{
-    Event, Field, IntegerKind, ItemId, ItemKind, ItemRole, MapKey, PageKind, Request, Scalar,
-    StripeApi, Type, Variant,
+    Component, Event, Field, HttpMethod, IntegerKind, ItemId, ItemKind, ItemRole, MapKey, PageKind,
+    Request, Scalar, StripeApi, Type, Variant,
 };
 use crate::types::RustIdent;
 
-/// Components held in a `Box` by every field, since they would otherwise
-/// contain themselves and have an infinite size.
-///
-/// An error contains the `PaymentIntent` or `SetupIntent` that failed, and both
-/// of those contain their last error. Stripe otherwise refers back to an object
-/// with an expandable ID or a list, which are already behind a pointer. This has
-/// been the only such cycle in every version of the spec checked, from v100
-/// to v2608, including the beta and preview ones.
-///
-/// Cycles could be found automatically, but any of their members can be boxed.
-/// The choice is part of the public API, so a change to the spec should not be
-/// able to silently move the `Box` from `ApiErrors` to, say, `PaymentIntent`.
-/// If Stripe adds another cycle, the generated code would simply not compile, so
-/// automated detection or configuration could be addressed then.
-const BOXED_COMPONENTS: &[&str] = &["api_errors"];
+/// Components that only refer to others, although the spec has them contain the
+/// whole object. Every request can return `api_errors`, so without this every
+/// crate would need all the objects that an error can be about. Some of those
+/// contain their last error, so they would also contain themselves and have an
+/// infinite size without a `Box`.
+const REFERENCE_ONLY: &[&str] = &["api_errors"];
+
+/// Components that others only refer to, although the spec has some contain the
+/// whole object. Legacy fields like `charge.source` would otherwise make every
+/// user of a charge or customer need all kinds of payment source, including
+/// accounts. This also reads them the same way as `customer.default_source`.
+const REFERRED_TO: &[&str] = &["payment_source"];
+
+/// Added to fields that may refer to a deleted object, since their type does not
+/// show it.
+const DELETED_DOCS: &str = "The object may have been deleted since, and then cannot be read if expanded. See `ExpandError::Deleted`.";
 
 /// Lower every component, request and event, along with all items they use.
 pub fn lower(api: &StripeApi) -> anyhow::Result<RustApi> {
-    let items = lower_used_items(api);
+    let items = lower_used_items(api)?;
     let mut components = IndexMap::new();
     for (&id, component) in &api.components {
         let component_name = api.component_name(id);
@@ -47,39 +50,43 @@ pub fn lower(api: &StripeApi) -> anyhow::Result<RustApi> {
         let lowered = ComponentDeclarations {
             name: component_name.clone(),
             doc_url: component.doc_url.clone(),
-            model: component.model,
+            model: Some(component.model),
             id_type: Some(component.id_type).filter(|item| items.contains_key(item)),
+            expands_from: Vec::new(),
             merged: Vec::new(),
             requests: requests.collect(),
         };
         components.insert(id, lowered);
     }
-    let events = api.events.iter().map(lower_event).collect();
+    let events =
+        api.events.iter().map(|event| lower_event(api, event)).collect::<Result<_, _>>()?;
     let mut rust = RustApi { items, components, events };
+    find_expansions(api, &mut rust);
+    remove_unused_unions(&mut rust);
     overrides::apply(api, &mut rust)?;
     Ok(rust)
 }
 
 /// Lower the items that components, requests and events lead to. The API can
 /// have others, like the types of IDs that nothing uses.
-fn lower_used_items(api: &StripeApi) -> BTreeMap<ItemId, RustItem> {
+fn lower_used_items(api: &StripeApi) -> anyhow::Result<BTreeMap<ItemId, RustItem>> {
     let mut items = BTreeMap::new();
     for component in api.components.values() {
-        lower_item_recursively(api, &mut items, component.model, true);
+        lower_item_recursively(api, &mut items, component.model, true)?;
         for request in &component.requests {
             if let Some(params) = request.params {
-                lower_item_recursively(api, &mut items, params, false);
+                lower_item_recursively(api, &mut items, params, false)?;
             }
             let path_params = request.path_params.iter().map(|param| &param.typ);
             for item in path_params.chain([&request.returned]).filter_map(Type::item) {
-                lower_item_recursively(api, &mut items, item, true);
+                lower_item_recursively(api, &mut items, item, true)?;
             }
         }
     }
     for item in api.events.iter().filter_map(|event| event.payload.item()) {
-        lower_item_recursively(api, &mut items, item, true);
+        lower_item_recursively(api, &mut items, item, true)?;
     }
-    items
+    Ok(items)
 }
 
 /// Lower an item and everything it refers to, skipping what was already lowered.
@@ -88,21 +95,77 @@ fn lower_item_recursively(
     items: &mut BTreeMap<ItemId, RustItem>,
     item: ItemId,
     public: bool,
-) {
-    let mut pending = vec![(item, public)];
-    while let Some((id, public)) = pending.pop() {
+) -> anyhow::Result<()> {
+    // Each with the component whose model contains it, if any.
+    let mut pending = vec![(item, public, None)];
+    while let Some((id, public, holder)) = pending.pop() {
         if items.contains_key(&id) {
             continue;
         }
         let item = api.item(id);
-        let kind = lower_item_kind(api, &item.kind, public);
-        pending.extend(kind.types().into_iter().filter_map(RustType::item).map(|id| (id, true)));
-        let role = match item.role {
-            ItemRole::Model(component) => RustItemRole::Model(component),
-            ItemRole::Id(component) => RustItemRole::Id(component),
-            ItemRole::Nested => RustItemRole::Nested,
+        let mut kind = lower_item_kind(api, &item.kind, public);
+        let (role, holder) = match item.role {
+            ItemRole::Model(component) => (RustItemRole::Model(component), Some(component)),
+            ItemRole::Id(component) => (RustItemRole::Id(component), None),
+            ItemRole::Nested => (RustItemRole::Nested, holder),
         };
+        if let Some(holder) = holder {
+            refer_to_components(api, holder, &mut kind)?;
+        }
+        let used = kind.types().into_iter().filter_map(RustType::item);
+        pending.extend(used.map(|item| (item, true, holder)));
         items.insert(id, RustItem { docs: item.docs.clone(), role, kind });
+    }
+    Ok(())
+}
+
+/// Find the components whose IDs each one can be expanded from: itself, and any
+/// unions it belongs to. Deleted objects are left out, so that an ID
+/// of one kind of object always has a single type.
+fn find_expansions(api: &StripeApi, rust: &mut RustApi) {
+    let mut expansions = Vec::new();
+    for (&id, component) in &rust.components {
+        let Some(model) = component.model else { continue };
+        if api.catalog.is_deleted(id) {
+            continue;
+        }
+        match &rust.item(model).kind {
+            RustItemKind::ComponentUnion(options) => {
+                if component.id_type.is_none() {
+                    continue;
+                }
+                expansions.push((id, id));
+                let members = options.variants().into_iter().filter_map(|v| v.typ.item());
+                let members = members.filter_map(|member| api.modeled_component(member));
+                expansions.extend(members.map(|member| (member, id)));
+            }
+            _ if rust.id_field(model).is_some() => expansions.push((id, id)),
+            _ => {}
+        }
+    }
+    for (component, from) in expansions {
+        rust.components[&component].expands_from.push(from);
+    }
+}
+
+/// Leave out unions that no type or request holds. Fields that expand to one can
+/// expand to its members instead, and since a union needs the types of all of
+/// them, its crate would depend on all of theirs.
+fn remove_unused_unions(rust: &mut RustApi) {
+    let returned = rust.components.values().flat_map(|component| &component.requests);
+    let used = (rust.items.values().flat_map(|item| item.kind.types()))
+        .chain(returned.map(|request| &request.returned))
+        .chain(rust.events.iter().map(|event| &event.payload))
+        .filter_map(RustType::item)
+        .collect::<HashSet<_>>();
+    for component in rust.components.values_mut() {
+        if let Some(model) = component.model
+            && matches!(rust.items[&model].kind, RustItemKind::ComponentUnion(_))
+            && !used.contains(&model)
+        {
+            rust.items.remove(&model);
+            component.model = None;
+        }
     }
 }
 
@@ -111,7 +174,11 @@ fn lower_type(typ: &Type) -> RustType {
     match typ {
         Type::Scalar(scalar) => RustType::Scalar(lower_scalar(*scalar)),
         Type::Item(item) => RustType::Item(*item),
-        Type::Expandable(model) => RustType::Expandable(Box::new(RustType::Item(*model))),
+        // Naming only the ID means that types do not need everything they can
+        // refer to.
+        Type::Expandable { id_type, .. } => {
+            RustType::Expandable(Box::new(RustType::Item(*id_type)))
+        }
         Type::List(element) => RustType::Vec(inner(element)),
         Type::Page(PageKind::List, element) => RustType::List(inner(element)),
         Type::Page(PageKind::Search, element) => RustType::SearchList(inner(element)),
@@ -119,6 +186,38 @@ fn lower_type(typ: &Type) -> RustType {
         Type::Map(MapKey::Currency, value) => RustType::HashMap(RustScalar::Currency, inner(value)),
         Type::Nullable(value) => RustType::Option(inner(value)),
     }
+}
+
+/// Treat components held by another as if they were expanded, where one of them
+/// is an exception listed above.
+fn refer_to_components(
+    api: &StripeApi,
+    holder: ComponentId,
+    kind: &mut RustItemKind,
+) -> anyhow::Result<()> {
+    let refers_to_all = REFERENCE_ONLY.contains(&api.component_name(holder).as_ref());
+    for mut typ in kind.types_mut() {
+        while let RustType::Option(inner)
+        | RustType::Vec(inner)
+        | RustType::HashMap(_, inner)
+        | RustType::List(inner)
+        | RustType::SearchList(inner) = typ
+        {
+            typ = inner;
+        }
+        let RustType::Item(item) = *typ else { continue };
+        let Some(component) = api.modeled_component(item) else { continue };
+        let name = api.component_name(component);
+        if refers_to_all || REFERRED_TO.contains(&name.as_ref()) {
+            let id_type = api.component(component).id_type;
+            if let ItemKind::Struct { fields, .. } = &api.item(item).kind {
+                let has_id = fields.iter().any(|field| field.typ.item() == Some(id_type));
+                ensure!(has_id, "cannot refer to `{name}`, which has no ID");
+            }
+            *typ = RustType::Expandable(Box::new(RustType::Item(id_type)));
+        }
+    }
+    Ok(())
 }
 
 fn lower_scalar(scalar: Scalar) -> RustScalar {
@@ -138,26 +237,28 @@ fn lower_scalar(scalar: Scalar) -> RustScalar {
     }
 }
 
-fn lower_field(api: &StripeApi, field: &Field) -> RustField {
+fn lower_field(field: &Field) -> RustField {
     let (value, nullable) = match &field.typ {
         Type::Nullable(value) => (&**value, true),
         value => (value, false),
     };
     let mut typ = lower_type(value);
-    if let Type::Item(item) = value
-        && let Some(component) = api.modeled_component(*item)
-        && BOXED_COMPONENTS.contains(&api.component_name(component).as_ref())
-    {
-        typ = RustType::Box(typ.into());
-    }
     // Leaving a value out and sending null are both `None`.
     if nullable || !field.required {
         typ = RustType::Option(typ.into());
     }
+    let mut docs = field.docs.clone();
+    if value.maybe_deleted() {
+        let docs = docs.get_or_insert_default();
+        if !docs.is_empty() {
+            docs.push_str("\n\n");
+        }
+        docs.push_str(DELETED_DOCS);
+    }
     RustField {
         ident: field_ident(&field.wire_name),
         wire_name: field.wire_name.clone(),
-        docs: field.docs.clone(),
+        docs,
         typ,
         required: field.required,
     }
@@ -166,7 +267,7 @@ fn lower_field(api: &StripeApi, field: &Field) -> RustField {
 fn lower_item_kind(api: &StripeApi, kind: &ItemKind, public: bool) -> RustItemKind {
     match kind {
         ItemKind::Struct { fields, object_tag } => RustItemKind::Struct {
-            fields: fields.iter().map(|field| lower_field(api, field)).collect(),
+            fields: fields.iter().map(lower_field).collect(),
             object_tag: object_tag.clone(),
             public,
         },
@@ -259,11 +360,124 @@ fn lower_request(request: &Request, name: RustIdent) -> RustRequest {
     }
 }
 
-fn lower_event(event: &Event) -> EventVariant {
-    EventVariant {
+fn lower_event(api: &StripeApi, event: &Event) -> anyhow::Result<EventVariant> {
+    Ok(EventVariant {
         ident: RustIdent::create(&event.event_type),
         event_type: event.event_type.clone(),
         docs: event.docs.clone(),
         payload: RustType::Box(Box::new(lower_type(&event.payload))),
+        resource: event_resource(api, event)?,
+    })
+}
+
+/// The resource that an event is about. This is usually its payload, but the
+/// payloads of a few events are one of several components. Those are named after
+/// a URL: `customer.source.created` is about the resource that is listed at
+/// `/customers/{customer}/sources`.
+fn event_resource(api: &StripeApi, event: &Event) -> anyhow::Result<Option<ComponentId>> {
+    let Some(payload) = event.payload.item() else { return Ok(None) };
+    if let Some(component) = api.modeled_component(payload) {
+        return Ok(Some(component));
+    }
+    if !holds_component(api, payload) {
+        return Ok(None);
+    }
+    let mut names = event.event_type.split('.').collect::<Vec<_>>();
+    names.pop();
+    let name = names.pop().unwrap_or_default();
+    let parents = names.iter().map(|parent| format!("/{parent}s/{{{parent}}}"));
+    let url = format!("{}/{name}s", parents.collect::<String>());
+    let is_listed_at_url = |component: &Component| {
+        let mut requests = component.requests.iter();
+        requests.any(|request| request.method == HttpMethod::Get && request.path == url)
+    };
+    let listed = api.components.iter().filter(|(_, component)| is_listed_at_url(component));
+    match listed.collect::<Vec<_>>().as_slice() {
+        [(component, _)] => Ok(Some(**component)),
+        found => bail!(
+            "cannot tell which resource `{}` events are about: {} are listed at {url}",
+            event.event_type,
+            found.len(),
+        ),
+    }
+}
+
+fn holds_component(api: &StripeApi, item: ItemId) -> bool {
+    let mut used = api.item(item).kind.types().into_iter().filter_map(Type::item);
+    used.any(|used| match api.item(used).kind {
+        ItemKind::Id => false,
+        _ => api.modeled_component(used).is_some() || holds_component(api, used),
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use serde_json::json;
+
+    use crate::rust_api::RustType;
+    use crate::test_spec::*;
+
+    #[test]
+    fn exceptions_only_refer_to_objects() {
+        let held = || {
+            json!({
+                "one": reference("charge"),
+                "several": { "type": "array", "items": reference("charge") },
+                "by_name": { "type": "object", "additionalProperties": reference("charge") },
+            })
+        };
+        let mut fields = held();
+        fields["nested"] = object(held());
+        let definitions = TestSpec::new()
+            .component("charge", "core", json!({ "id": id() }))
+            .schema("api_errors", object(fields))
+            .request("charge", "get", "list", "/v1/charges", json!({}), reference("api_errors"))
+            .definitions();
+        let model = model_of(&definitions.api, "api_errors");
+        let nested = rust_item_at(&definitions.rust, model, &["nested"]);
+        let id = || {
+            let id_type = id_of(&definitions.api, "charge");
+            RustType::Expandable(Box::new(RustType::Item(id_type)))
+        };
+        for item in [model, nested] {
+            let typ = |name: &str| {
+                let fields = definitions.rust.fields(item).iter();
+                let mut found = fields.filter(|field| field.wire_name == name);
+                found.next().unwrap().typ.strip_option().clone()
+            };
+            assert_eq!(typ("one"), id());
+            assert_eq!(typ("several"), RustType::Vec(Box::new(id())));
+            let RustType::HashMap(_, value) = typ("by_name") else { panic!("not a map") };
+            assert_eq!(*value, id());
+        }
+    }
+
+    #[test]
+    fn events_have_to_be_about_one_resource() {
+        let list = |spec: TestSpec, name: &str, url: &str| {
+            spec.request(name, "get", "list", url, json!({}), reference(name))
+        };
+        let either = json!({ "anyOf": [reference("charge"), reference("refund")] });
+        let spec = || {
+            TestSpec::new()
+                .component("charge", "core", json!({ "id": id() }))
+                .component("refund", "core", json!({ "id": id() }))
+                .event("part.made", either.clone())
+                .event("part.odd", object(json!({ "a": string() })))
+        };
+        let error = |spec: TestSpec| spec.try_definitions().err().unwrap().to_string();
+        assert!(error(spec()).contains("`part.made` events are about: 0 are listed at /parts"));
+
+        let charges = list(spec(), "charge", "/v1/parts");
+        let definitions = charges.definitions();
+        let resources = definitions.rust.events.iter().map(|event| event.resource);
+        assert_eq!(
+            resources.collect::<Vec<_>>(),
+            [Some(component(&definitions.api, "charge")), None]
+        );
+
+        let refunds =
+            spec().request("refund", "post", "create", "/v1/parts", json!({}), reference("refund"));
+        assert!(error(refunds).contains("0 are listed at /parts"));
     }
 }

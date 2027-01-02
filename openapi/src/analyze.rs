@@ -66,7 +66,7 @@ impl Analysis {
 fn calculate_top_level_item_usage(rust: &RustApi) -> Vec<(ItemId, Usage)> {
     let mut direct = Vec::new();
     for component in rust.components.values() {
-        direct.push((component.model, Usage::RECEIVED));
+        direct.extend(component.model.map(|model| (model, Usage::RECEIVED)));
         for request in &component.requests {
             let path_params = request.path_params.iter().filter_map(|param| param.typ.item());
             let sent = request.params.into_iter().chain(path_params);

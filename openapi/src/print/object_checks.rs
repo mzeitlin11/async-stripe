@@ -3,6 +3,7 @@ use std::fmt::Write;
 use indoc::formatdoc;
 
 use super::PrintContext;
+use crate::crates::Crate;
 use crate::output::GeneratedWorkspace;
 use crate::rust_api::RustItemKind;
 
@@ -13,13 +14,11 @@ pub fn write_object_checks(
 ) -> anyhow::Result<()> {
     let mut checks = String::new();
     for (&id, component) in &definitions.rust.components {
-        let model = &definitions.rust.item(component.model).kind;
-        if !matches!(model, RustItemKind::Struct { object_tag: Some(_), .. }) {
+        let model = component.model.map(|model| &definitions.rust.item(model).kind);
+        if !matches!(model, Some(RustItemKind::Struct { object_tag: Some(_), .. })) {
             continue;
         }
-        // The crate with the component's requests always exports its model,
-        // even when the types are written to the shared crate.
-        let krate = layout.component(id).request_crate;
+        let krate = layout.component(id).owners.first().copied().unwrap_or(Crate::SHARED);
         let ident = definitions.names.component(id);
         let import_path = format!("{}::{ident}", krate.lib_name());
         let _ =

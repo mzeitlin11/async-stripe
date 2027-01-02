@@ -1,3 +1,4 @@
+use std::collections::BTreeMap;
 use std::fmt::Write;
 use std::path::PathBuf;
 
@@ -7,24 +8,28 @@ use petgraph::prelude::DiGraphMap;
 use super::PrintContext;
 use crate::crates::Crate;
 use crate::output::GeneratedWorkspace;
+use crate::place::features::{CrateFeature, FeatureDeclarations};
 
 pub fn write_manifests(
-    PrintContext { definitions, layout, config }: PrintContext<'_>,
+    context: PrintContext<'_>,
     crate_dependencies: &DiGraphMap<Crate, ()>,
+    features: &BTreeMap<Crate, FeatureDeclarations>,
     version: &str,
     output: &mut GeneratedWorkspace,
 ) -> anyhow::Result<()> {
-    for krate in config.all() {
+    for krate in context.config.all() {
         let mut dependencies = crate_dependencies.neighbors(krate).collect::<Vec<_>>();
         dependencies.sort_by_key(|c| c.base_name());
-        let components = definitions.rust.components.iter();
-        let request_features = components
-            .filter(|&(&id, component)| {
-                !component.requests.is_empty() && layout.component(id).request_crate == krate
-            })
-            .map(|(&id, _)| definitions.names.module(id))
-            .collect();
-        let toml = gen_crate_toml(krate, dependencies, request_features, version);
+        let names = &context.definitions.names;
+        let enable = |enabled: &CrateFeature| match enabled.krate == krate {
+            true => enabled.feature.name(names),
+            false => context.feature_path(*enabled),
+        };
+        let features = features[&krate].iter().map(|(feature, enables)| {
+            (feature.name(names), enables.iter().map(enable).collect::<Vec<_>>())
+        });
+        let features = features.collect::<BTreeMap<_, _>>();
+        let toml = gen_crate_toml(krate, dependencies, &features, version);
         output.write(PathBuf::from(krate.generated_out_path()).join("Cargo.toml"), toml)?;
     }
     Ok(())
@@ -41,7 +46,7 @@ fn get_serialization_feature(deps: &[Crate], kind: &str) -> String {
 fn gen_crate_toml(
     krate: Crate,
     crate_deps: Vec<Crate>,
-    crate_features: Vec<String>,
+    crate_features: &BTreeMap<String, Vec<String>>,
     version: &str,
 ) -> String {
     let mut crate_dep_section = String::new();
@@ -71,8 +76,7 @@ fn gen_crate_toml(
     let deser_features = get_serialization_feature(&crate_deps, "deserialize");
     let redact_debug_features = get_serialization_feature(&crate_deps, "redact-generated-debug");
 
-    let features =
-        if krate == Crate::SHARED { "".into() } else { gen_feature_section(crate_features) };
+    let features = gen_feature_section(crate_features);
 
     let crate_name = krate.crate_name();
     let lib_name = krate.lib_name();
@@ -115,27 +119,20 @@ fn gen_crate_toml(
     }
 }
 
-fn gen_feature_section(mut crate_features: Vec<String>) -> String {
-    // assert!(!crate_features.is_empty(), "expected crate to have features");
-    let mut feature_section = String::new();
-
-    crate_features.sort_unstable();
-    for feature in &crate_features {
-        let _ = writeln!(feature_section, "{feature} = []");
+fn gen_feature_section(features: &BTreeMap<String, Vec<String>>) -> String {
+    let mut section = String::new();
+    for (feature, enables) in features {
+        let _ = writeln!(section, "{feature} = {enables:?}");
     }
-    feature_section.push('\n');
-    let _ = writeln!(
-        feature_section,
-        "full = [{}]",
-        crate_features.iter().map(|feat| format!(r#""{feat}""#)).collect::<Vec<_>>().join(",\n")
-    );
-
+    let all = features.keys().map(|feature| format!("{feature:?}")).collect::<Vec<_>>();
     formatdoc! {
         r#"
-        {feature_section}
+        {section}
+        full = [{}]
 
         [package.metadata.docs.rs]
         features = ["full"]
-        "#
+        "#,
+        all.join(",\n")
     }
 }

@@ -4,6 +4,7 @@
 mod cargo_toml;
 mod crate_table;
 mod enums;
+mod facade;
 mod files;
 mod graphs;
 mod miniserde;
@@ -15,10 +16,12 @@ mod structs;
 pub mod utils;
 mod webhook;
 
+use std::collections::BTreeSet;
 use std::fmt::Write;
 
 pub use cargo_toml::write_manifests;
 pub use crate_table::write_crate_table;
+pub use facade::write_facades;
 pub use files::write_items;
 pub use graphs::write_graphs;
 pub use modules::write_modules;
@@ -29,9 +32,10 @@ use crate::analyze::Traits;
 use crate::component_catalog::ComponentId;
 use crate::crates::CrateConfig;
 use crate::definitions::Definitions;
+use crate::place::features::{CrateFeature, Gate};
 use crate::place::item_layout::{FileCrate, ItemLayout, SourceFile};
 use crate::print::utils::write_doc_comment;
-use crate::rust_api::{RustItemKind, RustType};
+use crate::rust_api::{RustItemKind, RustItemRole, RustType};
 use crate::stripe_api::ItemId;
 use crate::types::RustIdent;
 
@@ -43,6 +47,26 @@ pub struct PrintContext<'a> {
     pub definitions: &'a Definitions,
     pub layout: &'a ItemLayout,
     pub config: &'a CrateConfig,
+}
+
+impl PrintContext<'_> {
+    /// The attribute that compiles something only for these features.
+    fn gate(&self, gate: &Gate) -> String {
+        let names = gate.iter().map(|feature| feature.name(&self.definitions.names));
+        // Sorted by name
+        let features = names.collect::<BTreeSet<_>>().into_iter();
+        let features = features.map(|name| format!("feature = {name:?}")).collect::<Vec<_>>();
+        match features.as_slice() {
+            [] => String::new(),
+            [feature] => format!("#[cfg({feature})]\n"),
+            features => format!("#[cfg(any({}))]\n", features.join(", ")),
+        }
+    }
+
+    /// How a manifest enables a feature of another crate.
+    fn feature_path(&self, CrateFeature { feature, krate }: CrateFeature) -> String {
+        format!("{}/{}", krate.crate_name(), feature.name(&self.definitions.names))
+    }
 }
 
 /// Writes code for one file. Types are named relative to it.
@@ -77,7 +101,9 @@ impl<'a> FilePrinter<'a> {
                 format!("{}::{name}", krate.lib_name())
             }
             _ => {
-                assert_eq!(placement.file, self.file, "{name} is not visible from this file");
+                let in_webhooks = self.file == SourceFile::Webhooks && placement.exported;
+                let visible = placement.file == self.file || in_webhooks;
+                assert!(visible, "{name} is not visible from this file");
                 name.to_string()
             }
         }
@@ -123,6 +149,15 @@ impl<'a> FilePrinter<'a> {
             RustItemKind::ComponentUnion(options) => self.write_component_union(item, options, out),
             RustItemKind::Id => {
                 let _ = writeln!(out, "{STRIPE_TYPES}::def_id!({});", self.item_name(item));
+                if let RustItemRole::Id(component) = declaration.role
+                    && self.definitions.rust.can_be_several_kinds(component)
+                {
+                    let _ = writeln!(
+                        out,
+                        "impl {STRIPE_TYPES}::ExpandsTo<{STRIPE_TYPES}::SeveralKinds> for {} {{}}",
+                        self.item_name(item)
+                    );
+                }
             }
         }
     }

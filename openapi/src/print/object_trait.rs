@@ -5,13 +5,19 @@ use indoc::writedoc;
 use super::{FilePrinter, STRIPE_TYPES};
 use crate::component_catalog::ComponentId;
 use crate::rust_api::{ComponentUnion, RustItemKind};
+use crate::stripe_api::ItemId;
 
 impl FilePrinter<'_> {
     /// Implement `Object` for a component's model, if it has an ID.
-    pub(super) fn write_object_impl(&self, component: ComponentId, out: &mut String) {
-        let model = self.definitions.rust.component(component).model;
+    pub(super) fn write_object_impl(
+        &self,
+        component: ComponentId,
+        model: ItemId,
+        out: &mut String,
+    ) {
         let ident = self.component_name(component);
-        let (id_type, id, into_id) = match &self.definitions.rust.item(model).kind {
+        let kind = &self.definitions.rust.item(model).kind;
+        let (id_type, id, into_id) = match kind {
             RustItemKind::ComponentUnion(options) => {
                 let ComponentUnion::Tagged(variants) = options else {
                     unreachable!("`check_object_impls` requires models to be tagged");
@@ -36,11 +42,16 @@ impl FilePrinter<'_> {
                 None => return,
             },
         };
+        let object_type = match kind {
+            RustItemKind::Struct { object_tag, .. } => object_tag.as_deref(),
+            _ => None,
+        };
         let _ = writedoc!(
             out,
             r#"
             impl {STRIPE_TYPES}::Object for {ident} {{
                 type Id = {id_type};
+                const OBJECT_TYPE: Option<&'static str> = {object_type:?};
                 fn id(&self) -> &Self::Id {{
                     {id}
                 }}
@@ -51,5 +62,10 @@ impl FilePrinter<'_> {
             }}
             "#
         );
+        for &from in &self.definitions.rust.component(component).expands_from {
+            let id_type = self.definitions.rust.component(from).id_type.expect("ID is generated");
+            let id_type = self.item_path(id_type);
+            let _ = writeln!(out, "impl {STRIPE_TYPES}::ExpandsTo<{ident}> for {id_type} {{}}");
+        }
     }
 }

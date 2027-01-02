@@ -111,9 +111,6 @@ fn build_inner(ident: &RustIdent, builder_name: &RustIdent, options: &ComponentU
         }}
     }}
 
-    impl stripe_types::ObjectDeser for {ident} {{
-        type Builder = {builder_name};
-    }}
     "#
     };
     if let ComponentUnion::Tagged(variants) = options {
@@ -180,7 +177,7 @@ impl FilePrinter<'_> {
             use miniserde::de::{{Map, Visitor}};
             use miniserde::json::Value;
             use miniserde::{{make_place, Deserialize, Result}};
-            use stripe_types::{{MapBuilder, ObjectDeser}};
+            use stripe_types::MapBuilder;
             use stripe_types::miniserde_helpers::FromValueOpt;
 
             make_place!(Place);
@@ -288,9 +285,6 @@ fn miniserde_struct_inner(
         }}
     }}
 
-    impl ObjectDeser for {ident} {{
-        type Builder = {builder_name};
-    }}
 
     impl FromValueOpt for {ident} {{
         fn from_value(v: Value) -> Option<Self> {{

@@ -23,15 +23,15 @@ pub fn write_graphs(
 }
 
 /// The same graph, with nodes that are printed as their names.
-fn with_labels<N: NodeTrait, L: NodeTrait>(
-    graph: &DiGraphMap<N, ()>,
+fn with_labels<N: NodeTrait, L: NodeTrait, E>(
+    graph: &DiGraphMap<N, E>,
     label: impl Fn(N) -> L,
 ) -> DiGraphMap<L, ()> {
     let mut labeled = DiGraphMap::new();
     for node in graph.nodes() {
         labeled.add_node(label(node));
     }
-    for (from, to, ()) in graph.all_edges() {
+    for (from, to, _) in graph.all_edges() {
         labeled.add_edge(label(from), label(to), ());
     }
     labeled

@@ -1,11 +1,28 @@
-use indexmap::IndexSet;
+use std::collections::BTreeSet;
+
+use indexmap::IndexMap;
 use petgraph::prelude::DiGraphMap;
 
 use crate::component_catalog::ComponentId;
+use crate::definitions::Definitions;
 use crate::rust_api::{RustApi, RustItemRole, RustType};
 use crate::stripe_api::ItemId;
 
-pub type ComponentReferenceGraph = DiGraphMap<ComponentId, ()>;
+/// Which parts of a component hold the model of another. If neither does, only
+/// its ID is used, which is always available from the shared crate.
+#[derive(Copy, Clone, Default)]
+pub struct Reference {
+    pub in_model: bool,
+    pub in_requests: bool,
+}
+
+impl Reference {
+    pub fn holds_model(self) -> bool {
+        self.in_model || self.in_requests
+    }
+}
+
+pub type ComponentReferenceGraph = DiGraphMap<ComponentId, Reference>;
 
 impl RustApi {
     /// Build the reference graph: an edge from A to B means A refers to B's model
@@ -17,12 +34,11 @@ impl RustApi {
         }
 
         for &component_id in self.components.keys() {
-            let targets = self.referenced_components(component_id);
-            for target_id in targets {
+            for (target_id, reference) in self.referenced_components(component_id) {
                 // Don't clutter with self edges since they aren't particularly meaningful
                 // in this context
                 if target_id != component_id {
-                    graph.add_edge(component_id, target_id, ());
+                    graph.add_edge(component_id, target_id, reference);
                 }
             }
         }
@@ -31,40 +47,65 @@ impl RustApi {
 
     /// The components whose models or IDs are used by this component's model and
     /// requests, in the order they are first used.
-    fn referenced_components(&self, id: ComponentId) -> IndexSet<ComponentId> {
-        let mut found = IndexSet::new();
+    fn referenced_components(&self, id: ComponentId) -> IndexMap<ComponentId, Reference> {
+        let mut found = IndexMap::<_, Reference>::new();
         let component = self.component(id);
-        self.add_components_in(component.model, &mut found);
+        if let Some(model) = component.model {
+            self.visit_components_in(model, &mut |target, holds_model| {
+                found.entry(target).or_default().in_model |= holds_model;
+            });
+        }
+        let mut visit = |target, holds_model| {
+            found.entry(target).or_default().in_requests |= holds_model;
+        };
         for request in &component.requests {
             let path_params = request.path_params.iter().map(|param| &param.typ);
             for typ in path_params.chain([&request.returned]) {
-                self.add_component_of(typ, &mut found);
+                self.visit_component_of(typ, &mut visit);
             }
             if let Some(params) = request.params {
-                self.add_components_in(params, &mut found);
+                self.visit_components_in(params, &mut visit);
             }
         }
         found
     }
 
-    /// Add the components used by the contents of `item`.
-    fn add_components_in(&self, item: ItemId, found: &mut IndexSet<ComponentId>) {
+    /// Visit the components used by the contents of `item`, and whether each use
+    /// is of its model rather than its ID.
+    fn visit_components_in(&self, item: ItemId, visit: &mut dyn FnMut(ComponentId, bool)) {
         for typ in self.item(item).kind.types() {
-            self.add_component_of(typ, found);
+            self.visit_component_of(typ, visit);
         }
     }
 
-    /// Add the component that `typ` belongs to, or those used by its contents.
-    fn add_component_of(&self, typ: &RustType, found: &mut IndexSet<ComponentId>) {
+    /// Visit the component that `typ` belongs to, or those used by its contents.
+    pub fn visit_component_of(&self, typ: &RustType, visit: &mut dyn FnMut(ComponentId, bool)) {
         let Some(item) = typ.item() else { return };
         match &self.item(item).role {
-            // IDs are written beside the model, so using either needs its crate.
-            RustItemRole::Model(component) | RustItemRole::Id(component) => {
-                found.insert(*component);
-            }
+            RustItemRole::Model(component) => visit(*component, true),
+            RustItemRole::Id(component) => visit(*component, false),
             RustItemRole::Merged { .. } | RustItemRole::Override { .. } | RustItemRole::Nested => {
-                self.add_components_in(item, found)
+                self.visit_components_in(item, visit)
             }
         }
+    }
+}
+
+impl Definitions {
+    /// These components and everything their models contain.
+    pub fn with_contents(
+        &self,
+        components: impl IntoIterator<Item = ComponentId>,
+    ) -> BTreeSet<ComponentId> {
+        let mut found = BTreeSet::new();
+        let mut pending = components.into_iter().collect::<Vec<_>>();
+        while let Some(component) = pending.pop() {
+            if found.insert(component) {
+                let used = self.references.edges(component);
+                let contents = used.filter(|(_, _, reference)| reference.in_model);
+                pending.extend(contents.map(|(_, contained, _)| contained));
+            }
+        }
+        found
     }
 }

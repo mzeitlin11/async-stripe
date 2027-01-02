@@ -90,12 +90,36 @@ pub fn copy_to_repository(
         replace_directory(&source.join("src"), &destination.join("src"))?;
         fs::copy(source.join("Cargo.toml"), destination.join("Cargo.toml"))?;
     }
+    for name in ["async-stripe", "async-stripe-webhook"] {
+        let manifest = repo_root.join(name).join("Cargo.toml");
+        let features = fs::read_to_string(out.join("manifests").join(format!("{name}.toml")))?;
+        replace_generated_features(&manifest, &features)
+            .with_context(|| format!("could not update {}", manifest.display()))?;
+    }
+    replace_directory(
+        &out.join("async-stripe/generated"),
+        &repo_root.join("async-stripe/src/generated"),
+    )?;
     replace_directory(
         &out.join("async-stripe-webhook"),
         &repo_root.join("async-stripe-webhook/src/generated"),
     )?;
     replace_directory(&out.join("tests"), &repo_root.join("tests/tests/it/generated"))?;
-    fs::copy(out.join("crate_info.md"), repo_root.join("crate_info.md"))?;
+    for table in ["crate_info.md", "webhook_events.md"] {
+        fs::copy(out.join(table), repo_root.join(table))?;
+    }
+    Ok(())
+}
+
+const FEATURES_START: &str = "# Generated features start\n";
+const FEATURES_END: &str = "# Generated features end\n";
+
+/// The rest of the manifest is handwritten.
+fn replace_generated_features(path: &Path, features: &str) -> anyhow::Result<()> {
+    let manifest = fs::read_to_string(path)?;
+    let (before, rest) = manifest.split_once(FEATURES_START).context("missing start marker")?;
+    let (_, after) = rest.split_once(FEATURES_END).context("missing end marker")?;
+    fs::write(path, format!("{before}{FEATURES_START}{features}{FEATURES_END}{after}"))?;
     Ok(())
 }
 
@@ -206,11 +230,26 @@ mod tests {
             fs::write(destination.join("src/mod.rs"), "// generated").unwrap();
             fs::write(destination.join("Cargo.toml"), "# generated manifest").unwrap();
         }
-        for directory in ["async-stripe-webhook", "tests"] {
+        for directory in ["async-stripe/generated", "async-stripe-webhook", "tests"] {
             fs::create_dir_all(root.join(directory)).unwrap();
             fs::write(root.join(directory).join("mod.rs"), "// generated").unwrap();
         }
-        fs::write(root.join("crate_info.md"), "generated table").unwrap();
+        fs::write(root.join("async-stripe-webhook/exports.rs"), "// generated").unwrap();
+        fs::create_dir_all(root.join("manifests")).unwrap();
+        for name in ["async-stripe", "async-stripe-webhook"] {
+            fs::write(root.join(format!("manifests/{name}.toml")), "new = []\n").unwrap();
+        }
+        for table in ["crate_info.md", "webhook_events.md"] {
+            fs::write(root.join(table), "generated table").unwrap();
+        }
+    }
+
+    fn repository_fixture(root: &Path) {
+        let manifest = format!("[features]\n{FEATURES_START}old = []\n{FEATURES_END}# kept\n");
+        for name in ["async-stripe", "async-stripe-webhook"] {
+            fs::create_dir_all(root.join(name)).unwrap();
+            fs::write(root.join(name).join("Cargo.toml"), &manifest).unwrap();
+        }
     }
 
     #[test]
@@ -220,6 +259,7 @@ mod tests {
         let out = root.0.join("out");
         let repository = root.0.join("repository");
         output_fixture(&out);
+        repository_fixture(&repository);
         let first = config.all().next().unwrap().crate_name();
         let crate_root = repository.join("generated").join(first);
         fs::create_dir_all(crate_root.join("src")).unwrap();
@@ -232,6 +272,11 @@ mod tests {
             fs::read_to_string(crate_root.join("Cargo.toml")).unwrap(),
             "# generated manifest"
         );
+        assert_eq!(
+            fs::read_to_string(repository.join("async-stripe/Cargo.toml")).unwrap(),
+            format!("[features]\n{FEATURES_START}new = []\n{FEATURES_END}# kept\n")
+        );
+        assert!(repository.join("async-stripe/src/generated/mod.rs").is_file());
         assert!(repository.join("async-stripe-webhook/src/generated/mod.rs").is_file());
         assert!(repository.join("tests/tests/it/generated/mod.rs").is_file());
         assert_eq!(

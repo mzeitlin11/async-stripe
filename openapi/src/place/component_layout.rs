@@ -1,83 +1,71 @@
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeSet, HashMap};
 
-use anyhow::ensure;
 use petgraph::Direction;
 
 use crate::component_catalog::ComponentId;
 use crate::crates::Crate;
 use crate::definitions::Definitions;
+use crate::place::component_owners::Owners;
 
-#[derive(Debug, Copy, Clone, Eq, PartialEq)]
 pub struct ComponentPlacement {
-    pub request_crate: Crate,
+    /// The crates that the component belongs to. Users can find its types in all
+    /// of them, wherever they are written.
+    pub owners: BTreeSet<Crate>,
     pub types_crate: Crate,
 }
 
 impl ComponentPlacement {
-    pub fn types_split_from_requests(self) -> bool {
-        self.request_crate != self.types_crate
+    /// The crate of the component's requests. Only components without any can
+    /// belong to several crates, or none.
+    pub fn request_crate(&self) -> Crate {
+        assert_eq!(self.owners.len(), 1, "component does not have requests");
+        *self.owners.first().unwrap()
+    }
+
+    /// The crates that make the component's types available from another one.
+    pub fn reexported_from(&self) -> impl Iterator<Item = Crate> {
+        self.owners.iter().copied().filter(|&krate| krate != self.types_crate)
     }
 }
 
-#[derive(Debug, Clone)]
 pub struct ComponentLayout {
     placements: HashMap<ComponentId, ComponentPlacement>,
 }
 
-/// The crate of each component's requests, decided before any policy
-/// chooses whether the component's types live somewhere else.
-pub type RequestCrates = HashMap<ComponentId, Crate>;
-
 impl ComponentLayout {
-    /// Decide which crate holds each component's types: the crate with its
-    /// requests, unless another crate needs them too.
-    pub fn new(definitions: &Definitions, request_crates: RequestCrates) -> anyhow::Result<Self> {
+    /// Decide which crate holds each component's types. They stay in the crate
+    /// they belong to if there is only one, but a crate can only use those before
+    /// it in `gen_crates.toml`, so that crates never depend on each other in a
+    /// cycle. Types that several crates or an earlier one need go to the shared
+    /// crate, along with everything they contain.
+    pub fn new(definitions: &Definitions, owners: Owners) -> Self {
         let Definitions { rust, references, .. } = definitions;
-        for (&component, &krate) in &request_crates {
-            let component = rust.component(component);
-            ensure!(
-                krate != Crate::SHARED || component.requests.is_empty(),
-                "the shared crate cannot have the requests of {}",
-                component.name
-            );
-        }
-
-        let used_by_another_crate = |component| {
-            references
-                .neighbors_directed(component, Direction::Incoming)
-                .any(|user| request_crates[&user] != request_crates[&component])
+        let used_before = |component, krate| {
+            references.edges_directed(component, Direction::Incoming).any(|(user, _, reference)| {
+                reference.holds_model() && owners[&user].iter().any(|&user| user < krate)
+            })
         };
-        let mut pending = rust
-            .components
-            .iter()
-            // The webhook crate uses `event`, and only the shared crate is not optional there.
-            .filter(|(id, component)| {
-                component.name.as_ref() == "event" || used_by_another_crate(**id)
-            })
-            .map(|(&id, _)| id)
-            .collect::<Vec<_>>();
-        // The shared crate cannot depend on others, so whatever a shared type
-        // uses has to be shared too.
-        let mut shared = HashSet::new();
-        while let Some(component) = pending.pop() {
-            if shared.insert(component) {
-                pending.extend(references.neighbors(component));
-            }
-        }
+        let needs_sharing = |component: ComponentId| {
+            // The webhook crate always uses `event`, whichever features are enabled.
+            rust.component(component).name.as_ref() == "event"
+                || owners[&component].len() != 1
+                || owners[&component].iter().any(|&krate| used_before(component, krate))
+        };
+        let shared = rust.components.keys().copied().filter(|&component| needs_sharing(component));
+        let shared = definitions.with_contents(shared);
 
-        let placements = request_crates
-            .into_iter()
-            .map(|(component, request_crate)| {
-                let types_crate =
-                    if shared.contains(&component) { Crate::SHARED } else { request_crate };
-                (component, ComponentPlacement { request_crate, types_crate })
-            })
-            .collect();
-        Ok(Self { placements })
+        let placements = owners.into_iter().map(|(component, owners)| {
+            let types_crate = match owners.first() {
+                Some(&krate) if !shared.contains(&component) => krate,
+                _ => Crate::SHARED,
+            };
+            (component, ComponentPlacement { owners, types_crate })
+        });
+        Self { placements: placements.collect() }
     }
 
     #[track_caller]
-    pub fn placement(&self, component: ComponentId) -> ComponentPlacement {
-        self.placements[&component]
+    pub fn placement(&self, component: ComponentId) -> &ComponentPlacement {
+        &self.placements[&component]
     }
 }

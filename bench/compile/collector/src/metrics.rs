@@ -1,7 +1,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::io::BufReader;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::process::Command;
 
 use anyhow::{Context, Result, bail, ensure};
@@ -38,13 +38,62 @@ fn root_artifact<'a>(
         .context("Cargo did not report the fixture executable")
 }
 
-pub fn executable(log: &Path, packages: &[Package], name: &str) -> Result<std::path::PathBuf> {
+pub fn executable(log: &Path, packages: &[Package], name: &str) -> Result<PathBuf> {
     Ok(root_artifact(&artifacts(log)?, packages, name)?
         .executable
         .as_ref()
         .unwrap()
         .as_std_path()
         .to_owned())
+}
+
+pub fn stripe_packages(packages: &[Package]) -> Vec<&str> {
+    packages.iter().map(|p| p.name.as_str()).filter(|n| n.starts_with("async-stripe")).collect()
+}
+
+fn library_names(packages: &[Package]) -> BTreeMap<PackageId, String> {
+    packages
+        .iter()
+        .filter(|p| p.name.starts_with("async-stripe"))
+        .map(|p| (p.id.clone(), p.name.to_string()))
+        .collect()
+}
+
+pub struct IrFiles {
+    pub consumer: PathBuf,
+    /// By package name.
+    pub libraries: BTreeMap<String, PathBuf>,
+}
+
+/// The IR file of the consumer and of each Stripe library in a build that emitted IR.
+pub fn ir_files(log: &Path, packages: &[Package], name: &str) -> Result<IrFiles> {
+    let artifacts = artifacts(log)?;
+    let root = root_artifact(&artifacts, packages, name)?;
+    let executable = root.executable.as_ref().unwrap().as_std_path();
+    let deps = executable.parent().context("executable has no parent directory")?.join("deps");
+    let names = library_names(packages);
+    let libraries = artifacts
+        .iter()
+        .filter(|a| a.target.kind.iter().any(|k| matches!(k, TargetKind::Lib | TargetKind::RLib)))
+        .filter_map(|a| Some((names.get(&a.package_id)?.clone(), &a.target.name)))
+        .map(|(package, target)| Ok((package, ir_file(&deps, target)?)))
+        .collect::<Result<_>>()?;
+    Ok(IrFiles { consumer: ir_file(&deps, &root.target.name)?, libraries })
+}
+
+/// rustc names it `<crate_name>-<id>.ll`; exactly one must exist for a total to be complete.
+fn ir_file(deps: &Path, target: &str) -> Result<PathBuf> {
+    let krate = target.replace('-', "_");
+    let mut found = Vec::new();
+    for entry in fs::read_dir(deps).with_context(|| format!("read {}", deps.display()))? {
+        let path = entry?.path();
+        let stem = path.file_stem().and_then(|s| s.to_str()).and_then(|s| s.split_once('-'));
+        if path.extension().is_some_and(|e| e == "ll") && stem.is_some_and(|(n, _)| n == krate) {
+            found.push(path);
+        }
+    }
+    ensure!(found.len() == 1, "expected one IR file for {krate}, found {}", found.len());
+    Ok(found.remove(0))
 }
 
 pub fn collect(
@@ -72,11 +121,7 @@ pub fn collect(
             None
         }
     };
-    let library_names = packages
-        .iter()
-        .filter(|p| p.name.starts_with("async-stripe"))
-        .map(|p| (p.id.clone(), p.name.to_string()))
-        .collect();
+    let library_names = library_names(packages);
     let mut sizes = Sizes {
         executable_bytes: fs::metadata(executable)?.len(),
         stripped_executable_bytes,
@@ -293,6 +338,20 @@ mod tests {
         assert!(incremental_bytes(&directory, &missing).is_err());
         assert!(incremental_bytes(&temp.path().join("missing"), &consumer).is_err());
         assert_eq!(incremental_bytes(&directory, &BTreeSet::new())?, 0);
+        Ok(())
+    }
+
+    #[test]
+    fn each_crate_needs_exactly_one_ir_file() -> Result<()> {
+        let temp = tempfile::tempdir()?;
+        for file in ["stripe-1.ll", "stripe-1.rmeta", "stripe_core-2.ll", "bench_app-3.ll"] {
+            fs::write(temp.path().join(file), "")?;
+        }
+        assert_eq!(ir_file(temp.path(), "stripe")?, temp.path().join("stripe-1.ll"));
+        assert_eq!(ir_file(temp.path(), "bench-app")?, temp.path().join("bench_app-3.ll"));
+        assert!(ir_file(temp.path(), "stripe_shared").is_err());
+        fs::write(temp.path().join("stripe-4.ll"), "")?;
+        assert!(ir_file(temp.path(), "stripe").is_err());
         Ok(())
     }
 

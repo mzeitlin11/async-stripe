@@ -7,14 +7,14 @@ rust-version.workspace = true
 
 [dependencies]
 miniserde.workspace = true
-# Response types are available without enabling request-builder features.
-async-stripe-core = { path = "../../../../generated/async-stripe-core" }
-async-stripe-billing = { path = "../../../../generated/async-stripe-billing" }
-async-stripe-product = { path = "../../../../generated/async-stripe-product" }
-async-stripe-payment = { path = "../../../../generated/async-stripe-payment" }
-async-stripe-checkout = { path = "../../../../generated/async-stripe-checkout" }
-async-stripe-connect = { path = "../../../../generated/async-stripe-connect" }
-async-stripe-treasury = { path = "../../../../generated/async-stripe-treasury" }
-async-stripe-fraud = { path = "../../../../generated/async-stripe-fraud" }
-async-stripe-terminal = { path = "../../../../generated/async-stripe-terminal" }
-async-stripe-misc = { path = "../../../../generated/async-stripe-misc" }
+# Only the types, without any requests.
+async-stripe-core = { path = "../../../../generated/async-stripe-core", features = ["__customer_types", "__charge_types", "__payment_intent_types", "__refund_types", "__setup_intent_types"] }
+async-stripe-billing = { path = "../../../../generated/async-stripe-billing", features = ["__invoice_types", "__subscription_types"] }
+async-stripe-product = { path = "../../../../generated/async-stripe-product", features = ["__price_types", "__product_types"] }
+async-stripe-payment = { path = "../../../../generated/async-stripe-payment", features = ["__payment_link_types", "__payment_method_types"] }
+async-stripe-checkout = { path = "../../../../generated/async-stripe-checkout", features = ["__checkout_session_types"] }
+async-stripe-connect = { path = "../../../../generated/async-stripe-connect", features = ["__account_link_types", "__country_spec_types"] }
+async-stripe-treasury = { path = "../../../../generated/async-stripe-treasury", features = ["__treasury_financial_account_types", "__treasury_transaction_types", "__treasury_outbound_payment_types", "__treasury_outbound_transfer_types", "__treasury_inbound_transfer_types", "__treasury_received_credit_types", "__treasury_received_debit_types"] }
+async-stripe-fraud = { path = "../../../../generated/async-stripe-fraud", features = ["__radar_value_list_types", "__radar_early_fraud_warning_types"] }
+async-stripe-terminal = { path = "../../../../generated/async-stripe-terminal", features = ["__terminal_reader_types", "__terminal_location_types", "__terminal_configuration_types"] }
+async-stripe-misc = { path = "../../../../generated/async-stripe-misc", features = ["__exchange_rate_types", "__climate_order_types", "__financial_connections_account_types", "__identity_verification_session_types", "__reporting_report_run_types"] }

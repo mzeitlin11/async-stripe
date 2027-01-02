@@ -44,9 +44,15 @@ struct Collect {
         help = "New report directory, relative to --repo (default: fresh directory under target/compile-benchmarks)"
     )]
     output: Option<PathBuf>,
-    #[arg(long, help = "Total clean builds per case/profile, including the size build")]
+    #[arg(
+        long,
+        help = "Total clean builds per case/profile, including the size build; each is followed by timed rebuilds of the Stripe libraries and the consumer"
+    )]
     timings: Option<NonZeroUsize>,
-    #[arg(long, help = "Collect consumer-root and standalone shared-library LLVM IR totals")]
+    #[arg(
+        long,
+        help = "Collect LLVM IR totals for the consumer and each Stripe library it builds"
+    )]
     llvm_lines: bool,
     #[arg(long, help = "Forbid dependency downloads")]
     offline: bool,

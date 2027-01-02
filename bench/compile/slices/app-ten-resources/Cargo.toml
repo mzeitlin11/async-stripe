@@ -1,0 +1,22 @@
+[package]
+name = "bench-app-ten-resources"
+version = "0.0.0"
+publish = false
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+tokio = { version = "1.24.1", features = ["rt-multi-thread", "macros"] }
+futures-util = "0.3.28"
+async-stripe = { path = "../../../../async-stripe", features = [
+    "charge",
+    "customer",
+    "invoice",
+    "payment_intent",
+    "payment_method",
+    "price",
+    "product",
+    "refund",
+    "setup_intent",
+    "subscription",
+] }

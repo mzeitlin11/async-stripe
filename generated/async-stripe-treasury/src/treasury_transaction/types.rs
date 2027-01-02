@@ -28,7 +28,7 @@ pub struct TreasuryTransaction {
     /// Type of the flow that created the Transaction.
     pub flow_type: TreasuryTransactionFlowType,
     /// Unique identifier for the object.
-    pub id: stripe_treasury::TreasuryTransactionId,
+    pub id: stripe_shared::TreasuryTransactionId,
     /// If the object exists in live mode, the value is `true`.
     /// If the object exists in test mode, the value is `false`.
     pub livemode: bool,
@@ -55,7 +55,7 @@ pub struct TreasuryTransactionBuilder {
     flow: Option<Option<String>>,
     flow_details: Option<Option<stripe_treasury::TreasuryTransactionsResourceFlowDetails>>,
     flow_type: Option<TreasuryTransactionFlowType>,
-    id: Option<stripe_treasury::TreasuryTransactionId>,
+    id: Option<stripe_shared::TreasuryTransactionId>,
     livemode: Option<bool>,
     status: Option<stripe_treasury::TreasuryTransactionStatus>,
     status_transitions: Option<
@@ -74,8 +74,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -190,10 +190,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for TreasuryTransaction {
-        type Builder = TreasuryTransactionBuilder;
     }
 
     impl FromValueOpt for TreasuryTransaction {
@@ -336,7 +332,8 @@ impl<'de> serde::Deserialize<'de> for TreasuryTransactionFlowType {
     }
 }
 impl stripe_types::Object for TreasuryTransaction {
-    type Id = stripe_treasury::TreasuryTransactionId;
+    type Id = stripe_shared::TreasuryTransactionId;
+    const OBJECT_TYPE: Option<&'static str> = Some("treasury.transaction");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -345,7 +342,7 @@ impl stripe_types::Object for TreasuryTransaction {
         self.id
     }
 }
-stripe_types::def_id!(TreasuryTransactionId);
+impl stripe_types::ExpandsTo<TreasuryTransaction> for stripe_shared::TreasuryTransactionId {}
 #[derive(Clone, Eq, PartialEq)]
 #[non_exhaustive]
 pub enum TreasuryTransactionStatus {

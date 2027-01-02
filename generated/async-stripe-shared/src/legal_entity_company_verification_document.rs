@@ -5,7 +5,7 @@
 pub struct LegalEntityCompanyVerificationDocument {
     /// The back of a document returned by a [file upload](https://docs.stripe.com/api#create_file) with a `purpose` value of `additional_verification`.
     /// Note that `additional_verification` files are [not downloadable](/file-upload#uploading-a-file).
-    pub back: Option<stripe_types::Expandable<stripe_shared::File>>,
+    pub back: Option<stripe_types::Expandable<stripe_shared::FileId>>,
     /// A user-displayable string describing the verification state of this document.
     pub details: Option<String>,
     /// One of `document_corrupt`, `document_expired`, `document_failed_copy`, `document_failed_greyscale`, `document_failed_other`, `document_failed_test_mode`, `document_fraudulent`, `document_incomplete`, `document_invalid`, `document_manipulated`, `document_not_readable`, `document_not_uploaded`, `document_type_not_supported`, or `document_too_large`.
@@ -13,7 +13,7 @@ pub struct LegalEntityCompanyVerificationDocument {
     pub details_code: Option<String>,
     /// The front of a document returned by a [file upload](https://docs.stripe.com/api#create_file) with a `purpose` value of `additional_verification`.
     /// Note that `additional_verification` files are [not downloadable](/file-upload#uploading-a-file).
-    pub front: Option<stripe_types::Expandable<stripe_shared::File>>,
+    pub front: Option<stripe_types::Expandable<stripe_shared::FileId>>,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for LegalEntityCompanyVerificationDocument {
@@ -23,10 +23,10 @@ impl std::fmt::Debug for LegalEntityCompanyVerificationDocument {
 }
 #[doc(hidden)]
 pub struct LegalEntityCompanyVerificationDocumentBuilder {
-    back: Option<Option<stripe_types::Expandable<stripe_shared::File>>>,
+    back: Option<Option<stripe_types::Expandable<stripe_shared::FileId>>>,
     details: Option<Option<String>>,
     details_code: Option<Option<String>>,
-    front: Option<Option<stripe_types::Expandable<stripe_shared::File>>>,
+    front: Option<Option<stripe_types::Expandable<stripe_shared::FileId>>>,
 }
 
 #[allow(
@@ -40,8 +40,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -111,10 +111,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for LegalEntityCompanyVerificationDocument {
-        type Builder = LegalEntityCompanyVerificationDocumentBuilder;
     }
 
     impl FromValueOpt for LegalEntityCompanyVerificationDocument {

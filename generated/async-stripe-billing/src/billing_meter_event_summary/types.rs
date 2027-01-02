@@ -13,7 +13,7 @@ pub struct BillingMeterEventSummary {
     /// End timestamp for this event summary (exclusive). Must be aligned with minute boundaries.
     pub end_time: stripe_types::Timestamp,
     /// Unique identifier for the object.
-    pub id: stripe_billing::BillingMeterEventSummaryId,
+    pub id: stripe_shared::BillingMeterEventSummaryId,
     /// If the object exists in live mode, the value is `true`.
     /// If the object exists in test mode, the value is `false`.
     pub livemode: bool,
@@ -32,7 +32,7 @@ impl std::fmt::Debug for BillingMeterEventSummary {
 pub struct BillingMeterEventSummaryBuilder {
     aggregated_value: Option<f64>,
     end_time: Option<stripe_types::Timestamp>,
-    id: Option<stripe_billing::BillingMeterEventSummaryId>,
+    id: Option<stripe_shared::BillingMeterEventSummaryId>,
     livemode: Option<bool>,
     meter: Option<String>,
     start_time: Option<stripe_types::Timestamp>,
@@ -49,8 +49,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -130,10 +130,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for BillingMeterEventSummary {
-        type Builder = BillingMeterEventSummaryBuilder;
-    }
-
     impl FromValueOpt for BillingMeterEventSummary {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -157,7 +153,8 @@ impl serde::Serialize for BillingMeterEventSummary {
     }
 }
 impl stripe_types::Object for BillingMeterEventSummary {
-    type Id = stripe_billing::BillingMeterEventSummaryId;
+    type Id = stripe_shared::BillingMeterEventSummaryId;
+    const OBJECT_TYPE: Option<&'static str> = Some("billing.meter_event_summary");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -166,4 +163,7 @@ impl stripe_types::Object for BillingMeterEventSummary {
         self.id
     }
 }
-stripe_types::def_id!(BillingMeterEventSummaryId);
+impl stripe_types::ExpandsTo<BillingMeterEventSummary>
+    for stripe_shared::BillingMeterEventSummaryId
+{
+}

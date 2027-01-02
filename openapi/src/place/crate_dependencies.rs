@@ -1,18 +1,58 @@
-use anyhow::{Context, bail, ensure};
-use petgraph::algo::tarjan_scc;
+use std::collections::BTreeSet;
+
+use anyhow::ensure;
 use petgraph::prelude::DiGraphMap;
 
 use crate::crates::{Crate, CrateConfig};
 use crate::definitions::Definitions;
-use crate::place::item_layout::{FileCrate, ItemLayout, SourceFile};
+use crate::place::item_layout::{FileCrate, ItemLayout, ItemPlacement, SourceFile};
 use crate::rust_api::RustType;
+use crate::types::RustIdent;
 
-/// Dependencies needed by items, requests and reexports. Fails if a file refers
-/// to an item that is only visible in another file, or if crates depend on each
-/// other.
-pub fn crate_dependencies(
+/// Every pair of files where the first uses an item in the second. Fails if that
+/// item is only visible in its own file.
+pub fn file_references(
     definitions: &Definitions,
     layout: &ItemLayout,
+) -> anyhow::Result<BTreeSet<(SourceFile, SourceFile)>> {
+    let mut references = BTreeSet::new();
+    let mut add = |source, typ: &RustType, user: &RustIdent| {
+        let Some(item) = typ.item() else { return Ok(()) };
+        let ItemPlacement { file, exported } = layout.item(item);
+        let name = definitions.names.item(item);
+        ensure!(
+            file == source || exported,
+            "{user} in {source:?} uses {name}, which is private to {file:?}"
+        );
+        if file != source {
+            references.insert((source, file));
+        }
+        Ok(())
+    };
+    for (item, placement) in layout.iter() {
+        for typ in definitions.rust.item(item).kind.types() {
+            add(placement.file, typ, definitions.names.item(item))?;
+        }
+    }
+    for (&id, component) in &definitions.rust.components {
+        for request in &component.requests {
+            // Setters name the type of each parameter.
+            let params = request.params.iter().flat_map(|&item| definitions.rust.fields(item));
+            let fields = request.path_params.iter().chain(params);
+            for typ in fields.map(|field| &field.typ).chain([&request.returned]) {
+                add(SourceFile::ComponentRequests(id), typ, &request.name)?;
+            }
+        }
+    }
+    Ok(references)
+}
+
+/// Dependencies needed by the references between files. Crates only reexport
+/// from the shared one, which they always depend on. Fails if a crate uses one
+/// after it, since Cargo does not allow cycles.
+pub fn crate_dependencies(
+    layout: &ItemLayout,
+    references: &BTreeSet<(SourceFile, SourceFile)>,
     config: &CrateConfig,
 ) -> anyhow::Result<DiGraphMap<Crate, ()>> {
     let mut graph = DiGraphMap::new();
@@ -24,65 +64,20 @@ pub fn crate_dependencies(
             graph.add_edge(krate, Crate::SHARED, ());
         }
     }
-
-    for (item, placement) in layout.iter() {
-        for typ in definitions.rust.item(item).kind.types() {
-            add_dependency(&mut graph, placement.file, typ, definitions, layout).with_context(
-                || format!("invalid reference in {}", definitions.names.item(item)),
-            )?;
-        }
-    }
-    for (&id, component) in &definitions.rust.components {
-        for request in &component.requests {
-            let path_params = request.path_params.iter().map(|param| &param.typ);
-            for typ in path_params.chain([&request.returned]) {
-                let file = SourceFile::ComponentRequests(id);
-                add_dependency(&mut graph, file, typ, definitions, layout)
-                    .with_context(|| format!("invalid reference in {}", request.name))?;
-            }
-        }
-    }
-    check_for_cycles(&graph)?;
-    Ok(graph)
-}
-
-/// Record the dependency of code in `source` on the item named by `typ`, if any.
-fn add_dependency(
-    graph: &mut DiGraphMap<Crate, ()>,
-    source: SourceFile,
-    typ: &RustType,
-    definitions: &Definitions,
-    layout: &ItemLayout,
-) -> anyhow::Result<()> {
-    let Some(item) = typ.item() else { return Ok(()) };
-    let target = layout.item(item);
-    ensure!(
-        target.file == source || target.exported,
-        "{} is not visible from {source:?}; written in {:?}",
-        definitions.names.item(item),
-        target.file
-    );
-    match (layout.file(source).krate, layout.file(target.file).krate) {
-        (FileCrate::Generated(source), FileCrate::Generated(target)) if source != target => {
+    for &(source, target) in references {
+        // The webhook crate is not generated, so its dependencies are not either.
+        if let (FileCrate::Generated(source), FileCrate::Generated(target)) =
+            (layout.file(source).krate, layout.file(target).krate)
+            && source != target
+        {
+            ensure!(
+                target < source,
+                "{} uses {}, which comes after it",
+                source.crate_name(),
+                target.crate_name()
+            );
             graph.add_edge(source, target, ());
         }
-        // The webhook crate only enables other crates for whole payloads.
-        (FileCrate::Webhook, FileCrate::Generated(target)) => ensure!(
-            target == Crate::SHARED,
-            "{} would need a feature gate in {source:?}",
-            definitions.names.item(item)
-        ),
-        _ => {}
     }
-    Ok(())
-}
-
-/// Cargo rejects cycles between crates, so catch them before writing manifests.
-/// Every crate depends on the shared one, so this includes any dependency of it.
-fn check_for_cycles(graph: &DiGraphMap<Crate, ()>) -> anyhow::Result<()> {
-    if let Some(cycle) = tarjan_scc(graph).iter().find(|crates| crates.len() > 1) {
-        let names = cycle.iter().map(|krate| krate.base_name()).collect::<Vec<_>>();
-        bail!("crates depend on each other: {}", names.join(", "));
-    }
-    Ok(())
+    Ok(graph)
 }

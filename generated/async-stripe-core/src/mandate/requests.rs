@@ -64,7 +64,7 @@ impl RetrieveMandate {
 }
 
 impl StripeRequest for RetrieveMandate {
-    type Output = stripe_shared::Mandate;
+    type Output = stripe_core::Mandate;
 
     fn build(&self) -> RequestBuilder {
         let mandate = &self.mandate;

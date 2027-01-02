@@ -54,7 +54,7 @@ pub struct PaymentMethodConfiguration {
     pub google_pay: Option<stripe_payment::PaymentMethodConfigResourcePaymentMethodProperties>,
     pub grabpay: Option<stripe_payment::PaymentMethodConfigResourcePaymentMethodProperties>,
     /// Unique identifier for the object.
-    pub id: stripe_payment::PaymentMethodConfigurationId,
+    pub id: stripe_shared::PaymentMethodConfigurationId,
     pub ideal: Option<stripe_payment::PaymentMethodConfigResourcePaymentMethodProperties>,
     /// The default configuration is used whenever a payment method configuration is not specified.
     pub is_default: bool,
@@ -139,7 +139,7 @@ pub struct PaymentMethodConfigurationBuilder {
     giropay: Option<Option<stripe_payment::PaymentMethodConfigResourcePaymentMethodProperties>>,
     google_pay: Option<Option<stripe_payment::PaymentMethodConfigResourcePaymentMethodProperties>>,
     grabpay: Option<Option<stripe_payment::PaymentMethodConfigResourcePaymentMethodProperties>>,
-    id: Option<stripe_payment::PaymentMethodConfigurationId>,
+    id: Option<stripe_shared::PaymentMethodConfigurationId>,
     ideal: Option<Option<stripe_payment::PaymentMethodConfigResourcePaymentMethodProperties>>,
     is_default: Option<bool>,
     jcb: Option<Option<stripe_payment::PaymentMethodConfigResourcePaymentMethodProperties>>,
@@ -195,8 +195,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -525,10 +525,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for PaymentMethodConfiguration {
-        type Builder = PaymentMethodConfigurationBuilder;
-    }
-
     impl FromValueOpt for PaymentMethodConfiguration {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -613,7 +609,8 @@ impl serde::Serialize for PaymentMethodConfiguration {
     }
 }
 impl stripe_types::Object for PaymentMethodConfiguration {
-    type Id = stripe_payment::PaymentMethodConfigurationId;
+    type Id = stripe_shared::PaymentMethodConfigurationId;
+    const OBJECT_TYPE: Option<&'static str> = Some("payment_method_configuration");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -622,4 +619,7 @@ impl stripe_types::Object for PaymentMethodConfiguration {
         self.id
     }
 }
-stripe_types::def_id!(PaymentMethodConfigurationId);
+impl stripe_types::ExpandsTo<PaymentMethodConfiguration>
+    for stripe_shared::PaymentMethodConfigurationId
+{
+}

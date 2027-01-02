@@ -50,7 +50,7 @@ impl Occurrences {
     fn new(rust: &RustApi, id: ComponentId) -> Self {
         let component = rust.component(id);
         let mut found = Self { by_depth: BTreeMap::new() };
-        for nested in rust.nested_items(component.model) {
+        for nested in component.model.into_iter().flat_map(|model| rust.nested_items(model)) {
             found.visit(rust, Occurrence { item: nested, found_in: FoundIn::Model });
         }
         for request in &component.requests {
@@ -225,7 +225,7 @@ fn apply_merges(
     let nested = occurrences.by_depth.values().flatten().map(|occurrence| occurrence.item);
     let ComponentDeclarations { model, requests, .. } = rust.component(component);
     let params = requests.iter().filter_map(|request| request.params);
-    for item in [*model].into_iter().chain(params).chain(nested).collect::<Vec<_>>() {
+    for item in model.iter().copied().chain(params).chain(nested).collect::<Vec<_>>() {
         rust.item_mut(item).kind.types_mut().into_iter().for_each(replace_merged_item);
     }
     for request in &mut rust.components[&component].requests {

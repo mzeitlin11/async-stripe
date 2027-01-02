@@ -24,25 +24,92 @@ tracing = { version = "0.1", default-features = false }
 async-stripe-types = {path = "../../async-stripe-types", version = "1.0.0-rc.10" }
 async-stripe-client-core = {path = "../../async-stripe-client-core", version = "1.0.0-rc.10" }
 
+async-stripe-issuing = {path = "../../generated/async-stripe-issuing", version = "1.0.0-rc.10" }
 async-stripe-shared = {path = "../../generated/async-stripe-shared", version = "1.0.0-rc.10" }
 
 
 [features]
-serialize = ["async-stripe-types/serialize","async-stripe-shared/serialize"]
-deserialize = ["async-stripe-types/deserialize","async-stripe-shared/deserialize", "dep:serde_json"]
-redact-generated-debug = ["async-stripe-types/redact-generated-debug","async-stripe-shared/redact-generated-debug"]
-treasury_credit_reversal = []
-treasury_debit_reversal = []
-treasury_financial_account = []
-treasury_inbound_transfer = []
-treasury_outbound_payment = []
-treasury_outbound_transfer = []
-treasury_received_credit = []
-treasury_received_debit = []
-treasury_transaction = []
-treasury_transaction_entry = []
+serialize = ["async-stripe-types/serialize","async-stripe-issuing/serialize","async-stripe-shared/serialize"]
+deserialize = ["async-stripe-types/deserialize","async-stripe-issuing/deserialize","async-stripe-shared/deserialize", "dep:serde_json"]
+redact-generated-debug = ["async-stripe-types/redact-generated-debug","async-stripe-issuing/redact-generated-debug","async-stripe-shared/redact-generated-debug"]
+__account_types = ["async-stripe-shared/__account_types", "async-stripe-issuing/__account_types"]
+__bank_account_types = ["async-stripe-shared/__bank_account_types", "async-stripe-issuing/__bank_account_types"]
+__card_types = ["async-stripe-shared/__card_types", "async-stripe-issuing/__card_types"]
+__charge_types = ["async-stripe-shared/__charge_types", "async-stripe-issuing/__charge_types"]
+__checkout_session_types = ["async-stripe-shared/__checkout_session_types", "async-stripe-issuing/__checkout_session_types"]
+__confirmation_token_types = ["async-stripe-shared/__confirmation_token_types", "async-stripe-issuing/__confirmation_token_types"]
+__customer_types = ["async-stripe-shared/__customer_types", "async-stripe-issuing/__customer_types"]
+__identity_verification_report_types = ["async-stripe-shared/__identity_verification_report_types", "async-stripe-issuing/__identity_verification_report_types"]
+__identity_verification_session_types = ["async-stripe-shared/__identity_verification_session_types", "async-stripe-issuing/__identity_verification_session_types"]
+__invoice_types = ["async-stripe-shared/__invoice_types", "async-stripe-issuing/__invoice_types"]
+__issuing_authorization_types = ["async-stripe-shared/__issuing_authorization_types", "async-stripe-issuing/__issuing_authorization_types"]
+__issuing_card_types = ["async-stripe-shared/__issuing_card_types", "async-stripe-issuing/__issuing_card_types"]
+__issuing_cardholder_types = ["async-stripe-shared/__issuing_cardholder_types", "async-stripe-issuing/__issuing_cardholder_types"]
+__payment_intent_types = ["async-stripe-shared/__payment_intent_types", "async-stripe-issuing/__payment_intent_types"]
+__payment_method_types = ["async-stripe-shared/__payment_method_types", "async-stripe-issuing/__payment_method_types"]
+__payment_source_types = ["async-stripe-shared/__payment_source_types", "async-stripe-issuing/__payment_source_types"]
+__person_types = ["async-stripe-shared/__person_types", "async-stripe-issuing/__person_types"]
+__source_mandate_notification_types = ["async-stripe-shared/__source_mandate_notification_types", "async-stripe-issuing/__source_mandate_notification_types"]
+__source_types = ["async-stripe-shared/__source_types", "async-stripe-issuing/__source_types"]
+__tax_location_types = ["async-stripe-shared/__tax_location_types", "async-stripe-issuing/__tax_location_types"]
+__tax_settings_types = ["async-stripe-shared/__tax_settings_types", "async-stripe-issuing/__tax_settings_types"]
+__terminal_reader_types = ["async-stripe-shared/__terminal_reader_types", "async-stripe-issuing/__terminal_reader_types"]
+__topup_types = ["async-stripe-shared/__topup_types", "async-stripe-issuing/__topup_types"]
+__treasury_credit_reversal_types = []
+__treasury_debit_reversal_types = []
+__treasury_financial_account_types = []
+__treasury_inbound_transfer_types = ["async-stripe-shared/__treasury_inbound_transfer_types", "async-stripe-issuing/__treasury_inbound_transfer_types"]
+__treasury_outbound_payment_types = ["async-stripe-shared/__treasury_outbound_payment_types", "async-stripe-issuing/__treasury_outbound_payment_types"]
+__treasury_outbound_transfer_types = ["async-stripe-shared/__treasury_outbound_transfer_types", "async-stripe-issuing/__treasury_outbound_transfer_types"]
+__treasury_received_credit_types = ["async-stripe-shared/__treasury_received_credit_types", "async-stripe-issuing/__treasury_received_credit_types"]
+__treasury_received_debit_types = ["async-stripe-shared/__treasury_received_debit_types", "async-stripe-issuing/__treasury_received_debit_types"]
+__treasury_transaction_entry_types = ["async-stripe-shared/__treasury_transaction_entry_types", "async-stripe-issuing/__treasury_transaction_entry_types"]
+__treasury_transaction_types = ["async-stripe-shared/__treasury_transaction_types", "async-stripe-issuing/__treasury_transaction_types"]
+treasury_credit_reversal = ["__treasury_credit_reversal_types"]
+treasury_debit_reversal = ["__treasury_debit_reversal_types"]
+treasury_financial_account = ["__treasury_financial_account_types"]
+treasury_inbound_transfer = ["__treasury_inbound_transfer_types"]
+treasury_outbound_payment = ["__treasury_outbound_payment_types"]
+treasury_outbound_transfer = ["__treasury_outbound_transfer_types"]
+treasury_received_credit = ["__treasury_received_credit_types"]
+treasury_received_debit = ["__treasury_received_debit_types"]
+treasury_transaction = ["__treasury_transaction_types"]
+treasury_transaction_entry = ["__treasury_transaction_entry_types"]
 
-full = ["treasury_credit_reversal",
+full = ["__account_types",
+"__bank_account_types",
+"__card_types",
+"__charge_types",
+"__checkout_session_types",
+"__confirmation_token_types",
+"__customer_types",
+"__identity_verification_report_types",
+"__identity_verification_session_types",
+"__invoice_types",
+"__issuing_authorization_types",
+"__issuing_card_types",
+"__issuing_cardholder_types",
+"__payment_intent_types",
+"__payment_method_types",
+"__payment_source_types",
+"__person_types",
+"__source_mandate_notification_types",
+"__source_types",
+"__tax_location_types",
+"__tax_settings_types",
+"__terminal_reader_types",
+"__topup_types",
+"__treasury_credit_reversal_types",
+"__treasury_debit_reversal_types",
+"__treasury_financial_account_types",
+"__treasury_inbound_transfer_types",
+"__treasury_outbound_payment_types",
+"__treasury_outbound_transfer_types",
+"__treasury_received_credit_types",
+"__treasury_received_debit_types",
+"__treasury_transaction_entry_types",
+"__treasury_transaction_types",
+"treasury_credit_reversal",
 "treasury_debit_reversal",
 "treasury_financial_account",
 "treasury_inbound_transfer",
@@ -52,7 +119,6 @@ full = ["treasury_credit_reversal",
 "treasury_received_debit",
 "treasury_transaction",
 "treasury_transaction_entry"]
-
 
 [package.metadata.docs.rs]
 features = ["full"]

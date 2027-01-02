@@ -7,7 +7,7 @@ use stripe_client_core::{
 #[cfg_attr(not(feature = "redact-generated-debug"), derive(Debug))]
 #[derive(serde::Serialize)]
 pub struct DeleteWebhookEndpoint {
-    webhook_endpoint: stripe_misc::WebhookEndpointId,
+    webhook_endpoint: stripe_shared::WebhookEndpointId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for DeleteWebhookEndpoint {
@@ -17,7 +17,7 @@ impl std::fmt::Debug for DeleteWebhookEndpoint {
 }
 impl DeleteWebhookEndpoint {
     /// Construct a new `DeleteWebhookEndpoint`.
-    pub fn new(webhook_endpoint: impl Into<stripe_misc::WebhookEndpointId>) -> Self {
+    pub fn new(webhook_endpoint: impl Into<stripe_shared::WebhookEndpointId>) -> Self {
         Self { webhook_endpoint: webhook_endpoint.into() }
     }
 }
@@ -175,7 +175,7 @@ impl RetrieveWebhookEndpointBuilder {
 #[derive(serde::Serialize)]
 pub struct RetrieveWebhookEndpoint {
     inner: RetrieveWebhookEndpointBuilder,
-    webhook_endpoint: stripe_misc::WebhookEndpointId,
+    webhook_endpoint: stripe_shared::WebhookEndpointId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for RetrieveWebhookEndpoint {
@@ -185,7 +185,7 @@ impl std::fmt::Debug for RetrieveWebhookEndpoint {
 }
 impl RetrieveWebhookEndpoint {
     /// Construct a new `RetrieveWebhookEndpoint`.
-    pub fn new(webhook_endpoint: impl Into<stripe_misc::WebhookEndpointId>) -> Self {
+    pub fn new(webhook_endpoint: impl Into<stripe_shared::WebhookEndpointId>) -> Self {
         Self {
             webhook_endpoint: webhook_endpoint.into(),
             inner: RetrieveWebhookEndpointBuilder::new(),
@@ -2393,7 +2393,7 @@ impl<'de> serde::Deserialize<'de> for UpdateWebhookEndpointEnabledEvents {
 #[derive(serde::Serialize)]
 pub struct UpdateWebhookEndpoint {
     inner: UpdateWebhookEndpointBuilder,
-    webhook_endpoint: stripe_misc::WebhookEndpointId,
+    webhook_endpoint: stripe_shared::WebhookEndpointId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for UpdateWebhookEndpoint {
@@ -2403,7 +2403,7 @@ impl std::fmt::Debug for UpdateWebhookEndpoint {
 }
 impl UpdateWebhookEndpoint {
     /// Construct a new `UpdateWebhookEndpoint`.
-    pub fn new(webhook_endpoint: impl Into<stripe_misc::WebhookEndpointId>) -> Self {
+    pub fn new(webhook_endpoint: impl Into<stripe_shared::WebhookEndpointId>) -> Self {
         Self {
             webhook_endpoint: webhook_endpoint.into(),
             inner: UpdateWebhookEndpointBuilder::new(),

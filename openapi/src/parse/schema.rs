@@ -199,10 +199,7 @@ impl Parser<'_> {
             return Ok(ParsedSchema::Type(self.parse_type(context, option)?));
         }
         if let Some(resources) = &schema.expansion {
-            let component = self.parse_expansion(resources)?;
-            return Ok(ParsedSchema::Type(Type::Expandable(
-                self.component_items[component.index()].model,
-            )));
+            return Ok(ParsedSchema::Type(self.parse_expansion(resources)?));
         }
         let first = options.first().context("union has no options")?;
         if first.inline().and_then(|option| option.title.as_deref()) == Some("range_query_specs") {
@@ -248,19 +245,22 @@ impl Parser<'_> {
         Ok(())
     }
 
-    fn parse_expansion(&self, resources: &ExpansionResources) -> anyhow::Result<ComponentId> {
+    fn parse_expansion(&self, resources: &ExpansionResources) -> anyhow::Result<Type> {
         let mut components = Vec::new();
         for resource in &resources.one_of {
             let component = self.catalog.resolve_reference(&resource.reference)?;
-            // Expanding a deleted object is not supported.
+            // The type of a deleted object cannot be expanded to.
             if !self.catalog.is_deleted(component) {
                 components.push(component);
             }
         }
-        let [component] = components.as_slice() else {
+        let [component] = *components.as_slice() else {
             bail!("expected a single expansion resource");
         };
-        Ok(*component)
+        Ok(Type::Expandable {
+            id_type: self.component_items[component.index()].id_type,
+            maybe_deleted: components.len() < resources.one_of.len(),
+        })
     }
 }
 

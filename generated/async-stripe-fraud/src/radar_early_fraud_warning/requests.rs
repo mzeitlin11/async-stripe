@@ -162,7 +162,7 @@ impl RetrieveRadarEarlyFraudWarningBuilder {
 #[derive(serde::Serialize)]
 pub struct RetrieveRadarEarlyFraudWarning {
     inner: RetrieveRadarEarlyFraudWarningBuilder,
-    early_fraud_warning: stripe_fraud::RadarEarlyFraudWarningId,
+    early_fraud_warning: stripe_shared::RadarEarlyFraudWarningId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for RetrieveRadarEarlyFraudWarning {
@@ -172,7 +172,7 @@ impl std::fmt::Debug for RetrieveRadarEarlyFraudWarning {
 }
 impl RetrieveRadarEarlyFraudWarning {
     /// Construct a new `RetrieveRadarEarlyFraudWarning`.
-    pub fn new(early_fraud_warning: impl Into<stripe_fraud::RadarEarlyFraudWarningId>) -> Self {
+    pub fn new(early_fraud_warning: impl Into<stripe_shared::RadarEarlyFraudWarningId>) -> Self {
         Self {
             early_fraud_warning: early_fraud_warning.into(),
             inner: RetrieveRadarEarlyFraudWarningBuilder::new(),

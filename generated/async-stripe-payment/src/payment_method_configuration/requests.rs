@@ -153,7 +153,7 @@ impl RetrievePaymentMethodConfigurationBuilder {
 #[derive(serde::Serialize)]
 pub struct RetrievePaymentMethodConfiguration {
     inner: RetrievePaymentMethodConfigurationBuilder,
-    configuration: stripe_payment::PaymentMethodConfigurationId,
+    configuration: stripe_shared::PaymentMethodConfigurationId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for RetrievePaymentMethodConfiguration {
@@ -163,7 +163,7 @@ impl std::fmt::Debug for RetrievePaymentMethodConfiguration {
 }
 impl RetrievePaymentMethodConfiguration {
     /// Construct a new `RetrievePaymentMethodConfiguration`.
-    pub fn new(configuration: impl Into<stripe_payment::PaymentMethodConfigurationId>) -> Self {
+    pub fn new(configuration: impl Into<stripe_shared::PaymentMethodConfigurationId>) -> Self {
         Self {
             configuration: configuration.into(),
             inner: RetrievePaymentMethodConfigurationBuilder::new(),
@@ -17635,7 +17635,7 @@ impl<'de> serde::Deserialize<'de>
 #[derive(serde::Serialize)]
 pub struct UpdatePaymentMethodConfiguration {
     inner: UpdatePaymentMethodConfigurationBuilder,
-    configuration: stripe_payment::PaymentMethodConfigurationId,
+    configuration: stripe_shared::PaymentMethodConfigurationId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for UpdatePaymentMethodConfiguration {
@@ -17645,7 +17645,7 @@ impl std::fmt::Debug for UpdatePaymentMethodConfiguration {
 }
 impl UpdatePaymentMethodConfiguration {
     /// Construct a new `UpdatePaymentMethodConfiguration`.
-    pub fn new(configuration: impl Into<stripe_payment::PaymentMethodConfigurationId>) -> Self {
+    pub fn new(configuration: impl Into<stripe_shared::PaymentMethodConfigurationId>) -> Self {
         Self {
             configuration: configuration.into(),
             inner: UpdatePaymentMethodConfigurationBuilder::new(),

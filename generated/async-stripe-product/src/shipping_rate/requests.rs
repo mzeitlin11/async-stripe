@@ -124,13 +124,13 @@ impl ListShippingRate {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_shared::ShippingRate>> {
+    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_product::ShippingRate>> {
         stripe_client_core::ListPaginator::new_list("/shipping_rates", &self.inner)
     }
 }
 
 impl StripeRequest for ListShippingRate {
-    type Output = stripe_types::List<stripe_shared::ShippingRate>;
+    type Output = stripe_types::List<stripe_product::ShippingRate>;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Get, "/shipping_rates").query(&self.inner)
@@ -201,7 +201,7 @@ impl RetrieveShippingRate {
 }
 
 impl StripeRequest for RetrieveShippingRate {
-    type Output = stripe_shared::ShippingRate;
+    type Output = stripe_product::ShippingRate;
 
     fn build(&self) -> RequestBuilder {
         let shipping_rate_token = &self.shipping_rate_token;
@@ -223,12 +223,12 @@ struct CreateShippingRateBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     metadata: Option<std::collections::HashMap<String, String>>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    tax_behavior: Option<stripe_shared::ShippingRateTaxBehavior>,
+    tax_behavior: Option<stripe_product::ShippingRateTaxBehavior>,
     #[serde(skip_serializing_if = "Option::is_none")]
     tax_code: Option<String>,
     #[serde(rename = "type")]
     #[serde(skip_serializing_if = "Option::is_none")]
-    type_: Option<stripe_shared::ShippingRateType>,
+    type_: Option<stripe_product::ShippingRateType>,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for CreateShippingRateBuilder {
@@ -533,7 +533,7 @@ pub struct CreateShippingRateFixedAmountCurrencyOptions {
     /// Specifies whether the rate is considered inclusive of taxes or exclusive of taxes.
     /// One of `inclusive`, `exclusive`, or `unspecified`.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub tax_behavior: Option<stripe_shared::ShippingRateTaxBehavior>,
+    pub tax_behavior: Option<stripe_product::ShippingRateTaxBehavior>,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for CreateShippingRateFixedAmountCurrencyOptions {
@@ -598,7 +598,7 @@ impl CreateShippingRate {
     /// One of `inclusive`, `exclusive`, or `unspecified`.
     pub fn tax_behavior(
         mut self,
-        tax_behavior: impl Into<stripe_shared::ShippingRateTaxBehavior>,
+        tax_behavior: impl Into<stripe_product::ShippingRateTaxBehavior>,
     ) -> Self {
         self.inner.tax_behavior = Some(tax_behavior.into());
         self
@@ -610,7 +610,7 @@ impl CreateShippingRate {
         self
     }
     /// The type of calculation to use on the shipping rate.
-    pub fn type_(mut self, type_: impl Into<stripe_shared::ShippingRateType>) -> Self {
+    pub fn type_(mut self, type_: impl Into<stripe_product::ShippingRateType>) -> Self {
         self.inner.type_ = Some(type_.into());
         self
     }
@@ -634,7 +634,7 @@ impl CreateShippingRate {
 }
 
 impl StripeRequest for CreateShippingRate {
-    type Output = stripe_shared::ShippingRate;
+    type Output = stripe_product::ShippingRate;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Post, "/shipping_rates").form(&self.inner)
@@ -653,7 +653,7 @@ struct UpdateShippingRateBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     metadata: Option<std::collections::HashMap<String, String>>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    tax_behavior: Option<stripe_shared::ShippingRateTaxBehavior>,
+    tax_behavior: Option<stripe_product::ShippingRateTaxBehavior>,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for UpdateShippingRateBuilder {
@@ -709,7 +709,7 @@ pub struct UpdateShippingRateFixedAmountCurrencyOptions {
     /// Specifies whether the rate is considered inclusive of taxes or exclusive of taxes.
     /// One of `inclusive`, `exclusive`, or `unspecified`.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub tax_behavior: Option<stripe_shared::ShippingRateTaxBehavior>,
+    pub tax_behavior: Option<stripe_product::ShippingRateTaxBehavior>,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for UpdateShippingRateFixedAmountCurrencyOptions {
@@ -779,7 +779,7 @@ impl UpdateShippingRate {
     /// One of `inclusive`, `exclusive`, or `unspecified`.
     pub fn tax_behavior(
         mut self,
-        tax_behavior: impl Into<stripe_shared::ShippingRateTaxBehavior>,
+        tax_behavior: impl Into<stripe_product::ShippingRateTaxBehavior>,
     ) -> Self {
         self.inner.tax_behavior = Some(tax_behavior.into());
         self
@@ -804,7 +804,7 @@ impl UpdateShippingRate {
 }
 
 impl StripeRequest for UpdateShippingRate {
-    type Output = stripe_shared::ShippingRate;
+    type Output = stripe_product::ShippingRate;
 
     fn build(&self) -> RequestBuilder {
         let shipping_rate_token = &self.shipping_rate_token;

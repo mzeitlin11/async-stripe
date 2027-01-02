@@ -1,0 +1,319 @@
+/// For more details see <<https://stripe.com/docs/api/disputes/evidence_object>>.
+#[derive(Clone)]
+#[cfg_attr(not(feature = "redact-generated-debug"), derive(Debug))]
+#[cfg_attr(feature = "serialize", derive(serde::Serialize))]
+#[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
+pub struct DisputeEvidence {
+    /// Any server or activity logs showing proof that the customer accessed or downloaded the purchased digital product.
+    /// This information should include IP addresses, corresponding timestamps, and any detailed recorded activity.
+    pub access_activity_log: Option<String>,
+    /// Appeal evidence submitted during the appeal stage.
+    pub appeal: Option<stripe_core::DisputeAppeal>,
+    /// The billing address provided by the customer.
+    pub billing_address: Option<String>,
+    /// (ID of a [file upload](https://stripe.com/docs/guides/file-upload)) Your subscription cancellation policy, as shown to the customer.
+    pub cancellation_policy: Option<stripe_types::Expandable<stripe_shared::FileId>>,
+    /// An explanation of how and when the customer was shown your refund policy prior to purchase.
+    pub cancellation_policy_disclosure: Option<String>,
+    /// A justification for why the customer's subscription was not canceled.
+    pub cancellation_rebuttal: Option<String>,
+    /// (ID of a [file upload](https://stripe.com/docs/guides/file-upload)) Any communication with the customer that you feel is relevant to your case.
+    /// Examples include emails proving that the customer received the product or service, or demonstrating their use of or satisfaction with the product or service.
+    pub customer_communication: Option<stripe_types::Expandable<stripe_shared::FileId>>,
+    /// The email address of the customer.
+    pub customer_email_address: Option<String>,
+    /// The name of the customer.
+    pub customer_name: Option<String>,
+    /// The IP address that the customer used when making the purchase.
+    pub customer_purchase_ip: Option<String>,
+    /// (ID of a [file upload](https://stripe.com/docs/guides/file-upload)) A relevant document or contract showing the customer's signature.
+    pub customer_signature: Option<stripe_types::Expandable<stripe_shared::FileId>>,
+    /// (ID of a [file upload](https://stripe.com/docs/guides/file-upload)) Documentation for the prior charge that can uniquely identify the charge, such as a receipt, shipping label, work order, etc.
+    /// This document should be paired with a similar document from the disputed payment that proves the two payments are separate.
+    pub duplicate_charge_documentation: Option<stripe_types::Expandable<stripe_shared::FileId>>,
+    /// An explanation of the difference between the disputed charge versus the prior charge that appears to be a duplicate.
+    pub duplicate_charge_explanation: Option<String>,
+    /// The Stripe ID for the prior charge which appears to be a duplicate of the disputed charge.
+    pub duplicate_charge_id: Option<String>,
+    pub enhanced_evidence: stripe_core::DisputeEnhancedEvidence,
+    /// A description of the product or service that was sold.
+    pub product_description: Option<String>,
+    /// (ID of a [file upload](https://stripe.com/docs/guides/file-upload)) Any receipt or message sent to the customer notifying them of the charge.
+    pub receipt: Option<stripe_types::Expandable<stripe_shared::FileId>>,
+    /// (ID of a [file upload](https://stripe.com/docs/guides/file-upload)) Your refund policy, as shown to the customer.
+    pub refund_policy: Option<stripe_types::Expandable<stripe_shared::FileId>>,
+    /// Documentation demonstrating that the customer was shown your refund policy prior to purchase.
+    pub refund_policy_disclosure: Option<String>,
+    /// A justification for why the customer is not entitled to a refund.
+    pub refund_refusal_explanation: Option<String>,
+    /// The date on which the customer received or began receiving the purchased service, in a clear human-readable format.
+    pub service_date: Option<String>,
+    /// (ID of a [file upload](https://stripe.com/docs/guides/file-upload)) Documentation showing proof that a service was provided to the customer.
+    /// This could include a copy of a signed contract, work order, or other form of written agreement.
+    pub service_documentation: Option<stripe_types::Expandable<stripe_shared::FileId>>,
+    /// The address to which a physical product was shipped.
+    /// You should try to include as complete address information as possible.
+    pub shipping_address: Option<String>,
+    /// The delivery service that shipped a physical product, such as Fedex, UPS, USPS, etc.
+    /// If multiple carriers were used for this purchase, please separate them with commas.
+    pub shipping_carrier: Option<String>,
+    /// The date on which a physical product began its route to the shipping address, in a clear human-readable format.
+    pub shipping_date: Option<String>,
+    /// (ID of a [file upload](https://stripe.com/docs/guides/file-upload)) Documentation showing proof that a product was shipped to the customer at the same address the customer provided to you.
+    /// This could include a copy of the shipment receipt, shipping label, etc.
+    /// It should show the customer's full shipping address, if possible.
+    pub shipping_documentation: Option<stripe_types::Expandable<stripe_shared::FileId>>,
+    /// The tracking number for a physical product, obtained from the delivery service.
+    /// If multiple tracking numbers were generated for this purchase, please separate them with commas.
+    pub shipping_tracking_number: Option<String>,
+    /// (ID of a [file upload](https://stripe.com/docs/guides/file-upload)) Any additional evidence or statements.
+    pub uncategorized_file: Option<stripe_types::Expandable<stripe_shared::FileId>>,
+    /// Any additional evidence or statements.
+    pub uncategorized_text: Option<String>,
+}
+#[cfg(feature = "redact-generated-debug")]
+impl std::fmt::Debug for DisputeEvidence {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.debug_struct("DisputeEvidence").finish_non_exhaustive()
+    }
+}
+#[doc(hidden)]
+pub struct DisputeEvidenceBuilder {
+    access_activity_log: Option<Option<String>>,
+    appeal: Option<Option<stripe_core::DisputeAppeal>>,
+    billing_address: Option<Option<String>>,
+    cancellation_policy: Option<Option<stripe_types::Expandable<stripe_shared::FileId>>>,
+    cancellation_policy_disclosure: Option<Option<String>>,
+    cancellation_rebuttal: Option<Option<String>>,
+    customer_communication: Option<Option<stripe_types::Expandable<stripe_shared::FileId>>>,
+    customer_email_address: Option<Option<String>>,
+    customer_name: Option<Option<String>>,
+    customer_purchase_ip: Option<Option<String>>,
+    customer_signature: Option<Option<stripe_types::Expandable<stripe_shared::FileId>>>,
+    duplicate_charge_documentation: Option<Option<stripe_types::Expandable<stripe_shared::FileId>>>,
+    duplicate_charge_explanation: Option<Option<String>>,
+    duplicate_charge_id: Option<Option<String>>,
+    enhanced_evidence: Option<stripe_core::DisputeEnhancedEvidence>,
+    product_description: Option<Option<String>>,
+    receipt: Option<Option<stripe_types::Expandable<stripe_shared::FileId>>>,
+    refund_policy: Option<Option<stripe_types::Expandable<stripe_shared::FileId>>>,
+    refund_policy_disclosure: Option<Option<String>>,
+    refund_refusal_explanation: Option<Option<String>>,
+    service_date: Option<Option<String>>,
+    service_documentation: Option<Option<stripe_types::Expandable<stripe_shared::FileId>>>,
+    shipping_address: Option<Option<String>>,
+    shipping_carrier: Option<Option<String>>,
+    shipping_date: Option<Option<String>>,
+    shipping_documentation: Option<Option<stripe_types::Expandable<stripe_shared::FileId>>>,
+    shipping_tracking_number: Option<Option<String>>,
+    uncategorized_file: Option<Option<stripe_types::Expandable<stripe_shared::FileId>>>,
+    uncategorized_text: Option<Option<String>>,
+}
+
+#[allow(
+    unused_variables,
+    irrefutable_let_patterns,
+    clippy::let_unit_value,
+    clippy::match_single_binding,
+    clippy::single_match
+)]
+const _: () = {
+    use miniserde::de::{Map, Visitor};
+    use miniserde::json::Value;
+    use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
+    use stripe_types::miniserde_helpers::FromValueOpt;
+
+    make_place!(Place);
+
+    impl Deserialize for DisputeEvidence {
+        fn begin(out: &mut Option<Self>) -> &mut dyn Visitor {
+            Place::new(out)
+        }
+    }
+
+    struct Builder<'a> {
+        out: &'a mut Option<DisputeEvidence>,
+        builder: DisputeEvidenceBuilder,
+    }
+
+    impl Visitor for Place<DisputeEvidence> {
+        fn map(&mut self) -> Result<Box<dyn Map + '_>> {
+            Ok(Box::new(Builder {
+                out: &mut self.out,
+                builder: DisputeEvidenceBuilder::deser_default(),
+            }))
+        }
+    }
+
+    impl MapBuilder for DisputeEvidenceBuilder {
+        type Out = DisputeEvidence;
+        fn key(&mut self, k: &str) -> Result<&mut dyn Visitor> {
+            Ok(match k {
+                "access_activity_log" => Deserialize::begin(&mut self.access_activity_log),
+                "appeal" => Deserialize::begin(&mut self.appeal),
+                "billing_address" => Deserialize::begin(&mut self.billing_address),
+                "cancellation_policy" => Deserialize::begin(&mut self.cancellation_policy),
+                "cancellation_policy_disclosure" => {
+                    Deserialize::begin(&mut self.cancellation_policy_disclosure)
+                }
+                "cancellation_rebuttal" => Deserialize::begin(&mut self.cancellation_rebuttal),
+                "customer_communication" => Deserialize::begin(&mut self.customer_communication),
+                "customer_email_address" => Deserialize::begin(&mut self.customer_email_address),
+                "customer_name" => Deserialize::begin(&mut self.customer_name),
+                "customer_purchase_ip" => Deserialize::begin(&mut self.customer_purchase_ip),
+                "customer_signature" => Deserialize::begin(&mut self.customer_signature),
+                "duplicate_charge_documentation" => {
+                    Deserialize::begin(&mut self.duplicate_charge_documentation)
+                }
+                "duplicate_charge_explanation" => {
+                    Deserialize::begin(&mut self.duplicate_charge_explanation)
+                }
+                "duplicate_charge_id" => Deserialize::begin(&mut self.duplicate_charge_id),
+                "enhanced_evidence" => Deserialize::begin(&mut self.enhanced_evidence),
+                "product_description" => Deserialize::begin(&mut self.product_description),
+                "receipt" => Deserialize::begin(&mut self.receipt),
+                "refund_policy" => Deserialize::begin(&mut self.refund_policy),
+                "refund_policy_disclosure" => {
+                    Deserialize::begin(&mut self.refund_policy_disclosure)
+                }
+                "refund_refusal_explanation" => {
+                    Deserialize::begin(&mut self.refund_refusal_explanation)
+                }
+                "service_date" => Deserialize::begin(&mut self.service_date),
+                "service_documentation" => Deserialize::begin(&mut self.service_documentation),
+                "shipping_address" => Deserialize::begin(&mut self.shipping_address),
+                "shipping_carrier" => Deserialize::begin(&mut self.shipping_carrier),
+                "shipping_date" => Deserialize::begin(&mut self.shipping_date),
+                "shipping_documentation" => Deserialize::begin(&mut self.shipping_documentation),
+                "shipping_tracking_number" => {
+                    Deserialize::begin(&mut self.shipping_tracking_number)
+                }
+                "uncategorized_file" => Deserialize::begin(&mut self.uncategorized_file),
+                "uncategorized_text" => Deserialize::begin(&mut self.uncategorized_text),
+                _ => <dyn Visitor>::ignore(),
+            })
+        }
+
+        fn deser_default() -> Self {
+            Self {
+                access_activity_log: Some(None),
+                appeal: Some(None),
+                billing_address: Some(None),
+                cancellation_policy: Some(None),
+                cancellation_policy_disclosure: Some(None),
+                cancellation_rebuttal: Some(None),
+                customer_communication: Some(None),
+                customer_email_address: Some(None),
+                customer_name: Some(None),
+                customer_purchase_ip: Some(None),
+                customer_signature: Some(None),
+                duplicate_charge_documentation: Some(None),
+                duplicate_charge_explanation: Some(None),
+                duplicate_charge_id: Some(None),
+                enhanced_evidence: None,
+                product_description: Some(None),
+                receipt: Some(None),
+                refund_policy: Some(None),
+                refund_policy_disclosure: Some(None),
+                refund_refusal_explanation: Some(None),
+                service_date: Some(None),
+                service_documentation: Some(None),
+                shipping_address: Some(None),
+                shipping_carrier: Some(None),
+                shipping_date: Some(None),
+                shipping_documentation: Some(None),
+                shipping_tracking_number: Some(None),
+                uncategorized_file: Some(None),
+                uncategorized_text: Some(None),
+            }
+        }
+
+        fn take_out(&mut self) -> Option<Self::Out> {
+            match core::mem::replace(self, Self::deser_default()) {
+                Self {
+                    access_activity_log: Some(access_activity_log),
+                    appeal: Some(appeal),
+                    billing_address: Some(billing_address),
+                    cancellation_policy: Some(cancellation_policy),
+                    cancellation_policy_disclosure: Some(cancellation_policy_disclosure),
+                    cancellation_rebuttal: Some(cancellation_rebuttal),
+                    customer_communication: Some(customer_communication),
+                    customer_email_address: Some(customer_email_address),
+                    customer_name: Some(customer_name),
+                    customer_purchase_ip: Some(customer_purchase_ip),
+                    customer_signature: Some(customer_signature),
+                    duplicate_charge_documentation: Some(duplicate_charge_documentation),
+                    duplicate_charge_explanation: Some(duplicate_charge_explanation),
+                    duplicate_charge_id: Some(duplicate_charge_id),
+                    enhanced_evidence: Some(enhanced_evidence),
+                    product_description: Some(product_description),
+                    receipt: Some(receipt),
+                    refund_policy: Some(refund_policy),
+                    refund_policy_disclosure: Some(refund_policy_disclosure),
+                    refund_refusal_explanation: Some(refund_refusal_explanation),
+                    service_date: Some(service_date),
+                    service_documentation: Some(service_documentation),
+                    shipping_address: Some(shipping_address),
+                    shipping_carrier: Some(shipping_carrier),
+                    shipping_date: Some(shipping_date),
+                    shipping_documentation: Some(shipping_documentation),
+                    shipping_tracking_number: Some(shipping_tracking_number),
+                    uncategorized_file: Some(uncategorized_file),
+                    uncategorized_text: Some(uncategorized_text),
+                } => Some(Self::Out {
+                    access_activity_log,
+                    appeal,
+                    billing_address,
+                    cancellation_policy,
+                    cancellation_policy_disclosure,
+                    cancellation_rebuttal,
+                    customer_communication,
+                    customer_email_address,
+                    customer_name,
+                    customer_purchase_ip,
+                    customer_signature,
+                    duplicate_charge_documentation,
+                    duplicate_charge_explanation,
+                    duplicate_charge_id,
+                    enhanced_evidence,
+                    product_description,
+                    receipt,
+                    refund_policy,
+                    refund_policy_disclosure,
+                    refund_refusal_explanation,
+                    service_date,
+                    service_documentation,
+                    shipping_address,
+                    shipping_carrier,
+                    shipping_date,
+                    shipping_documentation,
+                    shipping_tracking_number,
+                    uncategorized_file,
+                    uncategorized_text,
+                }),
+                builder => {
+                    *self = builder;
+                    None
+                }
+            }
+        }
+    }
+
+    impl Map for Builder<'_> {
+        fn key(&mut self, k: &str) -> Result<&mut dyn Visitor> {
+            self.builder.key(k)
+        }
+
+        fn finish(&mut self) -> Result<()> {
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
+            Ok(())
+        }
+    }
+
+    impl FromValueOpt for DisputeEvidence {
+        fn from_value(v: Value) -> Option<Self> {
+            stripe_types::miniserde_helpers::from_value_via_deserialize(v)
+        }
+    }
+};

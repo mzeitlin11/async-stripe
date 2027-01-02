@@ -229,7 +229,7 @@ impl CancelSubscription {
 }
 
 impl StripeRequest for CancelSubscription {
-    type Output = stripe_shared::Subscription;
+    type Output = stripe_billing::Subscription;
 
     fn build(&self) -> RequestBuilder {
         let subscription_exposed_id = &self.subscription_exposed_id;
@@ -295,7 +295,7 @@ struct ListSubscriptionBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     automatic_tax: Option<ListSubscriptionAutomaticTax>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    collection_method: Option<stripe_shared::SubscriptionCollectionMethod>,
+    collection_method: Option<stripe_billing::SubscriptionCollectionMethod>,
     #[serde(skip_serializing_if = "Option::is_none")]
     created: Option<stripe_types::RangeQueryTs>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -493,7 +493,7 @@ impl ListSubscription {
     /// Either `charge_automatically` or `send_invoice`.
     pub fn collection_method(
         mut self,
-        collection_method: impl Into<stripe_shared::SubscriptionCollectionMethod>,
+        collection_method: impl Into<stripe_billing::SubscriptionCollectionMethod>,
     ) -> Self {
         self.inner.collection_method = Some(collection_method.into());
         self
@@ -604,13 +604,13 @@ impl ListSubscription {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_shared::Subscription>> {
+    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_billing::Subscription>> {
         stripe_client_core::ListPaginator::new_list("/subscriptions", &self.inner)
     }
 }
 
 impl StripeRequest for ListSubscription {
-    type Output = stripe_types::List<stripe_shared::Subscription>;
+    type Output = stripe_types::List<stripe_billing::Subscription>;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Get, "/subscriptions").query(&self.inner)
@@ -681,7 +681,7 @@ impl RetrieveSubscription {
 }
 
 impl StripeRequest for RetrieveSubscription {
-    type Output = stripe_shared::Subscription;
+    type Output = stripe_billing::Subscription;
 
     fn build(&self) -> RequestBuilder {
         let subscription_exposed_id = &self.subscription_exposed_id;
@@ -773,14 +773,14 @@ impl SearchSubscription {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::SearchList<stripe_shared::Subscription>>
+    ) -> stripe_client_core::ListPaginator<stripe_types::SearchList<stripe_billing::Subscription>>
     {
         stripe_client_core::ListPaginator::new_search_list("/subscriptions/search", &self.inner)
     }
 }
 
 impl StripeRequest for SearchSubscription {
-    type Output = stripe_types::SearchList<stripe_shared::Subscription>;
+    type Output = stripe_types::SearchList<stripe_billing::Subscription>;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Get, "/subscriptions/search").query(&self.inner)
@@ -813,7 +813,7 @@ struct CreateSubscriptionBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     cancel_at_period_end: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    collection_method: Option<stripe_shared::SubscriptionCollectionMethod>,
+    collection_method: Option<stripe_billing::SubscriptionCollectionMethod>,
     #[serde(skip_serializing_if = "Option::is_none")]
     currency: Option<stripe_types::Currency>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -5361,7 +5361,7 @@ impl CreateSubscription {
     /// Defaults to `charge_automatically`.
     pub fn collection_method(
         mut self,
-        collection_method: impl Into<stripe_shared::SubscriptionCollectionMethod>,
+        collection_method: impl Into<stripe_billing::SubscriptionCollectionMethod>,
     ) -> Self {
         self.inner.collection_method = Some(collection_method.into());
         self
@@ -5559,7 +5559,7 @@ impl CreateSubscription {
 }
 
 impl StripeRequest for CreateSubscription {
-    type Output = stripe_shared::Subscription;
+    type Output = stripe_billing::Subscription;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Post, "/subscriptions").form(&self.inner)
@@ -5824,7 +5824,7 @@ impl MigrateSubscription {
 }
 
 impl StripeRequest for MigrateSubscription {
-    type Output = stripe_shared::Subscription;
+    type Output = stripe_billing::Subscription;
 
     fn build(&self) -> RequestBuilder {
         let subscription = &self.subscription;
@@ -6276,7 +6276,7 @@ impl PauseSubscription {
 }
 
 impl StripeRequest for PauseSubscription {
-    type Output = stripe_shared::Subscription;
+    type Output = stripe_billing::Subscription;
 
     fn build(&self) -> RequestBuilder {
         let subscription = &self.subscription;
@@ -6648,7 +6648,7 @@ impl ResumeSubscription {
 }
 
 impl StripeRequest for ResumeSubscription {
-    type Output = stripe_shared::Subscription;
+    type Output = stripe_billing::Subscription;
 
     fn build(&self) -> RequestBuilder {
         let subscription = &self.subscription;
@@ -6679,7 +6679,7 @@ struct UpdateSubscriptionBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     cancellation_details: Option<UpdateSubscriptionCancellationDetails>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    collection_method: Option<stripe_shared::SubscriptionCollectionMethod>,
+    collection_method: Option<stripe_billing::SubscriptionCollectionMethod>,
     #[serde(skip_serializing_if = "Option::is_none")]
     days_until_due: Option<u32>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -11346,7 +11346,7 @@ impl UpdateSubscription {
     /// Defaults to `charge_automatically`.
     pub fn collection_method(
         mut self,
-        collection_method: impl Into<stripe_shared::SubscriptionCollectionMethod>,
+        collection_method: impl Into<stripe_billing::SubscriptionCollectionMethod>,
     ) -> Self {
         self.inner.collection_method = Some(collection_method.into());
         self
@@ -11539,7 +11539,7 @@ impl UpdateSubscription {
 }
 
 impl StripeRequest for UpdateSubscription {
-    type Output = stripe_shared::Subscription;
+    type Output = stripe_billing::Subscription;
 
     fn build(&self) -> RequestBuilder {
         let subscription_exposed_id = &self.subscription_exposed_id;

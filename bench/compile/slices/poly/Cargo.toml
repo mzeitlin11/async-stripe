@@ -7,4 +7,7 @@ rust-version.workspace = true
 
 [dependencies]
 miniserde = { workspace = true }
-async-stripe-shared = { path = "../../../../generated/async-stripe-shared" }
+# Only the types, without any requests.
+async-stripe-connect = { path = "../../../../generated/async-stripe-connect", features = ["__external_account_types"] }
+async-stripe-core = { path = "../../../../generated/async-stripe-core", features = ["__event_types", "__payment_source_types"] }
+async-stripe-payment = { path = "../../../../generated/async-stripe-payment", features = ["__card_types"] }

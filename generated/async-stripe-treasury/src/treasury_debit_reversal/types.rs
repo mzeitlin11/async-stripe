@@ -18,7 +18,7 @@ pub struct TreasuryDebitReversal {
     /// A [hosted transaction receipt](https://docs.stripe.com/treasury/moving-money/regulatory-receipts) URL that is provided when money movement is considered regulated under Stripe's money transmission licenses.
     pub hosted_regulatory_receipt_url: Option<String>,
     /// Unique identifier for the object.
-    pub id: stripe_treasury::TreasuryDebitReversalId,
+    pub id: stripe_shared::TreasuryDebitReversalId,
     /// Other flows linked to a DebitReversal.
     pub linked_flows:
         Option<stripe_treasury::TreasuryReceivedDebitsResourceDebitReversalLinkedFlows>,
@@ -36,7 +36,7 @@ pub struct TreasuryDebitReversal {
     pub status: TreasuryDebitReversalStatus,
     pub status_transitions: stripe_treasury::TreasuryReceivedDebitsResourceStatusTransitions,
     /// The Transaction associated with this object.
-    pub transaction: Option<stripe_types::Expandable<stripe_treasury::TreasuryTransaction>>,
+    pub transaction: Option<stripe_types::Expandable<stripe_shared::TreasuryTransactionId>>,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for TreasuryDebitReversal {
@@ -51,7 +51,7 @@ pub struct TreasuryDebitReversalBuilder {
     currency: Option<stripe_types::Currency>,
     financial_account: Option<Option<String>>,
     hosted_regulatory_receipt_url: Option<Option<String>>,
-    id: Option<stripe_treasury::TreasuryDebitReversalId>,
+    id: Option<stripe_shared::TreasuryDebitReversalId>,
     linked_flows:
         Option<Option<stripe_treasury::TreasuryReceivedDebitsResourceDebitReversalLinkedFlows>>,
     livemode: Option<bool>,
@@ -60,7 +60,7 @@ pub struct TreasuryDebitReversalBuilder {
     received_debit: Option<String>,
     status: Option<TreasuryDebitReversalStatus>,
     status_transitions: Option<stripe_treasury::TreasuryReceivedDebitsResourceStatusTransitions>,
-    transaction: Option<Option<stripe_types::Expandable<stripe_treasury::TreasuryTransaction>>>,
+    transaction: Option<Option<stripe_types::Expandable<stripe_shared::TreasuryTransactionId>>>,
 }
 
 #[allow(
@@ -74,8 +74,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -192,10 +192,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for TreasuryDebitReversal {
-        type Builder = TreasuryDebitReversalBuilder;
     }
 
     impl FromValueOpt for TreasuryDebitReversal {
@@ -408,7 +404,8 @@ impl<'de> serde::Deserialize<'de> for TreasuryDebitReversalStatus {
     }
 }
 impl stripe_types::Object for TreasuryDebitReversal {
-    type Id = stripe_treasury::TreasuryDebitReversalId;
+    type Id = stripe_shared::TreasuryDebitReversalId;
+    const OBJECT_TYPE: Option<&'static str> = Some("treasury.debit_reversal");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -417,4 +414,4 @@ impl stripe_types::Object for TreasuryDebitReversal {
         self.id
     }
 }
-stripe_types::def_id!(TreasuryDebitReversalId);
+impl stripe_types::ExpandsTo<TreasuryDebitReversal> for stripe_shared::TreasuryDebitReversalId {}

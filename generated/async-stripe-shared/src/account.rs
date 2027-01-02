@@ -106,8 +106,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -253,10 +253,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for Account {
-        type Builder = AccountBuilder;
-    }
-
     impl FromValueOpt for Account {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -387,6 +383,7 @@ impl<'de> serde::Deserialize<'de> for AccountType {
 }
 impl stripe_types::Object for Account {
     type Id = stripe_shared::AccountId;
+    const OBJECT_TYPE: Option<&'static str> = Some("account");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -395,7 +392,8 @@ impl stripe_types::Object for Account {
         self.id
     }
 }
-stripe_types::def_id!(AccountId);
+impl stripe_types::ExpandsTo<Account> for stripe_shared::AccountId {}
+impl stripe_types::ExpandsTo<Account> for stripe_shared::PaymentSourceId {}
 #[derive(Clone, Eq, PartialEq)]
 #[non_exhaustive]
 pub enum AccountBusinessType {

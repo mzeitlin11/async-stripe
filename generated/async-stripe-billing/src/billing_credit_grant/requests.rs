@@ -115,14 +115,14 @@ impl ListBillingCreditGrant {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_shared::BillingCreditGrant>>
+    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_billing::BillingCreditGrant>>
     {
         stripe_client_core::ListPaginator::new_list("/billing/credit_grants", &self.inner)
     }
 }
 
 impl StripeRequest for ListBillingCreditGrant {
-    type Output = stripe_types::List<stripe_shared::BillingCreditGrant>;
+    type Output = stripe_types::List<stripe_billing::BillingCreditGrant>;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Get, "/billing/credit_grants").query(&self.inner)
@@ -190,7 +190,7 @@ impl RetrieveBillingCreditGrant {
 }
 
 impl StripeRequest for RetrieveBillingCreditGrant {
-    type Output = stripe_shared::BillingCreditGrant;
+    type Output = stripe_billing::BillingCreditGrant;
 
     fn build(&self) -> RequestBuilder {
         let id = &self.id;
@@ -205,7 +205,7 @@ struct CreateBillingCreditGrantBuilder {
     amount: CreateBillingCreditGrantAmount,
     applicability_config: CreateBillingCreditGrantApplicabilityConfig,
     #[serde(skip_serializing_if = "Option::is_none")]
-    category: Option<stripe_shared::BillingCreditGrantCategory>,
+    category: Option<stripe_billing::BillingCreditGrantCategory>,
     #[serde(skip_serializing_if = "Option::is_none")]
     customer: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -536,7 +536,7 @@ impl CreateBillingCreditGrant {
     /// The category of this credit grant. It defaults to `paid` if not specified.
     pub fn category(
         mut self,
-        category: impl Into<stripe_shared::BillingCreditGrantCategory>,
+        category: impl Into<stripe_billing::BillingCreditGrantCategory>,
     ) -> Self {
         self.inner.category = Some(category.into());
         self
@@ -608,7 +608,7 @@ impl CreateBillingCreditGrant {
 }
 
 impl StripeRequest for CreateBillingCreditGrant {
-    type Output = stripe_shared::BillingCreditGrant;
+    type Output = stripe_billing::BillingCreditGrant;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Post, "/billing/credit_grants").form(&self.inner)
@@ -695,7 +695,7 @@ impl UpdateBillingCreditGrant {
 }
 
 impl StripeRequest for UpdateBillingCreditGrant {
-    type Output = stripe_shared::BillingCreditGrant;
+    type Output = stripe_billing::BillingCreditGrant;
 
     fn build(&self) -> RequestBuilder {
         let id = &self.id;
@@ -765,7 +765,7 @@ impl ExpireBillingCreditGrant {
 }
 
 impl StripeRequest for ExpireBillingCreditGrant {
-    type Output = stripe_shared::BillingCreditGrant;
+    type Output = stripe_billing::BillingCreditGrant;
 
     fn build(&self) -> RequestBuilder {
         let id = &self.id;
@@ -835,7 +835,7 @@ impl VoidGrantBillingCreditGrant {
 }
 
 impl StripeRequest for VoidGrantBillingCreditGrant {
-    type Output = stripe_shared::BillingCreditGrant;
+    type Output = stripe_billing::BillingCreditGrant;
 
     fn build(&self) -> RequestBuilder {
         let id = &self.id;

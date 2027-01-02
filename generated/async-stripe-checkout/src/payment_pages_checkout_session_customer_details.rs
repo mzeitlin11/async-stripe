@@ -1,0 +1,248 @@
+#[derive(Clone, Eq, PartialEq)]
+#[cfg_attr(not(feature = "redact-generated-debug"), derive(Debug))]
+#[cfg_attr(feature = "serialize", derive(serde::Serialize))]
+#[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
+pub struct PaymentPagesCheckoutSessionCustomerDetails {
+    /// The customer's address after a completed Checkout Session.
+    /// Note: This property is populated only for sessions on or after March 30, 2022.
+    pub address: Option<stripe_shared::Address>,
+    /// The customer's business name after a completed Checkout Session.
+    pub business_name: Option<String>,
+    /// The email associated with the Customer, if one exists, on the Checkout Session after a completed Checkout Session or at time of session expiry.
+    /// Otherwise, if the customer has consented to promotional content, this value is the most recent valid email provided by the customer on the Checkout form.
+    pub email: Option<String>,
+    /// The customer's individual name after a completed Checkout Session.
+    pub individual_name: Option<String>,
+    /// The customer's name after a completed Checkout Session.
+    /// Note: This property is populated only for sessions on or after March 30, 2022.
+    pub name: Option<String>,
+    /// The customer's phone number after a completed Checkout Session.
+    pub phone: Option<String>,
+    /// The customer’s tax exempt status after a completed Checkout Session.
+    pub tax_exempt: Option<PaymentPagesCheckoutSessionCustomerDetailsTaxExempt>,
+    /// The customer’s tax IDs after a completed Checkout Session.
+    pub tax_ids: Option<Vec<stripe_checkout::PaymentPagesCheckoutSessionTaxId>>,
+}
+#[cfg(feature = "redact-generated-debug")]
+impl std::fmt::Debug for PaymentPagesCheckoutSessionCustomerDetails {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.debug_struct("PaymentPagesCheckoutSessionCustomerDetails").finish_non_exhaustive()
+    }
+}
+#[doc(hidden)]
+pub struct PaymentPagesCheckoutSessionCustomerDetailsBuilder {
+    address: Option<Option<stripe_shared::Address>>,
+    business_name: Option<Option<String>>,
+    email: Option<Option<String>>,
+    individual_name: Option<Option<String>>,
+    name: Option<Option<String>>,
+    phone: Option<Option<String>>,
+    tax_exempt: Option<Option<PaymentPagesCheckoutSessionCustomerDetailsTaxExempt>>,
+    tax_ids: Option<Option<Vec<stripe_checkout::PaymentPagesCheckoutSessionTaxId>>>,
+}
+
+#[allow(
+    unused_variables,
+    irrefutable_let_patterns,
+    clippy::let_unit_value,
+    clippy::match_single_binding,
+    clippy::single_match
+)]
+const _: () = {
+    use miniserde::de::{Map, Visitor};
+    use miniserde::json::Value;
+    use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
+    use stripe_types::miniserde_helpers::FromValueOpt;
+
+    make_place!(Place);
+
+    impl Deserialize for PaymentPagesCheckoutSessionCustomerDetails {
+        fn begin(out: &mut Option<Self>) -> &mut dyn Visitor {
+            Place::new(out)
+        }
+    }
+
+    struct Builder<'a> {
+        out: &'a mut Option<PaymentPagesCheckoutSessionCustomerDetails>,
+        builder: PaymentPagesCheckoutSessionCustomerDetailsBuilder,
+    }
+
+    impl Visitor for Place<PaymentPagesCheckoutSessionCustomerDetails> {
+        fn map(&mut self) -> Result<Box<dyn Map + '_>> {
+            Ok(Box::new(Builder {
+                out: &mut self.out,
+                builder: PaymentPagesCheckoutSessionCustomerDetailsBuilder::deser_default(),
+            }))
+        }
+    }
+
+    impl MapBuilder for PaymentPagesCheckoutSessionCustomerDetailsBuilder {
+        type Out = PaymentPagesCheckoutSessionCustomerDetails;
+        fn key(&mut self, k: &str) -> Result<&mut dyn Visitor> {
+            Ok(match k {
+                "address" => Deserialize::begin(&mut self.address),
+                "business_name" => Deserialize::begin(&mut self.business_name),
+                "email" => Deserialize::begin(&mut self.email),
+                "individual_name" => Deserialize::begin(&mut self.individual_name),
+                "name" => Deserialize::begin(&mut self.name),
+                "phone" => Deserialize::begin(&mut self.phone),
+                "tax_exempt" => Deserialize::begin(&mut self.tax_exempt),
+                "tax_ids" => Deserialize::begin(&mut self.tax_ids),
+                _ => <dyn Visitor>::ignore(),
+            })
+        }
+
+        fn deser_default() -> Self {
+            Self {
+                address: Some(None),
+                business_name: Some(None),
+                email: Some(None),
+                individual_name: Some(None),
+                name: Some(None),
+                phone: Some(None),
+                tax_exempt: Some(None),
+                tax_ids: Some(None),
+            }
+        }
+
+        fn take_out(&mut self) -> Option<Self::Out> {
+            match core::mem::replace(self, Self::deser_default()) {
+                Self {
+                    address: Some(address),
+                    business_name: Some(business_name),
+                    email: Some(email),
+                    individual_name: Some(individual_name),
+                    name: Some(name),
+                    phone: Some(phone),
+                    tax_exempt: Some(tax_exempt),
+                    tax_ids: Some(tax_ids),
+                } => Some(Self::Out {
+                    address,
+                    business_name,
+                    email,
+                    individual_name,
+                    name,
+                    phone,
+                    tax_exempt,
+                    tax_ids,
+                }),
+                builder => {
+                    *self = builder;
+                    None
+                }
+            }
+        }
+    }
+
+    impl Map for Builder<'_> {
+        fn key(&mut self, k: &str) -> Result<&mut dyn Visitor> {
+            self.builder.key(k)
+        }
+
+        fn finish(&mut self) -> Result<()> {
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
+            Ok(())
+        }
+    }
+
+    impl FromValueOpt for PaymentPagesCheckoutSessionCustomerDetails {
+        fn from_value(v: Value) -> Option<Self> {
+            stripe_types::miniserde_helpers::from_value_via_deserialize(v)
+        }
+    }
+};
+/// The customer’s tax exempt status after a completed Checkout Session.
+#[derive(Clone, Eq, PartialEq)]
+#[non_exhaustive]
+pub enum PaymentPagesCheckoutSessionCustomerDetailsTaxExempt {
+    Exempt,
+    None,
+    Reverse,
+    /// An unrecognized value from Stripe. Should not be used as a request parameter.
+    Unknown(String),
+}
+impl PaymentPagesCheckoutSessionCustomerDetailsTaxExempt {
+    pub fn as_str(&self) -> &str {
+        use PaymentPagesCheckoutSessionCustomerDetailsTaxExempt::*;
+        match self {
+            Exempt => "exempt",
+            None => "none",
+            Reverse => "reverse",
+            Unknown(v) => v,
+        }
+    }
+}
+
+impl std::str::FromStr for PaymentPagesCheckoutSessionCustomerDetailsTaxExempt {
+    type Err = std::convert::Infallible;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        use PaymentPagesCheckoutSessionCustomerDetailsTaxExempt::*;
+        match s {
+            "exempt" => Ok(Exempt),
+            "none" => Ok(None),
+            "reverse" => Ok(Reverse),
+            v => {
+                tracing::warn!(
+                    "Unknown value '{}' for enum '{}'",
+                    v,
+                    "PaymentPagesCheckoutSessionCustomerDetailsTaxExempt"
+                );
+                Ok(Unknown(v.to_owned()))
+            }
+        }
+    }
+}
+impl std::fmt::Display for PaymentPagesCheckoutSessionCustomerDetailsTaxExempt {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+#[cfg(not(feature = "redact-generated-debug"))]
+impl std::fmt::Debug for PaymentPagesCheckoutSessionCustomerDetailsTaxExempt {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+#[cfg(feature = "redact-generated-debug")]
+impl std::fmt::Debug for PaymentPagesCheckoutSessionCustomerDetailsTaxExempt {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.debug_struct(stringify!(PaymentPagesCheckoutSessionCustomerDetailsTaxExempt))
+            .finish_non_exhaustive()
+    }
+}
+#[cfg(feature = "serialize")]
+impl serde::Serialize for PaymentPagesCheckoutSessionCustomerDetailsTaxExempt {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        serializer.serialize_str(self.as_str())
+    }
+}
+impl miniserde::Deserialize for PaymentPagesCheckoutSessionCustomerDetailsTaxExempt {
+    fn begin(out: &mut Option<Self>) -> &mut dyn miniserde::de::Visitor {
+        crate::Place::new(out)
+    }
+}
+
+impl miniserde::de::Visitor for crate::Place<PaymentPagesCheckoutSessionCustomerDetailsTaxExempt> {
+    fn string(&mut self, s: &str) -> miniserde::Result<()> {
+        use std::str::FromStr;
+        self.out = Some(
+            PaymentPagesCheckoutSessionCustomerDetailsTaxExempt::from_str(s).expect("infallible"),
+        );
+        Ok(())
+    }
+}
+
+stripe_types::impl_from_val_with_from_str!(PaymentPagesCheckoutSessionCustomerDetailsTaxExempt);
+#[cfg(feature = "deserialize")]
+impl<'de> serde::Deserialize<'de> for PaymentPagesCheckoutSessionCustomerDetailsTaxExempt {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        use std::str::FromStr;
+        let s: std::borrow::Cow<'de, str> = serde::Deserialize::deserialize(deserializer)?;
+        Ok(Self::from_str(&s).expect("infallible"))
+    }
+}

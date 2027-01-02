@@ -14,8 +14,8 @@ use crate::url_finder::UrlFinder;
 /// Everything decided about the generated types except for where they are
 /// written. Each stage only reads the results of those before it.
 pub struct Definitions {
-    /// Only used to build `rust`, find out where items came from and update the
-    /// API docs, and by the legacy crate inference.
+    /// Only used to build `rust`, find out where items came from and which
+    /// package each component is in, and update the API docs.
     pub api: StripeApi,
     pub rust: RustApi,
     pub analysis: Analysis,
@@ -84,8 +84,8 @@ impl Definitions {
     /// uses the ID of whichever component it holds.
     fn check_object_impls(&self) -> anyhow::Result<()> {
         for (&id, component) in &self.rust.components {
-            let RustItemKind::ComponentUnion(options) = &self.rust.item(component.model).kind
-            else {
+            let Some(model) = component.model else { continue };
+            let RustItemKind::ComponentUnion(options) = &self.rust.item(model).kind else {
                 continue;
             };
             let name = self.names.component(id);

@@ -1,0 +1,146 @@
+#[derive(Clone, Eq, PartialEq)]
+#[cfg_attr(not(feature = "redact-generated-debug"), derive(Debug))]
+#[cfg_attr(feature = "serialize", derive(serde::Serialize))]
+#[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
+pub struct SourceTransactionGbpCreditTransferData {
+    /// Bank account fingerprint associated with the Stripe owned bank account receiving the transfer.
+    pub fingerprint: Option<String>,
+    /// The credit transfer rails the sender used to push this transfer.
+    /// The possible rails are: Faster Payments, BACS, CHAPS, and wire transfers.
+    /// Currently only Faster Payments is supported.
+    pub funding_method: Option<String>,
+    /// Last 4 digits of sender account number associated with the transfer.
+    pub last4: Option<String>,
+    /// Sender entered arbitrary information about the transfer.
+    pub reference: Option<String>,
+    /// Sender account number associated with the transfer.
+    pub sender_account_number: Option<String>,
+    /// Sender name associated with the transfer.
+    pub sender_name: Option<String>,
+    /// Sender sort code associated with the transfer.
+    pub sender_sort_code: Option<String>,
+}
+#[cfg(feature = "redact-generated-debug")]
+impl std::fmt::Debug for SourceTransactionGbpCreditTransferData {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.debug_struct("SourceTransactionGbpCreditTransferData").finish_non_exhaustive()
+    }
+}
+#[doc(hidden)]
+pub struct SourceTransactionGbpCreditTransferDataBuilder {
+    fingerprint: Option<Option<String>>,
+    funding_method: Option<Option<String>>,
+    last4: Option<Option<String>>,
+    reference: Option<Option<String>>,
+    sender_account_number: Option<Option<String>>,
+    sender_name: Option<Option<String>>,
+    sender_sort_code: Option<Option<String>>,
+}
+
+#[allow(
+    unused_variables,
+    irrefutable_let_patterns,
+    clippy::let_unit_value,
+    clippy::match_single_binding,
+    clippy::single_match
+)]
+const _: () = {
+    use miniserde::de::{Map, Visitor};
+    use miniserde::json::Value;
+    use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
+    use stripe_types::miniserde_helpers::FromValueOpt;
+
+    make_place!(Place);
+
+    impl Deserialize for SourceTransactionGbpCreditTransferData {
+        fn begin(out: &mut Option<Self>) -> &mut dyn Visitor {
+            Place::new(out)
+        }
+    }
+
+    struct Builder<'a> {
+        out: &'a mut Option<SourceTransactionGbpCreditTransferData>,
+        builder: SourceTransactionGbpCreditTransferDataBuilder,
+    }
+
+    impl Visitor for Place<SourceTransactionGbpCreditTransferData> {
+        fn map(&mut self) -> Result<Box<dyn Map + '_>> {
+            Ok(Box::new(Builder {
+                out: &mut self.out,
+                builder: SourceTransactionGbpCreditTransferDataBuilder::deser_default(),
+            }))
+        }
+    }
+
+    impl MapBuilder for SourceTransactionGbpCreditTransferDataBuilder {
+        type Out = SourceTransactionGbpCreditTransferData;
+        fn key(&mut self, k: &str) -> Result<&mut dyn Visitor> {
+            Ok(match k {
+                "fingerprint" => Deserialize::begin(&mut self.fingerprint),
+                "funding_method" => Deserialize::begin(&mut self.funding_method),
+                "last4" => Deserialize::begin(&mut self.last4),
+                "reference" => Deserialize::begin(&mut self.reference),
+                "sender_account_number" => Deserialize::begin(&mut self.sender_account_number),
+                "sender_name" => Deserialize::begin(&mut self.sender_name),
+                "sender_sort_code" => Deserialize::begin(&mut self.sender_sort_code),
+                _ => <dyn Visitor>::ignore(),
+            })
+        }
+
+        fn deser_default() -> Self {
+            Self {
+                fingerprint: Some(None),
+                funding_method: Some(None),
+                last4: Some(None),
+                reference: Some(None),
+                sender_account_number: Some(None),
+                sender_name: Some(None),
+                sender_sort_code: Some(None),
+            }
+        }
+
+        fn take_out(&mut self) -> Option<Self::Out> {
+            match core::mem::replace(self, Self::deser_default()) {
+                Self {
+                    fingerprint: Some(fingerprint),
+                    funding_method: Some(funding_method),
+                    last4: Some(last4),
+                    reference: Some(reference),
+                    sender_account_number: Some(sender_account_number),
+                    sender_name: Some(sender_name),
+                    sender_sort_code: Some(sender_sort_code),
+                } => Some(Self::Out {
+                    fingerprint,
+                    funding_method,
+                    last4,
+                    reference,
+                    sender_account_number,
+                    sender_name,
+                    sender_sort_code,
+                }),
+                builder => {
+                    *self = builder;
+                    None
+                }
+            }
+        }
+    }
+
+    impl Map for Builder<'_> {
+        fn key(&mut self, k: &str) -> Result<&mut dyn Visitor> {
+            self.builder.key(k)
+        }
+
+        fn finish(&mut self) -> Result<()> {
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
+            Ok(())
+        }
+    }
+
+    impl FromValueOpt for SourceTransactionGbpCreditTransferData {
+        fn from_value(v: Value) -> Option<Self> {
+            stripe_types::miniserde_helpers::from_value_via_deserialize(v)
+        }
+    }
+};

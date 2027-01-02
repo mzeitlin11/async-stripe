@@ -1,0 +1,130 @@
+#[derive(Clone)]
+#[cfg_attr(not(feature = "redact-generated-debug"), derive(Debug))]
+#[cfg_attr(feature = "serialize", derive(serde::Serialize))]
+#[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
+pub struct IssuingTransactionPurchaseDetails {
+    /// Fleet-specific information for transactions using Fleet cards.
+    pub fleet: Option<stripe_issuing::IssuingTransactionFleetData>,
+    /// Information about the flight that was purchased with this transaction.
+    pub flight: Option<stripe_issuing::IssuingTransactionFlightData>,
+    /// Information about fuel that was purchased with this transaction.
+    pub fuel: Option<stripe_issuing::IssuingTransactionFuelData>,
+    /// Information about lodging that was purchased with this transaction.
+    pub lodging: Option<stripe_issuing::IssuingTransactionLodgingData>,
+    /// The line items in the purchase.
+    pub receipt: Option<Vec<stripe_issuing::IssuingTransactionReceiptData>>,
+    /// A merchant-specific order number.
+    pub reference: Option<String>,
+}
+#[cfg(feature = "redact-generated-debug")]
+impl std::fmt::Debug for IssuingTransactionPurchaseDetails {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.debug_struct("IssuingTransactionPurchaseDetails").finish_non_exhaustive()
+    }
+}
+#[doc(hidden)]
+pub struct IssuingTransactionPurchaseDetailsBuilder {
+    fleet: Option<Option<stripe_issuing::IssuingTransactionFleetData>>,
+    flight: Option<Option<stripe_issuing::IssuingTransactionFlightData>>,
+    fuel: Option<Option<stripe_issuing::IssuingTransactionFuelData>>,
+    lodging: Option<Option<stripe_issuing::IssuingTransactionLodgingData>>,
+    receipt: Option<Option<Vec<stripe_issuing::IssuingTransactionReceiptData>>>,
+    reference: Option<Option<String>>,
+}
+
+#[allow(
+    unused_variables,
+    irrefutable_let_patterns,
+    clippy::let_unit_value,
+    clippy::match_single_binding,
+    clippy::single_match
+)]
+const _: () = {
+    use miniserde::de::{Map, Visitor};
+    use miniserde::json::Value;
+    use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
+    use stripe_types::miniserde_helpers::FromValueOpt;
+
+    make_place!(Place);
+
+    impl Deserialize for IssuingTransactionPurchaseDetails {
+        fn begin(out: &mut Option<Self>) -> &mut dyn Visitor {
+            Place::new(out)
+        }
+    }
+
+    struct Builder<'a> {
+        out: &'a mut Option<IssuingTransactionPurchaseDetails>,
+        builder: IssuingTransactionPurchaseDetailsBuilder,
+    }
+
+    impl Visitor for Place<IssuingTransactionPurchaseDetails> {
+        fn map(&mut self) -> Result<Box<dyn Map + '_>> {
+            Ok(Box::new(Builder {
+                out: &mut self.out,
+                builder: IssuingTransactionPurchaseDetailsBuilder::deser_default(),
+            }))
+        }
+    }
+
+    impl MapBuilder for IssuingTransactionPurchaseDetailsBuilder {
+        type Out = IssuingTransactionPurchaseDetails;
+        fn key(&mut self, k: &str) -> Result<&mut dyn Visitor> {
+            Ok(match k {
+                "fleet" => Deserialize::begin(&mut self.fleet),
+                "flight" => Deserialize::begin(&mut self.flight),
+                "fuel" => Deserialize::begin(&mut self.fuel),
+                "lodging" => Deserialize::begin(&mut self.lodging),
+                "receipt" => Deserialize::begin(&mut self.receipt),
+                "reference" => Deserialize::begin(&mut self.reference),
+                _ => <dyn Visitor>::ignore(),
+            })
+        }
+
+        fn deser_default() -> Self {
+            Self {
+                fleet: Some(None),
+                flight: Some(None),
+                fuel: Some(None),
+                lodging: Some(None),
+                receipt: Some(None),
+                reference: Some(None),
+            }
+        }
+
+        fn take_out(&mut self) -> Option<Self::Out> {
+            match core::mem::replace(self, Self::deser_default()) {
+                Self {
+                    fleet: Some(fleet),
+                    flight: Some(flight),
+                    fuel: Some(fuel),
+                    lodging: Some(lodging),
+                    receipt: Some(receipt),
+                    reference: Some(reference),
+                } => Some(Self::Out { fleet, flight, fuel, lodging, receipt, reference }),
+                builder => {
+                    *self = builder;
+                    None
+                }
+            }
+        }
+    }
+
+    impl Map for Builder<'_> {
+        fn key(&mut self, k: &str) -> Result<&mut dyn Visitor> {
+            self.builder.key(k)
+        }
+
+        fn finish(&mut self) -> Result<()> {
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
+            Ok(())
+        }
+    }
+
+    impl FromValueOpt for IssuingTransactionPurchaseDetails {
+        fn from_value(v: Value) -> Option<Self> {
+            stripe_types::miniserde_helpers::from_value_via_deserialize(v)
+        }
+    }
+};

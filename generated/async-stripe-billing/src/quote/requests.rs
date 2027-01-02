@@ -168,7 +168,7 @@ impl RetrieveQuoteBuilder {
 #[derive(serde::Serialize)]
 pub struct RetrieveQuote {
     inner: RetrieveQuoteBuilder,
-    quote: stripe_billing::QuoteId,
+    quote: stripe_shared::QuoteId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for RetrieveQuote {
@@ -178,7 +178,7 @@ impl std::fmt::Debug for RetrieveQuote {
 }
 impl RetrieveQuote {
     /// Construct a new `RetrieveQuote`.
-    pub fn new(quote: impl Into<stripe_billing::QuoteId>) -> Self {
+    pub fn new(quote: impl Into<stripe_shared::QuoteId>) -> Self {
         Self { quote: quote.into(), inner: RetrieveQuoteBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.
@@ -244,7 +244,7 @@ impl ListComputedUpfrontLineItemsQuoteBuilder {
 #[derive(serde::Serialize)]
 pub struct ListComputedUpfrontLineItemsQuote {
     inner: ListComputedUpfrontLineItemsQuoteBuilder,
-    quote: stripe_billing::QuoteId,
+    quote: stripe_shared::QuoteId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for ListComputedUpfrontLineItemsQuote {
@@ -254,7 +254,7 @@ impl std::fmt::Debug for ListComputedUpfrontLineItemsQuote {
 }
 impl ListComputedUpfrontLineItemsQuote {
     /// Construct a new `ListComputedUpfrontLineItemsQuote`.
-    pub fn new(quote: impl Into<stripe_billing::QuoteId>) -> Self {
+    pub fn new(quote: impl Into<stripe_shared::QuoteId>) -> Self {
         Self { quote: quote.into(), inner: ListComputedUpfrontLineItemsQuoteBuilder::new() }
     }
     /// A cursor for use in pagination.
@@ -356,7 +356,7 @@ impl ListLineItemsQuoteBuilder {
 #[derive(serde::Serialize)]
 pub struct ListLineItemsQuote {
     inner: ListLineItemsQuoteBuilder,
-    quote: stripe_billing::QuoteId,
+    quote: stripe_shared::QuoteId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for ListLineItemsQuote {
@@ -366,7 +366,7 @@ impl std::fmt::Debug for ListLineItemsQuote {
 }
 impl ListLineItemsQuote {
     /// Construct a new `ListLineItemsQuote`.
-    pub fn new(quote: impl Into<stripe_billing::QuoteId>) -> Self {
+    pub fn new(quote: impl Into<stripe_shared::QuoteId>) -> Self {
         Self { quote: quote.into(), inner: ListLineItemsQuoteBuilder::new() }
     }
     /// A cursor for use in pagination.
@@ -2202,7 +2202,7 @@ impl std::fmt::Debug for UpdateQuoteSubscriptionDataEffectiveDate {
 #[derive(serde::Serialize)]
 pub struct UpdateQuote {
     inner: UpdateQuoteBuilder,
-    quote: stripe_billing::QuoteId,
+    quote: stripe_shared::QuoteId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for UpdateQuote {
@@ -2212,7 +2212,7 @@ impl std::fmt::Debug for UpdateQuote {
 }
 impl UpdateQuote {
     /// Construct a new `UpdateQuote`.
-    pub fn new(quote: impl Into<stripe_billing::QuoteId>) -> Self {
+    pub fn new(quote: impl Into<stripe_shared::QuoteId>) -> Self {
         Self { quote: quote.into(), inner: UpdateQuoteBuilder::new() }
     }
     /// The amount of the application fee (if any) that will be requested to be applied to the payment and transferred to the application owner's Stripe account.
@@ -2390,7 +2390,7 @@ impl AcceptQuoteBuilder {
 #[derive(serde::Serialize)]
 pub struct AcceptQuote {
     inner: AcceptQuoteBuilder,
-    quote: stripe_billing::QuoteId,
+    quote: stripe_shared::QuoteId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for AcceptQuote {
@@ -2400,7 +2400,7 @@ impl std::fmt::Debug for AcceptQuote {
 }
 impl AcceptQuote {
     /// Construct a new `AcceptQuote`.
-    pub fn new(quote: impl Into<stripe_billing::QuoteId>) -> Self {
+    pub fn new(quote: impl Into<stripe_shared::QuoteId>) -> Self {
         Self { quote: quote.into(), inner: AcceptQuoteBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.
@@ -2459,7 +2459,7 @@ impl CancelQuoteBuilder {
 #[derive(serde::Serialize)]
 pub struct CancelQuote {
     inner: CancelQuoteBuilder,
-    quote: stripe_billing::QuoteId,
+    quote: stripe_shared::QuoteId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for CancelQuote {
@@ -2469,7 +2469,7 @@ impl std::fmt::Debug for CancelQuote {
 }
 impl CancelQuote {
     /// Construct a new `CancelQuote`.
-    pub fn new(quote: impl Into<stripe_billing::QuoteId>) -> Self {
+    pub fn new(quote: impl Into<stripe_shared::QuoteId>) -> Self {
         Self { quote: quote.into(), inner: CancelQuoteBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.
@@ -2530,7 +2530,7 @@ impl FinalizeQuoteQuoteBuilder {
 #[derive(serde::Serialize)]
 pub struct FinalizeQuoteQuote {
     inner: FinalizeQuoteQuoteBuilder,
-    quote: stripe_billing::QuoteId,
+    quote: stripe_shared::QuoteId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for FinalizeQuoteQuote {
@@ -2540,7 +2540,7 @@ impl std::fmt::Debug for FinalizeQuoteQuote {
 }
 impl FinalizeQuoteQuote {
     /// Construct a new `FinalizeQuoteQuote`.
-    pub fn new(quote: impl Into<stripe_billing::QuoteId>) -> Self {
+    pub fn new(quote: impl Into<stripe_shared::QuoteId>) -> Self {
         Self { quote: quote.into(), inner: FinalizeQuoteQuoteBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.

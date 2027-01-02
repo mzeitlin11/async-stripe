@@ -8,7 +8,7 @@ pub struct ProrationDetails {
     pub credited_items: Option<stripe_billing::InvoiceItemProrationCreditedItems>,
     /// Discount amounts applied when the proration was created.
     /// This field is only populated for prorations created from subscriptions with `billing_mode=flexible`.
-    pub discount_amounts: Vec<stripe_shared::DiscountsResourceDiscountAmount>,
+    pub discount_amounts: Vec<stripe_billing::DiscountsResourceDiscountAmount>,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for ProrationDetails {
@@ -19,7 +19,7 @@ impl std::fmt::Debug for ProrationDetails {
 #[doc(hidden)]
 pub struct ProrationDetailsBuilder {
     credited_items: Option<Option<stripe_billing::InvoiceItemProrationCreditedItems>>,
-    discount_amounts: Option<Vec<stripe_shared::DiscountsResourceDiscountAmount>>,
+    discount_amounts: Option<Vec<stripe_billing::DiscountsResourceDiscountAmount>>,
 }
 
 #[allow(
@@ -33,8 +33,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -95,10 +95,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for ProrationDetails {
-        type Builder = ProrationDetailsBuilder;
     }
 
     impl FromValueOpt for ProrationDetails {

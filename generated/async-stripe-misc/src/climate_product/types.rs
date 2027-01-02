@@ -16,7 +16,7 @@ pub struct ClimateProduct {
     /// that start with `climsku_`.
     /// See [carbon removal inventory](https://stripe.com/docs/climate/orders/carbon-removal-inventory).
     /// for a list of available carbon removal products.
-    pub id: stripe_misc::ClimateProductId,
+    pub id: stripe_shared::ClimateProductId,
     /// Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.
     pub livemode: bool,
     /// The quantity of metric tons available for reservation.
@@ -38,7 +38,7 @@ pub struct ClimateProductBuilder {
     current_prices_per_metric_ton:
         Option<std::collections::HashMap<String, stripe_misc::ClimateRemovalsProductsPrice>>,
     delivery_year: Option<Option<i64>>,
-    id: Option<stripe_misc::ClimateProductId>,
+    id: Option<stripe_shared::ClimateProductId>,
     livemode: Option<bool>,
     metric_tons_available: Option<String>,
     name: Option<String>,
@@ -56,8 +56,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -152,10 +152,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for ClimateProduct {
-        type Builder = ClimateProductBuilder;
-    }
-
     impl FromValueOpt for ClimateProduct {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -181,7 +177,8 @@ impl serde::Serialize for ClimateProduct {
     }
 }
 impl stripe_types::Object for ClimateProduct {
-    type Id = stripe_misc::ClimateProductId;
+    type Id = stripe_shared::ClimateProductId;
+    const OBJECT_TYPE: Option<&'static str> = Some("climate.product");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -190,4 +187,4 @@ impl stripe_types::Object for ClimateProduct {
         self.id
     }
 }
-stripe_types::def_id!(ClimateProductId);
+impl stripe_types::ExpandsTo<ClimateProduct> for stripe_shared::ClimateProductId {}

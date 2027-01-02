@@ -42,7 +42,7 @@ impl DeleteCustomer {
 }
 
 impl StripeRequest for DeleteCustomer {
-    type Output = stripe_shared::DeletedCustomer;
+    type Output = stripe_core::DeletedCustomer;
 
     fn build(&self) -> RequestBuilder {
         let customer = &self.customer;
@@ -218,13 +218,13 @@ impl ListCustomer {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_shared::Customer>> {
+    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_core::Customer>> {
         stripe_client_core::ListPaginator::new_list("/customers", &self.inner)
     }
 }
 
 impl StripeRequest for ListCustomer {
-    type Output = stripe_types::List<stripe_shared::Customer>;
+    type Output = stripe_types::List<stripe_core::Customer>;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Get, "/customers").query(&self.inner)
@@ -305,8 +305,8 @@ impl StripeRequest for RetrieveCustomer {
 #[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
 #[cfg_attr(any(feature = "deserialize", feature = "serialize"), serde(untagged))]
 pub enum RetrieveCustomerReturned {
-    Customer(stripe_shared::Customer),
-    DeletedCustomer(stripe_shared::DeletedCustomer),
+    Customer(stripe_core::Customer),
+    DeletedCustomer(stripe_core::DeletedCustomer),
 }
 
 #[derive(Default)]
@@ -373,10 +373,6 @@ const _: () = {
                 RetrieveCustomerReturned::Customer(FromValueOpt::from_value(Value::Object(o))?)
             })
         }
-    }
-
-    impl stripe_types::ObjectDeser for RetrieveCustomerReturned {
-        type Builder = RetrieveCustomerReturnedBuilder;
     }
 };
 
@@ -496,7 +492,7 @@ impl BalanceTransactionsCustomer {
     pub fn paginate(
         &self,
     ) -> stripe_client_core::ListPaginator<
-        stripe_types::List<stripe_shared::CustomerBalanceTransaction>,
+        stripe_types::List<stripe_core::CustomerBalanceTransaction>,
     > {
         let customer = &self.customer;
 
@@ -508,7 +504,7 @@ impl BalanceTransactionsCustomer {
 }
 
 impl StripeRequest for BalanceTransactionsCustomer {
-    type Output = stripe_types::List<stripe_shared::CustomerBalanceTransaction>;
+    type Output = stripe_types::List<stripe_core::CustomerBalanceTransaction>;
 
     fn build(&self) -> RequestBuilder {
         let customer = &self.customer;
@@ -950,7 +946,7 @@ impl ListPaymentMethodsCustomer {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_shared::PaymentMethod>> {
+    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_payment::PaymentMethod>> {
         let customer = &self.customer;
 
         stripe_client_core::ListPaginator::new_list(
@@ -961,7 +957,7 @@ impl ListPaymentMethodsCustomer {
 }
 
 impl StripeRequest for ListPaymentMethodsCustomer {
-    type Output = stripe_types::List<stripe_shared::PaymentMethod>;
+    type Output = stripe_types::List<stripe_payment::PaymentMethod>;
 
     fn build(&self) -> RequestBuilder {
         let customer = &self.customer;
@@ -1039,7 +1035,7 @@ impl RetrievePaymentMethodCustomer {
 }
 
 impl StripeRequest for RetrievePaymentMethodCustomer {
-    type Output = stripe_shared::PaymentMethod;
+    type Output = stripe_payment::PaymentMethod;
 
     fn build(&self) -> RequestBuilder {
         let customer = &self.customer;
@@ -1135,13 +1131,13 @@ impl SearchCustomer {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::SearchList<stripe_shared::Customer>> {
+    ) -> stripe_client_core::ListPaginator<stripe_types::SearchList<stripe_core::Customer>> {
         stripe_client_core::ListPaginator::new_search_list("/customers/search", &self.inner)
     }
 }
 
 impl StripeRequest for SearchCustomer {
-    type Output = stripe_types::SearchList<stripe_shared::Customer>;
+    type Output = stripe_types::SearchList<stripe_core::Customer>;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Get, "/customers/search").query(&self.inner)
@@ -1190,7 +1186,7 @@ struct CreateCustomerBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     tax: Option<CreateCustomerTax>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    tax_exempt: Option<stripe_shared::CustomerTaxExempt>,
+    tax_exempt: Option<stripe_core::CustomerTaxExempt>,
     #[serde(skip_serializing_if = "Option::is_none")]
     tax_id_data: Option<Vec<CreateCustomerTaxIdData>>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -2238,7 +2234,7 @@ impl CreateCustomer {
         self
     }
     /// The customer's tax exemption. One of `none`, `exempt`, or `reverse`.
-    pub fn tax_exempt(mut self, tax_exempt: impl Into<stripe_shared::CustomerTaxExempt>) -> Self {
+    pub fn tax_exempt(mut self, tax_exempt: impl Into<stripe_core::CustomerTaxExempt>) -> Self {
         self.inner.tax_exempt = Some(tax_exempt.into());
         self
     }
@@ -2281,7 +2277,7 @@ impl CreateCustomer {
 }
 
 impl StripeRequest for CreateCustomer {
-    type Output = stripe_shared::Customer;
+    type Output = stripe_core::Customer;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Post, "/customers").form(&self.inner)
@@ -2330,7 +2326,7 @@ struct UpdateCustomerBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     tax: Option<UpdateCustomerTax>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    tax_exempt: Option<stripe_shared::CustomerTaxExempt>,
+    tax_exempt: Option<stripe_core::CustomerTaxExempt>,
     #[serde(skip_serializing_if = "Option::is_none")]
     validate: Option<bool>,
 }
@@ -2893,7 +2889,7 @@ impl UpdateCustomer {
         self
     }
     /// The customer's tax exemption. One of `none`, `exempt`, or `reverse`.
-    pub fn tax_exempt(mut self, tax_exempt: impl Into<stripe_shared::CustomerTaxExempt>) -> Self {
+    pub fn tax_exempt(mut self, tax_exempt: impl Into<stripe_core::CustomerTaxExempt>) -> Self {
         self.inner.tax_exempt = Some(tax_exempt.into());
         self
     }
@@ -2921,7 +2917,7 @@ impl UpdateCustomer {
 }
 
 impl StripeRequest for UpdateCustomer {
-    type Output = stripe_shared::Customer;
+    type Output = stripe_core::Customer;
 
     fn build(&self) -> RequestBuilder {
         let customer = &self.customer;
@@ -3308,7 +3304,7 @@ impl CreateFundingInstructionsCustomer {
 }
 
 impl StripeRequest for CreateFundingInstructionsCustomer {
-    type Output = stripe_shared::FundingInstructions;
+    type Output = stripe_core::FundingInstructions;
 
     fn build(&self) -> RequestBuilder {
         let customer = &self.customer;
@@ -3399,7 +3395,7 @@ impl FundCashBalanceCustomer {
 }
 
 impl StripeRequest for FundCashBalanceCustomer {
-    type Output = stripe_shared::CustomerCashBalanceTransaction;
+    type Output = stripe_core::CustomerCashBalanceTransaction;
 
     fn build(&self) -> RequestBuilder {
         let customer = &self.customer;

@@ -1,6 +1,6 @@
 use futures_util::TryStreamExt;
 use stripe::Client;
-use stripe_core::customer::ListCustomer;
+use stripe::customer::ListCustomer;
 
 #[tokio::main]
 async fn main() -> Result<(), stripe::StripeError> {

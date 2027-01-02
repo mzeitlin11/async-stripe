@@ -3,8 +3,8 @@
 #[cfg_attr(feature = "serialize", derive(serde::Serialize))]
 #[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
 pub struct CreditBalance {
-    pub available_balance: stripe_shared::BillingCreditGrantsResourceAmount,
-    pub ledger_balance: stripe_shared::BillingCreditGrantsResourceAmount,
+    pub available_balance: stripe_billing::BillingCreditGrantsResourceAmount,
+    pub ledger_balance: stripe_billing::BillingCreditGrantsResourceAmount,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for CreditBalance {
@@ -14,8 +14,8 @@ impl std::fmt::Debug for CreditBalance {
 }
 #[doc(hidden)]
 pub struct CreditBalanceBuilder {
-    available_balance: Option<stripe_shared::BillingCreditGrantsResourceAmount>,
-    ledger_balance: Option<stripe_shared::BillingCreditGrantsResourceAmount>,
+    available_balance: Option<stripe_billing::BillingCreditGrantsResourceAmount>,
+    ledger_balance: Option<stripe_billing::BillingCreditGrantsResourceAmount>,
 }
 
 #[allow(
@@ -29,8 +29,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -91,10 +91,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for CreditBalance {
-        type Builder = CreditBalanceBuilder;
     }
 
     impl FromValueOpt for CreditBalance {

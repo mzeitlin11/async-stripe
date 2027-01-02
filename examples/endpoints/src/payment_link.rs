@@ -7,11 +7,11 @@
 //! a particular product and price. The nice thing with
 //! this API is the lack of associated customer.
 
+use stripe::Currency;
+use stripe::payment_link::{CreatePaymentLink, CreatePaymentLinkLineItems};
+use stripe::price::CreatePrice;
+use stripe::product::CreateProduct;
 use stripe::{Client, StripeError};
-use stripe_payment::payment_link::{CreatePaymentLink, CreatePaymentLinkLineItems};
-use stripe_product::price::CreatePrice;
-use stripe_product::product::CreateProduct;
-use stripe_types::Currency;
 
 pub async fn run_payment_link_example(client: &Client) -> Result<(), StripeError> {
     // create a new example product

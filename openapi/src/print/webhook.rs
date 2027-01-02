@@ -4,29 +4,36 @@ use indoc::writedoc;
 
 use super::{FilePrinter, PrintContext, write_derives, write_redacted_debug_impl};
 use crate::analyze::Traits;
-use crate::crates::Crate;
 use crate::output::GeneratedWorkspace;
-use crate::place::item_layout::{FileCrate, SourceFile};
+use crate::place::features::event_gate;
+use crate::place::item_layout::SourceFile;
 use crate::print::utils::write_doc_comment;
 use crate::rust_api::EventVariant;
 
-pub fn write_webhooks(context: PrintContext<'_>, output: &mut GeneratedWorkspace) {
+pub fn write_webhooks(
+    context: PrintContext<'_>,
+    output: &mut GeneratedWorkspace,
+) -> anyhow::Result<()> {
     let printer = FilePrinter { context, file: SourceFile::Webhooks };
     let mut out = String::new();
     let mut enum_body = String::new();
     let mut match_inner = String::new();
     let mut match_inner_serde = String::new();
-    for EventVariant { ident, event_type, docs, payload } in &context.definitions.rust.events {
-        // The webhook crate does not always depend on the crates containing payloads.
-        let payload_file = payload.item().map(|item| context.layout.item(item).file);
-        let gate = match payload_file.map(|file| context.layout.file(file).krate) {
-            Some(FileCrate::Generated(krate)) if krate != Crate::SHARED => {
-                format!("#[cfg(feature = \"{}\")]\n", krate.crate_name())
-            }
-            _ => String::new(),
+    let definitions = context.definitions;
+    let mut table = String::from(
+        "Each webhook event needs the feature of the resource it contains.\n\n| Event | Variant of `EventObject` | Feature |\n|---|---|---|\n",
+    );
+    for event in &definitions.rust.events {
+        let EventVariant { ident, event_type, docs, payload, resource } = event;
+        let gate = context.gate(&event_gate(event));
+        // The compiler does not say which feature a missing variant needs
+        let (feature, needs) = match resource.map(|id| definitions.names.module(id)) {
+            Some(name) => (format!("`{name}`"), format!("Requires the `{name}` feature.")),
+            None => ("always available".to_owned(), "Always available.".to_owned()),
         };
+        let _ = writeln!(table, "| `{event_type}` | `{ident}` | {feature} |");
 
-        let docs = write_doc_comment(docs, 1);
+        let docs = write_doc_comment(&format!("{docs}\n\n{needs}"), 1);
         let payload = printer.typ(payload);
         let _ = writeln!(enum_body, "{docs}{gate}{ident}({payload}),");
         for out in [&mut match_inner, &mut match_inner_serde] {
@@ -41,6 +48,8 @@ pub fn write_webhooks(context: PrintContext<'_>, output: &mut GeneratedWorkspace
         any(feature = "deserialize", feature = "serialize"),
         serde(with = "stripe_types::with_serde_json")
     )]
+    /// The JSON of an event that this version does not know about, or that needs a feature
+    /// which is not enabled. The docs of the other variants say which one they need.
     Unknown(miniserde::json::Value),
     "#};
 
@@ -50,7 +59,8 @@ pub fn write_webhooks(context: PrintContext<'_>, output: &mut GeneratedWorkspace
     #[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
     #[cfg_attr(any(feature = "serialize", feature = "deserialize"), serde(untagged))]
     #[non_exhaustive]
-    /// The event data for a webhook event.
+    /// The event data for a webhook event. If a variant is missing, enable the feature of the
+    /// resource it contains.
     pub enum EventObject {{
         {enum_body}
     }}
@@ -58,6 +68,8 @@ pub fn write_webhooks(context: PrintContext<'_>, output: &mut GeneratedWorkspace
     write_redacted_debug_impl(&mut out, "EventObject");
 
     let _ = writedoc! {out, r#"
+    // Without any resource enabled, every event is unknown
+    #[allow(dead_code, unused_variables)]
     impl EventObject {{
         #[inline(never)]
         pub(crate) fn from_raw_data(typ: &str, data: miniserde::json::Value) -> Option<Self> {{
@@ -96,13 +108,13 @@ pub fn write_webhooks(context: PrintContext<'_>, output: &mut GeneratedWorkspace
 
             {match_inner_serde}
 
-            // Unknown event type - error instead of silently accepting
-            Err(format!("unknown event type '{{typ}}'"))
+            miniserde::json::from_str(&data.to_string()).map(Self::Unknown).map_err(|e| e.to_string())
         }}
     }}
     "#};
 
     output.append(context.layout.file(printer.file).path(), out);
+    output.write("webhook_events.md", table)
 }
 
 #[cfg(test)]
@@ -112,21 +124,36 @@ mod tests {
     use crate::test_spec::*;
 
     #[test]
-    fn payloads_outside_the_shared_crate_are_feature_gated() {
+    fn events_need_the_feature_of_their_payload() {
+        let either = || json!({ "anyOf": [reference("charge"), reference("event")] });
         let output = TestSpec::new()
+            .component("part", "core", json!({ "id": id() }))
             .component("charge", "core", json!({ "id": id() }))
             .component("event", "core", json!({ "id": id() }))
             .event("charge.made", reference("charge"))
             .event("event.made", reference("event"))
+            .request("charge", "get", "list", "/v1/charges", json!({}), reference("charge"))
+            .event("charge.part.made", either())
+            .request(
+                "part",
+                "get",
+                "list",
+                "/v1/charges/{charge}/parts",
+                json!({}),
+                reference("part"),
+            )
             .codegen()
             .print_workspace()
             .unwrap();
         let file = output.contents("async-stripe-webhook/mod.rs").unwrap();
         let file = std::str::from_utf8(file).unwrap();
-        let gate = "#[cfg(feature = \"async-stripe-core\")]\n";
+        let gate = "#[cfg(feature = \"charge\")]\n";
         assert!(file.contains(&format!("{gate}ChargeMade(Box<stripe_core::Charge>)")));
         assert!(file.contains(&format!("{gate}if typ == \"charge.made\"")));
-        assert!(file.contains("EventMade(Box<stripe_shared::Event>)"));
-        assert_eq!(file.matches("feature = \"async-stripe-").count(), 3);
+        // One of several components, so this is from the URL that the event is named after
+        assert!(file.contains("#[cfg(feature = \"part\")]\nChargePartMade(Box<ChargePartMade>)"));
+        assert!(output.contents("async-stripe-webhook/part.rs").is_some());
+        // Even if the type is always available
+        assert!(file.contains("#[cfg(feature = \"event\")]\nEventMade(Box<stripe_shared::Event>)"));
     }
 }

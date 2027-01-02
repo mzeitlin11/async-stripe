@@ -7,7 +7,7 @@ pub struct InsightsResourcesPaymentEvaluationPaymentMethodDetails {
     /// Billing information associated with the payment evaluation.
     pub billing_details: Option<stripe_fraud::InsightsResourcesPaymentEvaluationBillingDetails>,
     /// The payment method used in this payment evaluation.
-    pub payment_method: stripe_types::Expandable<stripe_shared::PaymentMethod>,
+    pub payment_method: stripe_types::Expandable<stripe_shared::PaymentMethodId>,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for InsightsResourcesPaymentEvaluationPaymentMethodDetails {
@@ -19,7 +19,7 @@ impl std::fmt::Debug for InsightsResourcesPaymentEvaluationPaymentMethodDetails 
 #[doc(hidden)]
 pub struct InsightsResourcesPaymentEvaluationPaymentMethodDetailsBuilder {
     billing_details: Option<Option<stripe_fraud::InsightsResourcesPaymentEvaluationBillingDetails>>,
-    payment_method: Option<stripe_types::Expandable<stripe_shared::PaymentMethod>>,
+    payment_method: Option<stripe_types::Expandable<stripe_shared::PaymentMethodId>>,
 }
 
 #[allow(
@@ -33,8 +33,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -96,10 +96,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for InsightsResourcesPaymentEvaluationPaymentMethodDetails {
-        type Builder = InsightsResourcesPaymentEvaluationPaymentMethodDetailsBuilder;
     }
 
     impl FromValueOpt for InsightsResourcesPaymentEvaluationPaymentMethodDetails {

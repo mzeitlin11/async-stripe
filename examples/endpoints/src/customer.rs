@@ -7,8 +7,8 @@
 
 use futures_util::StreamExt;
 use futures_util::TryStreamExt;
+use stripe::customer::{CreateCustomer, ListCustomer};
 use stripe::{Client, StripeError};
-use stripe_core::customer::{CreateCustomer, ListCustomer};
 
 pub async fn run_customer_example(client: &Client) -> Result<(), StripeError> {
     let customer = CreateCustomer::new()

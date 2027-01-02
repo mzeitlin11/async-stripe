@@ -42,7 +42,7 @@ pub struct BalanceTransaction {
     /// Learn more about how [reporting categories](https://stripe.com/docs/reports/reporting-categories) can help you understand balance transactions from an accounting perspective.
     pub reporting_category: String,
     /// This transaction relates to the Stripe object.
-    pub source: Option<stripe_types::Expandable<stripe_shared::BalanceTransactionSource>>,
+    pub source: Option<stripe_types::Expandable<stripe_shared::BalanceTransactionSourceId>>,
     /// The transaction's net funds status in the Stripe balance, which are either `available` or `pending`.
     pub status: String,
     /// Transaction type: `tax_fund`, `adjustment`, `advance`, `advance_funding`, `anticipation_repayment`, `application_fee`, `application_fee_refund`, `charge`, `climate_order_purchase`, `climate_order_refund`, `connect_collection_transfer`, `contribution`, `inbound_transfer`, `inbound_transfer_reversal`, `issuing_authorization_hold`, `issuing_authorization_release`, `issuing_dispute`, `issuing_dispute_provisional_credit`, `issuing_dispute_provisional_credit_reversal`, `issuing_transaction`, `obligation_outbound`, `obligation_reversal_inbound`, `payment`, `payment_failure_refund`, `payment_network_reserve_hold`, `payment_network_reserve_release`, `payment_refund`, `payment_reversal`, `payment_unreconciled`, `payout`, `payout_cancel`, `payout_failure`, `payout_minimum_balance_hold`, `payout_minimum_balance_release`, `refund`, `refund_failure`, `reserve_transaction`, `reserved_funds`, `reserve_hold`, `reserve_release`, `stripe_fee`, `stripe_fx_fee`, `stripe_balance_payment_debit`, `stripe_balance_payment_debit_reversal`, `tax_fee`, `topup`, `topup_reversal`, `transfer`, `transfer_cancel`, `transfer_failure`, `transfer_refund`, or `fee_credit_funding`.
@@ -71,7 +71,7 @@ pub struct BalanceTransactionBuilder {
     id: Option<stripe_shared::BalanceTransactionId>,
     net: Option<i64>,
     reporting_category: Option<String>,
-    source: Option<Option<stripe_types::Expandable<stripe_shared::BalanceTransactionSource>>>,
+    source: Option<Option<stripe_types::Expandable<stripe_shared::BalanceTransactionSourceId>>>,
     status: Option<String>,
     type_: Option<BalanceTransactionType>,
 }
@@ -87,8 +87,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -207,10 +207,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for BalanceTransaction {
-        type Builder = BalanceTransactionBuilder;
     }
 
     impl FromValueOpt for BalanceTransaction {
@@ -580,6 +576,7 @@ impl<'de> serde::Deserialize<'de> for BalanceTransactionType {
 }
 impl stripe_types::Object for BalanceTransaction {
     type Id = stripe_shared::BalanceTransactionId;
+    const OBJECT_TYPE: Option<&'static str> = Some("balance_transaction");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -588,4 +585,4 @@ impl stripe_types::Object for BalanceTransaction {
         self.id
     }
 }
-stripe_types::def_id!(BalanceTransactionId);
+impl stripe_types::ExpandsTo<BalanceTransaction> for stripe_shared::BalanceTransactionId {}

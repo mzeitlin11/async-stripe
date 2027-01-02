@@ -20,7 +20,7 @@ pub struct ReportingReportType {
     /// (If the Report Type doesn't support the `columns` parameter, this will be null.).
     pub default_columns: Option<Vec<String>>,
     /// The [ID of the Report Type](https://docs.stripe.com/reporting/statements/api#available-report-types), such as `balance.summary.1`.
-    pub id: stripe_misc::ReportingReportTypeId,
+    pub id: stripe_shared::ReportingReportTypeId,
     /// If the object exists in live mode, the value is `true`.
     /// If the object exists in test mode, the value is `false`.
     pub livemode: bool,
@@ -43,7 +43,7 @@ pub struct ReportingReportTypeBuilder {
     data_available_end: Option<stripe_types::Timestamp>,
     data_available_start: Option<stripe_types::Timestamp>,
     default_columns: Option<Option<Vec<String>>>,
-    id: Option<stripe_misc::ReportingReportTypeId>,
+    id: Option<stripe_shared::ReportingReportTypeId>,
     livemode: Option<bool>,
     name: Option<String>,
     updated: Option<stripe_types::Timestamp>,
@@ -61,8 +61,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -155,10 +155,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for ReportingReportType {
-        type Builder = ReportingReportTypeBuilder;
-    }
-
     impl FromValueOpt for ReportingReportType {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -184,7 +180,8 @@ impl serde::Serialize for ReportingReportType {
     }
 }
 impl stripe_types::Object for ReportingReportType {
-    type Id = stripe_misc::ReportingReportTypeId;
+    type Id = stripe_shared::ReportingReportTypeId;
+    const OBJECT_TYPE: Option<&'static str> = Some("reporting.report_type");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -193,4 +190,4 @@ impl stripe_types::Object for ReportingReportType {
         self.id
     }
 }
-stripe_types::def_id!(ReportingReportTypeId);
+impl stripe_types::ExpandsTo<ReportingReportType> for stripe_shared::ReportingReportTypeId {}

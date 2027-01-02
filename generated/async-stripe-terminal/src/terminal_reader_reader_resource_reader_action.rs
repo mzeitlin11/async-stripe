@@ -10,7 +10,7 @@ pub struct TerminalReaderReaderResourceReaderAction {
     /// The `message` field is for display to humans only and may be updated at anytime.
     /// Requires [reader version](https://docs.stripe.com/terminal/readers/stripe-reader-s700-s710#reader-software-version) 2.42 or later.
     /// Readers on older versions always return null.
-    pub api_error: Option<Box<stripe_shared::ApiErrors>>,
+    pub api_error: Option<stripe_shared::ApiErrors>,
     pub collect_inputs: Option<stripe_terminal::TerminalReaderReaderResourceCollectInputsAction>,
     pub collect_payment_method:
         Option<stripe_terminal::TerminalReaderReaderResourceCollectPaymentMethodAction>,
@@ -42,7 +42,7 @@ impl std::fmt::Debug for TerminalReaderReaderResourceReaderAction {
 }
 #[doc(hidden)]
 pub struct TerminalReaderReaderResourceReaderActionBuilder {
-    api_error: Option<Option<Box<stripe_shared::ApiErrors>>>,
+    api_error: Option<Option<stripe_shared::ApiErrors>>,
     collect_inputs:
         Option<Option<stripe_terminal::TerminalReaderReaderResourceCollectInputsAction>>,
     collect_payment_method:
@@ -75,8 +75,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -187,10 +187,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for TerminalReaderReaderResourceReaderAction {
-        type Builder = TerminalReaderReaderResourceReaderActionBuilder;
     }
 
     impl FromValueOpt for TerminalReaderReaderResourceReaderAction {

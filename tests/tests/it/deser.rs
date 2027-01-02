@@ -3,9 +3,11 @@ use serde_json::{Value, json};
 use stripe_connect::Account;
 use stripe_core::customer::RetrieveCustomerReturned;
 use stripe_core::{
-    Charge, ChargeStatus, Customer, CustomerTaxExempt, File, FileLink, FilePurpose, PaymentSource,
+    Charge, ChargeStatus, Customer, CustomerId, CustomerTaxExempt, File, FileLink, FilePurpose,
+    PaymentSource, PaymentSourceId,
 };
-use stripe_types::{Currency, Timestamp};
+use stripe_payment::{BankAccount, Card};
+use stripe_types::{Currency, ExpandError, Expandable, Timestamp};
 
 fn mock_customer_with_card() -> Value {
     json!({
@@ -353,7 +355,7 @@ fn deserialize_expandable() {
     file_link.as_object_mut().unwrap().insert("file".into(), mock_file());
 
     let result: FileLink = from_str(&file_link.to_string()).unwrap();
-    let file = result.file.as_object().unwrap();
+    let file = result.file.object().unwrap().unwrap();
 
     assert_eq!(file.created, FILE_CREATED);
     assert_eq!(file.purpose, FilePurpose::AccountRequirement);
@@ -385,8 +387,81 @@ fn deserialize_expandable_polymorphic() {
     cust.as_object_mut().unwrap().insert("default_source".into(), mock_payment_source());
 
     let result: Customer = from_str(&cust.to_string()).unwrap();
-    let payment_source = result.default_source.as_ref().unwrap().as_object().unwrap();
-    assert_payment_source_matches(payment_source);
+    let payment_source: PaymentSource = result.default_source.unwrap().object().unwrap().unwrap();
+    assert_payment_source_matches(&payment_source);
+}
+
+#[test]
+fn polymorphic_ids_expand_to_each_kind_of_object() {
+    let source: Expandable<PaymentSourceId> = from_str(&mock_payment_source().to_string()).unwrap();
+    assert_eq!(source.object_type(), Some("bank_account"));
+    assert_eq!(source.object::<BankAccount>().unwrap().unwrap().id.as_str(), source.id().as_str());
+    assert!(source.object::<Card>().unwrap().is_err());
+
+    // The kind of object is checked even if everything else matches
+    let mut card = mock_payment_source();
+    card["object"] = json!("card");
+    let source: Expandable<PaymentSourceId> = from_str(&card.to_string()).unwrap();
+    assert!(source.object::<BankAccount>().unwrap().is_err());
+
+    let unexpanded: Expandable<PaymentSourceId> = from_str(r#""ba_123""#).unwrap();
+    assert_eq!(unexpanded.object_type(), None);
+    assert!(unexpanded.object::<BankAccount>().is_none());
+}
+
+#[test]
+fn expanded_objects_are_only_read_when_asked_for() {
+    let link = |file: Value| {
+        json!({
+            "created": 1704511150,
+            "expired": false,
+            "livemode": false,
+            "object": "file_link",
+            "metadata": {},
+            "id": "link_123",
+            "file": file,
+        })
+    };
+
+    let unexpanded: FileLink = from_str(&link(json!("file_123")).to_string()).unwrap();
+    assert!(!unexpanded.file.is_object());
+    assert!(unexpanded.file.object().is_none());
+    assert_eq!(serde_json::to_value(&unexpanded.file).unwrap(), json!("file_123"));
+
+    let expanded: FileLink = from_str(&link(mock_file()).to_string()).unwrap();
+    assert!(expanded.file.is_object());
+    assert_eq!(serde_json::to_value(&expanded.file).unwrap(), mock_file());
+
+    // An object that cannot be read does not affect the rest of the response
+    let odd = json!({ "id": "file_123", "object": "file" });
+    let odd: FileLink = from_str(&link(odd).to_string()).unwrap();
+    assert_eq!(odd.file.id().as_str(), "file_123");
+    assert!(odd.file.object().unwrap().is_err());
+
+    // There is always an ID
+    assert!(from_str::<FileLink>(&link(json!({ "object": "file" })).to_string()).is_err());
+}
+
+#[test]
+fn deleted_objects_are_not_read() {
+    let deleted = json!({ "id": "cus_123", "object": "customer", "deleted": true });
+    let customer: Expandable<CustomerId> = from_str(&deleted.to_string()).unwrap();
+    assert_eq!(customer.id().as_str(), "cus_123");
+    assert_eq!(customer.object().unwrap().unwrap_err(), ExpandError::Deleted);
+
+    let card = json!({ "id": "card_123", "object": "card", "deleted": true });
+    let source: Expandable<PaymentSourceId> = from_str(&card.to_string()).unwrap();
+    assert_eq!(source.object::<PaymentSource>().unwrap().unwrap_err(), ExpandError::Deleted);
+    assert_eq!(source.object::<BankAccount>().unwrap().unwrap_err(), ExpandError::Mismatch);
+}
+
+#[test]
+fn expanded_invoices_have_an_id() {
+    // Not every invoice has an ID, but one that is referred to does
+    let invoice: stripe_types::Expandable<stripe_billing::InvoiceId> =
+        from_str(r#"{ "id": "in_123", "object": "invoice" }"#).unwrap();
+    assert_eq!(invoice.id().as_str(), "in_123");
+    assert!(invoice.object().unwrap().is_err());
 }
 
 #[test]
@@ -408,7 +483,9 @@ fn deserialize_customer_deleted_or_not() {
         panic!("did not expected deleted variant")
     };
     assert_eq!(cust.id.as_str(), "cus_1234");
-    assert_eq!(cust.sources.unwrap().data.len(), 1);
+    let sources = cust.sources.unwrap().data;
+    assert_eq!(sources.len(), 1);
+    assert!(matches!(sources[0].object::<PaymentSource>(), Some(Ok(PaymentSource::Card(_)))));
 }
 
 #[test]
@@ -416,7 +493,7 @@ fn buffered_customer_rejects_invalid_optional_fields() {
     for (field, invalid) in [
         ("email", json!(123)),
         ("preferred_locales", json!(["en", 123])),
-        ("default_source", json!({"object": "card", "id": "card_bad"})),
+        ("default_source", json!({"object": "card"})),
     ] {
         let mut customer = mock_customer_with_card();
         customer[field] = invalid;
@@ -469,4 +546,12 @@ fn buffered_customer_preserves_signed_integer_boundaries() {
         assert_eq!(direct.created, created);
         assert_eq!(buffered.created, created);
     }
+}
+
+#[test]
+fn polymorphic_objects_can_be_stored() {
+    let source: PaymentSource = from_str(&mock_payment_source().to_string()).unwrap();
+    let stored = serde_json::to_string(&source).unwrap();
+    assert_eq!(stored.matches(r#""object":"#).count(), 1);
+    assert_payment_source_matches(&from_str(&stored).unwrap());
 }

@@ -4,6 +4,7 @@ use stripe::{AccountId, ClientBuilder, PaginationExt};
 use stripe_connect::account::ListAccount;
 use stripe_core::customer::{ListCustomer, SearchCustomer};
 use stripe_core::{Customer, CustomerId};
+use stripe_types::{Expandable, List};
 
 use super::test_with_all_clients;
 use crate::pagination_utils::{PaginationMock, PaginationMockKind, cons_cus_id, parse_cus_id};
@@ -176,4 +177,22 @@ async fn partial_pagination() {
         check_partial(kind, 2, Some(2), vec![Some(2)], vec![3, 4]).await;
         check_partial(kind, 7, Some(1), vec![Some(1), Some(6)], vec![2, 3, 4, 5, 6, 7, 8]).await;
     }
+}
+
+/// Lists such as `customer.sources` only name the ID of what they contain.
+#[tokio::test]
+async fn lists_of_expandables_can_be_paginated() {
+    let mocker = PaginationMock::new(12, PaginationMockKind::List).await;
+    let client = ClientBuilder::new("fake_key").url(mocker.url()).build().unwrap();
+    let list = List {
+        data: vec![Expandable::<CustomerId>::from_id("cus_1".parse().unwrap())],
+        has_more: true,
+        url: "/v1/customers".into(),
+    };
+
+    let items: Vec<_> = list.into_paginator().stream(&client).try_collect().await.unwrap();
+
+    mocker.assert_cursors_received(&[Some(1), Some(11)]).await;
+    let ids = items.iter().map(|item| item.id().to_string()).collect::<Vec<_>>();
+    assert_eq!(ids, mocker.all_ids());
 }

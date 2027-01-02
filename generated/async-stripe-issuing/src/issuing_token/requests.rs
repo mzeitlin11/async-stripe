@@ -18,7 +18,7 @@ struct ListIssuingTokenBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     starting_after: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    status: Option<stripe_shared::IssuingTokenStatus>,
+    status: Option<stripe_issuing::IssuingTokenStatus>,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for ListIssuingTokenBuilder {
@@ -88,7 +88,7 @@ impl ListIssuingToken {
         self
     }
     /// Select Issuing tokens with the given status.
-    pub fn status(mut self, status: impl Into<stripe_shared::IssuingTokenStatus>) -> Self {
+    pub fn status(mut self, status: impl Into<stripe_issuing::IssuingTokenStatus>) -> Self {
         self.inner.status = Some(status.into());
         self
     }
@@ -112,13 +112,13 @@ impl ListIssuingToken {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_shared::IssuingToken>> {
+    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_issuing::IssuingToken>> {
         stripe_client_core::ListPaginator::new_list("/issuing/tokens", &self.inner)
     }
 }
 
 impl StripeRequest for ListIssuingToken {
-    type Output = stripe_types::List<stripe_shared::IssuingToken>;
+    type Output = stripe_types::List<stripe_issuing::IssuingToken>;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Get, "/issuing/tokens").query(&self.inner)
@@ -186,7 +186,7 @@ impl RetrieveIssuingToken {
 }
 
 impl StripeRequest for RetrieveIssuingToken {
-    type Output = stripe_shared::IssuingToken;
+    type Output = stripe_issuing::IssuingToken;
 
     fn build(&self) -> RequestBuilder {
         let token = &self.token;
@@ -331,7 +331,7 @@ impl UpdateIssuingToken {
 }
 
 impl StripeRequest for UpdateIssuingToken {
-    type Output = stripe_shared::IssuingToken;
+    type Output = stripe_issuing::IssuingToken;
 
     fn build(&self) -> RequestBuilder {
         let token = &self.token;

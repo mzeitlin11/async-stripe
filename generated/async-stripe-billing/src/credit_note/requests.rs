@@ -131,13 +131,13 @@ impl ListCreditNote {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_shared::CreditNote>> {
+    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_billing::CreditNote>> {
         stripe_client_core::ListPaginator::new_list("/credit_notes", &self.inner)
     }
 }
 
 impl StripeRequest for ListCreditNote {
-    type Output = stripe_types::List<stripe_shared::CreditNote>;
+    type Output = stripe_types::List<stripe_billing::CreditNote>;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Get, "/credit_notes").query(&self.inner)
@@ -205,7 +205,7 @@ impl RetrieveCreditNote {
 }
 
 impl StripeRequest for RetrieveCreditNote {
-    type Output = stripe_shared::CreditNote;
+    type Output = stripe_billing::CreditNote;
 
     fn build(&self) -> RequestBuilder {
         let id = &self.id;
@@ -236,7 +236,7 @@ struct PreviewCreditNoteBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     out_of_band_amount: Option<i64>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    reason: Option<stripe_shared::CreditNoteReason>,
+    reason: Option<stripe_billing::CreditNoteReason>,
     #[serde(skip_serializing_if = "Option::is_none")]
     refund_amount: Option<i64>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -660,7 +660,7 @@ impl PreviewCreditNote {
         self
     }
     /// Reason for issuing this credit note, one of `duplicate`, `fraudulent`, `order_change`, or `product_unsatisfactory`.
-    pub fn reason(mut self, reason: impl Into<stripe_shared::CreditNoteReason>) -> Self {
+    pub fn reason(mut self, reason: impl Into<stripe_billing::CreditNoteReason>) -> Self {
         self.inner.reason = Some(reason.into());
         self
     }
@@ -701,7 +701,7 @@ impl PreviewCreditNote {
 }
 
 impl StripeRequest for PreviewCreditNote {
-    type Output = stripe_shared::CreditNote;
+    type Output = stripe_billing::CreditNote;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Get, "/credit_notes/preview").query(&self.inner)
@@ -735,7 +735,7 @@ struct PreviewLinesCreditNoteBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     out_of_band_amount: Option<i64>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    reason: Option<stripe_shared::CreditNoteReason>,
+    reason: Option<stripe_billing::CreditNoteReason>,
     #[serde(skip_serializing_if = "Option::is_none")]
     refund_amount: Option<i64>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -1186,7 +1186,7 @@ impl PreviewLinesCreditNote {
         self
     }
     /// Reason for issuing this credit note, one of `duplicate`, `fraudulent`, `order_change`, or `product_unsatisfactory`.
-    pub fn reason(mut self, reason: impl Into<stripe_shared::CreditNoteReason>) -> Self {
+    pub fn reason(mut self, reason: impl Into<stripe_billing::CreditNoteReason>) -> Self {
         self.inner.reason = Some(reason.into());
         self
     }
@@ -1234,14 +1234,14 @@ impl PreviewLinesCreditNote {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_shared::CreditNoteLineItem>>
+    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_billing::CreditNoteLineItem>>
     {
         stripe_client_core::ListPaginator::new_list("/credit_notes/preview/lines", &self.inner)
     }
 }
 
 impl StripeRequest for PreviewLinesCreditNote {
-    type Output = stripe_types::List<stripe_shared::CreditNoteLineItem>;
+    type Output = stripe_types::List<stripe_billing::CreditNoteLineItem>;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Get, "/credit_notes/preview/lines").query(&self.inner)
@@ -1271,7 +1271,7 @@ struct CreateCreditNoteBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     out_of_band_amount: Option<i64>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    reason: Option<stripe_shared::CreditNoteReason>,
+    reason: Option<stripe_billing::CreditNoteReason>,
     #[serde(skip_serializing_if = "Option::is_none")]
     refund_amount: Option<i64>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -1714,7 +1714,7 @@ impl CreateCreditNote {
         self
     }
     /// Reason for issuing this credit note, one of `duplicate`, `fraudulent`, `order_change`, or `product_unsatisfactory`.
-    pub fn reason(mut self, reason: impl Into<stripe_shared::CreditNoteReason>) -> Self {
+    pub fn reason(mut self, reason: impl Into<stripe_billing::CreditNoteReason>) -> Self {
         self.inner.reason = Some(reason.into());
         self
     }
@@ -1755,7 +1755,7 @@ impl CreateCreditNote {
 }
 
 impl StripeRequest for CreateCreditNote {
-    type Output = stripe_shared::CreditNote;
+    type Output = stripe_billing::CreditNote;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Post, "/credit_notes").form(&self.inner)
@@ -1843,7 +1843,7 @@ impl UpdateCreditNote {
 }
 
 impl StripeRequest for UpdateCreditNote {
-    type Output = stripe_shared::CreditNote;
+    type Output = stripe_billing::CreditNote;
 
     fn build(&self) -> RequestBuilder {
         let id = &self.id;
@@ -1913,7 +1913,7 @@ impl VoidCreditNoteCreditNote {
 }
 
 impl StripeRequest for VoidCreditNoteCreditNote {
-    type Output = stripe_shared::CreditNote;
+    type Output = stripe_billing::CreditNote;
 
     fn build(&self) -> RequestBuilder {
         let id = &self.id;

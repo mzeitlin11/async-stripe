@@ -55,6 +55,10 @@ pub trait Object {
     /// The canonical id type for this object.
     type Id: AsCursorOpt + FromCursor;
 
+    /// The value of the object's `object` field, or `None` if it has none or
+    /// can be one of several kinds.
+    const OBJECT_TYPE: Option<&'static str>;
+
     /// The id of the object.
     fn id(&self) -> &Self::Id;
 

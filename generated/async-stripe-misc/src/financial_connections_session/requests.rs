@@ -26,7 +26,7 @@ impl RetrieveFinancialConnectionsSessionBuilder {
 #[derive(serde::Serialize)]
 pub struct RetrieveFinancialConnectionsSession {
     inner: RetrieveFinancialConnectionsSessionBuilder,
-    session: stripe_misc::FinancialConnectionsSessionId,
+    session: stripe_shared::FinancialConnectionsSessionId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for RetrieveFinancialConnectionsSession {
@@ -36,7 +36,7 @@ impl std::fmt::Debug for RetrieveFinancialConnectionsSession {
 }
 impl RetrieveFinancialConnectionsSession {
     /// Construct a new `RetrieveFinancialConnectionsSession`.
-    pub fn new(session: impl Into<stripe_misc::FinancialConnectionsSessionId>) -> Self {
+    pub fn new(session: impl Into<stripe_shared::FinancialConnectionsSessionId>) -> Self {
         Self { session: session.into(), inner: RetrieveFinancialConnectionsSessionBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.

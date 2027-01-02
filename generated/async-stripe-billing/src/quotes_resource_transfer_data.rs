@@ -11,7 +11,7 @@ pub struct QuotesResourceTransferData {
     /// By default, the entire amount will be transferred to the destination.
     pub amount_percent: Option<f64>,
     /// The account where funds from the payment will be transferred to upon payment success.
-    pub destination: stripe_types::Expandable<stripe_shared::Account>,
+    pub destination: stripe_types::Expandable<stripe_shared::AccountId>,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for QuotesResourceTransferData {
@@ -23,7 +23,7 @@ impl std::fmt::Debug for QuotesResourceTransferData {
 pub struct QuotesResourceTransferDataBuilder {
     amount: Option<Option<i64>>,
     amount_percent: Option<Option<f64>>,
-    destination: Option<stripe_types::Expandable<stripe_shared::Account>>,
+    destination: Option<stripe_types::Expandable<stripe_shared::AccountId>>,
 }
 
 #[allow(
@@ -37,8 +37,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -101,10 +101,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for QuotesResourceTransferData {
-        type Builder = QuotesResourceTransferDataBuilder;
     }
 
     impl FromValueOpt for QuotesResourceTransferData {

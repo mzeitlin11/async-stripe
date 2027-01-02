@@ -7,7 +7,10 @@ pub struct BillingPortalConfiguration {
     /// Whether the configuration is active and can be used to create portal sessions.
     pub active: bool,
     /// ID of the Connect Application that created the configuration.
-    pub application: Option<stripe_types::Expandable<stripe_shared::Application>>,
+    ///
+    /// The object may have been deleted since, and then cannot be read if expanded.
+    /// See `ExpandError::Deleted`.
+    pub application: Option<stripe_types::Expandable<stripe_shared::ApplicationId>>,
     pub business_profile: stripe_billing::PortalBusinessProfile,
     /// Time at which the object was created. Measured in seconds since the Unix epoch.
     pub created: stripe_types::Timestamp,
@@ -16,7 +19,7 @@ pub struct BillingPortalConfiguration {
     pub default_return_url: Option<String>,
     pub features: stripe_billing::PortalFeatures,
     /// Unique identifier for the object.
-    pub id: stripe_billing::BillingPortalConfigurationId,
+    pub id: stripe_shared::BillingPortalConfigurationId,
     /// Whether the configuration is the default.
     /// If `true`, this configuration can be managed in the Dashboard and portal sessions will use this configuration unless it is overriden when creating the session.
     pub is_default: bool,
@@ -41,12 +44,12 @@ impl std::fmt::Debug for BillingPortalConfiguration {
 #[doc(hidden)]
 pub struct BillingPortalConfigurationBuilder {
     active: Option<bool>,
-    application: Option<Option<stripe_types::Expandable<stripe_shared::Application>>>,
+    application: Option<Option<stripe_types::Expandable<stripe_shared::ApplicationId>>>,
     business_profile: Option<stripe_billing::PortalBusinessProfile>,
     created: Option<stripe_types::Timestamp>,
     default_return_url: Option<Option<String>>,
     features: Option<stripe_billing::PortalFeatures>,
-    id: Option<stripe_billing::BillingPortalConfigurationId>,
+    id: Option<stripe_shared::BillingPortalConfigurationId>,
     is_default: Option<bool>,
     livemode: Option<bool>,
     login_page: Option<stripe_billing::PortalLoginPage>,
@@ -66,8 +69,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -180,10 +183,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for BillingPortalConfiguration {
-        type Builder = BillingPortalConfigurationBuilder;
-    }
-
     impl FromValueOpt for BillingPortalConfiguration {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -214,7 +213,8 @@ impl serde::Serialize for BillingPortalConfiguration {
     }
 }
 impl stripe_types::Object for BillingPortalConfiguration {
-    type Id = stripe_billing::BillingPortalConfigurationId;
+    type Id = stripe_shared::BillingPortalConfigurationId;
+    const OBJECT_TYPE: Option<&'static str> = Some("billing_portal.configuration");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -223,4 +223,7 @@ impl stripe_types::Object for BillingPortalConfiguration {
         self.id
     }
 }
-stripe_types::def_id!(BillingPortalConfigurationId);
+impl stripe_types::ExpandsTo<BillingPortalConfiguration>
+    for stripe_shared::BillingPortalConfigurationId
+{
+}

@@ -19,7 +19,7 @@ and comparing their reports.
 # Default: minimal + requests, one clean build each in dev and release.
 cargo run --quiet --locked -p compile-bench -- collect
 
-# All five workloads; keep this directory as a baseline.
+# All workloads; keep this directory as a baseline.
 cargo run --quiet --locked -p compile-bench -- collect \
   --cases all --output target/compile-benchmarks/baseline
 
@@ -91,11 +91,20 @@ manifests and Cargo artifact logs cease to exist unless full targets were kept.
 
 | Name         | Coverage                                                                                                            |
 |--------------|---------------------------------------------------------------------------------------------------------------------|
-| `minimal`    | Deserialize a customer through the shared types crate.                                                              |
+| `minimal`    | Deserialize a customer through its public domain crate.                                                             |
 | `poly`       | Deserialize several polymorphic shared types, including the raw event envelope.                                     |
 | `deser-many` | Deserialize 31 response types through ten public domain crates, without unused request features.                    |
 | `requests`   | Await representative retrieves, creates, and pagination through the async client.                                   |
 | `webhook`    | Verify signatures and dispatch typed webhook events, with the webhook crate's `full` feature (heavily polymorphic). |
+| `app-webhook` | Smallest app: handle one checkout event, without making requests. |
+| `app-customer` | Small app: create and retrieve a customer. |
+| `app-saas` | Typical app: checkout, billing portal and customer requests, plus an expanded subscription and checkout, invoice and subscription webhooks. |
+| `app-ten-resources` | Larger app: requests for ten common resources, reading some of what they expand to. |
+
+The `app-*` workloads depend on the library the way its users are meant to, with
+only the features they need. When a library change alters how that is done, update
+their manifests and imports but keep what they do: `compare` matches workloads by
+name and notes that their source changed.
 
 ## Default measurements
 
@@ -178,14 +187,11 @@ promise.
 ## Optional diagnostics and progress
 
 ```sh
-# Two clean release builds per selected workload, with wall time and rough RSS.
+# Everything, for the realistic apps: sizes, timings, RSS and LLVM lines.
+# LLVM lines require cargo-llvm-lines (tested with 0.4.46).
 cargo run --quiet --locked -p compile-bench -- collect \
-  --profiles release --timings 2 --output target/compile-benchmarks/timed
-
-# Additional IR compilation; requires cargo-llvm-lines (tested with 0.4.46).
-cargo run --quiet --locked -p compile-bench -- collect \
-  --cases minimal --profiles release --llvm-lines \
-  --output target/compile-benchmarks/ir
+  --cases app-webhook,app-customer,app-saas,app-ten-resources --timings 3 --llvm-lines \
+  --output target/compile-benchmarks/apps
 ```
 
 `--timings N` uses N total clean builds, including the first size build; it does
@@ -199,8 +205,14 @@ on Linux; it reports a rough largest-process peak, not simultaneous process-tree
 memory. If unavailable, wall-time collection continues.
 The RSS availability notice appears once per collection, report, or comparison.
 
-`--llvm-lines` records the selected consumer root and, once per profile, a
-standalone default-feature `async-stripe-shared` library build. Neither count
-includes separately compiled dependencies, and they must not be added to claim a
-whole-program total. Full IR reports remain under `logs/`. A missing LLVM tool
+After each clean build, `--timings` also times two partial rebuilds in the same
+target directory: the Stripe libraries plus the consumer (third-party
+dependencies already built), and the consumer alone. Each removes those packages
+with `cargo clean -p`, including their incremental caches, so neither
+represents an incremental edit.
+
+`--llvm-lines` adds one build that emits unoptimized IR with one codegen unit, and
+totals it for the consumer and for each Stripe library, compiled with the features
+the workload enables. The totals can be added together; third-party crates are not
+included. Function-level reports remain under `logs/`. A missing LLVM tool
 is reported as an error while ordinary size collection continues.

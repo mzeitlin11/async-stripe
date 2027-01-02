@@ -24,7 +24,7 @@ pub struct WebhookEndpoint {
     /// `['*']` indicates that all events are enabled, except those that require explicit selection.
     pub enabled_events: Vec<String>,
     /// Unique identifier for the object.
-    pub id: stripe_misc::WebhookEndpointId,
+    pub id: stripe_shared::WebhookEndpointId,
     /// If the object exists in live mode, the value is `true`.
     /// If the object exists in test mode, the value is `false`.
     pub livemode: bool,
@@ -52,7 +52,7 @@ pub struct WebhookEndpointBuilder {
     created: Option<stripe_types::Timestamp>,
     description: Option<Option<String>>,
     enabled_events: Option<Vec<String>>,
-    id: Option<stripe_misc::WebhookEndpointId>,
+    id: Option<stripe_shared::WebhookEndpointId>,
     livemode: Option<bool>,
     metadata: Option<std::collections::HashMap<String, String>>,
     secret: Option<Option<String>>,
@@ -71,8 +71,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -177,10 +177,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for WebhookEndpoint {
-        type Builder = WebhookEndpointBuilder;
-    }
-
     impl FromValueOpt for WebhookEndpoint {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -209,7 +205,8 @@ impl serde::Serialize for WebhookEndpoint {
     }
 }
 impl stripe_types::Object for WebhookEndpoint {
-    type Id = stripe_misc::WebhookEndpointId;
+    type Id = stripe_shared::WebhookEndpointId;
+    const OBJECT_TYPE: Option<&'static str> = Some("webhook_endpoint");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -218,4 +215,4 @@ impl stripe_types::Object for WebhookEndpoint {
         self.id
     }
 }
-stripe_types::def_id!(WebhookEndpointId);
+impl stripe_types::ExpandsTo<WebhookEndpoint> for stripe_shared::WebhookEndpointId {}

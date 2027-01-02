@@ -26,7 +26,7 @@ impl RetrieveConfirmationTokenBuilder {
 #[derive(serde::Serialize)]
 pub struct RetrieveConfirmationToken {
     inner: RetrieveConfirmationTokenBuilder,
-    confirmation_token: stripe_payment::ConfirmationTokenId,
+    confirmation_token: stripe_shared::ConfirmationTokenId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for RetrieveConfirmationToken {
@@ -36,7 +36,7 @@ impl std::fmt::Debug for RetrieveConfirmationToken {
 }
 impl RetrieveConfirmationToken {
     /// Construct a new `RetrieveConfirmationToken`.
-    pub fn new(confirmation_token: impl Into<stripe_payment::ConfirmationTokenId>) -> Self {
+    pub fn new(confirmation_token: impl Into<stripe_shared::ConfirmationTokenId>) -> Self {
         Self {
             confirmation_token: confirmation_token.into(),
             inner: RetrieveConfirmationTokenBuilder::new(),

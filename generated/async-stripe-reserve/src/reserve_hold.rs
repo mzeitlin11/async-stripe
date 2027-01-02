@@ -19,7 +19,7 @@ pub struct ReserveHold {
     /// The balance destination to which the reserved funds are sent.
     pub destination: ReserveHoldDestination,
     /// Unique identifier for the object.
-    pub id: stripe_reserve::ReserveHoldId,
+    pub id: stripe_shared::ReserveHoldId,
     /// Whether there are any funds available to release on this ReserveHold.
     /// Note that if the ReserveHold is in the process of being released, this could be false, even though the funds haven't been fully released yet.
     pub is_releasable: Option<bool>,
@@ -35,9 +35,9 @@ pub struct ReserveHold {
     pub release_details: Option<Vec<stripe_reserve::ReservesReserveHoldsResourcesReleaseDetail>>,
     pub release_schedule: stripe_reserve::ReservesReserveHoldsResourcesReleaseSchedule,
     /// The ReservePlan which produced this ReserveHold (i.e., resplan_123)
-    pub reserve_plan: Option<stripe_types::Expandable<stripe_reserve::ReservePlan>>,
+    pub reserve_plan: Option<stripe_types::Expandable<stripe_shared::ReservePlanId>>,
     /// The Charge which funded this ReserveHold (e.g., ch_123)
-    pub source_charge: Option<stripe_types::Expandable<stripe_shared::Charge>>,
+    pub source_charge: Option<stripe_types::Expandable<stripe_shared::ChargeId>>,
     /// Which source balance type this ReserveHold reserves funds from.
     /// One of `bank_account`, `card`, or `fpx`.
     pub source_type: ReserveHoldSourceType,
@@ -56,7 +56,7 @@ pub struct ReserveHoldBuilder {
     created_by: Option<ReserveHoldCreatedBy>,
     currency: Option<stripe_types::Currency>,
     destination: Option<ReserveHoldDestination>,
-    id: Option<stripe_reserve::ReserveHoldId>,
+    id: Option<stripe_shared::ReserveHoldId>,
     is_releasable: Option<Option<bool>>,
     livemode: Option<bool>,
     metadata: Option<Option<std::collections::HashMap<String, String>>>,
@@ -64,8 +64,8 @@ pub struct ReserveHoldBuilder {
     release_details:
         Option<Option<Vec<stripe_reserve::ReservesReserveHoldsResourcesReleaseDetail>>>,
     release_schedule: Option<stripe_reserve::ReservesReserveHoldsResourcesReleaseSchedule>,
-    reserve_plan: Option<Option<stripe_types::Expandable<stripe_reserve::ReservePlan>>>,
-    source_charge: Option<Option<stripe_types::Expandable<stripe_shared::Charge>>>,
+    reserve_plan: Option<Option<stripe_types::Expandable<stripe_shared::ReservePlanId>>>,
+    source_charge: Option<Option<stripe_types::Expandable<stripe_shared::ChargeId>>>,
     source_type: Option<ReserveHoldSourceType>,
 }
 
@@ -80,8 +80,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -204,10 +204,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for ReserveHold {
-        type Builder = ReserveHoldBuilder;
     }
 
     impl FromValueOpt for ReserveHold {
@@ -586,7 +582,8 @@ impl<'de> serde::Deserialize<'de> for ReserveHoldSourceType {
     }
 }
 impl stripe_types::Object for ReserveHold {
-    type Id = stripe_reserve::ReserveHoldId;
+    type Id = stripe_shared::ReserveHoldId;
+    const OBJECT_TYPE: Option<&'static str> = Some("reserve.hold");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -595,4 +592,4 @@ impl stripe_types::Object for ReserveHold {
         self.id
     }
 }
-stripe_types::def_id!(ReserveHoldId);
+impl stripe_types::ExpandsTo<ReserveHold> for stripe_shared::ReserveHoldId {}

@@ -26,7 +26,7 @@ impl RetrieveTaxTransactionBuilder {
 #[derive(serde::Serialize)]
 pub struct RetrieveTaxTransaction {
     inner: RetrieveTaxTransactionBuilder,
-    transaction: stripe_misc::TaxTransactionId,
+    transaction: stripe_shared::TaxTransactionId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for RetrieveTaxTransaction {
@@ -36,7 +36,7 @@ impl std::fmt::Debug for RetrieveTaxTransaction {
 }
 impl RetrieveTaxTransaction {
     /// Construct a new `RetrieveTaxTransaction`.
-    pub fn new(transaction: impl Into<stripe_misc::TaxTransactionId>) -> Self {
+    pub fn new(transaction: impl Into<stripe_shared::TaxTransactionId>) -> Self {
         Self { transaction: transaction.into(), inner: RetrieveTaxTransactionBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.
@@ -102,7 +102,7 @@ impl ListLineItemsTaxTransactionBuilder {
 #[derive(serde::Serialize)]
 pub struct ListLineItemsTaxTransaction {
     inner: ListLineItemsTaxTransactionBuilder,
-    transaction: stripe_misc::TaxTransactionId,
+    transaction: stripe_shared::TaxTransactionId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for ListLineItemsTaxTransaction {
@@ -112,7 +112,7 @@ impl std::fmt::Debug for ListLineItemsTaxTransaction {
 }
 impl ListLineItemsTaxTransaction {
     /// Construct a new `ListLineItemsTaxTransaction`.
-    pub fn new(transaction: impl Into<stripe_misc::TaxTransactionId>) -> Self {
+    pub fn new(transaction: impl Into<stripe_shared::TaxTransactionId>) -> Self {
         Self { transaction: transaction.into(), inner: ListLineItemsTaxTransactionBuilder::new() }
     }
     /// A cursor for use in pagination.

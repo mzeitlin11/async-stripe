@@ -17,7 +17,7 @@ struct ListIssuingDisputeBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     starting_after: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    status: Option<stripe_shared::IssuingDisputeStatus>,
+    status: Option<stripe_issuing::IssuingDisputeStatus>,
     #[serde(skip_serializing_if = "Option::is_none")]
     transaction: Option<String>,
 }
@@ -90,7 +90,7 @@ impl ListIssuingDispute {
         self
     }
     /// Select Issuing disputes with the given status.
-    pub fn status(mut self, status: impl Into<stripe_shared::IssuingDisputeStatus>) -> Self {
+    pub fn status(mut self, status: impl Into<stripe_issuing::IssuingDisputeStatus>) -> Self {
         self.inner.status = Some(status.into());
         self
     }
@@ -124,13 +124,13 @@ impl ListIssuingDispute {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_shared::IssuingDispute>> {
+    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_issuing::IssuingDispute>> {
         stripe_client_core::ListPaginator::new_list("/issuing/disputes", &self.inner)
     }
 }
 
 impl StripeRequest for ListIssuingDispute {
-    type Output = stripe_types::List<stripe_shared::IssuingDispute>;
+    type Output = stripe_types::List<stripe_issuing::IssuingDispute>;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Get, "/issuing/disputes").query(&self.inner)
@@ -198,7 +198,7 @@ impl RetrieveIssuingDispute {
 }
 
 impl StripeRequest for RetrieveIssuingDispute {
-    type Output = stripe_shared::IssuingDispute;
+    type Output = stripe_issuing::IssuingDispute;
 
     fn build(&self) -> RequestBuilder {
         let dispute = &self.dispute;
@@ -1111,7 +1111,7 @@ impl CreateIssuingDispute {
 }
 
 impl StripeRequest for CreateIssuingDispute {
-    type Output = stripe_shared::IssuingDispute;
+    type Output = stripe_issuing::IssuingDispute;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Post, "/issuing/disputes").form(&self.inner)
@@ -1975,7 +1975,7 @@ impl UpdateIssuingDispute {
 }
 
 impl StripeRequest for UpdateIssuingDispute {
-    type Output = stripe_shared::IssuingDispute;
+    type Output = stripe_issuing::IssuingDispute;
 
     fn build(&self) -> RequestBuilder {
         let dispute = &self.dispute;
@@ -2060,7 +2060,7 @@ impl SubmitIssuingDispute {
 }
 
 impl StripeRequest for SubmitIssuingDispute {
-    type Output = stripe_shared::IssuingDispute;
+    type Output = stripe_issuing::IssuingDispute;
 
     fn build(&self) -> RequestBuilder {
         let dispute = &self.dispute;

@@ -4,8 +4,8 @@
 //! This example demonstrates basic error handling patterns when working with the Stripe API.
 //! It shows how to match on different error types and handle them appropriately.
 
+use stripe::customer::CreateCustomer;
 use stripe::{Client, StripeError};
-use stripe_core::customer::CreateCustomer;
 use tracing::{error, info};
 
 #[tokio::main]

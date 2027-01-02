@@ -301,13 +301,13 @@ impl ListInvoicePayment {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_shared::InvoicePayment>> {
+    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_billing::InvoicePayment>> {
         stripe_client_core::ListPaginator::new_list("/invoice_payments", &self.inner)
     }
 }
 
 impl StripeRequest for ListInvoicePayment {
-    type Output = stripe_types::List<stripe_shared::InvoicePayment>;
+    type Output = stripe_types::List<stripe_billing::InvoicePayment>;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Get, "/invoice_payments").query(&self.inner)
@@ -378,7 +378,7 @@ impl RetrieveInvoicePayment {
 }
 
 impl StripeRequest for RetrieveInvoicePayment {
-    type Output = stripe_shared::InvoicePayment;
+    type Output = stripe_billing::InvoicePayment;
 
     fn build(&self) -> RequestBuilder {
         let invoice_payment = &self.invoice_payment;

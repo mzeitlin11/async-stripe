@@ -95,7 +95,7 @@ impl ListIntentPaymentIntentAmountDetailsLineItem {
     pub fn paginate(
         &self,
     ) -> stripe_client_core::ListPaginator<
-        stripe_types::List<stripe_shared::PaymentIntentAmountDetailsLineItem>,
+        stripe_types::List<stripe_core::PaymentIntentAmountDetailsLineItem>,
     > {
         let intent = &self.intent;
 
@@ -107,7 +107,7 @@ impl ListIntentPaymentIntentAmountDetailsLineItem {
 }
 
 impl StripeRequest for ListIntentPaymentIntentAmountDetailsLineItem {
-    type Output = stripe_types::List<stripe_shared::PaymentIntentAmountDetailsLineItem>;
+    type Output = stripe_types::List<stripe_core::PaymentIntentAmountDetailsLineItem>;
 
     fn build(&self) -> RequestBuilder {
         let intent = &self.intent;

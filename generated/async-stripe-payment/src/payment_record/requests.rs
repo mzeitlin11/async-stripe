@@ -115,13 +115,13 @@ impl ListPaymentRecord {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_shared::PaymentRecord>> {
+    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_payment::PaymentRecord>> {
         stripe_client_core::ListPaginator::new_list("/payment_records", &self.inner)
     }
 }
 
 impl StripeRequest for ListPaymentRecord {
-    type Output = stripe_types::List<stripe_shared::PaymentRecord>;
+    type Output = stripe_types::List<stripe_payment::PaymentRecord>;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Get, "/payment_records").query(&self.inner)
@@ -189,7 +189,7 @@ impl RetrievePaymentRecord {
 }
 
 impl StripeRequest for RetrievePaymentRecord {
-    type Output = stripe_shared::PaymentRecord;
+    type Output = stripe_payment::PaymentRecord;
 
     fn build(&self) -> RequestBuilder {
         let id = &self.id;
@@ -527,7 +527,7 @@ impl ReportPaymentAttemptPaymentRecord {
 }
 
 impl StripeRequest for ReportPaymentAttemptPaymentRecord {
-    type Output = stripe_shared::PaymentRecord;
+    type Output = stripe_payment::PaymentRecord;
 
     fn build(&self) -> RequestBuilder {
         let id = &self.id;
@@ -621,7 +621,7 @@ impl ReportPaymentAttemptCanceledPaymentRecord {
 }
 
 impl StripeRequest for ReportPaymentAttemptCanceledPaymentRecord {
-    type Output = stripe_shared::PaymentRecord;
+    type Output = stripe_payment::PaymentRecord;
 
     fn build(&self) -> RequestBuilder {
         let id = &self.id;
@@ -715,7 +715,7 @@ impl ReportPaymentAttemptFailedPaymentRecord {
 }
 
 impl StripeRequest for ReportPaymentAttemptFailedPaymentRecord {
-    type Output = stripe_shared::PaymentRecord;
+    type Output = stripe_payment::PaymentRecord;
 
     fn build(&self) -> RequestBuilder {
         let id = &self.id;
@@ -809,7 +809,7 @@ impl ReportPaymentAttemptGuaranteedPaymentRecord {
 }
 
 impl StripeRequest for ReportPaymentAttemptGuaranteedPaymentRecord {
-    type Output = stripe_shared::PaymentRecord;
+    type Output = stripe_payment::PaymentRecord;
 
     fn build(&self) -> RequestBuilder {
         let id = &self.id;
@@ -923,7 +923,7 @@ impl ReportPaymentAttemptInformationalPaymentRecord {
 }
 
 impl StripeRequest for ReportPaymentAttemptInformationalPaymentRecord {
-    type Output = stripe_shared::PaymentRecord;
+    type Output = stripe_payment::PaymentRecord;
 
     fn build(&self) -> RequestBuilder {
         let id = &self.id;
@@ -1256,7 +1256,7 @@ impl ReportRefundPaymentRecord {
 }
 
 impl StripeRequest for ReportRefundPaymentRecord {
-    type Output = stripe_shared::PaymentRecord;
+    type Output = stripe_payment::PaymentRecord;
 
     fn build(&self) -> RequestBuilder {
         let id = &self.id;
@@ -1274,7 +1274,7 @@ struct ReportPaymentPaymentRecordBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     customer_details: Option<CustomerDetails>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    customer_presence: Option<stripe_shared::PaymentRecordCustomerPresence>,
+    customer_presence: Option<stripe_payment::PaymentRecordCustomerPresence>,
     #[serde(skip_serializing_if = "Option::is_none")]
     description: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -1667,7 +1667,7 @@ impl ReportPaymentPaymentRecord {
     /// Indicates whether the customer was present in your checkout flow during this payment.
     pub fn customer_presence(
         mut self,
-        customer_presence: impl Into<stripe_shared::PaymentRecordCustomerPresence>,
+        customer_presence: impl Into<stripe_payment::PaymentRecordCustomerPresence>,
     ) -> Self {
         self.inner.customer_presence = Some(customer_presence.into());
         self
@@ -1741,7 +1741,7 @@ impl ReportPaymentPaymentRecord {
 }
 
 impl StripeRequest for ReportPaymentPaymentRecord {
-    type Output = stripe_shared::PaymentRecord;
+    type Output = stripe_payment::PaymentRecord;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Post, "/payment_records/report_payment").form(&self.inner)

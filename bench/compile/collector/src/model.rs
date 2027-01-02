@@ -3,7 +3,17 @@ use std::path::PathBuf;
 
 use serde::{Deserialize, Serialize};
 
-pub const CASES: &[&str] = &["minimal", "poly", "deser-many", "requests", "webhook"];
+pub const CASES: &[&str] = &[
+    "minimal",
+    "poly",
+    "deser-many",
+    "requests",
+    "webhook",
+    "app-webhook",
+    "app-customer",
+    "app-saas",
+    "app-ten-resources",
+];
 pub const SCHEMA_VERSION: u32 = 1;
 // Keep the stored warning compatible with reports collected before this notice
 // was consolidated in human-readable output.
@@ -22,7 +32,6 @@ pub struct Report {
     pub environment: Environment,
     pub options: Options,
     pub measurements: Vec<Measurement>,
-    pub library_ir: Vec<LibraryIr>,
     pub errors: Vec<String>,
 }
 
@@ -82,6 +91,8 @@ pub struct Measurement {
     pub sizes: Option<Sizes>,
     pub timing_samples: Vec<TimingSample>,
     pub consumer_ir: Option<Ir>,
+    #[serde(default)]
+    pub library_ir: Vec<LibraryIr>,
     pub warnings: Vec<String>,
     #[serde(default)]
     pub retained_artifacts: Vec<RetainedArtifact>,
@@ -129,6 +140,12 @@ pub struct Library {
 pub struct TimingSample {
     pub wall_seconds: f64,
     pub max_rss_bytes: Option<u64>,
+    /// Stripe libraries and the consumer, with third-party dependencies already built.
+    #[serde(default)]
+    pub stripe_rebuild_seconds: Option<f64>,
+    /// The consumer alone, with every dependency already built.
+    #[serde(default)]
+    pub consumer_rebuild_seconds: Option<f64>,
 }
 
 #[derive(Debug, Deserialize, Serialize)]
@@ -141,6 +158,5 @@ pub struct Ir {
 #[derive(Debug, Deserialize, Serialize)]
 pub struct LibraryIr {
     pub package: String,
-    pub profile: String,
     pub totals: Ir,
 }

@@ -131,7 +131,7 @@ impl StripeRequest for DeleteCustomerCard {
 #[cfg_attr(any(feature = "deserialize", feature = "serialize"), serde(untagged))]
 pub enum DeleteCustomerCardReturned {
     PaymentSource(stripe_shared::PaymentSource),
-    DeletedPaymentSource(stripe_shared::DeletedPaymentSource),
+    DeletedPaymentSource(stripe_payment::DeletedPaymentSource),
 }
 
 #[derive(Default)]
@@ -200,10 +200,6 @@ const _: () = {
                 ))?)
             })
         }
-    }
-
-    impl stripe_types::ObjectDeser for DeleteCustomerCardReturned {
-        type Builder = DeleteCustomerCardReturnedBuilder;
     }
 };
 
@@ -967,15 +963,14 @@ impl StripeRequest for UpdateCustomerCard {
 }
 #[derive(Clone)]
 #[cfg_attr(not(feature = "redact-generated-debug"), derive(Debug))]
-#[cfg_attr(feature = "serialize", derive(serde::Serialize))]
 #[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
-#[cfg_attr(any(feature = "deserialize", feature = "serialize"), serde(tag = "object"))]
+#[cfg_attr(feature = "deserialize", serde(tag = "object"))]
 pub enum UpdateCustomerCardReturned {
-    #[cfg_attr(any(feature = "deserialize", feature = "serialize"), serde(rename = "card"))]
+    #[cfg_attr(feature = "deserialize", serde(rename = "card"))]
     Card(stripe_shared::Card),
-    #[cfg_attr(any(feature = "deserialize", feature = "serialize"), serde(rename = "bank_account"))]
+    #[cfg_attr(feature = "deserialize", serde(rename = "bank_account"))]
     BankAccount(stripe_shared::BankAccount),
-    #[cfg_attr(any(feature = "deserialize", feature = "serialize"), serde(rename = "source"))]
+    #[cfg_attr(feature = "deserialize", serde(rename = "source"))]
     Source(stripe_shared::Source),
 }
 
@@ -1039,9 +1034,6 @@ const _: () = {
         }
     }
 
-    impl stripe_types::ObjectDeser for UpdateCustomerCardReturned {
-        type Builder = UpdateCustomerCardReturnedBuilder;
-    }
     impl UpdateCustomerCardReturned {
         fn construct(key: &str, o: miniserde::json::Object) -> Option<Self> {
             Some(match key {
@@ -1073,5 +1065,15 @@ const _: () = {
 impl std::fmt::Debug for UpdateCustomerCardReturned {
     fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
         f.debug_struct("UpdateCustomerCardReturned").finish_non_exhaustive()
+    }
+}
+#[cfg(feature = "serialize")]
+impl serde::Serialize for UpdateCustomerCardReturned {
+    fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        match self {
+            Self::Card(object) => object.serialize(s),
+            Self::BankAccount(object) => object.serialize(s),
+            Self::Source(object) => object.serialize(s),
+        }
     }
 }

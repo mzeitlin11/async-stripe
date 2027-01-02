@@ -6,9 +6,9 @@
 //! - Using idempotency keys for critical operations
 //! - Logging error details for debugging
 
+use stripe::Currency;
+use stripe::payment_intent::{CreatePaymentIntent, RetrievePaymentIntent};
 use stripe::{Client, IdempotencyKey, RequestStrategy, StripeError, StripeRequest};
-use stripe_core::payment_intent::{CreatePaymentIntent, RetrievePaymentIntent};
-use stripe_types::Currency;
 use tracing::{error, info};
 
 #[tokio::main]

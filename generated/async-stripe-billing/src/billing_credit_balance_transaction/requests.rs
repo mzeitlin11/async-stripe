@@ -124,7 +124,7 @@ impl ListBillingCreditBalanceTransaction {
     pub fn paginate(
         &self,
     ) -> stripe_client_core::ListPaginator<
-        stripe_types::List<stripe_shared::BillingCreditBalanceTransaction>,
+        stripe_types::List<stripe_billing::BillingCreditBalanceTransaction>,
     > {
         stripe_client_core::ListPaginator::new_list(
             "/billing/credit_balance_transactions",
@@ -134,7 +134,7 @@ impl ListBillingCreditBalanceTransaction {
 }
 
 impl StripeRequest for ListBillingCreditBalanceTransaction {
-    type Output = stripe_types::List<stripe_shared::BillingCreditBalanceTransaction>;
+    type Output = stripe_types::List<stripe_billing::BillingCreditBalanceTransaction>;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Get, "/billing/credit_balance_transactions")
@@ -203,7 +203,7 @@ impl RetrieveBillingCreditBalanceTransaction {
 }
 
 impl StripeRequest for RetrieveBillingCreditBalanceTransaction {
-    type Output = stripe_shared::BillingCreditBalanceTransaction;
+    type Output = stripe_billing::BillingCreditBalanceTransaction;
 
     fn build(&self) -> RequestBuilder {
         let id = &self.id;

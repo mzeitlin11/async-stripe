@@ -124,13 +124,13 @@ impl ListPaymentIntent {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_shared::PaymentIntent>> {
+    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_core::PaymentIntent>> {
         stripe_client_core::ListPaginator::new_list("/payment_intents", &self.inner)
     }
 }
 
 impl StripeRequest for ListPaymentIntent {
-    type Output = stripe_types::List<stripe_shared::PaymentIntent>;
+    type Output = stripe_types::List<stripe_core::PaymentIntent>;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Get, "/payment_intents").query(&self.inner)
@@ -212,7 +212,7 @@ impl RetrievePaymentIntent {
 }
 
 impl StripeRequest for RetrievePaymentIntent {
-    type Output = stripe_shared::PaymentIntent;
+    type Output = stripe_core::PaymentIntent;
 
     fn build(&self) -> RequestBuilder {
         let intent = &self.intent;
@@ -304,14 +304,14 @@ impl SearchPaymentIntent {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::SearchList<stripe_shared::PaymentIntent>>
+    ) -> stripe_client_core::ListPaginator<stripe_types::SearchList<stripe_core::PaymentIntent>>
     {
         stripe_client_core::ListPaginator::new_search_list("/payment_intents/search", &self.inner)
     }
 }
 
 impl StripeRequest for SearchPaymentIntent {
-    type Output = stripe_types::SearchList<stripe_shared::PaymentIntent>;
+    type Output = stripe_types::SearchList<stripe_core::PaymentIntent>;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Get, "/payment_intents/search").query(&self.inner)
@@ -322,8 +322,7 @@ impl StripeRequest for SearchPaymentIntent {
 #[derive(serde::Serialize)]
 struct CreatePaymentIntentBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
-    allowed_payment_method_types:
-        Option<Vec<stripe_shared::PaymentIntentAllowedPaymentMethodTypes>>,
+    allowed_payment_method_types: Option<Vec<stripe_core::PaymentIntentAllowedPaymentMethodTypes>>,
     amount: i64,
     #[serde(skip_serializing_if = "Option::is_none")]
     amount_details: Option<CreatePaymentIntentAmountDetails>,
@@ -332,11 +331,11 @@ struct CreatePaymentIntentBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     automatic_payment_methods: Option<CreatePaymentIntentAutomaticPaymentMethods>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    capture_method: Option<stripe_shared::PaymentIntentCaptureMethod>,
+    capture_method: Option<stripe_core::PaymentIntentCaptureMethod>,
     #[serde(skip_serializing_if = "Option::is_none")]
     confirm: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    confirmation_method: Option<stripe_shared::PaymentIntentConfirmationMethod>,
+    confirmation_method: Option<stripe_core::PaymentIntentConfirmationMethod>,
     #[serde(skip_serializing_if = "Option::is_none")]
     confirmation_token: Option<String>,
     currency: stripe_types::Currency,
@@ -350,7 +349,7 @@ struct CreatePaymentIntentBuilder {
     error_on_requires_action: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     excluded_payment_method_types:
-        Option<Vec<stripe_shared::PaymentIntentExcludedPaymentMethodTypes>>,
+        Option<Vec<stripe_core::PaymentIntentExcludedPaymentMethodTypes>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     expand: Option<Vec<String>>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -382,7 +381,7 @@ struct CreatePaymentIntentBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     return_url: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    setup_future_usage: Option<stripe_shared::PaymentIntentSetupFutureUsage>,
+    setup_future_usage: Option<stripe_core::PaymentIntentSetupFutureUsage>,
     #[serde(skip_serializing_if = "Option::is_none")]
     shipping: Option<CreatePaymentIntentShipping>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -18363,7 +18362,7 @@ impl CreatePaymentIntent {
     pub fn allowed_payment_method_types(
         mut self,
         allowed_payment_method_types: impl Into<
-            Vec<stripe_shared::PaymentIntentAllowedPaymentMethodTypes>,
+            Vec<stripe_core::PaymentIntentAllowedPaymentMethodTypes>,
         >,
     ) -> Self {
         self.inner.allowed_payment_method_types = Some(allowed_payment_method_types.into());
@@ -18395,7 +18394,7 @@ impl CreatePaymentIntent {
     /// Controls when the funds will be captured from the customer's account.
     pub fn capture_method(
         mut self,
-        capture_method: impl Into<stripe_shared::PaymentIntentCaptureMethod>,
+        capture_method: impl Into<stripe_core::PaymentIntentCaptureMethod>,
     ) -> Self {
         self.inner.capture_method = Some(capture_method.into());
         self
@@ -18410,7 +18409,7 @@ impl CreatePaymentIntent {
     /// Describes whether we can confirm this PaymentIntent automatically, or if it requires customer action to confirm the payment.
     pub fn confirmation_method(
         mut self,
-        confirmation_method: impl Into<stripe_shared::PaymentIntentConfirmationMethod>,
+        confirmation_method: impl Into<stripe_core::PaymentIntentConfirmationMethod>,
     ) -> Self {
         self.inner.confirmation_method = Some(confirmation_method.into());
         self
@@ -18458,7 +18457,7 @@ impl CreatePaymentIntent {
     pub fn excluded_payment_method_types(
         mut self,
         excluded_payment_method_types: impl Into<
-            Vec<stripe_shared::PaymentIntentExcludedPaymentMethodTypes>,
+            Vec<stripe_core::PaymentIntentExcludedPaymentMethodTypes>,
         >,
     ) -> Self {
         self.inner.excluded_payment_method_types = Some(excluded_payment_method_types.into());
@@ -18583,7 +18582,7 @@ impl CreatePaymentIntent {
     /// When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](/strong-customer-authentication).
     pub fn setup_future_usage(
         mut self,
-        setup_future_usage: impl Into<stripe_shared::PaymentIntentSetupFutureUsage>,
+        setup_future_usage: impl Into<stripe_core::PaymentIntentSetupFutureUsage>,
     ) -> Self {
         self.inner.setup_future_usage = Some(setup_future_usage.into());
         self
@@ -18655,7 +18654,7 @@ impl CreatePaymentIntent {
 }
 
 impl StripeRequest for CreatePaymentIntent {
-    type Output = stripe_shared::PaymentIntent;
+    type Output = stripe_core::PaymentIntent;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Post, "/payment_intents").form(&self.inner)
@@ -18666,8 +18665,7 @@ impl StripeRequest for CreatePaymentIntent {
 #[derive(serde::Serialize)]
 struct UpdatePaymentIntentBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
-    allowed_payment_method_types:
-        Option<Vec<stripe_shared::PaymentIntentAllowedPaymentMethodTypes>>,
+    allowed_payment_method_types: Option<Vec<stripe_core::PaymentIntentAllowedPaymentMethodTypes>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     amount: Option<i64>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -18675,7 +18673,7 @@ struct UpdatePaymentIntentBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     application_fee_amount: Option<i64>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    capture_method: Option<stripe_shared::PaymentIntentCaptureMethod>,
+    capture_method: Option<stripe_core::PaymentIntentCaptureMethod>,
     #[serde(skip_serializing_if = "Option::is_none")]
     currency: Option<stripe_types::Currency>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -18686,7 +18684,7 @@ struct UpdatePaymentIntentBuilder {
     description: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     excluded_payment_method_types:
-        Option<Vec<stripe_shared::PaymentIntentExcludedPaymentMethodTypes>>,
+        Option<Vec<stripe_core::PaymentIntentExcludedPaymentMethodTypes>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     expand: Option<Vec<String>>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -18706,7 +18704,7 @@ struct UpdatePaymentIntentBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     receipt_email: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    setup_future_usage: Option<stripe_shared::PaymentIntentSetupFutureUsage>,
+    setup_future_usage: Option<stripe_core::PaymentIntentSetupFutureUsage>,
     #[serde(skip_serializing_if = "Option::is_none")]
     shipping: Option<UpdatePaymentIntentShipping>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -36412,7 +36410,7 @@ impl UpdatePaymentIntent {
     pub fn allowed_payment_method_types(
         mut self,
         allowed_payment_method_types: impl Into<
-            Vec<stripe_shared::PaymentIntentAllowedPaymentMethodTypes>,
+            Vec<stripe_core::PaymentIntentAllowedPaymentMethodTypes>,
         >,
     ) -> Self {
         self.inner.allowed_payment_method_types = Some(allowed_payment_method_types.into());
@@ -36444,7 +36442,7 @@ impl UpdatePaymentIntent {
     /// Controls when the funds will be captured from the customer's account.
     pub fn capture_method(
         mut self,
-        capture_method: impl Into<stripe_shared::PaymentIntentCaptureMethod>,
+        capture_method: impl Into<stripe_core::PaymentIntentCaptureMethod>,
     ) -> Self {
         self.inner.capture_method = Some(capture_method.into());
         self
@@ -36484,7 +36482,7 @@ impl UpdatePaymentIntent {
     pub fn excluded_payment_method_types(
         mut self,
         excluded_payment_method_types: impl Into<
-            Vec<stripe_shared::PaymentIntentExcludedPaymentMethodTypes>,
+            Vec<stripe_core::PaymentIntentExcludedPaymentMethodTypes>,
         >,
     ) -> Self {
         self.inner.excluded_payment_method_types = Some(excluded_payment_method_types.into());
@@ -36569,7 +36567,7 @@ impl UpdatePaymentIntent {
     /// If you've already set `setup_future_usage` and you're performing a request using a publishable key, you can only update the value from `on_session` to `off_session`.
     pub fn setup_future_usage(
         mut self,
-        setup_future_usage: impl Into<stripe_shared::PaymentIntentSetupFutureUsage>,
+        setup_future_usage: impl Into<stripe_core::PaymentIntentSetupFutureUsage>,
     ) -> Self {
         self.inner.setup_future_usage = Some(setup_future_usage.into());
         self
@@ -36637,7 +36635,7 @@ impl UpdatePaymentIntent {
 }
 
 impl StripeRequest for UpdatePaymentIntent {
-    type Output = stripe_shared::PaymentIntent;
+    type Output = stripe_core::PaymentIntent;
 
     fn build(&self) -> RequestBuilder {
         let intent = &self.intent;
@@ -36728,7 +36726,7 @@ impl ApplyCustomerBalancePaymentIntent {
 }
 
 impl StripeRequest for ApplyCustomerBalancePaymentIntent {
-    type Output = stripe_shared::PaymentIntent;
+    type Output = stripe_core::PaymentIntent;
 
     fn build(&self) -> RequestBuilder {
         let intent = &self.intent;
@@ -36899,7 +36897,7 @@ impl CancelPaymentIntent {
 }
 
 impl StripeRequest for CancelPaymentIntent {
-    type Output = stripe_shared::PaymentIntent;
+    type Output = stripe_core::PaymentIntent;
 
     fn build(&self) -> RequestBuilder {
         let intent = &self.intent;
@@ -39082,7 +39080,7 @@ impl CapturePaymentIntent {
 }
 
 impl StripeRequest for CapturePaymentIntent {
-    type Output = stripe_shared::PaymentIntent;
+    type Output = stripe_core::PaymentIntent;
 
     fn build(&self) -> RequestBuilder {
         let intent = &self.intent;
@@ -39095,21 +39093,20 @@ impl StripeRequest for CapturePaymentIntent {
 #[derive(serde::Serialize)]
 struct ConfirmPaymentIntentBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
-    allowed_payment_method_types:
-        Option<Vec<stripe_shared::PaymentIntentAllowedPaymentMethodTypes>>,
+    allowed_payment_method_types: Option<Vec<stripe_core::PaymentIntentAllowedPaymentMethodTypes>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     amount_details: Option<ConfirmPaymentIntentAmountDetails>,
     #[serde(skip_serializing_if = "Option::is_none")]
     amount_to_confirm: Option<i64>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    capture_method: Option<stripe_shared::PaymentIntentCaptureMethod>,
+    capture_method: Option<stripe_core::PaymentIntentCaptureMethod>,
     #[serde(skip_serializing_if = "Option::is_none")]
     confirmation_token: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     error_on_requires_action: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     excluded_payment_method_types:
-        Option<Vec<stripe_shared::PaymentIntentExcludedPaymentMethodTypes>>,
+        Option<Vec<stripe_core::PaymentIntentExcludedPaymentMethodTypes>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     expand: Option<Vec<String>>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -39135,7 +39132,7 @@ struct ConfirmPaymentIntentBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     return_url: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    setup_future_usage: Option<stripe_shared::PaymentIntentSetupFutureUsage>,
+    setup_future_usage: Option<stripe_core::PaymentIntentSetupFutureUsage>,
     #[serde(skip_serializing_if = "Option::is_none")]
     shipping: Option<ConfirmPaymentIntentShipping>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -57178,7 +57175,7 @@ impl ConfirmPaymentIntent {
     pub fn allowed_payment_method_types(
         mut self,
         allowed_payment_method_types: impl Into<
-            Vec<stripe_shared::PaymentIntentAllowedPaymentMethodTypes>,
+            Vec<stripe_core::PaymentIntentAllowedPaymentMethodTypes>,
         >,
     ) -> Self {
         self.inner.allowed_payment_method_types = Some(allowed_payment_method_types.into());
@@ -57200,7 +57197,7 @@ impl ConfirmPaymentIntent {
     /// Controls when the funds will be captured from the customer's account.
     pub fn capture_method(
         mut self,
-        capture_method: impl Into<stripe_shared::PaymentIntentCaptureMethod>,
+        capture_method: impl Into<stripe_core::PaymentIntentCaptureMethod>,
     ) -> Self {
         self.inner.capture_method = Some(capture_method.into());
         self
@@ -57222,7 +57219,7 @@ impl ConfirmPaymentIntent {
     pub fn excluded_payment_method_types(
         mut self,
         excluded_payment_method_types: impl Into<
-            Vec<stripe_shared::PaymentIntentExcludedPaymentMethodTypes>,
+            Vec<stripe_core::PaymentIntentExcludedPaymentMethodTypes>,
         >,
     ) -> Self {
         self.inner.excluded_payment_method_types = Some(excluded_payment_method_types.into());
@@ -57319,7 +57316,7 @@ impl ConfirmPaymentIntent {
     /// If you've already set `setup_future_usage` and you're performing a request using a publishable key, you can only update the value from `on_session` to `off_session`.
     pub fn setup_future_usage(
         mut self,
-        setup_future_usage: impl Into<stripe_shared::PaymentIntentSetupFutureUsage>,
+        setup_future_usage: impl Into<stripe_core::PaymentIntentSetupFutureUsage>,
     ) -> Self {
         self.inner.setup_future_usage = Some(setup_future_usage.into());
         self
@@ -57354,7 +57351,7 @@ impl ConfirmPaymentIntent {
 }
 
 impl StripeRequest for ConfirmPaymentIntent {
-    type Output = stripe_shared::PaymentIntent;
+    type Output = stripe_core::PaymentIntent;
 
     fn build(&self) -> RequestBuilder {
         let intent = &self.intent;
@@ -57947,7 +57944,7 @@ impl IncrementAuthorizationPaymentIntent {
 }
 
 impl StripeRequest for IncrementAuthorizationPaymentIntent {
-    type Output = stripe_shared::PaymentIntent;
+    type Output = stripe_core::PaymentIntent;
 
     fn build(&self) -> RequestBuilder {
         let intent = &self.intent;
@@ -58034,7 +58031,7 @@ impl VerifyMicrodepositsPaymentIntent {
 }
 
 impl StripeRequest for VerifyMicrodepositsPaymentIntent {
-    type Output = stripe_shared::PaymentIntent;
+    type Output = stripe_core::PaymentIntent;
 
     fn build(&self) -> RequestBuilder {
         let intent = &self.intent;

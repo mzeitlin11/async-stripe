@@ -23,12 +23,12 @@ pub struct TreasuryTransactionEntry {
     /// Type of the flow associated with the TransactionEntry.
     pub flow_type: TreasuryTransactionEntryFlowType,
     /// Unique identifier for the object.
-    pub id: stripe_treasury::TreasuryTransactionEntryId,
+    pub id: stripe_shared::TreasuryTransactionEntryId,
     /// If the object exists in live mode, the value is `true`.
     /// If the object exists in test mode, the value is `false`.
     pub livemode: bool,
     /// The Transaction associated with this object.
-    pub transaction: stripe_types::Expandable<stripe_treasury::TreasuryTransaction>,
+    pub transaction: stripe_types::Expandable<stripe_shared::TreasuryTransactionId>,
     /// The specific money movement that generated the TransactionEntry.
     #[cfg_attr(feature = "deserialize", serde(rename = "type"))]
     pub type_: TreasuryTransactionEntryType,
@@ -49,9 +49,9 @@ pub struct TreasuryTransactionEntryBuilder {
     flow: Option<Option<String>>,
     flow_details: Option<Option<stripe_treasury::TreasuryTransactionsResourceFlowDetails>>,
     flow_type: Option<TreasuryTransactionEntryFlowType>,
-    id: Option<stripe_treasury::TreasuryTransactionEntryId>,
+    id: Option<stripe_shared::TreasuryTransactionEntryId>,
     livemode: Option<bool>,
-    transaction: Option<stripe_types::Expandable<stripe_treasury::TreasuryTransaction>>,
+    transaction: Option<stripe_types::Expandable<stripe_shared::TreasuryTransactionId>>,
     type_: Option<TreasuryTransactionEntryType>,
 }
 
@@ -66,8 +66,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -174,10 +174,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for TreasuryTransactionEntry {
-        type Builder = TreasuryTransactionEntryBuilder;
     }
 
     impl FromValueOpt for TreasuryTransactionEntry {
@@ -460,7 +456,8 @@ impl<'de> serde::Deserialize<'de> for TreasuryTransactionEntryType {
     }
 }
 impl stripe_types::Object for TreasuryTransactionEntry {
-    type Id = stripe_treasury::TreasuryTransactionEntryId;
+    type Id = stripe_shared::TreasuryTransactionEntryId;
+    const OBJECT_TYPE: Option<&'static str> = Some("treasury.transaction_entry");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -469,4 +466,7 @@ impl stripe_types::Object for TreasuryTransactionEntry {
         self.id
     }
 }
-stripe_types::def_id!(TreasuryTransactionEntryId);
+impl stripe_types::ExpandsTo<TreasuryTransactionEntry>
+    for stripe_shared::TreasuryTransactionEntryId
+{
+}

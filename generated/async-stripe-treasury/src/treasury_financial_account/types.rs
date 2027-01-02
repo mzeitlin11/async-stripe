@@ -19,7 +19,7 @@ pub struct TreasuryFinancialAccount {
     pub financial_addresses:
         Vec<stripe_treasury::TreasuryFinancialAccountsResourceFinancialAddress>,
     /// Unique identifier for the object.
-    pub id: stripe_treasury::TreasuryFinancialAccountId,
+    pub id: stripe_shared::TreasuryFinancialAccountId,
     pub is_default: Option<bool>,
     /// If the object exists in live mode, the value is `true`.
     /// If the object exists in test mode, the value is `false`.
@@ -58,7 +58,7 @@ pub struct TreasuryFinancialAccountBuilder {
     features: Option<Option<stripe_treasury::TreasuryFinancialAccountFeatures>>,
     financial_addresses:
         Option<Vec<stripe_treasury::TreasuryFinancialAccountsResourceFinancialAddress>>,
-    id: Option<stripe_treasury::TreasuryFinancialAccountId>,
+    id: Option<stripe_shared::TreasuryFinancialAccountId>,
     is_default: Option<Option<bool>>,
     livemode: Option<bool>,
     metadata: Option<Option<std::collections::HashMap<String, String>>>,
@@ -83,8 +83,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -213,10 +213,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for TreasuryFinancialAccount {
-        type Builder = TreasuryFinancialAccountBuilder;
-    }
-
     impl FromValueOpt for TreasuryFinancialAccount {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -251,7 +247,8 @@ impl serde::Serialize for TreasuryFinancialAccount {
     }
 }
 impl stripe_types::Object for TreasuryFinancialAccount {
-    type Id = stripe_treasury::TreasuryFinancialAccountId;
+    type Id = stripe_shared::TreasuryFinancialAccountId;
+    const OBJECT_TYPE: Option<&'static str> = Some("treasury.financial_account");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -260,7 +257,10 @@ impl stripe_types::Object for TreasuryFinancialAccount {
         self.id
     }
 }
-stripe_types::def_id!(TreasuryFinancialAccountId);
+impl stripe_types::ExpandsTo<TreasuryFinancialAccount>
+    for stripe_shared::TreasuryFinancialAccountId
+{
+}
 #[derive(Clone, Eq, PartialEq)]
 #[non_exhaustive]
 pub enum TreasuryFinancialAccountArray {

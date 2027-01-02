@@ -23,15 +23,15 @@ pub struct ApiErrors {
     /// If the error is parameter-specific, the parameter related to the error.
     /// For example, you can use this to display a message near the correct form field.
     pub param: Option<String>,
-    pub payment_intent: Option<stripe_shared::PaymentIntent>,
-    pub payment_method: Option<stripe_shared::PaymentMethod>,
+    pub payment_intent: Option<stripe_types::Expandable<stripe_shared::PaymentIntentId>>,
+    pub payment_method: Option<stripe_types::Expandable<stripe_shared::PaymentMethodId>>,
     /// If the error is specific to the type of payment method, the payment method type that had a problem.
     /// This field is only populated for invoice-related errors.
     pub payment_method_type: Option<String>,
     /// A URL to the request log entry in your dashboard.
     pub request_log_url: Option<String>,
-    pub setup_intent: Option<stripe_shared::SetupIntent>,
-    pub source: Option<stripe_shared::PaymentSource>,
+    pub setup_intent: Option<stripe_types::Expandable<stripe_shared::SetupIntentId>>,
+    pub source: Option<stripe_types::Expandable<stripe_shared::PaymentSourceId>>,
     /// The type of error returned.
     /// One of `api_error`, `card_error`, `idempotency_error`, or `invalid_request_error`.
     #[cfg_attr(any(feature = "deserialize", feature = "serialize"), serde(rename = "type"))]
@@ -54,12 +54,12 @@ pub struct ApiErrorsBuilder {
     network_advice_code: Option<Option<String>>,
     network_decline_code: Option<Option<String>>,
     param: Option<Option<String>>,
-    payment_intent: Option<Option<stripe_shared::PaymentIntent>>,
-    payment_method: Option<Option<stripe_shared::PaymentMethod>>,
+    payment_intent: Option<Option<stripe_types::Expandable<stripe_shared::PaymentIntentId>>>,
+    payment_method: Option<Option<stripe_types::Expandable<stripe_shared::PaymentMethodId>>>,
     payment_method_type: Option<Option<String>>,
     request_log_url: Option<Option<String>>,
-    setup_intent: Option<Option<stripe_shared::SetupIntent>>,
-    source: Option<Option<stripe_shared::PaymentSource>>,
+    setup_intent: Option<Option<stripe_types::Expandable<stripe_shared::SetupIntentId>>>,
+    source: Option<Option<stripe_types::Expandable<stripe_shared::PaymentSourceId>>>,
     type_: Option<ApiErrorsType>,
 }
 
@@ -74,8 +74,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -195,10 +195,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for ApiErrors {
-        type Builder = ApiErrorsBuilder;
     }
 
     impl FromValueOpt for ApiErrors {

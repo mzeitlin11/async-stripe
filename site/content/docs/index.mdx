@@ -78,15 +78,15 @@ Here's a quick example of how to create a new Stripe Customer.
 
 ### 1. Add dependencies to your `Cargo.toml`
 
-You'll need the main `async-stripe` crate for the client and a resource crate for the APIs you want to use (e.g., `stripe-core` for customers).
+Enable a feature for each resource you want to use (e.g., `customer` for customers).
 
 <CodeFromFile
   file="README.md"
   title="Cargo.toml"
   href={{base: "https://github.com/arlyon/async-stripe/blob/master/"}}
   dedent
-  startLine={54}
-  endLine={57}
+  startLine={52}
+  endLine={54}
 />
 
 ### 2. Create a Customer
@@ -103,27 +103,28 @@ The new API uses a builder pattern that flows naturally from request creation to
 
 ## Feature Flags
 
-`async-stripe` uses feature flags to keep the dependency tree lean and allow you to choose your preferred HTTP client and TLS stack.
+`async-stripe` uses feature flags to keep the dependency tree lean and allow you to choose your preferred HTTP client and TLS stack. There is also one for each resource, which provides its requests and the types they use.
 
 <CargoFeatures file="async-stripe/Cargo.toml" />
 
 ## Working with Expandable Fields
 
-Many Stripe API responses contain related objects that are returned as IDs by default. You can use the `expand` parameter to request the full object instead. The library represents these fields using the `Expandable<T>` type.
+Many Stripe API responses contain related objects that are returned as IDs by default. You can use the `expand` parameter to request the full object instead. The library represents these fields using the `Expandable` type, such as `Expandable<CustomerId>`.
 
 ### Always Get the ID
 
 Regardless of whether a field is expanded or not, you can always safely extract the ID:
 
 ```rust
-use stripe::{Client, Charge};
+use stripe::{Client, charge::RetrieveCharge};
 
 let client = Client::new(secret_key);
-let charge = Charge::retrieve(&client, &charge_id, &[]).await?;
+let charge = RetrieveCharge::new(charge_id).send(&client).await?;
 
 // Works whether customer is an ID or expanded object
-let customer_id = charge.customer.id();
-println!("Customer ID: {}", customer_id);
+if let Some(customer) = &charge.customer {
+    println!("Customer ID: {}", customer.id());
+}
 ```
 
 ### Accessing the Expanded Object
@@ -131,29 +132,44 @@ println!("Customer ID: {}", customer_id);
 When you expand a field, you can access the full object:
 
 ```rust
-use stripe::{Client, Charge};
+use stripe::{Client, charge::RetrieveCharge};
 
 let client = Client::new(secret_key);
 
 // Request the customer object to be expanded
-let charge = Charge::retrieve(&client, &charge_id, &["customer"]).await?;
+let charge = RetrieveCharge::new(charge_id).expand(["customer".into()]).send(&client).await?;
 
-// Check if we got the full object
-if let Some(customer) = charge.customer.as_object() {
-    println!("Customer email: {:?}", customer.email);
-} else {
-    println!("Customer was not expanded");
+// Check if we got the full object. Reading it needs the `customer` feature, even though the
+// charge refers to a customer.
+match charge.customer.as_ref().and_then(|customer| customer.object()) {
+    Some(customer) => println!("Customer email: {:?}", customer?.email),
+    None => println!("Customer was not expanded"),
+}
+```
+
+Reading fails with `ExpandError::Deleted` if the object was deleted, which the documentation of a field mentions if it can happen.
+
+Some fields can refer to several kinds of object. Use `.object_type()` to tell which one it is, and give the type to read it as:
+
+```rust
+if let Some(source) = &balance_transaction.source {
+    match source.object_type() {
+        Some("charge") => println!("{:?}", source.object::<stripe::Charge>()),
+        Some("payout") => println!("{:?}", source.object::<stripe::Payout>()),
+        _ => println!("Something else: {}", source.id()),
+    }
 }
 ```
 
 ### Available Methods
 
-The `Expandable<T>` enum provides several convenience methods:
+`Expandable` provides several convenience methods:
 
 - `.id()` - Get the ID (always works, whether expanded or not)
 - `.is_object()` - Check if the field contains the full object
-- `.as_object()` - Get a reference to the object if available
-- `.into_object()` - Take ownership of the object if available
+- `.object()` - Read the object if available. This builds it each time, and fails if it has an unexpected type
+- `.object_type()` - Get the kind of object, like `charge`, if available
+- `.to_json()` - Get the JSON of the object if available
 - `.into_id()` - Take ownership of the ID
 
 <Callout type="info">

@@ -21,10 +21,10 @@ struct ListIssuingCardholderBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     starting_after: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    status: Option<stripe_shared::IssuingCardholderStatus>,
+    status: Option<stripe_issuing::IssuingCardholderStatus>,
     #[serde(rename = "type")]
     #[serde(skip_serializing_if = "Option::is_none")]
-    type_: Option<stripe_shared::IssuingCardholderType>,
+    type_: Option<stripe_issuing::IssuingCardholderType>,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for ListIssuingCardholderBuilder {
@@ -107,12 +107,12 @@ impl ListIssuingCardholder {
         self
     }
     /// Only return cardholders that have the given status. One of `active`, `inactive`, or `blocked`.
-    pub fn status(mut self, status: impl Into<stripe_shared::IssuingCardholderStatus>) -> Self {
+    pub fn status(mut self, status: impl Into<stripe_issuing::IssuingCardholderStatus>) -> Self {
         self.inner.status = Some(status.into());
         self
     }
     /// Only return cardholders that have the given type. One of `individual` or `company`.
-    pub fn type_(mut self, type_: impl Into<stripe_shared::IssuingCardholderType>) -> Self {
+    pub fn type_(mut self, type_: impl Into<stripe_issuing::IssuingCardholderType>) -> Self {
         self.inner.type_ = Some(type_.into());
         self
     }
@@ -141,14 +141,14 @@ impl ListIssuingCardholder {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_shared::IssuingCardholder>>
+    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_issuing::IssuingCardholder>>
     {
         stripe_client_core::ListPaginator::new_list("/issuing/cardholders", &self.inner)
     }
 }
 
 impl StripeRequest for ListIssuingCardholder {
-    type Output = stripe_types::List<stripe_shared::IssuingCardholder>;
+    type Output = stripe_types::List<stripe_issuing::IssuingCardholder>;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Get, "/issuing/cardholders").query(&self.inner)
@@ -216,7 +216,7 @@ impl RetrieveIssuingCardholder {
 }
 
 impl StripeRequest for RetrieveIssuingCardholder {
-    type Output = stripe_shared::IssuingCardholder;
+    type Output = stripe_issuing::IssuingCardholder;
 
     fn build(&self) -> RequestBuilder {
         let cardholder = &self.cardholder;
@@ -243,14 +243,14 @@ struct CreateIssuingCardholderBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     phone_number: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    preferred_locales: Option<Vec<stripe_shared::IssuingCardholderPreferredLocales>>,
+    preferred_locales: Option<Vec<stripe_issuing::IssuingCardholderPreferredLocales>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     spending_controls: Option<CreateIssuingCardholderSpendingControls>,
     #[serde(skip_serializing_if = "Option::is_none")]
     status: Option<CreateIssuingCardholderStatus>,
     #[serde(rename = "type")]
     #[serde(skip_serializing_if = "Option::is_none")]
-    type_: Option<stripe_shared::IssuingCardholderType>,
+    type_: Option<stripe_issuing::IssuingCardholderType>,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for CreateIssuingCardholderBuilder {
@@ -3896,7 +3896,7 @@ impl CreateIssuingCardholder {
     /// This changes the language of the [3D Secure flow](https://docs.stripe.com/issuing/3d-secure) and one-time password messages sent to the cardholder.
     pub fn preferred_locales(
         mut self,
-        preferred_locales: impl Into<Vec<stripe_shared::IssuingCardholderPreferredLocales>>,
+        preferred_locales: impl Into<Vec<stripe_issuing::IssuingCardholderPreferredLocales>>,
     ) -> Self {
         self.inner.preferred_locales = Some(preferred_locales.into());
         self
@@ -3917,7 +3917,7 @@ impl CreateIssuingCardholder {
     }
     /// One of `individual` or `company`.
     /// See [Choose a cardholder type](https://docs.stripe.com/issuing/other/choose-cardholder) for more details.
-    pub fn type_(mut self, type_: impl Into<stripe_shared::IssuingCardholderType>) -> Self {
+    pub fn type_(mut self, type_: impl Into<stripe_issuing::IssuingCardholderType>) -> Self {
         self.inner.type_ = Some(type_.into());
         self
     }
@@ -3941,7 +3941,7 @@ impl CreateIssuingCardholder {
 }
 
 impl StripeRequest for CreateIssuingCardholder {
-    type Output = stripe_shared::IssuingCardholder;
+    type Output = stripe_issuing::IssuingCardholder;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Post, "/issuing/cardholders").form(&self.inner)
@@ -3966,7 +3966,7 @@ struct UpdateIssuingCardholderBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     phone_number: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    preferred_locales: Option<Vec<stripe_shared::IssuingCardholderPreferredLocales>>,
+    preferred_locales: Option<Vec<stripe_issuing::IssuingCardholderPreferredLocales>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     spending_controls: Option<UpdateIssuingCardholderSpendingControls>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -7620,7 +7620,7 @@ impl UpdateIssuingCardholder {
     /// This changes the language of the [3D Secure flow](https://docs.stripe.com/issuing/3d-secure) and one-time password messages sent to the cardholder.
     pub fn preferred_locales(
         mut self,
-        preferred_locales: impl Into<Vec<stripe_shared::IssuingCardholderPreferredLocales>>,
+        preferred_locales: impl Into<Vec<stripe_issuing::IssuingCardholderPreferredLocales>>,
     ) -> Self {
         self.inner.preferred_locales = Some(preferred_locales.into());
         self
@@ -7659,7 +7659,7 @@ impl UpdateIssuingCardholder {
 }
 
 impl StripeRequest for UpdateIssuingCardholder {
-    type Output = stripe_shared::IssuingCardholder;
+    type Output = stripe_issuing::IssuingCardholder;
 
     fn build(&self) -> RequestBuilder {
         let cardholder = &self.cardholder;

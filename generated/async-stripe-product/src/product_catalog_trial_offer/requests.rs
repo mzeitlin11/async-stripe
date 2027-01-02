@@ -162,7 +162,7 @@ impl RetrieveProductCatalogTrialOfferBuilder {
 #[derive(serde::Serialize)]
 pub struct RetrieveProductCatalogTrialOffer {
     inner: RetrieveProductCatalogTrialOfferBuilder,
-    id: stripe_product::ProductCatalogTrialOfferId,
+    id: stripe_shared::ProductCatalogTrialOfferId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for RetrieveProductCatalogTrialOffer {
@@ -172,7 +172,7 @@ impl std::fmt::Debug for RetrieveProductCatalogTrialOffer {
 }
 impl RetrieveProductCatalogTrialOffer {
     /// Construct a new `RetrieveProductCatalogTrialOffer`.
-    pub fn new(id: impl Into<stripe_product::ProductCatalogTrialOfferId>) -> Self {
+    pub fn new(id: impl Into<stripe_shared::ProductCatalogTrialOfferId>) -> Self {
         Self { id: id.into(), inner: RetrieveProductCatalogTrialOfferBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.
@@ -491,7 +491,7 @@ impl UpdateProductCatalogTrialOfferBuilder {
 #[derive(serde::Serialize)]
 pub struct UpdateProductCatalogTrialOffer {
     inner: UpdateProductCatalogTrialOfferBuilder,
-    id: stripe_product::ProductCatalogTrialOfferId,
+    id: stripe_shared::ProductCatalogTrialOfferId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for UpdateProductCatalogTrialOffer {
@@ -501,7 +501,7 @@ impl std::fmt::Debug for UpdateProductCatalogTrialOffer {
 }
 impl UpdateProductCatalogTrialOffer {
     /// Construct a new `UpdateProductCatalogTrialOffer`.
-    pub fn new(id: impl Into<stripe_product::ProductCatalogTrialOfferId>) -> Self {
+    pub fn new(id: impl Into<stripe_shared::ProductCatalogTrialOfferId>) -> Self {
         Self { id: id.into(), inner: UpdateProductCatalogTrialOfferBuilder::new() }
     }
     /// Whether the trial offer can be used for new purchases.

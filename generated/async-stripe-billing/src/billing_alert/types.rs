@@ -7,7 +7,7 @@ pub struct BillingAlert {
     /// Defines the type of the alert.
     pub alert_type: stripe_billing::BillingAlertAlertType,
     /// Unique identifier for the object.
-    pub id: stripe_billing::BillingAlertId,
+    pub id: stripe_shared::BillingAlertId,
     /// If the object exists in live mode, the value is `true`.
     /// If the object exists in test mode, the value is `false`.
     pub livemode: bool,
@@ -27,7 +27,7 @@ impl std::fmt::Debug for BillingAlert {
 #[doc(hidden)]
 pub struct BillingAlertBuilder {
     alert_type: Option<stripe_billing::BillingAlertAlertType>,
-    id: Option<stripe_billing::BillingAlertId>,
+    id: Option<stripe_shared::BillingAlertId>,
     livemode: Option<bool>,
     status: Option<Option<BillingAlertStatus>>,
     title: Option<String>,
@@ -45,8 +45,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -122,10 +122,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for BillingAlert {
-        type Builder = BillingAlertBuilder;
     }
 
     impl FromValueOpt for BillingAlert {
@@ -238,7 +234,8 @@ impl<'de> serde::Deserialize<'de> for BillingAlertStatus {
     }
 }
 impl stripe_types::Object for BillingAlert {
-    type Id = stripe_billing::BillingAlertId;
+    type Id = stripe_shared::BillingAlertId;
+    const OBJECT_TYPE: Option<&'static str> = Some("billing.alert");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -247,7 +244,7 @@ impl stripe_types::Object for BillingAlert {
         self.id
     }
 }
-stripe_types::def_id!(BillingAlertId);
+impl stripe_types::ExpandsTo<BillingAlert> for stripe_shared::BillingAlertId {}
 #[derive(Clone, Eq, PartialEq)]
 #[non_exhaustive]
 pub enum BillingAlertAlertType {

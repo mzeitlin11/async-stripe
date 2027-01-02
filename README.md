@@ -30,9 +30,8 @@ For comprehensive guides, tutorials, and API documentation, visit:
   performance. Uses `miniserde` for blazing-fast deserialization,
   keeping your binary sizes small and compile times fast.
 
-- **Modular by Design**: The API is split into multiple crates
-  (`stripe-core`, `stripe-billing`, etc.), so you only compile what you
-  need, further reducing bloat.
+- **Modular by Design**: Each resource in the API has its own feature, so
+  you only compile what you need, further reducing bloat.
 
 - **Ergonomic API**: A fluent, builder-style API for constructing
   requests that is easy to use and discover.
@@ -46,13 +45,12 @@ Here's a quick example of how to create a new Stripe Customer.
 
 **1. Add dependencies to your `Cargo.toml`:**
 
-You'll need the main `async-stripe` crate for the client and a resource
-crate for the APIs you want to use (e.g., `stripe-core` for customers).
+Enable a feature for each resource you want to use (e.g., `customer`
+for customers).
 
 ```toml
 [dependencies]
-async-stripe = "=1.0.0-rc.5"
-async-stripe-core = { version = "=1.0.0-rc.5", features = ["customer"] }
+async-stripe = { version = "=1.0.0-rc.5", features = ["customer"] }
 tokio = { version = "1", features = ["full"] }
 ```
 
@@ -63,7 +61,7 @@ creation to sending.
 
 ```rust
 use stripe::Client;
-use stripe_core::customer::CreateCustomer;
+use stripe::customer::CreateCustomer;
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -115,39 +113,19 @@ excessive codegen size and long compile times. To solve this,
   a full `serde` dependency.
 
 If you need to use `serde::Deserialize` on the Stripe response types
-within your own application, you can enable the `deserialize` feature on
-any of the `stripe-*` crates.
+within your own application, you can enable the `deserialize` feature.
 
-### Modular Crate Structure
+### Features Instead of Everything
 
-The Stripe API is extensive. To avoid long compile times and large
-dependencies, `async-stripe` is split into several crates. You only need
-to include the ones corresponding to the API sections you use.
+The Stripe API is extensive. To avoid long compile times, `async-stripe`
+has a feature for each resource, such as `customer` or `payment_intent`,
+and `full` enables all of them. The code for each area of the API is in
+its own crate, like `async-stripe-core`, but `async-stripe` exports
+everything, so you do not need to depend on those directly. They may
+change in any release.
 
-| API Area | Crate Name | Description |
-|----|----|----|
-| **Client** | `async-stripe` | The core client for making requests. **Always required.** |
-| **Core Resources** | `stripe-core` | Customers, Charges, Payment Intents, Refunds, etc. |
-| **Payments** | `stripe-payment` | Payment Methods, Payment Links, Sources. |
-| **Billing & Subscriptions** | `stripe-billing` | Invoices, Subscriptions, Plans, Quotes. |
-| **Stripe Connect** | `stripe-connect` | Accounts, Account Links, Transfers. |
-| **Fraud Detection** | `stripe-fraud` | Radar, Reviews. |
-| **Checkout** | `stripe-checkout` | Checkout Sessions. |
-| **Webhooks** | `stripe-webhook` | Securely receive and deserialize webhook events. |
-| **Products & Pricing** | `stripe-product` | Products, Prices, Coupons, Tax Rates. |
-| **Issuing** | `stripe-issuing` | Card creation and management for Stripe Issuing. |
-| **Terminal** | `stripe-terminal` | In-person payments with Stripe Terminal. |
-| **Treasury** | `stripe-treasury` | Financial accounts and money movement. |
-| **Miscellaneous** | `stripe-misc` | Tax, Identity, Reporting, Sigma, etc. |
-
-> [!NOTE]
-> For a complete, up-to-date mapping of every API object to its crate
-> and feature flag, see the
-> [`crate_info.md`](https://www.google.com/search?q=crate_info.md "null")
-> file in the repository. We are actively working on improving API
-> surface exploration. For now, you can explore the `generated/`
-> directory in the repository to see all available API crates and their
-> respective modules.
+For every resource and its feature, see
+[`crate_info.md`](crate_info.md) in the repository.
 
 ## Usage Guide
 
@@ -164,15 +142,14 @@ feature flag to select your desired async runtime and TLS backend.
 | `async-std-surf` | `async-std` | `surf` | `native-tls` |
 | `blocking` | Sync (uses `tokio` internally) | `hyper` | Depends on active TLS feature |
 
-### 2. Add Resource Crates and Features
+### 2. Enable Resources
 
-For each Stripe resource you want to interact with, add its crate and
-enable the corresponding feature flag. For example, to use `Customer`
-and `Charge` objects:
+Enable the feature for each Stripe resource you want to interact with.
+For example, to use `Customer` and `Charge` objects:
 
 ```toml
 [dependencies]
-stripe-core = { version = "...", features = ["customer", "charge"] }
+async-stripe = { version = "...", features = ["customer", "charge"] }
 ```
 
 ### 3. Pagination
@@ -181,7 +158,7 @@ Listing resources is now more ergonomic. You can call `.paginate()`
 directly on a `List*` request struct to get a stream of results.
 
 ```rust
-use stripe_core::customer::ListCustomer;
+use stripe::customer::ListCustomer;
 use futures_util::TryStreamExt;
 
 async fn run(client: &stripe::Client) -> Result<(), stripe::StripeError> {
@@ -195,21 +172,35 @@ async fn run(client: &stripe::Client) -> Result<(), stripe::StripeError> {
 
 ### 4. Handling Webhooks
 
-Webhook handling is now isolated in the `stripe-webhook` crate and the
-API is much simpler. You can now match directly on the event object
-type.
+Enable the `webhook` feature, along with those of the resources whose
+events you handle. You can then match directly on the event object type.
+See [`webhook_events.md`](webhook_events.md) for the feature that each
+event needs. If the compiler cannot find a variant of `EventObject`, that
+feature is missing. If you only handle webhooks, depend on
+`async-stripe-webhook` instead, which has no HTTP client or requests. Its
+features have the same names, but only resources with events have one.
+
+If you make requests but only receive events for some resources, you can
+depend on both crates to avoid compiling requests that you do not use. Leave
+out the `webhook` feature, and enable every resource whose events you handle
+on `async-stripe-webhook`:
+
+```toml
+async-stripe = { version = "...", features = ["checkout_session"] }
+async-stripe-webhook = { version = "...", features = ["checkout_session", "invoice"] }
+```
+
+Import from `stripe_webhook` instead of `stripe::webhook` in that case. The
+types are the same in both crates.
 
 ```rust
-use stripe_webhook::{Event, EventObject, Webhook};
+use stripe::webhook::{Event, EventObject, Webhook};
 
 fn handle_webhook(payload: &str, sig: &str, secret: &str) {
     let event = Webhook::construct_event(payload, sig, secret).unwrap();
     match event.data.object {
         EventObject::CheckoutSessionCompleted(session) => {
             println!("Received checkout session completed webhook with id: {:?}", session.id);
-        }
-        EventObject::AccountUpdated(account) => {
-            println!("Received account updated webhook for account: {:?}", account.id);
         }
         _ => println!("Unknown event encountered in webhook: {:?}", event.type_),
     }

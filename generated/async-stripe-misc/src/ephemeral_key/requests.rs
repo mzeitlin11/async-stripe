@@ -26,7 +26,7 @@ impl DeleteEphemeralKeyBuilder {
 #[derive(serde::Serialize)]
 pub struct DeleteEphemeralKey {
     inner: DeleteEphemeralKeyBuilder,
-    key: stripe_misc::EphemeralKeyId,
+    key: stripe_shared::EphemeralKeyId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for DeleteEphemeralKey {
@@ -36,7 +36,7 @@ impl std::fmt::Debug for DeleteEphemeralKey {
 }
 impl DeleteEphemeralKey {
     /// Construct a new `DeleteEphemeralKey`.
-    pub fn new(key: impl Into<stripe_misc::EphemeralKeyId>) -> Self {
+    pub fn new(key: impl Into<stripe_shared::EphemeralKeyId>) -> Self {
         Self { key: key.into(), inner: DeleteEphemeralKeyBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.

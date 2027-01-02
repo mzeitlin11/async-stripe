@@ -43,7 +43,7 @@ impl DeletePerson {
 }
 
 impl StripeRequest for DeletePerson {
-    type Output = stripe_shared::DeletedPerson;
+    type Output = stripe_connect::DeletedPerson;
 
     fn build(&self) -> RequestBuilder {
         let account = &self.account;

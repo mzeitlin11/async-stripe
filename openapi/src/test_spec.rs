@@ -88,6 +88,11 @@ impl TestSpec {
         self
     }
 
+    /// Add a request that returns this component.
+    pub fn list(self, name: &str) -> Self {
+        self.request(name, "get", "list", &format!("/v1/{name}"), json!({}), reference(name))
+    }
+
     /// Declare a parameter in the path of a request that was already added.
     pub fn path_param(mut self, path: &str, method: &str, name: &str) -> Self {
         let parameters = &mut self.0["paths"][path][method]["parameters"];
@@ -123,7 +128,7 @@ impl TestSpec {
     /// Generate with one crate for each of the packages `core` and `billing`.
     pub fn try_codegen(&self) -> anyhow::Result<CodeGen> {
         let crates = vec![
-            test_crate("shared", &[], &[]),
+            test_crate("shared", &["error"], &[]),
             test_crate("core", &[], &["core"]),
             test_crate("billing", &[], &["billing"]),
         ];
@@ -138,6 +143,14 @@ impl TestSpec {
 
 pub fn reference(component: &str) -> Value {
     json!({ "$ref": format!("#/components/schemas/{component}") })
+}
+
+/// An ID that can be expanded to this component.
+pub fn expandable(component: &str) -> Value {
+    json!({
+        "anyOf": [string(), reference(component)],
+        "x-expansionResources": { "oneOf": [reference(component)] },
+    })
 }
 
 pub fn string() -> Value {
@@ -169,6 +182,10 @@ pub fn component(api: &StripeApi, name: &str) -> ComponentId {
 
 pub fn model_of(api: &StripeApi, name: &str) -> ItemId {
     api.component(component(api, name)).model
+}
+
+pub fn id_of(api: &StripeApi, name: &str) -> ItemId {
+    api.component(component(api, name)).id_type
 }
 
 /// The parameters of a component's only request with this name.

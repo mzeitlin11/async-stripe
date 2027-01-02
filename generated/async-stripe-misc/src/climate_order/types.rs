@@ -35,7 +35,7 @@ pub struct ClimateOrder {
     /// If the year is in the past, the order is a spot purchase and will be delivered within 30 days of purchase.
     pub expected_delivery_year: i64,
     /// Unique identifier for the object.
-    pub id: stripe_misc::ClimateOrderId,
+    pub id: stripe_shared::ClimateOrderId,
     /// Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.
     pub livemode: bool,
     /// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object.
@@ -44,7 +44,7 @@ pub struct ClimateOrder {
     /// Quantity of carbon removal that is included in this order.
     pub metric_tons: String,
     /// Unique ID for the Climate `Product` this order is purchasing.
-    pub product: stripe_types::Expandable<stripe_misc::ClimateProduct>,
+    pub product: stripe_types::Expandable<stripe_shared::ClimateProductId>,
     /// Time at which the order's product was substituted for a different product.
     /// Measured in seconds since the Unix epoch.
     pub product_substituted_at: Option<stripe_types::Timestamp>,
@@ -73,11 +73,11 @@ pub struct ClimateOrderBuilder {
     delivered_at: Option<Option<stripe_types::Timestamp>>,
     delivery_details: Option<Vec<stripe_misc::ClimateRemovalsOrderDeliveries>>,
     expected_delivery_year: Option<i64>,
-    id: Option<stripe_misc::ClimateOrderId>,
+    id: Option<stripe_shared::ClimateOrderId>,
     livemode: Option<bool>,
     metadata: Option<std::collections::HashMap<String, String>>,
     metric_tons: Option<String>,
-    product: Option<stripe_types::Expandable<stripe_misc::ClimateProduct>>,
+    product: Option<stripe_types::Expandable<stripe_shared::ClimateProductId>>,
     product_substituted_at: Option<Option<stripe_types::Timestamp>>,
     status: Option<ClimateOrderStatus>,
 }
@@ -93,8 +93,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -237,10 +237,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for ClimateOrder {
-        type Builder = ClimateOrderBuilder;
     }
 
     impl FromValueOpt for ClimateOrder {
@@ -465,7 +461,8 @@ impl<'de> serde::Deserialize<'de> for ClimateOrderStatus {
     }
 }
 impl stripe_types::Object for ClimateOrder {
-    type Id = stripe_misc::ClimateOrderId;
+    type Id = stripe_shared::ClimateOrderId;
+    const OBJECT_TYPE: Option<&'static str> = Some("climate.order");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -474,4 +471,4 @@ impl stripe_types::Object for ClimateOrder {
         self.id
     }
 }
-stripe_types::def_id!(ClimateOrderId);
+impl stripe_types::ExpandsTo<ClimateOrder> for stripe_shared::ClimateOrderId {}

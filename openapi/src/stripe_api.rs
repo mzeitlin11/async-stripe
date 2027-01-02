@@ -18,8 +18,12 @@ index_id! {
 pub enum Type {
     Scalar(Scalar),
     Item(ItemId),
-    /// Either the ID of a component or the component itself.
-    Expandable(ItemId),
+    /// Either an ID or the component it belongs to. Refers to the type of the ID.
+    Expandable {
+        id_type: ItemId,
+        /// Whether the object can be one that was deleted.
+        maybe_deleted: bool,
+    },
     List(Box<Type>),
     /// Stripe's own list objects, which carry pagination details.
     Page(PageKind, Box<Type>),
@@ -71,11 +75,23 @@ impl Type {
         }
     }
 
+    /// Whether this contains objects that may have been deleted.
+    pub fn maybe_deleted(&self) -> bool {
+        match self {
+            Self::Expandable { maybe_deleted, .. } => *maybe_deleted,
+            Self::Scalar(_) | Self::Item(_) => false,
+            Self::List(inner)
+            | Self::Page(_, inner)
+            | Self::Map(_, inner)
+            | Self::Nullable(inner) => inner.maybe_deleted(),
+        }
+    }
+
     /// The item this type refers to. A type never refers to more than one.
     pub fn item(&self) -> Option<ItemId> {
         match self {
             Self::Scalar(_) => None,
-            Self::Item(item) | Self::Expandable(item) => Some(*item),
+            Self::Item(item) | Self::Expandable { id_type: item, .. } => Some(*item),
             Self::List(inner)
             | Self::Page(_, inner)
             | Self::Map(_, inner)

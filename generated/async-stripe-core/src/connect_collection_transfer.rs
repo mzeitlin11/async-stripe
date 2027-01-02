@@ -1,0 +1,153 @@
+#[derive(Clone)]
+#[cfg_attr(not(feature = "redact-generated-debug"), derive(Debug))]
+#[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
+pub struct ConnectCollectionTransfer {
+    /// Amount transferred, in cents (or local equivalent).
+    pub amount: i64,
+    /// Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase.
+    /// Must be a [supported currency](https://stripe.com/docs/currencies).
+    pub currency: stripe_types::Currency,
+    /// ID of the account that funds are being collected for.
+    pub destination: stripe_types::Expandable<stripe_shared::AccountId>,
+    /// Unique identifier for the object.
+    pub id: stripe_shared::ConnectCollectionTransferId,
+    /// If the object exists in live mode, the value is `true`.
+    /// If the object exists in test mode, the value is `false`.
+    pub livemode: bool,
+}
+#[cfg(feature = "redact-generated-debug")]
+impl std::fmt::Debug for ConnectCollectionTransfer {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.debug_struct("ConnectCollectionTransfer").finish_non_exhaustive()
+    }
+}
+#[doc(hidden)]
+pub struct ConnectCollectionTransferBuilder {
+    amount: Option<i64>,
+    currency: Option<stripe_types::Currency>,
+    destination: Option<stripe_types::Expandable<stripe_shared::AccountId>>,
+    id: Option<stripe_shared::ConnectCollectionTransferId>,
+    livemode: Option<bool>,
+}
+
+#[allow(
+    unused_variables,
+    irrefutable_let_patterns,
+    clippy::let_unit_value,
+    clippy::match_single_binding,
+    clippy::single_match
+)]
+const _: () = {
+    use miniserde::de::{Map, Visitor};
+    use miniserde::json::Value;
+    use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
+    use stripe_types::miniserde_helpers::FromValueOpt;
+
+    make_place!(Place);
+
+    impl Deserialize for ConnectCollectionTransfer {
+        fn begin(out: &mut Option<Self>) -> &mut dyn Visitor {
+            Place::new(out)
+        }
+    }
+
+    struct Builder<'a> {
+        out: &'a mut Option<ConnectCollectionTransfer>,
+        builder: ConnectCollectionTransferBuilder,
+    }
+
+    impl Visitor for Place<ConnectCollectionTransfer> {
+        fn map(&mut self) -> Result<Box<dyn Map + '_>> {
+            Ok(Box::new(Builder {
+                out: &mut self.out,
+                builder: ConnectCollectionTransferBuilder::deser_default(),
+            }))
+        }
+    }
+
+    impl MapBuilder for ConnectCollectionTransferBuilder {
+        type Out = ConnectCollectionTransfer;
+        fn key(&mut self, k: &str) -> Result<&mut dyn Visitor> {
+            Ok(match k {
+                "amount" => Deserialize::begin(&mut self.amount),
+                "currency" => Deserialize::begin(&mut self.currency),
+                "destination" => Deserialize::begin(&mut self.destination),
+                "id" => Deserialize::begin(&mut self.id),
+                "livemode" => Deserialize::begin(&mut self.livemode),
+                _ => <dyn Visitor>::ignore(),
+            })
+        }
+
+        fn deser_default() -> Self {
+            Self { amount: None, currency: None, destination: None, id: None, livemode: None }
+        }
+
+        fn take_out(&mut self) -> Option<Self::Out> {
+            match core::mem::replace(self, Self::deser_default()) {
+                Self {
+                    amount: Some(amount),
+                    currency: Some(currency),
+                    destination: Some(destination),
+                    id: Some(id),
+                    livemode: Some(livemode),
+                } => Some(Self::Out { amount, currency, destination, id, livemode }),
+                builder => {
+                    *self = builder;
+                    None
+                }
+            }
+        }
+    }
+
+    impl Map for Builder<'_> {
+        fn key(&mut self, k: &str) -> Result<&mut dyn Visitor> {
+            self.builder.key(k)
+        }
+
+        fn finish(&mut self) -> Result<()> {
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
+            Ok(())
+        }
+    }
+
+    impl FromValueOpt for ConnectCollectionTransfer {
+        fn from_value(v: Value) -> Option<Self> {
+            stripe_types::miniserde_helpers::from_value_via_deserialize(v)
+        }
+    }
+};
+#[cfg(feature = "serialize")]
+impl serde::Serialize for ConnectCollectionTransfer {
+    fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeStruct;
+        let mut s = s.serialize_struct("ConnectCollectionTransfer", 6)?;
+        s.serialize_field("amount", &self.amount)?;
+        s.serialize_field("currency", &self.currency)?;
+        s.serialize_field("destination", &self.destination)?;
+        s.serialize_field("id", &self.id)?;
+        s.serialize_field("livemode", &self.livemode)?;
+
+        s.serialize_field("object", "connect_collection_transfer")?;
+        s.end()
+    }
+}
+impl stripe_types::Object for ConnectCollectionTransfer {
+    type Id = stripe_shared::ConnectCollectionTransferId;
+    const OBJECT_TYPE: Option<&'static str> = Some("connect_collection_transfer");
+    fn id(&self) -> &Self::Id {
+        &self.id
+    }
+
+    fn into_id(self) -> Self::Id {
+        self.id
+    }
+}
+impl stripe_types::ExpandsTo<ConnectCollectionTransfer>
+    for stripe_shared::BalanceTransactionSourceId
+{
+}
+impl stripe_types::ExpandsTo<ConnectCollectionTransfer>
+    for stripe_shared::ConnectCollectionTransferId
+{
+}

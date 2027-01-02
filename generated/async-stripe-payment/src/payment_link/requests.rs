@@ -101,13 +101,13 @@ impl ListPaymentLink {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_shared::PaymentLink>> {
+    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_payment::PaymentLink>> {
         stripe_client_core::ListPaginator::new_list("/payment_links", &self.inner)
     }
 }
 
 impl StripeRequest for ListPaymentLink {
-    type Output = stripe_types::List<stripe_shared::PaymentLink>;
+    type Output = stripe_types::List<stripe_payment::PaymentLink>;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Get, "/payment_links").query(&self.inner)
@@ -175,7 +175,7 @@ impl RetrievePaymentLink {
 }
 
 impl StripeRequest for RetrievePaymentLink {
-    type Output = stripe_shared::PaymentLink;
+    type Output = stripe_payment::PaymentLink;
 
     fn build(&self) -> RequestBuilder {
         let payment_link = &self.payment_link;
@@ -307,7 +307,7 @@ struct CreatePaymentLinkBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     automatic_tax: Option<CreatePaymentLinkAutomaticTax>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    billing_address_collection: Option<stripe_shared::PaymentLinkBillingAddressCollection>,
+    billing_address_collection: Option<stripe_payment::PaymentLinkBillingAddressCollection>,
     #[serde(skip_serializing_if = "Option::is_none")]
     consent_collection: Option<CreatePaymentLinkConsentCollection>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -342,7 +342,7 @@ struct CreatePaymentLinkBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     payment_method_options: Option<CreatePaymentLinkPaymentMethodOptions>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    payment_method_types: Option<Vec<stripe_shared::PaymentLinkPaymentMethodTypes>>,
+    payment_method_types: Option<Vec<stripe_payment::PaymentLinkPaymentMethodTypes>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     phone_number_collection: Option<PhoneNumberCollectionParams>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -352,7 +352,7 @@ struct CreatePaymentLinkBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     shipping_options: Option<Vec<ShippingOptionParams>>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    submit_type: Option<stripe_shared::PaymentLinkSubmitType>,
+    submit_type: Option<stripe_payment::PaymentLinkSubmitType>,
     #[serde(skip_serializing_if = "Option::is_none")]
     subscription_data: Option<CreatePaymentLinkSubscriptionData>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -3728,7 +3728,7 @@ impl CreatePaymentLink {
     /// Configuration for collecting the customer's billing address. Defaults to `auto`.
     pub fn billing_address_collection(
         mut self,
-        billing_address_collection: impl Into<stripe_shared::PaymentLinkBillingAddressCollection>,
+        billing_address_collection: impl Into<stripe_payment::PaymentLinkBillingAddressCollection>,
     ) -> Self {
         self.inner.billing_address_collection = Some(billing_address_collection.into());
         self
@@ -3860,7 +3860,7 @@ impl CreatePaymentLink {
     /// If no value is passed, Stripe will dynamically show relevant payment methods from your [payment method settings](https://dashboard.stripe.com/settings/payment_methods) (20+ payment methods [supported](https://docs.stripe.com/payments/payment-methods/integration-options#payment-method-product-support)).
     pub fn payment_method_types(
         mut self,
-        payment_method_types: impl Into<Vec<stripe_shared::PaymentLinkPaymentMethodTypes>>,
+        payment_method_types: impl Into<Vec<stripe_payment::PaymentLinkPaymentMethodTypes>>,
     ) -> Self {
         self.inner.payment_method_types = Some(payment_method_types.into());
         self
@@ -3900,7 +3900,7 @@ impl CreatePaymentLink {
     /// Changing this value will also affect the hostname in the [url](https://docs.stripe.com/api/payment_links/payment_links/object#url) property (example: `donate.stripe.com`).
     pub fn submit_type(
         mut self,
-        submit_type: impl Into<stripe_shared::PaymentLinkSubmitType>,
+        submit_type: impl Into<stripe_payment::PaymentLinkSubmitType>,
     ) -> Self {
         self.inner.submit_type = Some(submit_type.into());
         self
@@ -3950,7 +3950,7 @@ impl CreatePaymentLink {
 }
 
 impl StripeRequest for CreatePaymentLink {
-    type Output = stripe_shared::PaymentLink;
+    type Output = stripe_payment::PaymentLink;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Post, "/payment_links").form(&self.inner)
@@ -3973,7 +3973,7 @@ struct UpdatePaymentLinkBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     automatic_tax: Option<UpdatePaymentLinkAutomaticTax>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    billing_address_collection: Option<stripe_shared::PaymentLinkBillingAddressCollection>,
+    billing_address_collection: Option<stripe_payment::PaymentLinkBillingAddressCollection>,
     #[serde(skip_serializing_if = "Option::is_none")]
     consent_collection: Option<UpdatePaymentLinkConsentCollection>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -4005,7 +4005,7 @@ struct UpdatePaymentLinkBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     payment_method_options: Option<UpdatePaymentLinkPaymentMethodOptions>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    payment_method_types: Option<Vec<stripe_shared::PaymentLinkPaymentMethodTypes>>,
+    payment_method_types: Option<Vec<stripe_payment::PaymentLinkPaymentMethodTypes>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     phone_number_collection: Option<PhoneNumberCollectionParams>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -4015,7 +4015,7 @@ struct UpdatePaymentLinkBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     shipping_options: Option<Vec<ShippingOptionParams>>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    submit_type: Option<stripe_shared::PaymentLinkSubmitType>,
+    submit_type: Option<stripe_payment::PaymentLinkSubmitType>,
     #[serde(skip_serializing_if = "Option::is_none")]
     subscription_data: Option<UpdatePaymentLinkSubscriptionData>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -7045,7 +7045,7 @@ impl UpdatePaymentLink {
     /// Configuration for collecting the customer's billing address. Defaults to `auto`.
     pub fn billing_address_collection(
         mut self,
-        billing_address_collection: impl Into<stripe_shared::PaymentLinkBillingAddressCollection>,
+        billing_address_collection: impl Into<stripe_payment::PaymentLinkBillingAddressCollection>,
     ) -> Self {
         self.inner.billing_address_collection = Some(billing_address_collection.into());
         self
@@ -7170,7 +7170,7 @@ impl UpdatePaymentLink {
     /// Pass an empty string to enable dynamic payment methods that use your [payment method settings](https://dashboard.stripe.com/settings/payment_methods).
     pub fn payment_method_types(
         mut self,
-        payment_method_types: impl Into<Vec<stripe_shared::PaymentLinkPaymentMethodTypes>>,
+        payment_method_types: impl Into<Vec<stripe_payment::PaymentLinkPaymentMethodTypes>>,
     ) -> Self {
         self.inner.payment_method_types = Some(payment_method_types.into());
         self
@@ -7210,7 +7210,7 @@ impl UpdatePaymentLink {
     /// Changing this value will also affect the hostname in the [url](https://docs.stripe.com/api/payment_links/payment_links/object#url) property (example: `donate.stripe.com`).
     pub fn submit_type(
         mut self,
-        submit_type: impl Into<stripe_shared::PaymentLinkSubmitType>,
+        submit_type: impl Into<stripe_payment::PaymentLinkSubmitType>,
     ) -> Self {
         self.inner.submit_type = Some(submit_type.into());
         self
@@ -7260,7 +7260,7 @@ impl UpdatePaymentLink {
 }
 
 impl StripeRequest for UpdatePaymentLink {
-    type Output = stripe_shared::PaymentLink;
+    type Output = stripe_payment::PaymentLink;
 
     fn build(&self) -> RequestBuilder {
         let payment_link = &self.payment_link;

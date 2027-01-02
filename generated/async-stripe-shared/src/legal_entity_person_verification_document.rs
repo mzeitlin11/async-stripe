@@ -4,7 +4,7 @@
 #[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
 pub struct LegalEntityPersonVerificationDocument {
     /// The back of an ID returned by a [file upload](https://docs.stripe.com/api#create_file) with a `purpose` value of `identity_document`.
-    pub back: Option<stripe_types::Expandable<stripe_shared::File>>,
+    pub back: Option<stripe_types::Expandable<stripe_shared::FileId>>,
     /// A user-displayable string describing the verification state of this document.
     /// For example, if a document is uploaded and the picture is too fuzzy, this may say "Identity document is too unclear to read".
     pub details: Option<String>,
@@ -12,7 +12,7 @@ pub struct LegalEntityPersonVerificationDocument {
     /// A machine-readable code specifying the verification state for this document.
     pub details_code: Option<String>,
     /// The front of an ID returned by a [file upload](https://docs.stripe.com/api#create_file) with a `purpose` value of `identity_document`.
-    pub front: Option<stripe_types::Expandable<stripe_shared::File>>,
+    pub front: Option<stripe_types::Expandable<stripe_shared::FileId>>,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for LegalEntityPersonVerificationDocument {
@@ -22,10 +22,10 @@ impl std::fmt::Debug for LegalEntityPersonVerificationDocument {
 }
 #[doc(hidden)]
 pub struct LegalEntityPersonVerificationDocumentBuilder {
-    back: Option<Option<stripe_types::Expandable<stripe_shared::File>>>,
+    back: Option<Option<stripe_types::Expandable<stripe_shared::FileId>>>,
     details: Option<Option<String>>,
     details_code: Option<Option<String>>,
-    front: Option<Option<stripe_types::Expandable<stripe_shared::File>>>,
+    front: Option<Option<stripe_types::Expandable<stripe_shared::FileId>>>,
 }
 
 #[allow(
@@ -39,8 +39,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -110,10 +110,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for LegalEntityPersonVerificationDocument {
-        type Builder = LegalEntityPersonVerificationDocumentBuilder;
     }
 
     impl FromValueOpt for LegalEntityPersonVerificationDocument {

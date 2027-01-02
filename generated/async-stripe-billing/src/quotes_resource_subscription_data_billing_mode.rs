@@ -4,7 +4,7 @@
 #[cfg_attr(feature = "serialize", derive(serde::Serialize))]
 #[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
 pub struct QuotesResourceSubscriptionDataBillingMode {
-    pub flexible: Option<stripe_shared::SubscriptionsResourceBillingModeFlexible>,
+    pub flexible: Option<stripe_billing::SubscriptionsResourceBillingModeFlexible>,
     /// Controls how prorations and invoices for subscriptions are calculated and orchestrated.
     #[cfg_attr(any(feature = "deserialize", feature = "serialize"), serde(rename = "type"))]
     pub type_: QuotesResourceSubscriptionDataBillingModeType,
@@ -17,7 +17,7 @@ impl std::fmt::Debug for QuotesResourceSubscriptionDataBillingMode {
 }
 #[doc(hidden)]
 pub struct QuotesResourceSubscriptionDataBillingModeBuilder {
-    flexible: Option<Option<stripe_shared::SubscriptionsResourceBillingModeFlexible>>,
+    flexible: Option<Option<stripe_billing::SubscriptionsResourceBillingModeFlexible>>,
     type_: Option<QuotesResourceSubscriptionDataBillingModeType>,
 }
 
@@ -32,8 +32,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -93,10 +93,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for QuotesResourceSubscriptionDataBillingMode {
-        type Builder = QuotesResourceSubscriptionDataBillingModeBuilder;
     }
 
     impl FromValueOpt for QuotesResourceSubscriptionDataBillingMode {

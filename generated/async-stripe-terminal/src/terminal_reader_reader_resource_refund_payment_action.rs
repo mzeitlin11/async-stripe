@@ -7,16 +7,16 @@ pub struct TerminalReaderReaderResourceRefundPaymentAction {
     /// The amount being refunded.
     pub amount: Option<i64>,
     /// Charge that is being refunded.
-    pub charge: Option<stripe_types::Expandable<stripe_shared::Charge>>,
+    pub charge: Option<stripe_types::Expandable<stripe_shared::ChargeId>>,
     /// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object.
     /// This can be useful for storing additional information about the object in a structured format.
     pub metadata: Option<std::collections::HashMap<String, String>>,
     /// Payment intent that is being refunded.
-    pub payment_intent: Option<stripe_types::Expandable<stripe_shared::PaymentIntent>>,
+    pub payment_intent: Option<stripe_types::Expandable<stripe_shared::PaymentIntentId>>,
     /// The reason for the refund.
     pub reason: Option<TerminalReaderReaderResourceRefundPaymentActionReason>,
     /// Unique identifier for the refund object.
-    pub refund: Option<stripe_types::Expandable<stripe_shared::Refund>>,
+    pub refund: Option<stripe_types::Expandable<stripe_shared::RefundId>>,
     /// Boolean indicating whether the application fee should be refunded when refunding this charge.
     /// If a full charge refund is given, the full application fee will be refunded.
     /// Otherwise, the application fee will be refunded in an amount proportional to the amount of the charge refunded.
@@ -38,11 +38,11 @@ impl std::fmt::Debug for TerminalReaderReaderResourceRefundPaymentAction {
 #[doc(hidden)]
 pub struct TerminalReaderReaderResourceRefundPaymentActionBuilder {
     amount: Option<Option<i64>>,
-    charge: Option<Option<stripe_types::Expandable<stripe_shared::Charge>>>,
+    charge: Option<Option<stripe_types::Expandable<stripe_shared::ChargeId>>>,
     metadata: Option<Option<std::collections::HashMap<String, String>>>,
-    payment_intent: Option<Option<stripe_types::Expandable<stripe_shared::PaymentIntent>>>,
+    payment_intent: Option<Option<stripe_types::Expandable<stripe_shared::PaymentIntentId>>>,
     reason: Option<Option<TerminalReaderReaderResourceRefundPaymentActionReason>>,
-    refund: Option<Option<stripe_types::Expandable<stripe_shared::Refund>>>,
+    refund: Option<Option<stripe_types::Expandable<stripe_shared::RefundId>>>,
     refund_application_fee: Option<Option<bool>>,
     refund_payment_config:
         Option<Option<stripe_terminal::TerminalReaderReaderResourceRefundPaymentConfig>>,
@@ -60,8 +60,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -156,10 +156,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for TerminalReaderReaderResourceRefundPaymentAction {
-        type Builder = TerminalReaderReaderResourceRefundPaymentActionBuilder;
     }
 
     impl FromValueOpt for TerminalReaderReaderResourceRefundPaymentAction {

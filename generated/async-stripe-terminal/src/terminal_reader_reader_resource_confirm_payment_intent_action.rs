@@ -6,7 +6,7 @@
 pub struct TerminalReaderReaderResourceConfirmPaymentIntentAction {
     pub confirm_config: Option<stripe_terminal::TerminalReaderReaderResourceConfirmConfig>,
     /// Most recent PaymentIntent processed by the reader.
-    pub payment_intent: stripe_types::Expandable<stripe_shared::PaymentIntent>,
+    pub payment_intent: stripe_types::Expandable<stripe_shared::PaymentIntentId>,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for TerminalReaderReaderResourceConfirmPaymentIntentAction {
@@ -18,7 +18,7 @@ impl std::fmt::Debug for TerminalReaderReaderResourceConfirmPaymentIntentAction 
 #[doc(hidden)]
 pub struct TerminalReaderReaderResourceConfirmPaymentIntentActionBuilder {
     confirm_config: Option<Option<stripe_terminal::TerminalReaderReaderResourceConfirmConfig>>,
-    payment_intent: Option<stripe_types::Expandable<stripe_shared::PaymentIntent>>,
+    payment_intent: Option<stripe_types::Expandable<stripe_shared::PaymentIntentId>>,
 }
 
 #[allow(
@@ -32,8 +32,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -95,10 +95,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for TerminalReaderReaderResourceConfirmPaymentIntentAction {
-        type Builder = TerminalReaderReaderResourceConfirmPaymentIntentActionBuilder;
     }
 
     impl FromValueOpt for TerminalReaderReaderResourceConfirmPaymentIntentAction {

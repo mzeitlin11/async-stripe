@@ -27,10 +27,10 @@ struct ListIssuingCardBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     starting_after: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    status: Option<stripe_shared::IssuingCardStatus>,
+    status: Option<stripe_issuing::IssuingCardStatus>,
     #[serde(rename = "type")]
     #[serde(skip_serializing_if = "Option::is_none")]
-    type_: Option<stripe_shared::IssuingCardType>,
+    type_: Option<stripe_issuing::IssuingCardType>,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for ListIssuingCardBuilder {
@@ -130,12 +130,12 @@ impl ListIssuingCard {
         self
     }
     /// Only return cards that have the given status. One of `active`, `inactive`, or `canceled`.
-    pub fn status(mut self, status: impl Into<stripe_shared::IssuingCardStatus>) -> Self {
+    pub fn status(mut self, status: impl Into<stripe_issuing::IssuingCardStatus>) -> Self {
         self.inner.status = Some(status.into());
         self
     }
     /// Only return cards that have the given type. One of `virtual` or `physical`.
-    pub fn type_(mut self, type_: impl Into<stripe_shared::IssuingCardType>) -> Self {
+    pub fn type_(mut self, type_: impl Into<stripe_issuing::IssuingCardType>) -> Self {
         self.inner.type_ = Some(type_.into());
         self
     }
@@ -164,13 +164,13 @@ impl ListIssuingCard {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_shared::IssuingCard>> {
+    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_issuing::IssuingCard>> {
         stripe_client_core::ListPaginator::new_list("/issuing/cards", &self.inner)
     }
 }
 
 impl StripeRequest for ListIssuingCard {
-    type Output = stripe_types::List<stripe_shared::IssuingCard>;
+    type Output = stripe_types::List<stripe_issuing::IssuingCard>;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Get, "/issuing/cards").query(&self.inner)
@@ -238,7 +238,7 @@ impl RetrieveIssuingCard {
 }
 
 impl StripeRequest for RetrieveIssuingCard {
-    type Output = stripe_shared::IssuingCard;
+    type Output = stripe_issuing::IssuingCard;
 
     fn build(&self) -> RequestBuilder {
         let card = &self.card;
@@ -281,7 +281,7 @@ struct CreateIssuingCardBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     status: Option<CreateIssuingCardStatus>,
     #[serde(rename = "type")]
-    type_: stripe_shared::IssuingCardType,
+    type_: stripe_issuing::IssuingCardType,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for CreateIssuingCardBuilder {
@@ -292,7 +292,7 @@ impl std::fmt::Debug for CreateIssuingCardBuilder {
 impl CreateIssuingCardBuilder {
     fn new(
         currency: impl Into<stripe_types::Currency>,
-        type_: impl Into<stripe_shared::IssuingCardType>,
+        type_: impl Into<stripe_issuing::IssuingCardType>,
     ) -> Self {
         Self {
             cardholder: None,
@@ -4292,7 +4292,7 @@ impl CreateIssuingCard {
     /// Construct a new `CreateIssuingCard`.
     pub fn new(
         currency: impl Into<stripe_types::Currency>,
-        type_: impl Into<stripe_shared::IssuingCardType>,
+        type_: impl Into<stripe_issuing::IssuingCardType>,
     ) -> Self {
         Self { inner: CreateIssuingCardBuilder::new(currency.into(), type_.into()) }
     }
@@ -4411,7 +4411,7 @@ impl CreateIssuingCard {
 }
 
 impl StripeRequest for CreateIssuingCard {
-    type Output = stripe_shared::IssuingCard;
+    type Output = stripe_issuing::IssuingCard;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Post, "/issuing/cards").form(&self.inner)
@@ -4438,7 +4438,7 @@ struct UpdateIssuingCardBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     spending_controls: Option<UpdateIssuingCardSpendingControls>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    status: Option<stripe_shared::IssuingCardStatus>,
+    status: Option<stripe_issuing::IssuingCardStatus>,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for UpdateIssuingCardBuilder {
@@ -8382,7 +8382,7 @@ impl UpdateIssuingCard {
     /// May be blocked from activating cards depending on past-due Cardholder requirements.
     /// Defaults to `inactive`.
     /// If this card is being canceled because it was lost or stolen, this information should be provided as `cancellation_reason`.
-    pub fn status(mut self, status: impl Into<stripe_shared::IssuingCardStatus>) -> Self {
+    pub fn status(mut self, status: impl Into<stripe_issuing::IssuingCardStatus>) -> Self {
         self.inner.status = Some(status.into());
         self
     }
@@ -8406,7 +8406,7 @@ impl UpdateIssuingCard {
 }
 
 impl StripeRequest for UpdateIssuingCard {
-    type Output = stripe_shared::IssuingCard;
+    type Output = stripe_issuing::IssuingCard;
 
     fn build(&self) -> RequestBuilder {
         let card = &self.card;
@@ -8475,7 +8475,7 @@ impl DeliverCardIssuingCard {
 }
 
 impl StripeRequest for DeliverCardIssuingCard {
-    type Output = stripe_shared::IssuingCard;
+    type Output = stripe_issuing::IssuingCard;
 
     fn build(&self) -> RequestBuilder {
         let card = &self.card;
@@ -8548,7 +8548,7 @@ impl FailCardIssuingCard {
 }
 
 impl StripeRequest for FailCardIssuingCard {
-    type Output = stripe_shared::IssuingCard;
+    type Output = stripe_issuing::IssuingCard;
 
     fn build(&self) -> RequestBuilder {
         let card = &self.card;
@@ -8621,7 +8621,7 @@ impl ReturnCardIssuingCard {
 }
 
 impl StripeRequest for ReturnCardIssuingCard {
-    type Output = stripe_shared::IssuingCard;
+    type Output = stripe_issuing::IssuingCard;
 
     fn build(&self) -> RequestBuilder {
         let card = &self.card;
@@ -8694,7 +8694,7 @@ impl ShipCardIssuingCard {
 }
 
 impl StripeRequest for ShipCardIssuingCard {
-    type Output = stripe_shared::IssuingCard;
+    type Output = stripe_issuing::IssuingCard;
 
     fn build(&self) -> RequestBuilder {
         let card = &self.card;
@@ -8768,7 +8768,7 @@ impl SubmitCardIssuingCard {
 }
 
 impl StripeRequest for SubmitCardIssuingCard {
-    type Output = stripe_shared::IssuingCard;
+    type Output = stripe_issuing::IssuingCard;
 
     fn build(&self) -> RequestBuilder {
         let card = &self.card;

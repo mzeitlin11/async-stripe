@@ -1,0 +1,185 @@
+#[derive(Clone, Eq, PartialEq)]
+#[cfg_attr(not(feature = "redact-generated-debug"), derive(Debug))]
+#[cfg_attr(feature = "serialize", derive(serde::Serialize))]
+#[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
+pub struct SetupIntentPaymentMethodOptions {
+    pub acss_debit: Option<stripe_core::SetupIntentPaymentMethodOptionsAcssDebit>,
+    pub amazon_pay: Option<stripe_core::SetupIntentPaymentMethodOptionsAmazonPay>,
+    pub bacs_debit: Option<stripe_core::SetupIntentPaymentMethodOptionsBacsDebit>,
+    pub bizum: Option<stripe_core::SetupIntentPaymentMethodOptionsBizum>,
+    pub blik: Option<stripe_core::SetupIntentPaymentMethodOptionsBlik>,
+    pub card: Option<stripe_core::SetupIntentPaymentMethodOptionsCard>,
+    pub card_present: Option<stripe_core::SetupIntentPaymentMethodOptionsCardPresent>,
+    pub klarna: Option<stripe_core::SetupIntentPaymentMethodOptionsKlarna>,
+    pub link: Option<stripe_core::SetupIntentPaymentMethodOptionsLink>,
+    pub paypal: Option<stripe_core::SetupIntentPaymentMethodOptionsPaypal>,
+    pub payto: Option<stripe_core::SetupIntentPaymentMethodOptionsPayto>,
+    pub pix: Option<stripe_core::SetupIntentPaymentMethodOptionsPix>,
+    pub sepa_debit: Option<stripe_core::SetupIntentPaymentMethodOptionsSepaDebit>,
+    pub upi: Option<stripe_core::SetupIntentPaymentMethodOptionsUpi>,
+    pub us_bank_account: Option<stripe_core::SetupIntentPaymentMethodOptionsUsBankAccount>,
+}
+#[cfg(feature = "redact-generated-debug")]
+impl std::fmt::Debug for SetupIntentPaymentMethodOptions {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.debug_struct("SetupIntentPaymentMethodOptions").finish_non_exhaustive()
+    }
+}
+#[doc(hidden)]
+pub struct SetupIntentPaymentMethodOptionsBuilder {
+    acss_debit: Option<Option<stripe_core::SetupIntentPaymentMethodOptionsAcssDebit>>,
+    amazon_pay: Option<Option<stripe_core::SetupIntentPaymentMethodOptionsAmazonPay>>,
+    bacs_debit: Option<Option<stripe_core::SetupIntentPaymentMethodOptionsBacsDebit>>,
+    bizum: Option<Option<stripe_core::SetupIntentPaymentMethodOptionsBizum>>,
+    blik: Option<Option<stripe_core::SetupIntentPaymentMethodOptionsBlik>>,
+    card: Option<Option<stripe_core::SetupIntentPaymentMethodOptionsCard>>,
+    card_present: Option<Option<stripe_core::SetupIntentPaymentMethodOptionsCardPresent>>,
+    klarna: Option<Option<stripe_core::SetupIntentPaymentMethodOptionsKlarna>>,
+    link: Option<Option<stripe_core::SetupIntentPaymentMethodOptionsLink>>,
+    paypal: Option<Option<stripe_core::SetupIntentPaymentMethodOptionsPaypal>>,
+    payto: Option<Option<stripe_core::SetupIntentPaymentMethodOptionsPayto>>,
+    pix: Option<Option<stripe_core::SetupIntentPaymentMethodOptionsPix>>,
+    sepa_debit: Option<Option<stripe_core::SetupIntentPaymentMethodOptionsSepaDebit>>,
+    upi: Option<Option<stripe_core::SetupIntentPaymentMethodOptionsUpi>>,
+    us_bank_account: Option<Option<stripe_core::SetupIntentPaymentMethodOptionsUsBankAccount>>,
+}
+
+#[allow(
+    unused_variables,
+    irrefutable_let_patterns,
+    clippy::let_unit_value,
+    clippy::match_single_binding,
+    clippy::single_match
+)]
+const _: () = {
+    use miniserde::de::{Map, Visitor};
+    use miniserde::json::Value;
+    use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
+    use stripe_types::miniserde_helpers::FromValueOpt;
+
+    make_place!(Place);
+
+    impl Deserialize for SetupIntentPaymentMethodOptions {
+        fn begin(out: &mut Option<Self>) -> &mut dyn Visitor {
+            Place::new(out)
+        }
+    }
+
+    struct Builder<'a> {
+        out: &'a mut Option<SetupIntentPaymentMethodOptions>,
+        builder: SetupIntentPaymentMethodOptionsBuilder,
+    }
+
+    impl Visitor for Place<SetupIntentPaymentMethodOptions> {
+        fn map(&mut self) -> Result<Box<dyn Map + '_>> {
+            Ok(Box::new(Builder {
+                out: &mut self.out,
+                builder: SetupIntentPaymentMethodOptionsBuilder::deser_default(),
+            }))
+        }
+    }
+
+    impl MapBuilder for SetupIntentPaymentMethodOptionsBuilder {
+        type Out = SetupIntentPaymentMethodOptions;
+        fn key(&mut self, k: &str) -> Result<&mut dyn Visitor> {
+            Ok(match k {
+                "acss_debit" => Deserialize::begin(&mut self.acss_debit),
+                "amazon_pay" => Deserialize::begin(&mut self.amazon_pay),
+                "bacs_debit" => Deserialize::begin(&mut self.bacs_debit),
+                "bizum" => Deserialize::begin(&mut self.bizum),
+                "blik" => Deserialize::begin(&mut self.blik),
+                "card" => Deserialize::begin(&mut self.card),
+                "card_present" => Deserialize::begin(&mut self.card_present),
+                "klarna" => Deserialize::begin(&mut self.klarna),
+                "link" => Deserialize::begin(&mut self.link),
+                "paypal" => Deserialize::begin(&mut self.paypal),
+                "payto" => Deserialize::begin(&mut self.payto),
+                "pix" => Deserialize::begin(&mut self.pix),
+                "sepa_debit" => Deserialize::begin(&mut self.sepa_debit),
+                "upi" => Deserialize::begin(&mut self.upi),
+                "us_bank_account" => Deserialize::begin(&mut self.us_bank_account),
+                _ => <dyn Visitor>::ignore(),
+            })
+        }
+
+        fn deser_default() -> Self {
+            Self {
+                acss_debit: Some(None),
+                amazon_pay: Some(None),
+                bacs_debit: Some(None),
+                bizum: Some(None),
+                blik: Some(None),
+                card: Some(None),
+                card_present: Some(None),
+                klarna: Some(None),
+                link: Some(None),
+                paypal: Some(None),
+                payto: Some(None),
+                pix: Some(None),
+                sepa_debit: Some(None),
+                upi: Some(None),
+                us_bank_account: Some(None),
+            }
+        }
+
+        fn take_out(&mut self) -> Option<Self::Out> {
+            match core::mem::replace(self, Self::deser_default()) {
+                Self {
+                    acss_debit: Some(acss_debit),
+                    amazon_pay: Some(amazon_pay),
+                    bacs_debit: Some(bacs_debit),
+                    bizum: Some(bizum),
+                    blik: Some(blik),
+                    card: Some(card),
+                    card_present: Some(card_present),
+                    klarna: Some(klarna),
+                    link: Some(link),
+                    paypal: Some(paypal),
+                    payto: Some(payto),
+                    pix: Some(pix),
+                    sepa_debit: Some(sepa_debit),
+                    upi: Some(upi),
+                    us_bank_account: Some(us_bank_account),
+                } => Some(Self::Out {
+                    acss_debit,
+                    amazon_pay,
+                    bacs_debit,
+                    bizum,
+                    blik,
+                    card,
+                    card_present,
+                    klarna,
+                    link,
+                    paypal,
+                    payto,
+                    pix,
+                    sepa_debit,
+                    upi,
+                    us_bank_account,
+                }),
+                builder => {
+                    *self = builder;
+                    None
+                }
+            }
+        }
+    }
+
+    impl Map for Builder<'_> {
+        fn key(&mut self, k: &str) -> Result<&mut dyn Visitor> {
+            self.builder.key(k)
+        }
+
+        fn finish(&mut self) -> Result<()> {
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
+            Ok(())
+        }
+    }
+
+    impl FromValueOpt for SetupIntentPaymentMethodOptions {
+        fn from_value(v: Value) -> Option<Self> {
+            stripe_types::miniserde_helpers::from_value_via_deserialize(v)
+        }
+    }
+};

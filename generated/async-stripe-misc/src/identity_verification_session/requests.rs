@@ -185,7 +185,7 @@ impl RetrieveIdentityVerificationSessionBuilder {
 #[derive(serde::Serialize)]
 pub struct RetrieveIdentityVerificationSession {
     inner: RetrieveIdentityVerificationSessionBuilder,
-    session: stripe_misc::IdentityVerificationSessionId,
+    session: stripe_shared::IdentityVerificationSessionId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for RetrieveIdentityVerificationSession {
@@ -195,7 +195,7 @@ impl std::fmt::Debug for RetrieveIdentityVerificationSession {
 }
 impl RetrieveIdentityVerificationSession {
     /// Construct a new `RetrieveIdentityVerificationSession`.
-    pub fn new(session: impl Into<stripe_misc::IdentityVerificationSessionId>) -> Self {
+    pub fn new(session: impl Into<stripe_shared::IdentityVerificationSessionId>) -> Self {
         Self { session: session.into(), inner: RetrieveIdentityVerificationSessionBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.
@@ -893,7 +893,7 @@ impl<'de> serde::Deserialize<'de> for UpdateIdentityVerificationSessionType {
 #[derive(serde::Serialize)]
 pub struct UpdateIdentityVerificationSession {
     inner: UpdateIdentityVerificationSessionBuilder,
-    session: stripe_misc::IdentityVerificationSessionId,
+    session: stripe_shared::IdentityVerificationSessionId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for UpdateIdentityVerificationSession {
@@ -903,7 +903,7 @@ impl std::fmt::Debug for UpdateIdentityVerificationSession {
 }
 impl UpdateIdentityVerificationSession {
     /// Construct a new `UpdateIdentityVerificationSession`.
-    pub fn new(session: impl Into<stripe_misc::IdentityVerificationSessionId>) -> Self {
+    pub fn new(session: impl Into<stripe_shared::IdentityVerificationSessionId>) -> Self {
         Self { session: session.into(), inner: UpdateIdentityVerificationSessionBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.
@@ -996,7 +996,7 @@ impl CancelIdentityVerificationSessionBuilder {
 #[derive(serde::Serialize)]
 pub struct CancelIdentityVerificationSession {
     inner: CancelIdentityVerificationSessionBuilder,
-    session: stripe_misc::IdentityVerificationSessionId,
+    session: stripe_shared::IdentityVerificationSessionId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for CancelIdentityVerificationSession {
@@ -1006,7 +1006,7 @@ impl std::fmt::Debug for CancelIdentityVerificationSession {
 }
 impl CancelIdentityVerificationSession {
     /// Construct a new `CancelIdentityVerificationSession`.
-    pub fn new(session: impl Into<stripe_misc::IdentityVerificationSessionId>) -> Self {
+    pub fn new(session: impl Into<stripe_shared::IdentityVerificationSessionId>) -> Self {
         Self { session: session.into(), inner: CancelIdentityVerificationSessionBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.
@@ -1088,7 +1088,7 @@ impl RedactIdentityVerificationSessionBuilder {
 #[derive(serde::Serialize)]
 pub struct RedactIdentityVerificationSession {
     inner: RedactIdentityVerificationSessionBuilder,
-    session: stripe_misc::IdentityVerificationSessionId,
+    session: stripe_shared::IdentityVerificationSessionId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for RedactIdentityVerificationSession {
@@ -1098,7 +1098,7 @@ impl std::fmt::Debug for RedactIdentityVerificationSession {
 }
 impl RedactIdentityVerificationSession {
     /// Construct a new `RedactIdentityVerificationSession`.
-    pub fn new(session: impl Into<stripe_misc::IdentityVerificationSessionId>) -> Self {
+    pub fn new(session: impl Into<stripe_shared::IdentityVerificationSessionId>) -> Self {
         Self { session: session.into(), inner: RedactIdentityVerificationSessionBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.

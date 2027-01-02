@@ -19,8 +19,7 @@ use actix_web::{
     error::{ErrorBadRequest, ErrorInternalServerError},
     post, web,
 };
-use stripe_connect::Account;
-use stripe_webhook::{EventObject, Webhook, WebhookError};
+use stripe_webhook::{Account, CheckoutSession, EventObject, Webhook, WebhookError};
 
 #[actix_web::main]
 async fn main() -> std::io::Result<()> {
@@ -67,7 +66,7 @@ fn handle_account_updated(account: Account) -> Result<(), WebhookError> {
     Ok(())
 }
 
-fn handle_checkout_session(session: stripe_checkout::CheckoutSession) -> Result<(), WebhookError> {
+fn handle_checkout_session(session: CheckoutSession) -> Result<(), WebhookError> {
     println!("Received checkout session completed webhook with id: {:?}", session.id);
     Ok(())
 }

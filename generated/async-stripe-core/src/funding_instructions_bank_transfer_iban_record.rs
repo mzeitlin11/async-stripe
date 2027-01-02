@@ -1,0 +1,136 @@
+/// Iban Records contain E.U. bank account details per the SEPA format.
+#[derive(Clone, Eq, PartialEq)]
+#[cfg_attr(not(feature = "redact-generated-debug"), derive(Debug))]
+#[cfg_attr(feature = "serialize", derive(serde::Serialize))]
+#[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
+pub struct FundingInstructionsBankTransferIbanRecord {
+    pub account_holder_address: stripe_shared::Address,
+    /// The name of the person or business that owns the bank account
+    pub account_holder_name: String,
+    pub bank_address: stripe_shared::Address,
+    /// The BIC/SWIFT code of the account.
+    pub bic: String,
+    /// Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
+    pub country: String,
+    /// The IBAN of the account.
+    pub iban: String,
+}
+#[cfg(feature = "redact-generated-debug")]
+impl std::fmt::Debug for FundingInstructionsBankTransferIbanRecord {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.debug_struct("FundingInstructionsBankTransferIbanRecord").finish_non_exhaustive()
+    }
+}
+#[doc(hidden)]
+pub struct FundingInstructionsBankTransferIbanRecordBuilder {
+    account_holder_address: Option<stripe_shared::Address>,
+    account_holder_name: Option<String>,
+    bank_address: Option<stripe_shared::Address>,
+    bic: Option<String>,
+    country: Option<String>,
+    iban: Option<String>,
+}
+
+#[allow(
+    unused_variables,
+    irrefutable_let_patterns,
+    clippy::let_unit_value,
+    clippy::match_single_binding,
+    clippy::single_match
+)]
+const _: () = {
+    use miniserde::de::{Map, Visitor};
+    use miniserde::json::Value;
+    use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
+    use stripe_types::miniserde_helpers::FromValueOpt;
+
+    make_place!(Place);
+
+    impl Deserialize for FundingInstructionsBankTransferIbanRecord {
+        fn begin(out: &mut Option<Self>) -> &mut dyn Visitor {
+            Place::new(out)
+        }
+    }
+
+    struct Builder<'a> {
+        out: &'a mut Option<FundingInstructionsBankTransferIbanRecord>,
+        builder: FundingInstructionsBankTransferIbanRecordBuilder,
+    }
+
+    impl Visitor for Place<FundingInstructionsBankTransferIbanRecord> {
+        fn map(&mut self) -> Result<Box<dyn Map + '_>> {
+            Ok(Box::new(Builder {
+                out: &mut self.out,
+                builder: FundingInstructionsBankTransferIbanRecordBuilder::deser_default(),
+            }))
+        }
+    }
+
+    impl MapBuilder for FundingInstructionsBankTransferIbanRecordBuilder {
+        type Out = FundingInstructionsBankTransferIbanRecord;
+        fn key(&mut self, k: &str) -> Result<&mut dyn Visitor> {
+            Ok(match k {
+                "account_holder_address" => Deserialize::begin(&mut self.account_holder_address),
+                "account_holder_name" => Deserialize::begin(&mut self.account_holder_name),
+                "bank_address" => Deserialize::begin(&mut self.bank_address),
+                "bic" => Deserialize::begin(&mut self.bic),
+                "country" => Deserialize::begin(&mut self.country),
+                "iban" => Deserialize::begin(&mut self.iban),
+                _ => <dyn Visitor>::ignore(),
+            })
+        }
+
+        fn deser_default() -> Self {
+            Self {
+                account_holder_address: None,
+                account_holder_name: None,
+                bank_address: None,
+                bic: None,
+                country: None,
+                iban: None,
+            }
+        }
+
+        fn take_out(&mut self) -> Option<Self::Out> {
+            match core::mem::replace(self, Self::deser_default()) {
+                Self {
+                    account_holder_address: Some(account_holder_address),
+                    account_holder_name: Some(account_holder_name),
+                    bank_address: Some(bank_address),
+                    bic: Some(bic),
+                    country: Some(country),
+                    iban: Some(iban),
+                } => Some(Self::Out {
+                    account_holder_address,
+                    account_holder_name,
+                    bank_address,
+                    bic,
+                    country,
+                    iban,
+                }),
+                builder => {
+                    *self = builder;
+                    None
+                }
+            }
+        }
+    }
+
+    impl Map for Builder<'_> {
+        fn key(&mut self, k: &str) -> Result<&mut dyn Visitor> {
+            self.builder.key(k)
+        }
+
+        fn finish(&mut self) -> Result<()> {
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
+            Ok(())
+        }
+    }
+
+    impl FromValueOpt for FundingInstructionsBankTransferIbanRecord {
+        fn from_value(v: Value) -> Option<Self> {
+            stripe_types::miniserde_helpers::from_value_via_deserialize(v)
+        }
+    }
+};

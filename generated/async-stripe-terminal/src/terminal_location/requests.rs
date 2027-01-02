@@ -7,7 +7,7 @@ use stripe_client_core::{
 #[cfg_attr(not(feature = "redact-generated-debug"), derive(Debug))]
 #[derive(serde::Serialize)]
 pub struct DeleteTerminalLocation {
-    location: stripe_terminal::TerminalLocationId,
+    location: stripe_shared::TerminalLocationId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for DeleteTerminalLocation {
@@ -17,7 +17,7 @@ impl std::fmt::Debug for DeleteTerminalLocation {
 }
 impl DeleteTerminalLocation {
     /// Construct a new `DeleteTerminalLocation`.
-    pub fn new(location: impl Into<stripe_terminal::TerminalLocationId>) -> Self {
+    pub fn new(location: impl Into<stripe_shared::TerminalLocationId>) -> Self {
         Self { location: location.into() }
     }
 }
@@ -176,7 +176,7 @@ impl RetrieveTerminalLocationBuilder {
 #[derive(serde::Serialize)]
 pub struct RetrieveTerminalLocation {
     inner: RetrieveTerminalLocationBuilder,
-    location: stripe_terminal::TerminalLocationId,
+    location: stripe_shared::TerminalLocationId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for RetrieveTerminalLocation {
@@ -186,7 +186,7 @@ impl std::fmt::Debug for RetrieveTerminalLocation {
 }
 impl RetrieveTerminalLocation {
     /// Construct a new `RetrieveTerminalLocation`.
-    pub fn new(location: impl Into<stripe_terminal::TerminalLocationId>) -> Self {
+    pub fn new(location: impl Into<stripe_shared::TerminalLocationId>) -> Self {
         Self { location: location.into(), inner: RetrieveTerminalLocationBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.
@@ -298,10 +298,6 @@ const _: () = {
                 )?)
             })
         }
-    }
-
-    impl stripe_types::ObjectDeser for RetrieveTerminalLocationReturned {
-        type Builder = RetrieveTerminalLocationReturnedBuilder;
     }
 };
 
@@ -811,7 +807,7 @@ impl Default for UpdateTerminalLocationAddressKanji {
 #[derive(serde::Serialize)]
 pub struct UpdateTerminalLocation {
     inner: UpdateTerminalLocationBuilder,
-    location: stripe_terminal::TerminalLocationId,
+    location: stripe_shared::TerminalLocationId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for UpdateTerminalLocation {
@@ -821,7 +817,7 @@ impl std::fmt::Debug for UpdateTerminalLocation {
 }
 impl UpdateTerminalLocation {
     /// Construct a new `UpdateTerminalLocation`.
-    pub fn new(location: impl Into<stripe_terminal::TerminalLocationId>) -> Self {
+    pub fn new(location: impl Into<stripe_shared::TerminalLocationId>) -> Self {
         Self { location: location.into(), inner: UpdateTerminalLocationBuilder::new() }
     }
     /// The full address of the location.
@@ -992,10 +988,6 @@ const _: () = {
                 )?)
             })
         }
-    }
-
-    impl stripe_types::ObjectDeser for UpdateTerminalLocationReturned {
-        type Builder = UpdateTerminalLocationReturnedBuilder;
     }
 };
 

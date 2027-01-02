@@ -143,13 +143,13 @@ impl ListSetupIntent {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_shared::SetupIntent>> {
+    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_core::SetupIntent>> {
         stripe_client_core::ListPaginator::new_list("/setup_intents", &self.inner)
     }
 }
 
 impl StripeRequest for ListSetupIntent {
-    type Output = stripe_types::List<stripe_shared::SetupIntent>;
+    type Output = stripe_types::List<stripe_core::SetupIntent>;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Get, "/setup_intents").query(&self.inner)
@@ -231,7 +231,7 @@ impl RetrieveSetupIntent {
 }
 
 impl StripeRequest for RetrieveSetupIntent {
-    type Output = stripe_shared::SetupIntent;
+    type Output = stripe_core::SetupIntent;
 
     fn build(&self) -> RequestBuilder {
         let intent = &self.intent;
@@ -244,7 +244,7 @@ impl StripeRequest for RetrieveSetupIntent {
 #[derive(serde::Serialize)]
 struct CreateSetupIntentBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
-    allowed_payment_method_types: Option<Vec<stripe_shared::SetupIntentAllowedPaymentMethodTypes>>,
+    allowed_payment_method_types: Option<Vec<stripe_core::SetupIntentAllowedPaymentMethodTypes>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     attach_to_self: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -260,12 +260,11 @@ struct CreateSetupIntentBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     description: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    excluded_payment_method_types:
-        Option<Vec<stripe_shared::SetupIntentExcludedPaymentMethodTypes>>,
+    excluded_payment_method_types: Option<Vec<stripe_core::SetupIntentExcludedPaymentMethodTypes>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     expand: Option<Vec<String>>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    flow_directions: Option<Vec<stripe_shared::SetupIntentFlowDirections>>,
+    flow_directions: Option<Vec<stripe_core::SetupIntentFlowDirections>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     mandate_data: Option<CreateSetupIntentMandateData>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -6625,9 +6624,7 @@ impl CreateSetupIntent {
     /// A list of valid payment method types can be found [here](https://docs.stripe.com/api/payment_methods/object#payment_method_object-type).
     pub fn allowed_payment_method_types(
         mut self,
-        allowed_payment_method_types: impl Into<
-            Vec<stripe_shared::SetupIntentAllowedPaymentMethodTypes>,
-        >,
+        allowed_payment_method_types: impl Into<Vec<stripe_core::SetupIntentAllowedPaymentMethodTypes>>,
     ) -> Self {
         self.inner.allowed_payment_method_types = Some(allowed_payment_method_types.into());
         self
@@ -6687,7 +6684,7 @@ impl CreateSetupIntent {
     pub fn excluded_payment_method_types(
         mut self,
         excluded_payment_method_types: impl Into<
-            Vec<stripe_shared::SetupIntentExcludedPaymentMethodTypes>,
+            Vec<stripe_core::SetupIntentExcludedPaymentMethodTypes>,
         >,
     ) -> Self {
         self.inner.excluded_payment_method_types = Some(excluded_payment_method_types.into());
@@ -6705,7 +6702,7 @@ impl CreateSetupIntent {
     /// You can include both if you intend to use the payment method for both purposes.
     pub fn flow_directions(
         mut self,
-        flow_directions: impl Into<Vec<stripe_shared::SetupIntentFlowDirections>>,
+        flow_directions: impl Into<Vec<stripe_core::SetupIntentFlowDirections>>,
     ) -> Self {
         self.inner.flow_directions = Some(flow_directions.into());
         self
@@ -6812,7 +6809,7 @@ impl CreateSetupIntent {
 }
 
 impl StripeRequest for CreateSetupIntent {
-    type Output = stripe_shared::SetupIntent;
+    type Output = stripe_core::SetupIntent;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Post, "/setup_intents").form(&self.inner)
@@ -6823,7 +6820,7 @@ impl StripeRequest for CreateSetupIntent {
 #[derive(serde::Serialize)]
 struct UpdateSetupIntentBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
-    allowed_payment_method_types: Option<Vec<stripe_shared::SetupIntentAllowedPaymentMethodTypes>>,
+    allowed_payment_method_types: Option<Vec<stripe_core::SetupIntentAllowedPaymentMethodTypes>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     attach_to_self: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -6833,12 +6830,11 @@ struct UpdateSetupIntentBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
     description: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    excluded_payment_method_types:
-        Option<Vec<stripe_shared::SetupIntentExcludedPaymentMethodTypes>>,
+    excluded_payment_method_types: Option<Vec<stripe_core::SetupIntentExcludedPaymentMethodTypes>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     expand: Option<Vec<String>>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    flow_directions: Option<Vec<stripe_shared::SetupIntentFlowDirections>>,
+    flow_directions: Option<Vec<stripe_core::SetupIntentFlowDirections>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     metadata: Option<std::collections::HashMap<String, String>>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -12851,9 +12847,7 @@ impl UpdateSetupIntent {
     /// A list of valid payment method types can be found [here](https://docs.stripe.com/api/payment_methods/object#payment_method_object-type).
     pub fn allowed_payment_method_types(
         mut self,
-        allowed_payment_method_types: impl Into<
-            Vec<stripe_shared::SetupIntentAllowedPaymentMethodTypes>,
-        >,
+        allowed_payment_method_types: impl Into<Vec<stripe_core::SetupIntentAllowedPaymentMethodTypes>>,
     ) -> Self {
         self.inner.allowed_payment_method_types = Some(allowed_payment_method_types.into());
         self
@@ -12891,7 +12885,7 @@ impl UpdateSetupIntent {
     pub fn excluded_payment_method_types(
         mut self,
         excluded_payment_method_types: impl Into<
-            Vec<stripe_shared::SetupIntentExcludedPaymentMethodTypes>,
+            Vec<stripe_core::SetupIntentExcludedPaymentMethodTypes>,
         >,
     ) -> Self {
         self.inner.excluded_payment_method_types = Some(excluded_payment_method_types.into());
@@ -12909,7 +12903,7 @@ impl UpdateSetupIntent {
     /// You can include both if you intend to use the payment method for both purposes.
     pub fn flow_directions(
         mut self,
-        flow_directions: impl Into<Vec<stripe_shared::SetupIntentFlowDirections>>,
+        flow_directions: impl Into<Vec<stripe_core::SetupIntentFlowDirections>>,
     ) -> Self {
         self.inner.flow_directions = Some(flow_directions.into());
         self
@@ -12976,7 +12970,7 @@ impl UpdateSetupIntent {
 }
 
 impl StripeRequest for UpdateSetupIntent {
-    type Output = stripe_shared::SetupIntent;
+    type Output = stripe_core::SetupIntent;
 
     fn build(&self) -> RequestBuilder {
         let intent = &self.intent;
@@ -12989,7 +12983,7 @@ impl StripeRequest for UpdateSetupIntent {
 #[derive(serde::Serialize)]
 struct CancelSetupIntentBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
-    cancellation_reason: Option<stripe_shared::SetupIntentCancellationReason>,
+    cancellation_reason: Option<stripe_core::SetupIntentCancellationReason>,
     #[serde(skip_serializing_if = "Option::is_none")]
     expand: Option<Vec<String>>,
 }
@@ -13032,7 +13026,7 @@ impl CancelSetupIntent {
     /// Possible values are: `abandoned`, `requested_by_customer`, or `duplicate`.
     pub fn cancellation_reason(
         mut self,
-        cancellation_reason: impl Into<stripe_shared::SetupIntentCancellationReason>,
+        cancellation_reason: impl Into<stripe_core::SetupIntentCancellationReason>,
     ) -> Self {
         self.inner.cancellation_reason = Some(cancellation_reason.into());
         self
@@ -13062,7 +13056,7 @@ impl CancelSetupIntent {
 }
 
 impl StripeRequest for CancelSetupIntent {
-    type Output = stripe_shared::SetupIntent;
+    type Output = stripe_core::SetupIntent;
 
     fn build(&self) -> RequestBuilder {
         let intent = &self.intent;
@@ -13075,7 +13069,7 @@ impl StripeRequest for CancelSetupIntent {
 #[derive(serde::Serialize)]
 struct ConfirmSetupIntentBuilder {
     #[serde(skip_serializing_if = "Option::is_none")]
-    allowed_payment_method_types: Option<Vec<stripe_shared::SetupIntentAllowedPaymentMethodTypes>>,
+    allowed_payment_method_types: Option<Vec<stripe_core::SetupIntentAllowedPaymentMethodTypes>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     confirmation_token: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -19413,9 +19407,7 @@ impl ConfirmSetupIntent {
     /// A list of valid payment method types can be found [here](https://docs.stripe.com/api/payment_methods/object#payment_method_object-type).
     pub fn allowed_payment_method_types(
         mut self,
-        allowed_payment_method_types: impl Into<
-            Vec<stripe_shared::SetupIntentAllowedPaymentMethodTypes>,
-        >,
+        allowed_payment_method_types: impl Into<Vec<stripe_core::SetupIntentAllowedPaymentMethodTypes>>,
     ) -> Self {
         self.inner.allowed_payment_method_types = Some(allowed_payment_method_types.into());
         self
@@ -19490,7 +19482,7 @@ impl ConfirmSetupIntent {
 }
 
 impl StripeRequest for ConfirmSetupIntent {
-    type Output = stripe_shared::SetupIntent;
+    type Output = stripe_core::SetupIntent;
 
     fn build(&self) -> RequestBuilder {
         let intent = &self.intent;
@@ -19574,7 +19566,7 @@ impl VerifyMicrodepositsSetupIntent {
 }
 
 impl StripeRequest for VerifyMicrodepositsSetupIntent {
-    type Output = stripe_shared::SetupIntent;
+    type Output = stripe_core::SetupIntent;
 
     fn build(&self) -> RequestBuilder {
         let intent = &self.intent;

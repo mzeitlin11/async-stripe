@@ -17,7 +17,9 @@ pub fn write_items(
     let rust = &context.definitions.rust;
     let mut writer = ItemWriter::new(context, output);
     for (&id, component) in &rust.components {
-        writer.write_model(id);
+        if let Some(model) = component.model {
+            writer.write_model(id, model);
+        }
         if let Some(id_type) = component.id_type {
             writer.write_item(id_type);
         }
@@ -61,13 +63,12 @@ impl<'a> ItemWriter<'a> {
         }
     }
 
-    fn write_model(&mut self, component: ComponentId) {
-        let model = self.context.definitions.rust.component(component).model;
+    fn write_model(&mut self, component: ComponentId, model: ItemId) {
         self.write_item(model);
         let file = self.context.layout.item(model).file;
         let path = self.path(file);
         let mut text = String::new();
-        FilePrinter { context: self.context, file }.write_object_impl(component, &mut text);
+        FilePrinter { context: self.context, file }.write_object_impl(component, model, &mut text);
         self.output.append(path, text);
     }
 

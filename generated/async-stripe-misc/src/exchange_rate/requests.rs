@@ -137,7 +137,7 @@ impl RetrieveExchangeRateBuilder {
 #[derive(serde::Serialize)]
 pub struct RetrieveExchangeRate {
     inner: RetrieveExchangeRateBuilder,
-    rate_id: stripe_misc::ExchangeRateId,
+    rate_id: stripe_shared::ExchangeRateId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for RetrieveExchangeRate {
@@ -147,7 +147,7 @@ impl std::fmt::Debug for RetrieveExchangeRate {
 }
 impl RetrieveExchangeRate {
     /// Construct a new `RetrieveExchangeRate`.
-    pub fn new(rate_id: impl Into<stripe_misc::ExchangeRateId>) -> Self {
+    pub fn new(rate_id: impl Into<stripe_shared::ExchangeRateId>) -> Self {
         Self { rate_id: rate_id.into(), inner: RetrieveExchangeRateBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.

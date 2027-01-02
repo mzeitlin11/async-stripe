@@ -65,7 +65,7 @@ impl RetrieveApplicationFeeRefund {
 }
 
 impl StripeRequest for RetrieveApplicationFeeRefund {
-    type Output = stripe_shared::ApplicationFeeRefund;
+    type Output = stripe_connect::ApplicationFeeRefund;
 
     fn build(&self) -> RequestBuilder {
         let fee = &self.fee;
@@ -164,7 +164,7 @@ impl ListIdApplicationFeeRefund {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_shared::ApplicationFeeRefund>>
+    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_connect::ApplicationFeeRefund>>
     {
         let id = &self.id;
 
@@ -176,7 +176,7 @@ impl ListIdApplicationFeeRefund {
 }
 
 impl StripeRequest for ListIdApplicationFeeRefund {
-    type Output = stripe_types::List<stripe_shared::ApplicationFeeRefund>;
+    type Output = stripe_types::List<stripe_connect::ApplicationFeeRefund>;
 
     fn build(&self) -> RequestBuilder {
         let id = &self.id;
@@ -263,7 +263,7 @@ impl UpdateApplicationFeeRefund {
 }
 
 impl StripeRequest for UpdateApplicationFeeRefund {
-    type Output = stripe_shared::ApplicationFeeRefund;
+    type Output = stripe_connect::ApplicationFeeRefund;
 
     fn build(&self) -> RequestBuilder {
         let fee = &self.fee;
@@ -363,7 +363,7 @@ impl CreateIdApplicationFeeRefund {
 }
 
 impl StripeRequest for CreateIdApplicationFeeRefund {
-    type Output = stripe_shared::ApplicationFeeRefund;
+    type Output = stripe_connect::ApplicationFeeRefund;
 
     fn build(&self) -> RequestBuilder {
         let id = &self.id;

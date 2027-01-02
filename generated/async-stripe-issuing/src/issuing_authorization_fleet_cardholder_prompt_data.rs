@@ -1,0 +1,139 @@
+#[derive(Clone, Eq, PartialEq)]
+#[cfg_attr(not(feature = "redact-generated-debug"), derive(Debug))]
+#[cfg_attr(feature = "serialize", derive(serde::Serialize))]
+#[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
+pub struct IssuingAuthorizationFleetCardholderPromptData {
+    /// \[Deprecated\] An alphanumeric ID, though typical point of sales only support numeric entry.
+    /// The card program can be configured to prompt for a vehicle ID, driver ID, or generic ID.
+    pub alphanumeric_id: Option<String>,
+    /// Driver ID.
+    pub driver_id: Option<String>,
+    /// Odometer reading.
+    pub odometer: Option<i64>,
+    /// An alphanumeric ID.
+    /// This field is used when a vehicle ID, driver ID, or generic ID is entered by the cardholder, but the merchant or card network did not specify the prompt type.
+    pub unspecified_id: Option<String>,
+    /// User ID.
+    pub user_id: Option<String>,
+    /// Vehicle number.
+    pub vehicle_number: Option<String>,
+}
+#[cfg(feature = "redact-generated-debug")]
+impl std::fmt::Debug for IssuingAuthorizationFleetCardholderPromptData {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.debug_struct("IssuingAuthorizationFleetCardholderPromptData").finish_non_exhaustive()
+    }
+}
+#[doc(hidden)]
+pub struct IssuingAuthorizationFleetCardholderPromptDataBuilder {
+    alphanumeric_id: Option<Option<String>>,
+    driver_id: Option<Option<String>>,
+    odometer: Option<Option<i64>>,
+    unspecified_id: Option<Option<String>>,
+    user_id: Option<Option<String>>,
+    vehicle_number: Option<Option<String>>,
+}
+
+#[allow(
+    unused_variables,
+    irrefutable_let_patterns,
+    clippy::let_unit_value,
+    clippy::match_single_binding,
+    clippy::single_match
+)]
+const _: () = {
+    use miniserde::de::{Map, Visitor};
+    use miniserde::json::Value;
+    use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
+    use stripe_types::miniserde_helpers::FromValueOpt;
+
+    make_place!(Place);
+
+    impl Deserialize for IssuingAuthorizationFleetCardholderPromptData {
+        fn begin(out: &mut Option<Self>) -> &mut dyn Visitor {
+            Place::new(out)
+        }
+    }
+
+    struct Builder<'a> {
+        out: &'a mut Option<IssuingAuthorizationFleetCardholderPromptData>,
+        builder: IssuingAuthorizationFleetCardholderPromptDataBuilder,
+    }
+
+    impl Visitor for Place<IssuingAuthorizationFleetCardholderPromptData> {
+        fn map(&mut self) -> Result<Box<dyn Map + '_>> {
+            Ok(Box::new(Builder {
+                out: &mut self.out,
+                builder: IssuingAuthorizationFleetCardholderPromptDataBuilder::deser_default(),
+            }))
+        }
+    }
+
+    impl MapBuilder for IssuingAuthorizationFleetCardholderPromptDataBuilder {
+        type Out = IssuingAuthorizationFleetCardholderPromptData;
+        fn key(&mut self, k: &str) -> Result<&mut dyn Visitor> {
+            Ok(match k {
+                "alphanumeric_id" => Deserialize::begin(&mut self.alphanumeric_id),
+                "driver_id" => Deserialize::begin(&mut self.driver_id),
+                "odometer" => Deserialize::begin(&mut self.odometer),
+                "unspecified_id" => Deserialize::begin(&mut self.unspecified_id),
+                "user_id" => Deserialize::begin(&mut self.user_id),
+                "vehicle_number" => Deserialize::begin(&mut self.vehicle_number),
+                _ => <dyn Visitor>::ignore(),
+            })
+        }
+
+        fn deser_default() -> Self {
+            Self {
+                alphanumeric_id: Some(None),
+                driver_id: Some(None),
+                odometer: Some(None),
+                unspecified_id: Some(None),
+                user_id: Some(None),
+                vehicle_number: Some(None),
+            }
+        }
+
+        fn take_out(&mut self) -> Option<Self::Out> {
+            match core::mem::replace(self, Self::deser_default()) {
+                Self {
+                    alphanumeric_id: Some(alphanumeric_id),
+                    driver_id: Some(driver_id),
+                    odometer: Some(odometer),
+                    unspecified_id: Some(unspecified_id),
+                    user_id: Some(user_id),
+                    vehicle_number: Some(vehicle_number),
+                } => Some(Self::Out {
+                    alphanumeric_id,
+                    driver_id,
+                    odometer,
+                    unspecified_id,
+                    user_id,
+                    vehicle_number,
+                }),
+                builder => {
+                    *self = builder;
+                    None
+                }
+            }
+        }
+    }
+
+    impl Map for Builder<'_> {
+        fn key(&mut self, k: &str) -> Result<&mut dyn Visitor> {
+            self.builder.key(k)
+        }
+
+        fn finish(&mut self) -> Result<()> {
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
+            Ok(())
+        }
+    }
+
+    impl FromValueOpt for IssuingAuthorizationFleetCardholderPromptData {
+        fn from_value(v: Value) -> Option<Self> {
+            stripe_types::miniserde_helpers::from_value_via_deserialize(v)
+        }
+    }
+};

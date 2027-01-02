@@ -15,6 +15,7 @@ use crate::metrics;
 use crate::model::*;
 use crate::{process, report};
 
+#[derive(Clone)]
 struct Build {
     cargo: PathBuf,
     rustc: std::ffi::OsString,
@@ -175,7 +176,6 @@ pub fn collect(args: Collect) -> Result<()> {
             keep_artifacts: args.keep_artifacts,
         },
         measurements: Vec::new(),
-        library_ir: Vec::new(),
         errors: Vec::new(),
     };
     if let Some(Err(error)) = llvm_version {
@@ -210,7 +210,6 @@ pub fn collect(args: Collect) -> Result<()> {
     if args.timings.is_some() && !rss {
         warn!("{RSS_UNAVAILABLE_NOTICE}");
     }
-    let mut shared_profiles = BTreeSet::new();
     for case in results.options.cases.clone() {
         for profile in &args.profiles {
             let index = results.measurements.len();
@@ -225,6 +224,7 @@ pub fn collect(args: Collect) -> Result<()> {
                 sizes: None,
                 timing_samples: Vec::new(),
                 consumer_ir: None,
+                library_ir: Vec::new(),
                 warnings: Vec::new(),
                 retained_artifacts: Vec::new(),
             });
@@ -232,9 +232,7 @@ pub fn collect(args: Collect) -> Result<()> {
                 results.measurements[index].warnings.push(RSS_UNAVAILABLE_WARNING.into());
             }
             report::save(&output, &results)?;
-            if let Err(error) =
-                measure(&build, &output, &metadata, &mut results, index, rss, &mut shared_profiles)
-            {
+            if let Err(error) = measure(&build, &output, &metadata, &mut results, index, rss) {
                 record_error(&mut results, format!("{case}/{profile}: {error:#}"));
             }
             report::save(&output, &results)?;
@@ -262,7 +260,6 @@ fn measure(
     results: &mut Report,
     index: usize,
     rss: bool,
-    shared_profiles: &mut BTreeSet<String>,
 ) -> Result<()> {
     let case = results.measurements[index].case.clone();
     let profile = results.measurements[index].profile.clone();
@@ -332,49 +329,47 @@ fn measure(
             } else {
                 None
             };
-            results.measurements[index]
-                .timing_samples
-                .push(TimingSample { wall_seconds: seconds, max_rss_bytes });
+            results.measurements[index].timing_samples.push(TimingSample {
+                wall_seconds: seconds,
+                max_rss_bytes,
+                stripe_rebuild_seconds: None,
+                consumer_rebuild_seconds: None,
+            });
+            report::save(output, results)?;
+            // Time a build after removing only some packages from the finished target.
+            let rebuild = |label: &str, packages: &[&str]| {
+                let mut clean = build.command("clean", &profile, target_dir, None);
+                for package in packages {
+                    clean.args(["-p", package]);
+                }
+                process::output(&mut clean)?;
+                let mut command = build.command("build", &profile, target_dir, None);
+                command.args(["-p", &name, "--bin", &name]);
+                process::run(
+                    &mut command,
+                    &format!("{case}/{profile}: {label} rebuild {run}/{runs}"),
+                    &logs.join(format!("rebuild-{label}-{run}.stdout.log")),
+                    &logs.join(format!("rebuild-{label}-{run}.stderr.log")),
+                )
+            };
+            let mut packages = metrics::stripe_packages(&metadata.packages);
+            packages.push(&name);
+            let stripe = rebuild("stripe", &packages)?;
+            let consumer = rebuild("consumer", &[&name])?;
+            let sample = results.measurements[index].timing_samples.last_mut().unwrap();
+            sample.stripe_rebuild_seconds = Some(stripe);
+            sample.consumer_rebuild_seconds = Some(consumer);
         }
         report::save(output, results)?;
     }
     if results.options.llvm_lines.is_some() {
-        // IR diagnostics may rebuild/replace artifacts; preserve the measured target.
-        let diagnostic_target = tempfile::Builder::new().prefix("stripe-bench-ir-").tempdir()?;
-        let consumer = llvm(
-            build,
-            output,
-            diagnostic_target.path(),
-            &profile,
-            &name,
-            false,
-            &logs.join("consumer-ir.txt"),
-        );
-        match consumer {
-            Ok(totals) => results.measurements[index].consumer_ir = Some(totals),
-            Err(error) => record_error(results, format!("{case}/{profile} consumer IR: {error:#}")),
-        }
-        report::save(output, results)?;
-        if shared_profiles.insert(profile.clone()) {
-            let shared = llvm(
-                build,
-                output,
-                diagnostic_target.path(),
-                &profile,
-                "async-stripe-shared",
-                true,
-                &logs.join("standalone-shared-ir.txt"),
-            );
-            match shared {
-                Ok(totals) => results.library_ir.push(LibraryIr {
-                    package: "async-stripe-shared".into(),
-                    profile,
-                    totals,
-                }),
-                Err(error) => {
-                    record_error(results, format!("standalone shared-library IR: {error:#}"))
-                }
+        match llvm(build, output, metadata, &profile, &name, &logs) {
+            Ok((consumer, libraries)) => {
+                let row = &mut results.measurements[index];
+                row.consumer_ir = Some(consumer);
+                row.library_ir = libraries;
             }
+            Err(error) => record_error(results, format!("{case}/{profile} LLVM IR: {error:#}")),
         }
     }
     for warning in &results.measurements[index].warnings {
@@ -455,32 +450,59 @@ fn collector_identity() -> Collector {
     }
 }
 
+/// Build once while emitting unoptimized IR, then total it for the consumer and
+/// for each Stripe library, as compiled with the features this workload enables.
 fn llvm(
     build: &Build,
     output: &Path,
-    target: &Path,
+    metadata: &Metadata,
     profile: &str,
-    package: &str,
-    library: bool,
-    log: &Path,
-) -> Result<Ir> {
-    let mut command = build.command("llvm-lines", profile, target, None);
-    command.args(["-p", package]);
-    if library {
-        command.arg("--lib");
-    } else {
-        command.args(["--bin", package]);
-    }
+    name: &str,
+    logs: &Path,
+) -> Result<(Ir, Vec<LibraryIr>)> {
+    // Different flags must not replace the measured artifacts.
+    let target = tempfile::Builder::new().prefix("stripe-bench-ir-").tempdir()?;
+    let mut ir_build = build.clone();
+    ir_build.flags.extend(["--emit=llvm-ir,link", "-Cno-prepopulate-passes"].map(str::to_owned));
+    let mut command = ir_build.command("build", profile, target.path(), None);
+    command
+        // One IR file per crate.
+        .env("CARGO_INCREMENTAL", "0")
+        .env(format!("CARGO_PROFILE_{}_CODEGEN_UNITS", profile.to_uppercase()), "1")
+        .args(["-p", name, "--bin", name, "--message-format=json-render-diagnostics"]);
+    let log = logs.join("ir-build.jsonl");
     process::run(
         &mut command,
-        &format!("{package}/{profile}: LLVM IR (selected crate only)"),
-        log,
-        &log.with_extension("stderr.log"),
+        &format!("{name}/{profile}: LLVM IR build"),
+        &log,
+        &logs.join("ir-build.stderr.log"),
     )?;
-    metrics::ir_totals(
-        &fs::read_to_string(log)?,
-        log.strip_prefix(output)?.to_string_lossy().into_owned(),
-    )
+    let totals = |package: &str, file: &Path| {
+        let log = logs.join(format!("{package}-ir.txt"));
+        process::run(
+            Command::new(&build.cargo)
+                .current_dir(&build.repo)
+                .args(["llvm-lines", "--files"])
+                .arg(file),
+            &format!("{name}/{profile}: LLVM lines of {package}"),
+            &log,
+            &log.with_extension("stderr.log"),
+        )?;
+        metrics::ir_totals(
+            &fs::read_to_string(&log)?,
+            log.strip_prefix(output)?.to_string_lossy().into_owned(),
+        )
+    };
+    let files = metrics::ir_files(&log, &metadata.packages, name)?;
+    let consumer = totals(name, &files.consumer)?;
+    let libraries = files
+        .libraries
+        .iter()
+        .map(|(package, file)| {
+            Ok(LibraryIr { package: package.clone(), totals: totals(package, file)? })
+        })
+        .collect::<Result<_>>()?;
+    Ok((consumer, libraries))
 }
 
 fn record_error(results: &mut Report, error: String) {

@@ -154,7 +154,7 @@ impl RetrieveBillingAlertBuilder {
 #[derive(serde::Serialize)]
 pub struct RetrieveBillingAlert {
     inner: RetrieveBillingAlertBuilder,
-    id: stripe_billing::BillingAlertId,
+    id: stripe_shared::BillingAlertId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for RetrieveBillingAlert {
@@ -164,7 +164,7 @@ impl std::fmt::Debug for RetrieveBillingAlert {
 }
 impl RetrieveBillingAlert {
     /// Construct a new `RetrieveBillingAlert`.
-    pub fn new(id: impl Into<stripe_billing::BillingAlertId>) -> Self {
+    pub fn new(id: impl Into<stripe_shared::BillingAlertId>) -> Self {
         Self { id: id.into(), inner: RetrieveBillingAlertBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.
@@ -508,7 +508,7 @@ impl ActivateBillingAlertBuilder {
 #[derive(serde::Serialize)]
 pub struct ActivateBillingAlert {
     inner: ActivateBillingAlertBuilder,
-    id: stripe_billing::BillingAlertId,
+    id: stripe_shared::BillingAlertId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for ActivateBillingAlert {
@@ -518,7 +518,7 @@ impl std::fmt::Debug for ActivateBillingAlert {
 }
 impl ActivateBillingAlert {
     /// Construct a new `ActivateBillingAlert`.
-    pub fn new(id: impl Into<stripe_billing::BillingAlertId>) -> Self {
+    pub fn new(id: impl Into<stripe_shared::BillingAlertId>) -> Self {
         Self { id: id.into(), inner: ActivateBillingAlertBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.
@@ -578,7 +578,7 @@ impl ArchiveBillingAlertBuilder {
 #[derive(serde::Serialize)]
 pub struct ArchiveBillingAlert {
     inner: ArchiveBillingAlertBuilder,
-    id: stripe_billing::BillingAlertId,
+    id: stripe_shared::BillingAlertId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for ArchiveBillingAlert {
@@ -588,7 +588,7 @@ impl std::fmt::Debug for ArchiveBillingAlert {
 }
 impl ArchiveBillingAlert {
     /// Construct a new `ArchiveBillingAlert`.
-    pub fn new(id: impl Into<stripe_billing::BillingAlertId>) -> Self {
+    pub fn new(id: impl Into<stripe_shared::BillingAlertId>) -> Self {
         Self { id: id.into(), inner: ArchiveBillingAlertBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.
@@ -648,7 +648,7 @@ impl DeactivateBillingAlertBuilder {
 #[derive(serde::Serialize)]
 pub struct DeactivateBillingAlert {
     inner: DeactivateBillingAlertBuilder,
-    id: stripe_billing::BillingAlertId,
+    id: stripe_shared::BillingAlertId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for DeactivateBillingAlert {
@@ -658,7 +658,7 @@ impl std::fmt::Debug for DeactivateBillingAlert {
 }
 impl DeactivateBillingAlert {
     /// Construct a new `DeactivateBillingAlert`.
-    pub fn new(id: impl Into<stripe_billing::BillingAlertId>) -> Self {
+    pub fn new(id: impl Into<stripe_shared::BillingAlertId>) -> Self {
         Self { id: id.into(), inner: DeactivateBillingAlertBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.

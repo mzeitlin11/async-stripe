@@ -20,7 +20,7 @@ pub struct TaxRegistration {
     /// Measured in seconds since the Unix epoch.
     pub expires_at: Option<stripe_types::Timestamp>,
     /// Unique identifier for the object.
-    pub id: stripe_misc::TaxRegistrationId,
+    pub id: stripe_shared::TaxRegistrationId,
     /// If the object exists in live mode, the value is `true`.
     /// If the object exists in test mode, the value is `false`.
     pub livemode: bool,
@@ -41,7 +41,7 @@ pub struct TaxRegistrationBuilder {
     country_options: Option<stripe_misc::TaxProductRegistrationsResourceCountryOptions>,
     created: Option<stripe_types::Timestamp>,
     expires_at: Option<Option<stripe_types::Timestamp>>,
-    id: Option<stripe_misc::TaxRegistrationId>,
+    id: Option<stripe_shared::TaxRegistrationId>,
     livemode: Option<bool>,
     status: Option<TaxRegistrationStatus>,
 }
@@ -57,8 +57,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -149,10 +149,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for TaxRegistration {
-        type Builder = TaxRegistrationBuilder;
     }
 
     impl FromValueOpt for TaxRegistration {
@@ -268,7 +264,8 @@ impl<'de> serde::Deserialize<'de> for TaxRegistrationStatus {
     }
 }
 impl stripe_types::Object for TaxRegistration {
-    type Id = stripe_misc::TaxRegistrationId;
+    type Id = stripe_shared::TaxRegistrationId;
+    const OBJECT_TYPE: Option<&'static str> = Some("tax.registration");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -277,4 +274,4 @@ impl stripe_types::Object for TaxRegistration {
         self.id
     }
 }
-stripe_types::def_id!(TaxRegistrationId);
+impl stripe_types::ExpandsTo<TaxRegistration> for stripe_shared::TaxRegistrationId {}

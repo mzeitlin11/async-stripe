@@ -139,7 +139,7 @@ impl Client {
                         })?;
                         last_error = from_str(str)
                             .map(|e: stripe_shared::Error| {
-                                StripeError::Stripe(e.error, status.into())
+                                StripeError::Stripe(Box::new(e.error), status.into())
                             })
                             .unwrap_or_else(|_| {
                                 StripeError::JSONDeserialize(

@@ -31,33 +31,151 @@ async-stripe-shared = {path = "../../generated/async-stripe-shared", version = "
 serialize = ["async-stripe-types/serialize","async-stripe-shared/serialize"]
 deserialize = ["async-stripe-types/deserialize","async-stripe-shared/deserialize", "dep:serde_json"]
 redact-generated-debug = ["async-stripe-types/redact-generated-debug","async-stripe-shared/redact-generated-debug"]
-billing_alert = []
-billing_credit_balance_summary = []
-billing_credit_balance_transaction = []
-billing_credit_grant = []
-billing_feedback_option = []
-billing_meter = []
-billing_meter_event = []
-billing_meter_event_adjustment = []
-billing_meter_event_summary = []
-billing_portal_configuration = []
-billing_portal_session = []
-credit_note = []
-credit_note_line_item = []
-invoice = []
-invoice_item = []
-invoice_line_item = []
-invoice_payment = []
-invoice_rendering_template = []
-plan = []
-quote = []
-subscription = []
-subscription_item = []
-subscription_schedule = []
-tax_id = []
-test_helpers_test_clock = []
+__account_types = ["async-stripe-shared/__account_types"]
+__application_types = ["async-stripe-shared/__application_types"]
+__bank_account_types = ["async-stripe-shared/__bank_account_types"]
+__billing_alert_triggered_types = []
+__billing_alert_types = []
+__billing_credit_balance_summary_types = []
+__billing_credit_balance_transaction_types = []
+__billing_credit_grant_types = []
+__billing_feedback_option_types = []
+__billing_meter_event_adjustment_types = []
+__billing_meter_event_summary_types = []
+__billing_meter_event_types = []
+__billing_meter_types = []
+__billing_portal_configuration_types = []
+__billing_portal_session_types = []
+__card_types = ["async-stripe-shared/__card_types"]
+__charge_types = ["async-stripe-shared/__charge_types"]
+__checkout_session_types = ["async-stripe-shared/__checkout_session_types"]
+__confirmation_token_types = ["async-stripe-shared/__confirmation_token_types"]
+__credit_note_line_item_types = ["async-stripe-shared/__credit_note_line_item_types"]
+__credit_note_types = ["async-stripe-shared/__credit_note_types"]
+__customer_types = ["async-stripe-shared/__customer_types"]
+__discount_types = ["async-stripe-shared/__discount_types"]
+__identity_verification_report_types = ["async-stripe-shared/__identity_verification_report_types"]
+__identity_verification_session_types = ["async-stripe-shared/__identity_verification_session_types"]
+__invoice_item_types = ["async-stripe-shared/__invoice_item_types"]
+__invoice_line_item_types = []
+__invoice_payment_types = []
+__invoice_rendering_template_types = []
+__invoice_types = ["async-stripe-shared/__invoice_types"]
+__issuing_authorization_types = ["async-stripe-shared/__issuing_authorization_types"]
+__issuing_card_types = ["async-stripe-shared/__issuing_card_types"]
+__issuing_cardholder_types = ["async-stripe-shared/__issuing_cardholder_types"]
+__payment_intent_types = ["async-stripe-shared/__payment_intent_types"]
+__payment_link_types = ["async-stripe-shared/__payment_link_types"]
+__payment_method_types = ["async-stripe-shared/__payment_method_types"]
+__payment_source_types = ["async-stripe-shared/__payment_source_types"]
+__person_types = ["async-stripe-shared/__person_types"]
+__plan_types = []
+__quote_types = ["async-stripe-shared/__quote_types"]
+__setup_intent_types = ["async-stripe-shared/__setup_intent_types"]
+__source_mandate_notification_types = ["async-stripe-shared/__source_mandate_notification_types"]
+__source_types = ["async-stripe-shared/__source_types"]
+__subscription_item_types = ["async-stripe-shared/__subscription_item_types"]
+__subscription_schedule_types = ["async-stripe-shared/__subscription_schedule_types"]
+__subscription_types = ["async-stripe-shared/__subscription_types"]
+__tax_id_types = []
+__tax_location_types = ["async-stripe-shared/__tax_location_types"]
+__tax_settings_types = ["async-stripe-shared/__tax_settings_types"]
+__terminal_reader_types = ["async-stripe-shared/__terminal_reader_types"]
+__test_helpers_test_clock_types = []
+__topup_types = ["async-stripe-shared/__topup_types"]
+__treasury_inbound_transfer_types = ["async-stripe-shared/__treasury_inbound_transfer_types"]
+__treasury_outbound_payment_types = ["async-stripe-shared/__treasury_outbound_payment_types"]
+__treasury_outbound_transfer_types = ["async-stripe-shared/__treasury_outbound_transfer_types"]
+__treasury_received_credit_types = ["async-stripe-shared/__treasury_received_credit_types"]
+__treasury_received_debit_types = ["async-stripe-shared/__treasury_received_debit_types"]
+__treasury_transaction_entry_types = ["async-stripe-shared/__treasury_transaction_entry_types"]
+__treasury_transaction_types = ["async-stripe-shared/__treasury_transaction_types"]
+billing_alert = ["__billing_alert_types"]
+billing_credit_balance_summary = ["__billing_credit_balance_summary_types"]
+billing_credit_balance_transaction = ["__billing_credit_balance_transaction_types"]
+billing_credit_grant = ["__billing_credit_grant_types"]
+billing_feedback_option = ["__billing_feedback_option_types"]
+billing_meter = ["__billing_meter_types"]
+billing_meter_event = ["__billing_meter_event_types"]
+billing_meter_event_adjustment = ["__billing_meter_event_adjustment_types"]
+billing_meter_event_summary = ["__billing_meter_event_summary_types"]
+billing_portal_configuration = ["__billing_portal_configuration_types"]
+billing_portal_session = ["__billing_portal_session_types"]
+credit_note = ["__credit_note_types"]
+credit_note_line_item = ["__credit_note_line_item_types"]
+invoice = ["__invoice_types"]
+invoice_item = ["__invoice_item_types"]
+invoice_line_item = ["__invoice_line_item_types"]
+invoice_payment = ["__invoice_payment_types"]
+invoice_rendering_template = ["__invoice_rendering_template_types"]
+plan = ["__plan_types"]
+quote = ["__quote_types"]
+subscription = ["__subscription_types"]
+subscription_item = ["__subscription_item_types"]
+subscription_schedule = ["__subscription_schedule_types"]
+tax_id = ["__tax_id_types"]
+test_helpers_test_clock = ["__test_helpers_test_clock_types"]
 
-full = ["billing_alert",
+full = ["__account_types",
+"__application_types",
+"__bank_account_types",
+"__billing_alert_triggered_types",
+"__billing_alert_types",
+"__billing_credit_balance_summary_types",
+"__billing_credit_balance_transaction_types",
+"__billing_credit_grant_types",
+"__billing_feedback_option_types",
+"__billing_meter_event_adjustment_types",
+"__billing_meter_event_summary_types",
+"__billing_meter_event_types",
+"__billing_meter_types",
+"__billing_portal_configuration_types",
+"__billing_portal_session_types",
+"__card_types",
+"__charge_types",
+"__checkout_session_types",
+"__confirmation_token_types",
+"__credit_note_line_item_types",
+"__credit_note_types",
+"__customer_types",
+"__discount_types",
+"__identity_verification_report_types",
+"__identity_verification_session_types",
+"__invoice_item_types",
+"__invoice_line_item_types",
+"__invoice_payment_types",
+"__invoice_rendering_template_types",
+"__invoice_types",
+"__issuing_authorization_types",
+"__issuing_card_types",
+"__issuing_cardholder_types",
+"__payment_intent_types",
+"__payment_link_types",
+"__payment_method_types",
+"__payment_source_types",
+"__person_types",
+"__plan_types",
+"__quote_types",
+"__setup_intent_types",
+"__source_mandate_notification_types",
+"__source_types",
+"__subscription_item_types",
+"__subscription_schedule_types",
+"__subscription_types",
+"__tax_id_types",
+"__tax_location_types",
+"__tax_settings_types",
+"__terminal_reader_types",
+"__test_helpers_test_clock_types",
+"__topup_types",
+"__treasury_inbound_transfer_types",
+"__treasury_outbound_payment_types",
+"__treasury_outbound_transfer_types",
+"__treasury_received_credit_types",
+"__treasury_received_debit_types",
+"__treasury_transaction_entry_types",
+"__treasury_transaction_types",
+"billing_alert",
 "billing_credit_balance_summary",
 "billing_credit_balance_transaction",
 "billing_credit_grant",
@@ -82,7 +200,6 @@ full = ["billing_alert",
 "subscription_schedule",
 "tax_id",
 "test_helpers_test_clock"]
-
 
 [package.metadata.docs.rs]
 features = ["full"]

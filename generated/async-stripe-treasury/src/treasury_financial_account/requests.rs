@@ -151,7 +151,7 @@ impl RetrieveTreasuryFinancialAccountBuilder {
 #[derive(serde::Serialize)]
 pub struct RetrieveTreasuryFinancialAccount {
     inner: RetrieveTreasuryFinancialAccountBuilder,
-    financial_account: stripe_treasury::TreasuryFinancialAccountId,
+    financial_account: stripe_shared::TreasuryFinancialAccountId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for RetrieveTreasuryFinancialAccount {
@@ -161,7 +161,7 @@ impl std::fmt::Debug for RetrieveTreasuryFinancialAccount {
 }
 impl RetrieveTreasuryFinancialAccount {
     /// Construct a new `RetrieveTreasuryFinancialAccount`.
-    pub fn new(financial_account: impl Into<stripe_treasury::TreasuryFinancialAccountId>) -> Self {
+    pub fn new(financial_account: impl Into<stripe_shared::TreasuryFinancialAccountId>) -> Self {
         Self {
             financial_account: financial_account.into(),
             inner: RetrieveTreasuryFinancialAccountBuilder::new(),
@@ -227,7 +227,7 @@ impl RetrieveFeaturesTreasuryFinancialAccountBuilder {
 #[derive(serde::Serialize)]
 pub struct RetrieveFeaturesTreasuryFinancialAccount {
     inner: RetrieveFeaturesTreasuryFinancialAccountBuilder,
-    financial_account: stripe_treasury::TreasuryFinancialAccountId,
+    financial_account: stripe_shared::TreasuryFinancialAccountId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for RetrieveFeaturesTreasuryFinancialAccount {
@@ -237,7 +237,7 @@ impl std::fmt::Debug for RetrieveFeaturesTreasuryFinancialAccount {
 }
 impl RetrieveFeaturesTreasuryFinancialAccount {
     /// Construct a new `RetrieveFeaturesTreasuryFinancialAccount`.
-    pub fn new(financial_account: impl Into<stripe_treasury::TreasuryFinancialAccountId>) -> Self {
+    pub fn new(financial_account: impl Into<stripe_shared::TreasuryFinancialAccountId>) -> Self {
         Self {
             financial_account: financial_account.into(),
             inner: RetrieveFeaturesTreasuryFinancialAccountBuilder::new(),
@@ -1579,7 +1579,7 @@ impl<'de> serde::Deserialize<'de>
 #[derive(serde::Serialize)]
 pub struct UpdateTreasuryFinancialAccount {
     inner: UpdateTreasuryFinancialAccountBuilder,
-    financial_account: stripe_treasury::TreasuryFinancialAccountId,
+    financial_account: stripe_shared::TreasuryFinancialAccountId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for UpdateTreasuryFinancialAccount {
@@ -1589,7 +1589,7 @@ impl std::fmt::Debug for UpdateTreasuryFinancialAccount {
 }
 impl UpdateTreasuryFinancialAccount {
     /// Construct a new `UpdateTreasuryFinancialAccount`.
-    pub fn new(financial_account: impl Into<stripe_treasury::TreasuryFinancialAccountId>) -> Self {
+    pub fn new(financial_account: impl Into<stripe_shared::TreasuryFinancialAccountId>) -> Self {
         Self {
             financial_account: financial_account.into(),
             inner: UpdateTreasuryFinancialAccountBuilder::new(),
@@ -1795,7 +1795,7 @@ impl<'de> serde::Deserialize<'de> for CloseTreasuryFinancialAccountForwardingSet
 #[derive(serde::Serialize)]
 pub struct CloseTreasuryFinancialAccount {
     inner: CloseTreasuryFinancialAccountBuilder,
-    financial_account: stripe_treasury::TreasuryFinancialAccountId,
+    financial_account: stripe_shared::TreasuryFinancialAccountId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for CloseTreasuryFinancialAccount {
@@ -1805,7 +1805,7 @@ impl std::fmt::Debug for CloseTreasuryFinancialAccount {
 }
 impl CloseTreasuryFinancialAccount {
     /// Construct a new `CloseTreasuryFinancialAccount`.
-    pub fn new(financial_account: impl Into<stripe_treasury::TreasuryFinancialAccountId>) -> Self {
+    pub fn new(financial_account: impl Into<stripe_shared::TreasuryFinancialAccountId>) -> Self {
         Self {
             financial_account: financial_account.into(),
             inner: CloseTreasuryFinancialAccountBuilder::new(),
@@ -2194,7 +2194,7 @@ impl UpdateFeaturesTreasuryFinancialAccountOutboundTransfersUsDomesticWire {
 #[derive(serde::Serialize)]
 pub struct UpdateFeaturesTreasuryFinancialAccount {
     inner: UpdateFeaturesTreasuryFinancialAccountBuilder,
-    financial_account: stripe_treasury::TreasuryFinancialAccountId,
+    financial_account: stripe_shared::TreasuryFinancialAccountId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for UpdateFeaturesTreasuryFinancialAccount {
@@ -2204,7 +2204,7 @@ impl std::fmt::Debug for UpdateFeaturesTreasuryFinancialAccount {
 }
 impl UpdateFeaturesTreasuryFinancialAccount {
     /// Construct a new `UpdateFeaturesTreasuryFinancialAccount`.
-    pub fn new(financial_account: impl Into<stripe_treasury::TreasuryFinancialAccountId>) -> Self {
+    pub fn new(financial_account: impl Into<stripe_shared::TreasuryFinancialAccountId>) -> Self {
         Self {
             financial_account: financial_account.into(),
             inner: UpdateFeaturesTreasuryFinancialAccountBuilder::new(),

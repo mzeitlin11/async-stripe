@@ -16,7 +16,7 @@ pub struct TaxTransaction {
     pub customer: Option<String>,
     pub customer_details: stripe_misc::TaxProductResourceCustomerDetails,
     /// Unique identifier for the transaction.
-    pub id: stripe_misc::TaxTransactionId,
+    pub id: stripe_shared::TaxTransactionId,
     /// The tax collected or refunded, by line item.
     pub line_items: Option<stripe_types::List<stripe_misc::TaxTransactionLineItem>>,
     /// If the object exists in live mode, the value is `true`.
@@ -56,7 +56,7 @@ pub struct TaxTransactionBuilder {
     currency: Option<stripe_types::Currency>,
     customer: Option<Option<String>>,
     customer_details: Option<stripe_misc::TaxProductResourceCustomerDetails>,
-    id: Option<stripe_misc::TaxTransactionId>,
+    id: Option<stripe_shared::TaxTransactionId>,
     line_items: Option<Option<stripe_types::List<stripe_misc::TaxTransactionLineItem>>>,
     livemode: Option<bool>,
     metadata: Option<Option<std::collections::HashMap<String, String>>>,
@@ -80,8 +80,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -202,10 +202,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for TaxTransaction {
-        type Builder = TaxTransactionBuilder;
-    }
-
     impl FromValueOpt for TaxTransaction {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -322,7 +318,8 @@ impl<'de> serde::Deserialize<'de> for TaxTransactionType {
     }
 }
 impl stripe_types::Object for TaxTransaction {
-    type Id = stripe_misc::TaxTransactionId;
+    type Id = stripe_shared::TaxTransactionId;
+    const OBJECT_TYPE: Option<&'static str> = Some("tax.transaction");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -331,4 +328,4 @@ impl stripe_types::Object for TaxTransaction {
         self.id
     }
 }
-stripe_types::def_id!(TaxTransactionId);
+impl stripe_types::ExpandsTo<TaxTransaction> for stripe_shared::TaxTransactionId {}

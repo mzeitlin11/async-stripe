@@ -11,7 +11,7 @@ pub struct EphemeralKey {
     /// Time at which the key will expire. Measured in seconds since the Unix epoch.
     pub expires: stripe_types::Timestamp,
     /// Unique identifier for the object.
-    pub id: stripe_misc::EphemeralKeyId,
+    pub id: stripe_shared::EphemeralKeyId,
     /// If the object exists in live mode, the value is `true`.
     /// If the object exists in test mode, the value is `false`.
     pub livemode: bool,
@@ -28,7 +28,7 @@ impl std::fmt::Debug for EphemeralKey {
 pub struct EphemeralKeyBuilder {
     created: Option<stripe_types::Timestamp>,
     expires: Option<stripe_types::Timestamp>,
-    id: Option<stripe_misc::EphemeralKeyId>,
+    id: Option<stripe_shared::EphemeralKeyId>,
     livemode: Option<bool>,
     secret: Option<Option<String>>,
 }
@@ -44,8 +44,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -114,10 +114,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for EphemeralKey {
-        type Builder = EphemeralKeyBuilder;
-    }
-
     impl FromValueOpt for EphemeralKey {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -140,7 +136,8 @@ impl serde::Serialize for EphemeralKey {
     }
 }
 impl stripe_types::Object for EphemeralKey {
-    type Id = stripe_misc::EphemeralKeyId;
+    type Id = stripe_shared::EphemeralKeyId;
+    const OBJECT_TYPE: Option<&'static str> = Some("ephemeral_key");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -149,4 +146,4 @@ impl stripe_types::Object for EphemeralKey {
         self.id
     }
 }
-stripe_types::def_id!(EphemeralKeyId);
+impl stripe_types::ExpandsTo<EphemeralKey> for stripe_shared::EphemeralKeyId {}

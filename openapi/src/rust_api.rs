@@ -29,9 +29,14 @@ pub struct ComponentDeclarations {
     pub name: ComponentName,
     /// Where Stripe documents it.
     pub doc_url: Option<String>,
-    pub model: ItemId,
+    /// The type of the component itself. There is none for a union that is only
+    /// the target of expandable fields, since those expand to its members.
+    pub model: Option<ItemId>,
     /// The type of the component's ID, if anything uses it.
     pub id_type: Option<ItemId>,
+    /// The components whose IDs can be expanded to the model: this one, and any
+    /// unions it belongs to.
+    pub expands_from: Vec<ComponentId>,
     /// Items used in several places within this component.
     pub merged: Vec<ItemId>,
     pub requests: Vec<RustRequest>,
@@ -46,7 +51,7 @@ pub enum RustType {
     Option(Box<RustType>),
     Vec(Box<RustType>),
     HashMap(RustScalar, Box<RustType>),
-    /// `stripe_types::Expandable`
+    /// `stripe_types::Expandable`, naming only the type of the ID.
     Expandable(Box<RustType>),
     /// `stripe_types::List`
     List(Box<RustType>),
@@ -164,6 +169,8 @@ pub struct EventVariant {
     pub event_type: String,
     pub docs: String,
     pub payload: RustType,
+    /// What the event is about, unless its payload has no objects of the API.
+    pub resource: Option<ComponentId>,
 }
 
 impl RustScalar {
@@ -306,6 +313,12 @@ impl RustApi {
     #[track_caller]
     pub fn component(&self, component: ComponentId) -> &ComponentDeclarations {
         &self.components[&component]
+    }
+
+    /// Whether the ID of this component can be expanded to several others.
+    pub fn can_be_several_kinds(&self, id: ComponentId) -> bool {
+        let expansions = self.components.values().flat_map(|component| &component.expands_from);
+        expansions.filter(|&&from| from == id).count() > 1
     }
 
     /// The fields of a struct, or nothing for other items.

@@ -140,7 +140,7 @@ impl RetrieveTaxLocationBuilder {
 #[derive(serde::Serialize)]
 pub struct RetrieveTaxLocation {
     inner: RetrieveTaxLocationBuilder,
-    location: stripe_misc::TaxLocationId,
+    location: stripe_shared::TaxLocationId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for RetrieveTaxLocation {
@@ -150,7 +150,7 @@ impl std::fmt::Debug for RetrieveTaxLocation {
 }
 impl RetrieveTaxLocation {
     /// Construct a new `RetrieveTaxLocation`.
-    pub fn new(location: impl Into<stripe_misc::TaxLocationId>) -> Self {
+    pub fn new(location: impl Into<stripe_shared::TaxLocationId>) -> Self {
         Self { location: location.into(), inner: RetrieveTaxLocationBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.

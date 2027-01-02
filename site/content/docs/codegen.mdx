@@ -30,7 +30,7 @@ Commands use the release pinned in `openapi/version.json`. A matching local spec
 | `generate --update-spec <VERSION>` | Updates to `latest` or an exact release such as `v171`. The pin advances after both the spec and fixtures are available. |
 | `generate --no-install` | Only writes to the output directory, without copying the result into the repository. `--dry-run` is an alias. |
 | `generate --out <DIR>` | Selects the output directory; defaults to `out`. Other directories must be empty or belong to an earlier generator run. |
-| `generate --emit-warnings` | Writes crate inference warnings to `crate_warnings.md` in the output directory. |
+| `generate --emit-warnings` | Lists components that nothing uses in `crate_warnings.md` in the output directory. |
 | `graph` | Writes `out/graphs/crate_graph.txt` and `out/graphs/components_graph.txt`. |
 | `update-api-docs` | Refreshes the Stripe documentation URL mapping. |
 
@@ -43,12 +43,12 @@ The generator runs in these stages:
 1. **Parse**: Turns schemas and operations into items that refer to each other by ID, and drops components that no request or event leads to.
 2. **Lower & Merge**: Declares every type in Rust, with the names of its fields and variants. Then merges duplicates within each component.
 3. **Analyze & Name**: Works out which types are sent or received and which traits they can derive, and names the types.
-4. **Place**: Chooses the crate and file of everything, starting from `gen_crates.toml`, and moves types into `async-stripe-shared` when another crate needs them.
+4. **Place**: Chooses the crate and file of everything, starting from `gen_crates.toml`, and moves types into `async-stripe-shared` when several crates or an earlier one in that file need them. Also decides which features each type needs.
 5. **Print**: Writes the generated files to `openapi/out`, formats them with nightly rustfmt, then copies them into the repository. `--no-install` skips the copy.
 
 ### Configuration (gen_crates.toml)
 
-The mapping of Stripe resources to Rust crates is defined in `openapi/gen_crates.toml`. This file controls the modular structure of the library and ensures related resources are bundled together.
+The mapping of Stripe resources to Rust crates is defined in `openapi/gen_crates.toml`. This file controls the modular structure of the library and ensures related resources are bundled together. The order matters: each crate can only use types from those before it.
 
 ```toml
 # Example from gen_crates.toml

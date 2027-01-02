@@ -6,13 +6,11 @@ This release overhauls the code generation process to achieve near-complete cove
 (https://github.com/arlyon/async-stripe/issues/32). To avoid further bloating compile times, it also includes
 crates splitting. Consequently, __there are many breaking changes in this release__. If you have any trouble updating to this release or want help with it, please file an issue! There
 will likely be multiple release candidates, so suggestions are welcome for ways to improve ergonomics along the release candidate trail. This release
-should not regress compile times, but will not improve them. However, it paves the way for upcoming improvements!
+should not regress compile times, and apps only compile the resources whose features they enable.
 
 ## Request Migration
-The main breaking changes center around crate splitting and naming. Please see the [README](README.md#modular-crate-structure) for a
-more detailed overview of the new crate structure. In short, instead of one `async-stripe` crate, there is now:
-- `async-stripe`: A client for making Stripe requests
-- `stripe-*`: A collection of crates implementing requests for different subsets of the Stripe API
+Every resource in the Stripe API now has its own feature, such as `customer`, which provides its types and requests. All
+of them are in `async-stripe`, with requests in a module for each resource.
 
 So while client initialization is unchanged, making a request requires the following general migration:
 
@@ -40,31 +38,24 @@ async fn create_customer(client: &Client) -> Result<(), stripe::Error> {
 ### After
 `Cargo.toml`
 ```toml
-async-stripe = { version = "TBD", features = ["runtime-tokio-hyper"] }
-# Note the addition of the `customer` feature as well - each object in the Stripe API
-# now has its related requests feature-gated.
-stripe-core = { version = "TBD", features = ["runtime-tokio-hyper", "customer"] }
+async-stripe = { version = "TBD", features = ["customer"] }
 ```
 
 ```rust
-use stripe::Client;
-use stripe_core::customer::CreateCustomer;
+use stripe::{Client, StripeError, customer::CreateCustomer};
 
-async fn create_customer(client: &Client) -> Result<(), stripe::Error> {
-  let customer = CreateCustomer {
-    email: Some("test@async-stripe.com"),
-    ..Default::default()
-  }
-          .send(client)
-          .await?;
+async fn create_customer(client: &Client) -> Result<(), StripeError> {
+  let customer = CreateCustomer::new()
+    .email("test@async-stripe.com")
+    .send(client)
+    .await?;
   Ok(())
 }
 ```
 
-The locations where such a migration is necessary are most easily found due to compiler errors on upgrading. Information
-on determining the crate a request lives in can be found in the [README](README.md#stripe-request-crates). The 
+The locations where such a migration is necessary are most easily found due to compiler errors on upgrading. The
 general steps will be:
-1. Find the required crate and feature for the request by [searching here](crate_info.md)
+1. Enable the feature of the resource. All of them are [listed here](crate_info.md)
 2. Using `Account` and `create` as an example, convert the general structure:
    - `Account::create(&client, CreateAccount::new()).await` to `CreateAccount::new().send(&client).await`
 3. Resolve any parameter name changes (with help from autocompletion or the docs). Naming should hopefully be more
@@ -99,9 +90,9 @@ fn handle_webhook_event(event: stripe::Event) {
 
 ### After
 ```rust
-use stripe_webhook::{Event, EventObject};
+use stripe::webhook::{Event, EventObject};
 
-fn handle_webhook_event(event: stripe::Event) {
+fn handle_webhook_event(event: Event) {
   match event.data.object {
     EventObject::CheckoutSessionCompleted(session) => { 
       println!("Checkout session completed! {session:?}");
@@ -112,8 +103,39 @@ fn handle_webhook_event(event: stripe::Event) {
 
 ```
 The same examples for use with `axum`, `actix-web`, and `rocket` can be found in the [examples](/examples) folder.
-Instead of importing from `stripe` and enabling the `webhook` feature, you should include the dependency 
-`stripe_webhook` and import from that crate instead.
+Enable the `webhook` feature along with the resources whose events you handle, and import from `stripe::webhook`. If you do
+not make any requests, depend on `async-stripe-webhook` instead. It has a feature with the same name for each resource that
+has events. An event whose feature is not enabled is `EventObject::Unknown`. See [the feature of every event](webhook_events.md).
+
+## Expanded Objects
+`Expandable` fields now only name the type of the ID, such as `Expandable<CustomerId>`, so that using a type does not
+require compiling everything it can refer to. The object is read when you ask for it, which can fail:
+
+```rust
+// Before
+let customer = charge.customer.as_ref().and_then(|customer| customer.as_object());
+// After. This also needs the `customer` feature
+let customer = charge.customer.as_ref().and_then(|customer| customer.object()).transpose()?;
+```
+
+`Expandable` is no longer an enum, so it cannot be matched on. Use `id` for the ID, `object` for the object, and
+`Expandable::from_id` to make one.
+
+If the object was deleted, this returns `ExpandError::Deleted` instead of a type such as `DeletedCustomer`. The documentation
+of a field says if that can happen. `StripeError` can be created from `ExpandError`, so `?` works where you make requests.
+That is a new variant, and there may be more in the future, so a `match` on `StripeError` now needs a `_` arm.
+
+Some fields refer to one of several kinds of object. Use `object_type` to tell which it is, and give the
+type to read it as, like `object::<Card>()`. This also
+replaces the enum `BalanceTransactionSource`. The objects inside `ApiErrors`,
+such as `payment_intent`, are read the same way, and so are the legacy `charge.source` and `customer.sources`, even though
+Stripe always returns whole objects there.
+
+## Release Candidates
+Earlier release candidates had a crate for each part of the API. Depend on `async-stripe` instead of those, enable the same
+features on it, and replace paths such as `stripe_core::customer` with `stripe::customer`. The features of `async-stripe-webhook`
+were those crates, such as `async-stripe-core`, and are now resources. The other crates still exist, but
+types can move between them in any release.
 
 ## Generated Type Definitions
 - `Deleted<>` objects (such `Deleted<Account>`) no longer expose a boolean `deleted`. This was always `true` and only
@@ -161,8 +183,8 @@ implementations. Please let us know if such implementations are useful, and they
 they stay up to date, preventing errors error deserialization errors like (https://github.com/arlyon/async-stripe/issues/381) and (https://github.com/arlyon/async-stripe/issues/384)
   - The main user-facing change will be `StripeError::Stripe(RequestError)` -> `StripeError::Stripe(ApiErrors, StatusCode)` since the autogenerated `ApiErrors` 
   does not include the status code.
-- The `id` method on `Expandable<T>` now returns a reference: `&T::Id`. All id types implement `Clone` so 
-to achieve the previous behavior, use `.id().clone()`. You can also obtain the id without cloning by consuming an `Expandable<T>` with `into_id`.
+- The `id` method on `Expandable` now returns a reference. All id types implement `Clone` so 
+to achieve the previous behavior, use `.id().clone()`. You can also obtain the id without cloning by consuming an `Expandable` with `into_id`.
 - `*Id` types no longer derive `default`. The previous default was an empty string, which will never be a valid id
 - Removed the `AsRef<str>` implementation for enums, use `as_str` instead.
 

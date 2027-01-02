@@ -4,7 +4,7 @@
 #[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
 pub struct PortalFlowsSubscriptionUpdateConfirmItem {
     /// The ID of the [subscription item](https://docs.stripe.com/api/subscriptions/object#subscription_object-items-data-id) to be updated.
-    pub id: Option<stripe_billing::PortalFlowsSubscriptionUpdateConfirmItemId>,
+    pub id: Option<stripe_shared::PortalFlowsSubscriptionUpdateConfirmItemId>,
     /// The price the customer should subscribe to through this flow.
     /// The price must also be included in the configuration's [`features.subscription_update.products`](https://docs.stripe.com/api/customer_portal/configuration#portal_configuration_object-features-subscription_update-products).
     pub price: Option<String>,
@@ -19,7 +19,7 @@ impl std::fmt::Debug for PortalFlowsSubscriptionUpdateConfirmItem {
 }
 #[doc(hidden)]
 pub struct PortalFlowsSubscriptionUpdateConfirmItemBuilder {
-    id: Option<Option<stripe_billing::PortalFlowsSubscriptionUpdateConfirmItemId>>,
+    id: Option<Option<stripe_shared::PortalFlowsSubscriptionUpdateConfirmItemId>>,
     price: Option<Option<String>>,
     quantity: Option<Option<u64>>,
 }
@@ -35,8 +35,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -99,10 +99,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for PortalFlowsSubscriptionUpdateConfirmItem {
-        type Builder = PortalFlowsSubscriptionUpdateConfirmItemBuilder;
-    }
-
     impl FromValueOpt for PortalFlowsSubscriptionUpdateConfirmItem {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -110,7 +106,8 @@ const _: () = {
     }
 };
 impl stripe_types::Object for PortalFlowsSubscriptionUpdateConfirmItem {
-    type Id = Option<stripe_billing::PortalFlowsSubscriptionUpdateConfirmItemId>;
+    type Id = Option<stripe_shared::PortalFlowsSubscriptionUpdateConfirmItemId>;
+    const OBJECT_TYPE: Option<&'static str> = None;
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -119,4 +116,7 @@ impl stripe_types::Object for PortalFlowsSubscriptionUpdateConfirmItem {
         self.id
     }
 }
-stripe_types::def_id!(PortalFlowsSubscriptionUpdateConfirmItemId);
+impl stripe_types::ExpandsTo<PortalFlowsSubscriptionUpdateConfirmItem>
+    for stripe_shared::PortalFlowsSubscriptionUpdateConfirmItemId
+{
+}

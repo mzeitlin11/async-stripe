@@ -138,7 +138,7 @@ impl RetrieveReportingReportRunBuilder {
 #[derive(serde::Serialize)]
 pub struct RetrieveReportingReportRun {
     inner: RetrieveReportingReportRunBuilder,
-    report_run: stripe_misc::ReportingReportRunId,
+    report_run: stripe_shared::ReportingReportRunId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for RetrieveReportingReportRun {
@@ -148,7 +148,7 @@ impl std::fmt::Debug for RetrieveReportingReportRun {
 }
 impl RetrieveReportingReportRun {
     /// Construct a new `RetrieveReportingReportRun`.
-    pub fn new(report_run: impl Into<stripe_misc::ReportingReportRunId>) -> Self {
+    pub fn new(report_run: impl Into<stripe_shared::ReportingReportRunId>) -> Self {
         Self { report_run: report_run.into(), inner: RetrieveReportingReportRunBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.

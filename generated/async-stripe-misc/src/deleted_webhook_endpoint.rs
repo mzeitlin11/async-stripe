@@ -5,7 +5,7 @@ pub struct DeletedWebhookEndpoint {
     #[allow(dead_code)]
     deleted: stripe_types::AlwaysTrue,
     /// Unique identifier for the object.
-    pub id: stripe_misc::WebhookEndpointId,
+    pub id: stripe_shared::WebhookEndpointId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for DeletedWebhookEndpoint {
@@ -16,7 +16,7 @@ impl std::fmt::Debug for DeletedWebhookEndpoint {
 #[doc(hidden)]
 pub struct DeletedWebhookEndpointBuilder {
     deleted: Option<stripe_types::AlwaysTrue>,
-    id: Option<stripe_misc::WebhookEndpointId>,
+    id: Option<stripe_shared::WebhookEndpointId>,
 }
 
 #[allow(
@@ -30,8 +30,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -91,10 +91,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for DeletedWebhookEndpoint {
-        type Builder = DeletedWebhookEndpointBuilder;
-    }
-
     impl FromValueOpt for DeletedWebhookEndpoint {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -114,7 +110,8 @@ impl serde::Serialize for DeletedWebhookEndpoint {
     }
 }
 impl stripe_types::Object for DeletedWebhookEndpoint {
-    type Id = stripe_misc::WebhookEndpointId;
+    type Id = stripe_shared::WebhookEndpointId;
+    const OBJECT_TYPE: Option<&'static str> = Some("webhook_endpoint");
     fn id(&self) -> &Self::Id {
         &self.id
     }

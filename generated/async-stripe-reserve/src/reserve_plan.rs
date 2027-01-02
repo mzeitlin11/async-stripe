@@ -18,7 +18,7 @@ pub struct ReservePlan {
     pub disabled_at: Option<stripe_types::Timestamp>,
     pub fixed_release: Option<stripe_reserve::ReservesReservePlansResourcesFixedRelease>,
     /// Unique identifier for the object.
-    pub id: stripe_reserve::ReservePlanId,
+    pub id: stripe_shared::ReservePlanId,
     /// If the object exists in live mode, the value is `true`.
     /// If the object exists in test mode, the value is `false`.
     pub livemode: bool,
@@ -49,7 +49,7 @@ pub struct ReservePlanBuilder {
     destination: Option<ReservePlanDestination>,
     disabled_at: Option<Option<stripe_types::Timestamp>>,
     fixed_release: Option<Option<stripe_reserve::ReservesReservePlansResourcesFixedRelease>>,
-    id: Option<stripe_reserve::ReservePlanId>,
+    id: Option<stripe_shared::ReservePlanId>,
     livemode: Option<bool>,
     manual_release: Option<Option<stripe_reserve::ReservesReservePlansResourcesManualRelease>>,
     metadata: Option<Option<std::collections::HashMap<String, String>>>,
@@ -70,8 +70,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -186,10 +186,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for ReservePlan {
-        type Builder = ReservePlanBuilder;
     }
 
     impl FromValueOpt for ReservePlan {
@@ -574,7 +570,8 @@ impl<'de> serde::Deserialize<'de> for ReservePlanType {
     }
 }
 impl stripe_types::Object for ReservePlan {
-    type Id = stripe_reserve::ReservePlanId;
+    type Id = stripe_shared::ReservePlanId;
+    const OBJECT_TYPE: Option<&'static str> = Some("reserve.plan");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -583,4 +580,4 @@ impl stripe_types::Object for ReservePlan {
         self.id
     }
 }
-stripe_types::def_id!(ReservePlanId);
+impl stripe_types::ExpandsTo<ReservePlan> for stripe_shared::ReservePlanId {}

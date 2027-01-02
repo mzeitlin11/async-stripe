@@ -16,7 +16,7 @@ name = "stripe_webhook"
 
 [dependencies]
 async-stripe-types = { path = "../async-stripe-types", version = "1.0.0-rc.10" }
-async-stripe-shared = { path = "../generated/async-stripe-shared", version = "1.0.0-rc.10" }
+async-stripe-shared = { path = "../generated/async-stripe-shared", version = "1.0.0-rc.10", features = ["__event_types"] }
 hmac = "0.13"
 sha2 = "0.11"
 hex = "0.4"
@@ -31,6 +31,8 @@ async-stripe-checkout = { path = "../generated/async-stripe-checkout", optional 
 async-stripe-connect = { path = "../generated/async-stripe-connect", optional = true, version = "1.0.0-rc.10" }
 async-stripe-core = { path = "../generated/async-stripe-core", optional = true, version = "1.0.0-rc.10" }
 async-stripe-fraud = { path = "../generated/async-stripe-fraud", optional = true, version = "1.0.0-rc.10" }
+async-stripe-issuing = { path = "../generated/async-stripe-issuing", optional = true, version = "1.0.0-rc.10" }
+async-stripe-product = { path = "../generated/async-stripe-product", optional = true, version = "1.0.0-rc.10" }
 async-stripe-misc = { path = "../generated/async-stripe-misc", optional = true, version = "1.0.0-rc.10" }
 async-stripe-payment = { path = "../generated/async-stripe-payment", optional = true, version = "1.0.0-rc.10" }
 async-stripe-terminal = { path = "../generated/async-stripe-terminal", optional = true, version = "1.0.0-rc.10" }
@@ -43,6 +45,10 @@ serde_json.workspace = true
 tracing = { version = "0.1", features = ["std"] }
 tracing-subscriber = "0.3.23"
 
+[[test]]
+name = "stack_usage"
+required-features = ["external_account"]
+
 [features]
 serialize = [
        "async-stripe-types/serialize",
@@ -52,6 +58,8 @@ serialize = [
        "async-stripe-connect?/serialize",
        "async-stripe-core?/serialize",
        "async-stripe-fraud?/serialize",
+       "async-stripe-issuing?/serialize",
+       "async-stripe-product?/serialize",
        "async-stripe-misc?/serialize",
        "async-stripe-payment?/serialize",
        "async-stripe-terminal?/serialize",
@@ -67,6 +75,8 @@ deserialize = [
        "async-stripe-connect?/deserialize",
        "async-stripe-core?/deserialize",
        "async-stripe-fraud?/deserialize",
+       "async-stripe-issuing?/deserialize",
+       "async-stripe-product?/deserialize",
        "async-stripe-misc?/deserialize",
        "async-stripe-payment?/deserialize",
        "async-stripe-terminal?/deserialize",
@@ -82,6 +92,8 @@ redact-generated-debug = [
        "async-stripe-connect?/redact-generated-debug",
        "async-stripe-core?/redact-generated-debug",
        "async-stripe-fraud?/redact-generated-debug",
+       "async-stripe-issuing?/redact-generated-debug",
+       "async-stripe-product?/redact-generated-debug",
        "async-stripe-misc?/redact-generated-debug",
        "async-stripe-payment?/redact-generated-debug",
        "async-stripe-terminal?/redact-generated-debug",
@@ -90,17 +102,185 @@ redact-generated-debug = [
 ]
 detailed-errors = ["dep:serde_path_to_error"]
 
+# Resources
+#
+# Each of these provides the events that contain a resource, and its types.
+#
+# Generated features start
+
+account = ["async-stripe-shared/__account_types"]
+application = ["async-stripe-shared/__application_types"]
+application_fee = ["dep:async-stripe-connect", "async-stripe-connect/__application_fee_types"]
+application_fee_refund = ["dep:async-stripe-connect", "async-stripe-connect/__application_fee_refund_types"]
+apps_install = ["dep:async-stripe-connect", "async-stripe-connect/__apps_install_types"]
+balance = ["dep:async-stripe-core", "async-stripe-core/__balance_types"]
+balance_settings = ["dep:async-stripe-core", "async-stripe-core/__balance_settings_types"]
+billing_alert_triggered = ["dep:async-stripe-billing", "async-stripe-billing/__billing_alert_triggered_types"]
+billing_credit_balance_transaction = ["dep:async-stripe-billing", "async-stripe-billing/__billing_credit_balance_transaction_types"]
+billing_credit_grant = ["dep:async-stripe-billing", "async-stripe-billing/__billing_credit_grant_types"]
+billing_meter = ["dep:async-stripe-billing", "async-stripe-billing/__billing_meter_types"]
+billing_portal_configuration = ["dep:async-stripe-billing", "async-stripe-billing/__billing_portal_configuration_types"]
+billing_portal_session = ["dep:async-stripe-billing", "async-stripe-billing/__billing_portal_session_types"]
+capability = ["dep:async-stripe-connect", "async-stripe-shared/__capability_types", "async-stripe-connect/__capability_types"]
+cash_balance = ["dep:async-stripe-core", "async-stripe-core/__cash_balance_types"]
+charge = ["dep:async-stripe-core", "async-stripe-shared/__charge_types", "async-stripe-core/__charge_types"]
+checkout_session = ["dep:async-stripe-checkout", "async-stripe-shared/__checkout_session_types", "async-stripe-checkout/__checkout_session_types"]
+climate_order = ["dep:async-stripe-misc", "async-stripe-misc/__climate_order_types"]
+climate_product = ["dep:async-stripe-misc", "async-stripe-misc/__climate_product_types"]
+coupon = ["dep:async-stripe-product", "async-stripe-product/__coupon_types"]
+credit_note = ["dep:async-stripe-billing", "async-stripe-shared/__credit_note_types", "async-stripe-billing/__credit_note_types"]
+customer = ["dep:async-stripe-billing", "dep:async-stripe-core", "async-stripe-shared/__customer_types", "async-stripe-billing/__customer_types", "async-stripe-core/__customer_types"]
+customer_cash_balance_transaction = ["dep:async-stripe-core", "async-stripe-core/__customer_cash_balance_transaction_types"]
+discount = ["async-stripe-shared/__discount_types"]
+dispute = ["dep:async-stripe-core", "async-stripe-shared/__dispute_types", "async-stripe-core/__dispute_types"]
+entitlements_active_entitlement_summary = ["dep:async-stripe-misc", "async-stripe-misc/__entitlements_active_entitlement_summary_types"]
+external_account = ["async-stripe-shared/__bank_account_types", "async-stripe-shared/__card_types", "async-stripe-shared/__source_types"]
+file = ["async-stripe-shared/__file_types"]
+financial_connections_account = ["dep:async-stripe-misc", "async-stripe-misc/__financial_connections_account_types"]
+financial_connections_authorization = ["dep:async-stripe-misc", "async-stripe-misc/__financial_connections_authorization_types"]
+identity_verification_session = ["dep:async-stripe-misc", "async-stripe-shared/__identity_verification_session_types", "async-stripe-misc/__identity_verification_session_types"]
+invoice = ["dep:async-stripe-billing", "async-stripe-shared/__invoice_types", "async-stripe-billing/__invoice_types"]
+invoice_item = ["dep:async-stripe-billing", "async-stripe-shared/__invoice_item_types", "async-stripe-billing/__invoice_item_types"]
+invoice_payment = ["dep:async-stripe-billing", "async-stripe-billing/__invoice_payment_types"]
+issuing_authorization = ["dep:async-stripe-issuing", "async-stripe-shared/__issuing_authorization_types", "async-stripe-issuing/__issuing_authorization_types"]
+issuing_card = ["dep:async-stripe-issuing", "async-stripe-shared/__issuing_card_types", "async-stripe-issuing/__issuing_card_types"]
+issuing_cardholder = ["dep:async-stripe-issuing", "async-stripe-shared/__issuing_cardholder_types", "async-stripe-issuing/__issuing_cardholder_types"]
+issuing_dispute = ["dep:async-stripe-issuing", "async-stripe-shared/__issuing_dispute_types", "async-stripe-issuing/__issuing_dispute_types"]
+issuing_personalization_design = ["dep:async-stripe-issuing", "async-stripe-issuing/__issuing_personalization_design_types"]
+issuing_token = ["dep:async-stripe-issuing", "async-stripe-issuing/__issuing_token_types"]
+issuing_transaction = ["dep:async-stripe-issuing", "async-stripe-issuing/__issuing_transaction_types"]
+mandate = ["dep:async-stripe-core", "async-stripe-core/__mandate_types"]
+payment_intent = ["dep:async-stripe-core", "async-stripe-shared/__payment_intent_types", "async-stripe-core/__payment_intent_types"]
+payment_link = ["dep:async-stripe-payment", "async-stripe-shared/__payment_link_types", "async-stripe-payment/__payment_link_types"]
+payment_method = ["dep:async-stripe-payment", "async-stripe-shared/__payment_method_types", "async-stripe-payment/__payment_method_types"]
+payment_source = ["async-stripe-shared/__bank_account_types", "async-stripe-shared/__card_types", "async-stripe-shared/__source_types"]
+payout = ["async-stripe-shared/__payout_types"]
+person = ["async-stripe-shared/__person_types"]
+plan = ["dep:async-stripe-billing", "async-stripe-billing/__plan_types"]
+price = ["async-stripe-shared/__price_types"]
+product = ["dep:async-stripe-product", "async-stripe-product/__product_types"]
+promotion_code = ["dep:async-stripe-product", "async-stripe-product/__promotion_code_types"]
+quote = ["dep:async-stripe-billing", "async-stripe-shared/__quote_types", "async-stripe-billing/__quote_types"]
+radar_early_fraud_warning = ["dep:async-stripe-fraud", "async-stripe-fraud/__radar_early_fraud_warning_types"]
+refund = ["dep:async-stripe-core", "async-stripe-shared/__refund_types", "async-stripe-core/__refund_types"]
+reporting_report_run = ["dep:async-stripe-misc", "async-stripe-shared/__reporting_report_run_types", "async-stripe-misc/__reporting_report_run_types"]
+reporting_report_type = ["dep:async-stripe-misc", "async-stripe-misc/__reporting_report_type_types"]
+reserve_hold = ["dep:async-stripe-reserve", "async-stripe-reserve/__reserve_hold_types"]
+reserve_plan = ["dep:async-stripe-reserve", "async-stripe-reserve/__reserve_plan_types"]
+reserve_release = ["dep:async-stripe-reserve", "async-stripe-reserve/__reserve_release_types"]
+review = ["dep:async-stripe-fraud", "async-stripe-fraud/__review_types"]
+scheduled_query_run = ["dep:async-stripe-misc", "async-stripe-shared/__scheduled_query_run_types", "async-stripe-misc/__scheduled_query_run_types"]
+setup_intent = ["dep:async-stripe-core", "async-stripe-shared/__setup_intent_types", "async-stripe-core/__setup_intent_types"]
+source = ["async-stripe-shared/__source_types"]
+source_mandate_notification = ["dep:async-stripe-payment", "async-stripe-shared/__source_mandate_notification_types", "async-stripe-payment/__source_mandate_notification_types"]
+source_transaction = ["dep:async-stripe-payment", "async-stripe-payment/__source_transaction_types"]
+subscription = ["dep:async-stripe-billing", "async-stripe-shared/__subscription_types", "async-stripe-billing/__subscription_types"]
+subscription_schedule = ["dep:async-stripe-billing", "async-stripe-shared/__subscription_schedule_types", "async-stripe-billing/__subscription_schedule_types"]
+tax_id = ["dep:async-stripe-billing", "async-stripe-billing/__tax_id_types"]
+tax_rate = ["async-stripe-shared/__tax_rate_types"]
+tax_settings = ["dep:async-stripe-misc", "async-stripe-shared/__tax_settings_types", "async-stripe-misc/__tax_settings_types"]
+terminal_reader = ["dep:async-stripe-payment", "dep:async-stripe-terminal", "async-stripe-shared/__terminal_reader_types", "async-stripe-payment/__terminal_reader_types", "async-stripe-terminal/__terminal_reader_types"]
+test_helpers_test_clock = ["dep:async-stripe-billing", "async-stripe-billing/__test_helpers_test_clock_types"]
+three_d_secure_authentication = ["dep:async-stripe-payment", "async-stripe-payment/__three_d_secure_authentication_types"]
+topup = ["dep:async-stripe-connect", "async-stripe-shared/__topup_types", "async-stripe-connect/__topup_types"]
+transfer = ["dep:async-stripe-connect", "async-stripe-connect/__transfer_types"]
+treasury_credit_reversal = ["dep:async-stripe-treasury", "async-stripe-treasury/__treasury_credit_reversal_types"]
+treasury_debit_reversal = ["dep:async-stripe-treasury", "async-stripe-treasury/__treasury_debit_reversal_types"]
+treasury_financial_account = ["dep:async-stripe-treasury", "async-stripe-treasury/__treasury_financial_account_types"]
+treasury_inbound_transfer = ["dep:async-stripe-treasury", "async-stripe-shared/__treasury_inbound_transfer_types", "async-stripe-treasury/__treasury_inbound_transfer_types"]
+treasury_outbound_payment = ["dep:async-stripe-treasury", "async-stripe-shared/__treasury_outbound_payment_types", "async-stripe-treasury/__treasury_outbound_payment_types"]
+treasury_outbound_transfer = ["dep:async-stripe-treasury", "async-stripe-shared/__treasury_outbound_transfer_types", "async-stripe-treasury/__treasury_outbound_transfer_types"]
+treasury_received_credit = ["dep:async-stripe-treasury", "async-stripe-shared/__treasury_received_credit_types", "async-stripe-treasury/__treasury_received_credit_types"]
+treasury_received_debit = ["dep:async-stripe-treasury", "async-stripe-shared/__treasury_received_debit_types", "async-stripe-treasury/__treasury_received_debit_types"]
+
+# Every resource
 full = [
-    "async-stripe-billing",
-    "async-stripe-checkout",
-    "async-stripe-connect",
-    "async-stripe-core",
-    "async-stripe-fraud",
-    "async-stripe-misc",
-    "async-stripe-payment",
-    "async-stripe-terminal",
-    "async-stripe-treasury",
+    "account",
+    "application",
+    "application_fee",
+    "application_fee_refund",
+    "apps_install",
+    "balance",
+    "balance_settings",
+    "billing_alert_triggered",
+    "billing_credit_balance_transaction",
+    "billing_credit_grant",
+    "billing_meter",
+    "billing_portal_configuration",
+    "billing_portal_session",
+    "capability",
+    "cash_balance",
+    "charge",
+    "checkout_session",
+    "climate_order",
+    "climate_product",
+    "coupon",
+    "credit_note",
+    "customer",
+    "customer_cash_balance_transaction",
+    "discount",
+    "dispute",
+    "entitlements_active_entitlement_summary",
+    "external_account",
+    "file",
+    "financial_connections_account",
+    "financial_connections_authorization",
+    "identity_verification_session",
+    "invoice",
+    "invoice_item",
+    "invoice_payment",
+    "issuing_authorization",
+    "issuing_card",
+    "issuing_cardholder",
+    "issuing_dispute",
+    "issuing_personalization_design",
+    "issuing_token",
+    "issuing_transaction",
+    "mandate",
+    "payment_intent",
+    "payment_link",
+    "payment_method",
+    "payment_source",
+    "payout",
+    "person",
+    "plan",
+    "price",
+    "product",
+    "promotion_code",
+    "quote",
+    "radar_early_fraud_warning",
+    "refund",
+    "reporting_report_run",
+    "reporting_report_type",
+    "reserve_hold",
+    "reserve_plan",
+    "reserve_release",
+    "review",
+    "scheduled_query_run",
+    "setup_intent",
+    "source",
+    "source_mandate_notification",
+    "source_transaction",
+    "subscription",
+    "subscription_schedule",
+    "tax_id",
+    "tax_rate",
+    "tax_settings",
+    "terminal_reader",
+    "test_helpers_test_clock",
+    "three_d_secure_authentication",
+    "topup",
+    "transfer",
+    "treasury_credit_reversal",
+    "treasury_debit_reversal",
+    "treasury_financial_account",
+    "treasury_inbound_transfer",
+    "treasury_outbound_payment",
+    "treasury_outbound_transfer",
+    "treasury_received_credit",
+    "treasury_received_debit",
 ]
+# Generated features end
 
 [package.metadata.docs.rs]
 features = ["full"]

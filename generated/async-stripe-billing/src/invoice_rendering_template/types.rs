@@ -8,7 +8,7 @@ pub struct InvoiceRenderingTemplate {
     /// Time at which the object was created. Measured in seconds since the Unix epoch.
     pub created: stripe_types::Timestamp,
     /// Unique identifier for the object.
-    pub id: stripe_billing::InvoiceRenderingTemplateId,
+    pub id: stripe_shared::InvoiceRenderingTemplateId,
     /// If the object exists in live mode, the value is `true`.
     /// If the object exists in test mode, the value is `false`.
     pub livemode: bool,
@@ -31,7 +31,7 @@ impl std::fmt::Debug for InvoiceRenderingTemplate {
 #[doc(hidden)]
 pub struct InvoiceRenderingTemplateBuilder {
     created: Option<stripe_types::Timestamp>,
-    id: Option<stripe_billing::InvoiceRenderingTemplateId>,
+    id: Option<stripe_shared::InvoiceRenderingTemplateId>,
     livemode: Option<bool>,
     metadata: Option<Option<std::collections::HashMap<String, String>>>,
     nickname: Option<Option<String>>,
@@ -50,8 +50,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -132,10 +132,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for InvoiceRenderingTemplate {
-        type Builder = InvoiceRenderingTemplateBuilder;
-    }
-
     impl FromValueOpt for InvoiceRenderingTemplate {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -160,7 +156,8 @@ impl serde::Serialize for InvoiceRenderingTemplate {
     }
 }
 impl stripe_types::Object for InvoiceRenderingTemplate {
-    type Id = stripe_billing::InvoiceRenderingTemplateId;
+    type Id = stripe_shared::InvoiceRenderingTemplateId;
+    const OBJECT_TYPE: Option<&'static str> = Some("invoice_rendering_template");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -169,7 +166,10 @@ impl stripe_types::Object for InvoiceRenderingTemplate {
         self.id
     }
 }
-stripe_types::def_id!(InvoiceRenderingTemplateId);
+impl stripe_types::ExpandsTo<InvoiceRenderingTemplate>
+    for stripe_shared::InvoiceRenderingTemplateId
+{
+}
 #[derive(Clone, Eq, PartialEq)]
 #[non_exhaustive]
 pub enum InvoiceRenderingTemplateStatus {

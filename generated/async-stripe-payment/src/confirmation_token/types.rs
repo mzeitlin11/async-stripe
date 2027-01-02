@@ -14,7 +14,7 @@ pub struct ConfirmationToken {
     /// Time at which this ConfirmationToken expires and can no longer be used to confirm a PaymentIntent or SetupIntent.
     pub expires_at: Option<stripe_types::Timestamp>,
     /// Unique identifier for the object.
-    pub id: stripe_payment::ConfirmationTokenId,
+    pub id: stripe_shared::ConfirmationTokenId,
     /// If the object exists in live mode, the value is `true`.
     /// If the object exists in test mode, the value is `false`.
     pub livemode: bool,
@@ -55,7 +55,7 @@ impl std::fmt::Debug for ConfirmationToken {
 pub struct ConfirmationTokenBuilder {
     created: Option<stripe_types::Timestamp>,
     expires_at: Option<Option<stripe_types::Timestamp>>,
-    id: Option<stripe_payment::ConfirmationTokenId>,
+    id: Option<stripe_shared::ConfirmationTokenId>,
     livemode: Option<bool>,
     mandate_data: Option<Option<stripe_payment::ConfirmationTokensResourceMandateData>>,
     metadata: Option<Option<std::collections::HashMap<String, String>>>,
@@ -82,8 +82,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -200,10 +200,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for ConfirmationToken {
-        type Builder = ConfirmationTokenBuilder;
-    }
-
     impl FromValueOpt for ConfirmationToken {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -235,7 +231,8 @@ impl serde::Serialize for ConfirmationToken {
     }
 }
 impl stripe_types::Object for ConfirmationToken {
-    type Id = stripe_payment::ConfirmationTokenId;
+    type Id = stripe_shared::ConfirmationTokenId;
+    const OBJECT_TYPE: Option<&'static str> = Some("confirmation_token");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -244,7 +241,7 @@ impl stripe_types::Object for ConfirmationToken {
         self.id
     }
 }
-stripe_types::def_id!(ConfirmationTokenId);
+impl stripe_types::ExpandsTo<ConfirmationToken> for stripe_shared::ConfirmationTokenId {}
 #[derive(Clone, Eq, PartialEq)]
 #[non_exhaustive]
 pub enum ConfirmationTokenSetupFutureUsage {

@@ -16,7 +16,7 @@ pub struct InboundTransfersPaymentMethodDetailsUsBankAccount {
     /// Last four digits of the bank account number.
     pub last4: Option<String>,
     /// ID of the mandate used to make this payment.
-    pub mandate: Option<stripe_types::Expandable<stripe_shared::Mandate>>,
+    pub mandate: Option<stripe_types::Expandable<stripe_shared::MandateId>>,
     /// The network rails used.
     /// See the [docs](https://docs.stripe.com/treasury/money-movement/timelines) to learn more about money movement timelines for each network type.
     pub network: InboundTransfersPaymentMethodDetailsUsBankAccountNetwork,
@@ -37,7 +37,7 @@ pub struct InboundTransfersPaymentMethodDetailsUsBankAccountBuilder {
     bank_name: Option<Option<String>>,
     fingerprint: Option<Option<String>>,
     last4: Option<Option<String>>,
-    mandate: Option<Option<stripe_types::Expandable<stripe_shared::Mandate>>>,
+    mandate: Option<Option<stripe_types::Expandable<stripe_shared::MandateId>>>,
     network: Option<InboundTransfersPaymentMethodDetailsUsBankAccountNetwork>,
     routing_number: Option<Option<String>>,
 }
@@ -53,8 +53,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -145,10 +145,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for InboundTransfersPaymentMethodDetailsUsBankAccount {
-        type Builder = InboundTransfersPaymentMethodDetailsUsBankAccountBuilder;
     }
 
     impl FromValueOpt for InboundTransfersPaymentMethodDetailsUsBankAccount {

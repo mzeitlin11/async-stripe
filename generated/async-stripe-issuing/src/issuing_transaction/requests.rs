@@ -22,7 +22,7 @@ struct ListIssuingTransactionBuilder {
     starting_after: Option<String>,
     #[serde(rename = "type")]
     #[serde(skip_serializing_if = "Option::is_none")]
-    type_: Option<stripe_shared::IssuingTransactionType>,
+    type_: Option<stripe_issuing::IssuingTransactionType>,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for ListIssuingTransactionBuilder {
@@ -104,7 +104,7 @@ impl ListIssuingTransaction {
         self
     }
     /// Only return transactions that have the given type. One of `capture` or `refund`.
-    pub fn type_(mut self, type_: impl Into<stripe_shared::IssuingTransactionType>) -> Self {
+    pub fn type_(mut self, type_: impl Into<stripe_issuing::IssuingTransactionType>) -> Self {
         self.inner.type_ = Some(type_.into());
         self
     }
@@ -133,14 +133,14 @@ impl ListIssuingTransaction {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_shared::IssuingTransaction>>
+    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_issuing::IssuingTransaction>>
     {
         stripe_client_core::ListPaginator::new_list("/issuing/transactions", &self.inner)
     }
 }
 
 impl StripeRequest for ListIssuingTransaction {
-    type Output = stripe_types::List<stripe_shared::IssuingTransaction>;
+    type Output = stripe_types::List<stripe_issuing::IssuingTransaction>;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Get, "/issuing/transactions").query(&self.inner)
@@ -208,7 +208,7 @@ impl RetrieveIssuingTransaction {
 }
 
 impl StripeRequest for RetrieveIssuingTransaction {
-    type Output = stripe_shared::IssuingTransaction;
+    type Output = stripe_issuing::IssuingTransaction;
 
     fn build(&self) -> RequestBuilder {
         let transaction = &self.transaction;
@@ -292,7 +292,7 @@ impl UpdateIssuingTransaction {
 }
 
 impl StripeRequest for UpdateIssuingTransaction {
-    type Output = stripe_shared::IssuingTransaction;
+    type Output = stripe_issuing::IssuingTransaction;
 
     fn build(&self) -> RequestBuilder {
         let transaction = &self.transaction;
@@ -370,7 +370,7 @@ impl RefundIssuingTransaction {
 }
 
 impl StripeRequest for RefundIssuingTransaction {
-    type Output = stripe_shared::IssuingTransaction;
+    type Output = stripe_issuing::IssuingTransaction;
 
     fn build(&self) -> RequestBuilder {
         let transaction = &self.transaction;
@@ -2057,7 +2057,7 @@ impl CreateForceCaptureIssuingTransaction {
 }
 
 impl StripeRequest for CreateForceCaptureIssuingTransaction {
-    type Output = stripe_shared::IssuingTransaction;
+    type Output = stripe_issuing::IssuingTransaction;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(
@@ -3750,7 +3750,7 @@ impl CreateUnlinkedRefundIssuingTransaction {
 }
 
 impl StripeRequest for CreateUnlinkedRefundIssuingTransaction {
-    type Output = stripe_shared::IssuingTransaction;
+    type Output = stripe_issuing::IssuingTransaction;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(

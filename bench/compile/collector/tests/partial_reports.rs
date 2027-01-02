@@ -44,28 +44,31 @@ case "$1" in
     metadata) cat "$FAKE_METADATA" ;;
     locate-project) printf '%s/Cargo.toml\n' "$FAKE_WORKSPACE" ;;
     build)
-        if [ "$CARGO_INCREMENTAL" != "$EXPECTED_INCREMENTAL" ]; then
+        if [ ! -f "$FAKE_MARKER" ] && [ "$CARGO_INCREMENTAL" != "$EXPECTED_INCREMENTAL" ]; then
             echo 'incorrect incremental setting' >&2
             exit 8
         fi
-        if [ "$FAIL_PHASE" = second-build ] && [ -f "$FAKE_MARKER" ]; then
+        if [ "$FAIL_PHASE" = second-build ] && [ -f "$FAKE_MARKER" ] &&
+            [ "$(cat "$FAKE_MARKER")" != "$CARGO_TARGET_DIR" ]; then
             echo 'intentional build failure' >&2
             exit 9
         fi
-        printf '%s\n' "$CARGO_TARGET_DIR" > "$FAKE_MARKER"
+        [ -f "$FAKE_MARKER" ] || printf '%s\n' "$CARGO_TARGET_DIR" > "$FAKE_MARKER"
         if [ "$CARGO_INCREMENTAL" = 1 ]; then
             cache_dir="$FAKE_INCREMENTAL_DIR"
             mkdir -p "$cache_dir/bench_minimal-fixture/session" "$cache_dir/stripe_shared-fixture/session"
             printf '12345' > "$cache_dir/bench_minimal-fixture/session/query-cache.bin"
             printf '1234567' > "$cache_dir/stripe_shared-fixture/session/query-cache.bin"
         fi
+        if [ "$FAIL_PHASE" = llvm ] && [ "$CARGO_TARGET_DIR" != "$(cat "$FAKE_MARKER")" ]; then
+            echo 'intentional LLVM failure' >&2
+            exit 9
+        fi
         cat "$FAKE_ARTIFACT"
         echo 'fixture build progress' >&2
         ;;
-    llvm-lines)
-        if [ "$2" = --version ]; then echo 'cargo-llvm-lines test fixture';
-        else echo 'intentional LLVM failure' >&2; exit 9; fi
-        ;;
+    clean) ;;
+    llvm-lines) echo 'cargo-llvm-lines test fixture' ;;
     *) echo 'unexpected command' >&2; exit 8 ;;
 esac
 "#,
@@ -174,13 +177,16 @@ esac
         );
         if phase == "second-build" {
             assert_eq!(report["measurements"][0]["timing_samples"].as_array().unwrap().len(), 1);
+            let sample = &report["measurements"][0]["timing_samples"][0];
+            assert!(sample["stripe_rebuild_seconds"].is_number());
+            assert!(sample["consumer_rebuild_seconds"].is_number());
             assert!(
                 fs::read_to_string(logs.join("build-2.stderr.log"))?
                     .contains("intentional build failure")
             );
         } else {
             assert!(
-                fs::read_to_string(logs.join("consumer-ir.stderr.log"))?
+                fs::read_to_string(logs.join("ir-build.stderr.log"))?
                     .contains("intentional LLVM failure")
             );
         }

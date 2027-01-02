@@ -14,7 +14,7 @@
 pub struct Card {
     /// The account this card belongs to.
     /// Only applicable on Accounts (not customers or recipients) This property is only available when returned as an [External Account](/api/external_account_cards/object) where [controller.is_controller](/api/accounts/object#account_object-controller-is_controller) is `true`.
-    pub account: Option<stripe_types::Expandable<stripe_shared::Account>>,
+    pub account: Option<stripe_types::Expandable<stripe_shared::AccountId>>,
     /// City/District/Suburb/Town/Village.
     pub address_city: Option<String>,
     /// Billing address country, if provided when creating card.
@@ -52,7 +52,10 @@ pub struct Card {
     pub currency: Option<stripe_types::Currency>,
     /// The customer that this card belongs to.
     /// This attribute will not be in the card object if the card belongs to an account or recipient instead.
-    pub customer: Option<stripe_types::Expandable<stripe_shared::Customer>>,
+    ///
+    /// The object may have been deleted since, and then cannot be read if expanded.
+    /// See `ExpandError::Deleted`.
+    pub customer: Option<stripe_types::Expandable<stripe_shared::CustomerId>>,
     /// If a CVC was provided, results of the check: `pass`, `fail`, `unavailable`, or `unchecked`.
     /// A result of unchecked indicates that CVC was provided but hasn't been checked yet.
     /// Checks are typically performed when attaching a card to a Customer object, or when creating a charge.
@@ -111,7 +114,7 @@ impl std::fmt::Debug for Card {
 }
 #[doc(hidden)]
 pub struct CardBuilder {
-    account: Option<Option<stripe_types::Expandable<stripe_shared::Account>>>,
+    account: Option<Option<stripe_types::Expandable<stripe_shared::AccountId>>>,
     address_city: Option<Option<String>>,
     address_country: Option<Option<String>>,
     address_line1: Option<Option<String>>,
@@ -125,7 +128,7 @@ pub struct CardBuilder {
     brand: Option<String>,
     country: Option<Option<String>>,
     currency: Option<Option<stripe_types::Currency>>,
-    customer: Option<Option<stripe_types::Expandable<stripe_shared::Customer>>>,
+    customer: Option<Option<stripe_types::Expandable<stripe_shared::CustomerId>>>,
     cvc_check: Option<Option<String>>,
     default_for_currency: Option<Option<bool>>,
     description: Option<Option<String>>,
@@ -157,8 +160,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -348,10 +351,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for Card {
-        type Builder = CardBuilder;
     }
 
     impl FromValueOpt for Card {
@@ -663,6 +662,7 @@ impl<'de> serde::Deserialize<'de> for CardRegulatedStatus {
 }
 impl stripe_types::Object for Card {
     type Id = stripe_shared::CardId;
+    const OBJECT_TYPE: Option<&'static str> = Some("card");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -671,4 +671,6 @@ impl stripe_types::Object for Card {
         self.id
     }
 }
-stripe_types::def_id!(CardId);
+impl stripe_types::ExpandsTo<Card> for stripe_shared::CardId {}
+impl stripe_types::ExpandsTo<Card> for stripe_shared::ExternalAccountId {}
+impl stripe_types::ExpandsTo<Card> for stripe_shared::PaymentSourceId {}

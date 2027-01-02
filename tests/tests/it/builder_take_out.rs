@@ -1,8 +1,8 @@
 use miniserde::json::Value as MiniValue;
 use serde_json::{Value, json};
-use stripe_core::{Customer, File, FilePurpose};
+use stripe_core::{Customer, File, FileBuilder, FilePurpose};
+use stripe_types::MapBuilder;
 use stripe_types::miniserde_helpers::FromValueOpt;
-use stripe_types::{MapBuilder, ObjectDeser};
 
 fn file_input() -> Value {
     json!({
@@ -84,7 +84,7 @@ fn optional_fields_preserve_missing_null_and_present_values() {
 
 #[test]
 fn failed_take_out_retains_fields_for_retry() {
-    let mut builder = <File as ObjectDeser>::Builder::deser_default();
+    let mut builder = FileBuilder::deser_default();
     builder.key("created").unwrap().nonnegative(123).unwrap();
     builder.key("id").unwrap().string("file_test").unwrap();
     builder.key("purpose").unwrap().string("account_requirement").unwrap();

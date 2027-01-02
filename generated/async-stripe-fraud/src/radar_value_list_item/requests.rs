@@ -7,7 +7,7 @@ use stripe_client_core::{
 #[cfg_attr(not(feature = "redact-generated-debug"), derive(Debug))]
 #[derive(serde::Serialize)]
 pub struct DeleteRadarValueListItem {
-    item: stripe_fraud::RadarValueListItemId,
+    item: stripe_shared::RadarValueListItemId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for DeleteRadarValueListItem {
@@ -17,7 +17,7 @@ impl std::fmt::Debug for DeleteRadarValueListItem {
 }
 impl DeleteRadarValueListItem {
     /// Construct a new `DeleteRadarValueListItem`.
-    pub fn new(item: impl Into<stripe_fraud::RadarValueListItemId>) -> Self {
+    pub fn new(item: impl Into<stripe_shared::RadarValueListItemId>) -> Self {
         Self { item: item.into() }
     }
 }
@@ -195,7 +195,7 @@ impl RetrieveRadarValueListItemBuilder {
 #[derive(serde::Serialize)]
 pub struct RetrieveRadarValueListItem {
     inner: RetrieveRadarValueListItemBuilder,
-    item: stripe_fraud::RadarValueListItemId,
+    item: stripe_shared::RadarValueListItemId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for RetrieveRadarValueListItem {
@@ -205,7 +205,7 @@ impl std::fmt::Debug for RetrieveRadarValueListItem {
 }
 impl RetrieveRadarValueListItem {
     /// Construct a new `RetrieveRadarValueListItem`.
-    pub fn new(item: impl Into<stripe_fraud::RadarValueListItemId>) -> Self {
+    pub fn new(item: impl Into<stripe_shared::RadarValueListItemId>) -> Self {
         Self { item: item.into(), inner: RetrieveRadarValueListItemBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.

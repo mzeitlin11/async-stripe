@@ -24,25 +24,47 @@ tracing = { version = "0.1", default-features = false }
 async-stripe-types = {path = "../../async-stripe-types", version = "1.0.0-rc.10" }
 async-stripe-client-core = {path = "../../async-stripe-client-core", version = "1.0.0-rc.10" }
 
+async-stripe-payment = {path = "../../generated/async-stripe-payment", version = "1.0.0-rc.10" }
 async-stripe-shared = {path = "../../generated/async-stripe-shared", version = "1.0.0-rc.10" }
 
 
 [features]
-serialize = ["async-stripe-types/serialize","async-stripe-shared/serialize"]
-deserialize = ["async-stripe-types/deserialize","async-stripe-shared/deserialize", "dep:serde_json"]
-redact-generated-debug = ["async-stripe-types/redact-generated-debug","async-stripe-shared/redact-generated-debug"]
-terminal_configuration = []
-terminal_connection_token = []
-terminal_location = []
-terminal_onboarding_link = []
-terminal_reader = []
+serialize = ["async-stripe-types/serialize","async-stripe-payment/serialize","async-stripe-shared/serialize"]
+deserialize = ["async-stripe-types/deserialize","async-stripe-payment/deserialize","async-stripe-shared/deserialize", "dep:serde_json"]
+redact-generated-debug = ["async-stripe-types/redact-generated-debug","async-stripe-payment/redact-generated-debug","async-stripe-shared/redact-generated-debug"]
+__account_types = ["async-stripe-shared/__account_types", "async-stripe-payment/__account_types"]
+__bank_account_types = ["async-stripe-shared/__bank_account_types", "async-stripe-payment/__bank_account_types"]
+__card_types = ["async-stripe-shared/__card_types", "async-stripe-payment/__card_types"]
+__payment_source_types = ["async-stripe-shared/__payment_source_types", "async-stripe-payment/__payment_source_types"]
+__person_types = ["async-stripe-shared/__person_types", "async-stripe-payment/__person_types"]
+__source_types = ["async-stripe-shared/__source_types", "async-stripe-payment/__source_types"]
+__terminal_configuration_types = []
+__terminal_connection_token_types = []
+__terminal_location_types = ["async-stripe-shared/__terminal_location_types"]
+__terminal_onboarding_link_types = []
+__terminal_reader_types = ["async-stripe-shared/__terminal_reader_types", "async-stripe-payment/__terminal_reader_types"]
+terminal_configuration = ["__terminal_configuration_types"]
+terminal_connection_token = ["__terminal_connection_token_types"]
+terminal_location = ["__terminal_location_types"]
+terminal_onboarding_link = ["__terminal_onboarding_link_types"]
+terminal_reader = ["__terminal_reader_types"]
 
-full = ["terminal_configuration",
+full = ["__account_types",
+"__bank_account_types",
+"__card_types",
+"__payment_source_types",
+"__person_types",
+"__source_types",
+"__terminal_configuration_types",
+"__terminal_connection_token_types",
+"__terminal_location_types",
+"__terminal_onboarding_link_types",
+"__terminal_reader_types",
+"terminal_configuration",
 "terminal_connection_token",
 "terminal_location",
 "terminal_onboarding_link",
 "terminal_reader"]
-
 
 [package.metadata.docs.rs]
 features = ["full"]

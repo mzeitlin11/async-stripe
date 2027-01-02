@@ -30,7 +30,6 @@ use tracing::info;
 use crate::codegen::CodeGen;
 use crate::crates::CrateConfig;
 use crate::output::{GeneratedWorkspace, copy_to_repository};
-use crate::place::crate_inference::CrateInferenceWarning;
 use crate::spec::Spec;
 use crate::url_finder::{UrlFinder, update_api_doc_data};
 
@@ -71,7 +70,7 @@ struct GenerateArgs {
     /// Only write to the output directory, without copying the result into the repository.
     #[arg(long, alias = "dry-run")]
     no_install: bool,
-    /// Write crate inference warnings to <out>/crate_warnings.md.
+    /// List components that nothing uses in <out>/crate_warnings.md.
     #[arg(long)]
     emit_warnings: bool,
 }
@@ -106,7 +105,7 @@ fn run_generate(args: GenerateArgs) -> Result<()> {
     write_and_format(&workspace, &args.out, &codegen.config)?;
 
     if args.emit_warnings {
-        write_crate_inference_warnings(&codegen.crate_inference_warnings, &args.out)?;
+        write_unused_components(&codegen.unused_components(), &args.out)?;
     }
     if !args.no_install {
         copy_to_repository(&args.out, Path::new(".."), &codegen.config)?;
@@ -144,7 +143,9 @@ fn run_rustfmt(out: &Path, config: &CrateConfig) -> Result<()> {
     for krate in config.all() {
         command.arg(out.join(krate.generated_out_path()).join("src/mod.rs"));
     }
+    command.arg(out.join("async-stripe/generated/mod.rs"));
     command.arg(out.join("async-stripe-webhook/mod.rs"));
+    command.arg(out.join("async-stripe-webhook/exports.rs"));
     command.arg(out.join("tests/mod.rs"));
 
     let formatted = command.output().context("failed to invoke rustfmt")?;
@@ -165,8 +166,9 @@ fn print_summary(codegen: &CodeGen) {
         components.len(),
         components.values().filter(|component| !component.requests.is_empty()).count()
     );
-    if !codegen.crate_inference_warnings.is_empty() {
-        println!("Crate inference warnings: {}", codegen.crate_inference_warnings.len());
+    let unused = codegen.unused_components();
+    if !unused.is_empty() {
+        println!("Unused components in the shared crate: {}", unused.len());
     }
 }
 
@@ -190,41 +192,16 @@ fn parse_workspace_version() -> Result<String> {
     Ok(toml::from_str::<Manifest>(&manifest)?.workspace.package.version)
 }
 
-fn write_crate_inference_warnings(warnings: &[CrateInferenceWarning], output: &Path) -> Result<()> {
-    if !warnings.is_empty() {
+fn write_unused_components(components: &[&str], output: &Path) -> Result<()> {
+    if !components.is_empty() {
         let mut body = String::from(
-            "## Crate Inference Warnings\n\n\
-             The following components could not have their crate automatically inferred \
-             and were auto-assigned. Consider adding explicit path entries in \
-             `openapi/gen_crates.toml` to make these assignments permanent.\n\n\
-             | Component | Assigned Crate | Depended On By | Candidate Crates |\n\
-             |-----------|---------------|----------------|------------------|\n",
+            "## Unused components\n\n\
+             Nothing uses these components, so they are in the shared crate. To put one in \
+             another crate, add it to `paths` in `openapi/gen_crates.toml`.\n\n",
         );
-        for w in warnings {
-            let deps =
-                w.depended_on_by.iter().map(|p| format!("`{p}`")).collect::<Vec<_>>().join(", ");
-            let crates = w
-                .candidate_crates
-                .iter()
-                .map(|c| format!("`{}`", c))
-                .collect::<Vec<_>>()
-                .join(", ");
-            body.push_str(&format!(
-                "| `{}` | `{}` | {} | {} |\n",
-                w.component, w.chosen_crate, deps, crates,
-            ));
+        for component in components {
+            body.push_str(&format!("- `{component}`\n"));
         }
-        body.push_str("\n### Suggested `gen_crates.toml` entries\n\n");
-        body.push_str(
-            "Add the following paths to the appropriate crate's `paths` array:\n\n```toml\n",
-        );
-        for w in warnings {
-            body.push_str(&format!(
-                "# currently auto-assigned to \"{}\"\n\"{}\",\n",
-                w.chosen_crate, w.component,
-            ));
-        }
-        body.push_str("```\n");
         fs::write(output.join("crate_warnings.md"), body)?;
     }
 

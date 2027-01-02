@@ -1,0 +1,608 @@
+#[derive(Clone)]
+#[cfg_attr(not(feature = "redact-generated-debug"), derive(Debug))]
+#[cfg_attr(feature = "serialize", derive(serde::Serialize))]
+#[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
+pub struct PaymentMethodDetailsCard {
+    /// The authorized amount.
+pub amount_authorized: Option<i64>,
+    /// Authorization code on the charge.
+pub authorization_code: Option<String>,
+        /// Card brand.
+    /// Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `jcb`, `link`, `mastercard`, `unionpay`, `visa` or `unknown`.
+pub brand: Option<String>,
+        /// When using manual capture, a future timestamp at which the charge will be automatically refunded if uncaptured.
+pub capture_before: Option<stripe_types::Timestamp>,
+    /// Check results by Card networks on Card address and CVC at time of payment.
+pub checks: Option<stripe_core::PaymentMethodDetailsCardChecks>,
+        /// Two-letter ISO code representing the country of the card.
+    /// You could use this attribute to get a sense of the international breakdown of cards you've collected.
+pub country: Option<String>,
+        /// A high-level description of the type of cards issued in this range.
+    /// (For internal use only and not typically available in standard API requests.).
+pub description: Option<String>,
+        /// The Electronic Commerce Indicator (ECI) returned by the card network in the authorization response.
+    /// Indicates the level of authentication used.
+    /// Only populated for Visa and Mastercard transactions.
+    /// This is the network's final ECI and can differ from the request value.
+    /// An authenticated ECI alone doesn't determine liability shift.
+pub electronic_commerce_indicator: Option<String>,
+    /// Two-digit number representing the card's expiration month.
+pub exp_month: i64,
+    /// Four-digit number representing the card's expiration year.
+pub exp_year: i64,
+pub extended_authorization: Option<stripe_core::PaymentFlowsPrivatePaymentMethodsCardDetailsApiResourceEnterpriseFeaturesExtendedAuthorizationExtendedAuthorization>,
+        /// Uniquely identifies this particular card number.
+    /// You can use this attribute to check whether two customers who’ve signed up with you are using the same card number, for example.
+    /// For payment methods that tokenize card information (Apple Pay, Google Pay), the tokenized number might be provided instead of the underlying card number.
+    ///
+        /// *As of May 1, 2021, card fingerprint in India for Connect changed to allow two fingerprints for the same card---one for India and one for the rest of the world.*.
+pub fingerprint: Option<String>,
+    /// Card funding type. Can be `credit`, `debit`, `prepaid`, or `unknown`.
+pub funding: Option<String>,
+        /// Issuer identification number of the card.
+    /// (For internal use only and not typically available in standard API requests.).
+pub iin: Option<String>,
+pub incremental_authorization: Option<stripe_core::PaymentFlowsPrivatePaymentMethodsCardDetailsApiResourceEnterpriseFeaturesIncrementalAuthorizationIncrementalAuthorization>,
+    /// Installment details for this payment.
+    ///
+        /// For more information, see the [installments integration guide](https://docs.stripe.com/payments/installments).
+pub installments: Option<stripe_core::PaymentMethodDetailsCardInstallments>,
+        /// The name of the card's issuing bank.
+    /// (For internal use only and not typically available in standard API requests.).
+pub issuer: Option<String>,
+    /// The last four digits of the card.
+pub last4: Option<String>,
+    /// ID of the mandate used to make this payment or created by it.
+pub mandate: Option<stripe_types::Expandable<stripe_shared::MandateId>>,
+    /// True if this payment was marked as MOTO and out of scope for SCA.
+pub moto: Option<bool>,
+pub multicapture: Option<stripe_core::PaymentFlowsPrivatePaymentMethodsCardDetailsApiResourceMulticapture>,
+        /// Identifies which network this charge was processed on.
+    /// Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `interac`, `jcb`, `link`, `mastercard`, `unionpay`, `visa`, or `unknown`.
+pub network: Option<String>,
+        /// If this card has network token credentials, this contains the details of the network token credentials.
+pub network_token: Option<stripe_core::PaymentMethodDetailsCardNetworkToken>,
+        /// This is used by the financial networks to identify a transaction.
+    /// Visa calls this the Transaction ID, Mastercard calls this the Trace ID, and American Express calls this the Acquirer Reference Data.
+    /// This value will be present if it is returned by the financial network in the authorization response, and null otherwise.
+pub network_transaction_id: Option<String>,
+pub overcapture: Option<stripe_core::PaymentFlowsPrivatePaymentMethodsCardDetailsApiResourceEnterpriseFeaturesOvercaptureOvercapture>,
+    /// Status of a card based on the card issuer.
+pub regulated_status: Option<PaymentMethodDetailsCardRegulatedStatus>,
+        /// The payment_method_options.card.setup_credential_usage value that was passed when setup_future_usage was present at confirmation, one of `recurring`, `unscheduled`, or `installment`.
+pub setup_credential_usage: Option<PaymentMethodDetailsCardSetupCredentialUsage>,
+        /// The payment_method_options.card.stored_credential_usage value that was passed for an off session, merchant-initiated transaction.
+pub stored_credential_usage: Option<PaymentMethodDetailsCardStoredCredentialUsage>,
+    /// Populated if this transaction used 3D Secure authentication.
+pub three_d_secure: Option<stripe_core::ThreeDSecureDetailsCharge>,
+        /// Transaction Link ID (TLID) is a unique identifier for a transaction.
+    /// This is used by some card networks, such as Mastercard, for transaction linking, in addition to Network Transaction IDs.
+    /// This value will be present if it is returned by the financial network in the authorization response, and null otherwise.
+pub transaction_link_id: Option<String>,
+    /// If this Card is part of a card wallet, this contains the details of the card wallet.
+pub wallet: Option<stripe_core::PaymentMethodDetailsCardWallet>,
+
+}
+#[cfg(feature = "redact-generated-debug")]
+impl std::fmt::Debug for PaymentMethodDetailsCard {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.debug_struct("PaymentMethodDetailsCard").finish_non_exhaustive()
+    }
+}
+#[doc(hidden)]
+pub struct PaymentMethodDetailsCardBuilder {
+    amount_authorized: Option<Option<i64>>,
+authorization_code: Option<Option<String>>,
+brand: Option<Option<String>>,
+capture_before: Option<Option<stripe_types::Timestamp>>,
+checks: Option<Option<stripe_core::PaymentMethodDetailsCardChecks>>,
+country: Option<Option<String>>,
+description: Option<Option<String>>,
+electronic_commerce_indicator: Option<Option<String>>,
+exp_month: Option<i64>,
+exp_year: Option<i64>,
+extended_authorization: Option<Option<stripe_core::PaymentFlowsPrivatePaymentMethodsCardDetailsApiResourceEnterpriseFeaturesExtendedAuthorizationExtendedAuthorization>>,
+fingerprint: Option<Option<String>>,
+funding: Option<Option<String>>,
+iin: Option<Option<String>>,
+incremental_authorization: Option<Option<stripe_core::PaymentFlowsPrivatePaymentMethodsCardDetailsApiResourceEnterpriseFeaturesIncrementalAuthorizationIncrementalAuthorization>>,
+installments: Option<Option<stripe_core::PaymentMethodDetailsCardInstallments>>,
+issuer: Option<Option<String>>,
+last4: Option<Option<String>>,
+mandate: Option<Option<stripe_types::Expandable<stripe_shared::MandateId>>>,
+moto: Option<Option<bool>>,
+multicapture: Option<Option<stripe_core::PaymentFlowsPrivatePaymentMethodsCardDetailsApiResourceMulticapture>>,
+network: Option<Option<String>>,
+network_token: Option<Option<stripe_core::PaymentMethodDetailsCardNetworkToken>>,
+network_transaction_id: Option<Option<String>>,
+overcapture: Option<Option<stripe_core::PaymentFlowsPrivatePaymentMethodsCardDetailsApiResourceEnterpriseFeaturesOvercaptureOvercapture>>,
+regulated_status: Option<Option<PaymentMethodDetailsCardRegulatedStatus>>,
+setup_credential_usage: Option<Option<PaymentMethodDetailsCardSetupCredentialUsage>>,
+stored_credential_usage: Option<Option<PaymentMethodDetailsCardStoredCredentialUsage>>,
+three_d_secure: Option<Option<stripe_core::ThreeDSecureDetailsCharge>>,
+transaction_link_id: Option<Option<String>>,
+wallet: Option<Option<stripe_core::PaymentMethodDetailsCardWallet>>,
+
+}
+
+#[allow(
+    unused_variables,
+    irrefutable_let_patterns,
+    clippy::let_unit_value,
+    clippy::match_single_binding,
+    clippy::single_match
+)]
+const _: () = {
+    use miniserde::de::{Map, Visitor};
+    use miniserde::json::Value;
+    use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
+    use stripe_types::miniserde_helpers::FromValueOpt;
+
+    make_place!(Place);
+
+    impl Deserialize for PaymentMethodDetailsCard {
+        fn begin(out: &mut Option<Self>) -> &mut dyn Visitor {
+            Place::new(out)
+        }
+    }
+
+    struct Builder<'a> {
+        out: &'a mut Option<PaymentMethodDetailsCard>,
+        builder: PaymentMethodDetailsCardBuilder,
+    }
+
+    impl Visitor for Place<PaymentMethodDetailsCard> {
+        fn map(&mut self) -> Result<Box<dyn Map + '_>> {
+            Ok(Box::new(Builder {
+                out: &mut self.out,
+                builder: PaymentMethodDetailsCardBuilder::deser_default(),
+            }))
+        }
+    }
+
+    impl MapBuilder for PaymentMethodDetailsCardBuilder {
+        type Out = PaymentMethodDetailsCard;
+        fn key(&mut self, k: &str) -> Result<&mut dyn Visitor> {
+            Ok(match k {
+                "amount_authorized" => Deserialize::begin(&mut self.amount_authorized),
+                "authorization_code" => Deserialize::begin(&mut self.authorization_code),
+                "brand" => Deserialize::begin(&mut self.brand),
+                "capture_before" => Deserialize::begin(&mut self.capture_before),
+                "checks" => Deserialize::begin(&mut self.checks),
+                "country" => Deserialize::begin(&mut self.country),
+                "description" => Deserialize::begin(&mut self.description),
+                "electronic_commerce_indicator" => {
+                    Deserialize::begin(&mut self.electronic_commerce_indicator)
+                }
+                "exp_month" => Deserialize::begin(&mut self.exp_month),
+                "exp_year" => Deserialize::begin(&mut self.exp_year),
+                "extended_authorization" => Deserialize::begin(&mut self.extended_authorization),
+                "fingerprint" => Deserialize::begin(&mut self.fingerprint),
+                "funding" => Deserialize::begin(&mut self.funding),
+                "iin" => Deserialize::begin(&mut self.iin),
+                "incremental_authorization" => {
+                    Deserialize::begin(&mut self.incremental_authorization)
+                }
+                "installments" => Deserialize::begin(&mut self.installments),
+                "issuer" => Deserialize::begin(&mut self.issuer),
+                "last4" => Deserialize::begin(&mut self.last4),
+                "mandate" => Deserialize::begin(&mut self.mandate),
+                "moto" => Deserialize::begin(&mut self.moto),
+                "multicapture" => Deserialize::begin(&mut self.multicapture),
+                "network" => Deserialize::begin(&mut self.network),
+                "network_token" => Deserialize::begin(&mut self.network_token),
+                "network_transaction_id" => Deserialize::begin(&mut self.network_transaction_id),
+                "overcapture" => Deserialize::begin(&mut self.overcapture),
+                "regulated_status" => Deserialize::begin(&mut self.regulated_status),
+                "setup_credential_usage" => Deserialize::begin(&mut self.setup_credential_usage),
+                "stored_credential_usage" => Deserialize::begin(&mut self.stored_credential_usage),
+                "three_d_secure" => Deserialize::begin(&mut self.three_d_secure),
+                "transaction_link_id" => Deserialize::begin(&mut self.transaction_link_id),
+                "wallet" => Deserialize::begin(&mut self.wallet),
+                _ => <dyn Visitor>::ignore(),
+            })
+        }
+
+        fn deser_default() -> Self {
+            Self {
+                amount_authorized: Some(None),
+                authorization_code: Some(None),
+                brand: Some(None),
+                capture_before: Some(None),
+                checks: Some(None),
+                country: Some(None),
+                description: Some(None),
+                electronic_commerce_indicator: Some(None),
+                exp_month: None,
+                exp_year: None,
+                extended_authorization: Some(None),
+                fingerprint: Some(None),
+                funding: Some(None),
+                iin: Some(None),
+                incremental_authorization: Some(None),
+                installments: Some(None),
+                issuer: Some(None),
+                last4: Some(None),
+                mandate: Some(None),
+                moto: Some(None),
+                multicapture: Some(None),
+                network: Some(None),
+                network_token: Some(None),
+                network_transaction_id: Some(None),
+                overcapture: Some(None),
+                regulated_status: Some(None),
+                setup_credential_usage: Some(None),
+                stored_credential_usage: Some(None),
+                three_d_secure: Some(None),
+                transaction_link_id: Some(None),
+                wallet: Some(None),
+            }
+        }
+
+        fn take_out(&mut self) -> Option<Self::Out> {
+            match core::mem::replace(self, Self::deser_default()) {
+                Self {
+                    amount_authorized: Some(amount_authorized),
+                    authorization_code: Some(authorization_code),
+                    brand: Some(brand),
+                    capture_before: Some(capture_before),
+                    checks: Some(checks),
+                    country: Some(country),
+                    description: Some(description),
+                    electronic_commerce_indicator: Some(electronic_commerce_indicator),
+                    exp_month: Some(exp_month),
+                    exp_year: Some(exp_year),
+                    extended_authorization: Some(extended_authorization),
+                    fingerprint: Some(fingerprint),
+                    funding: Some(funding),
+                    iin: Some(iin),
+                    incremental_authorization: Some(incremental_authorization),
+                    installments: Some(installments),
+                    issuer: Some(issuer),
+                    last4: Some(last4),
+                    mandate: Some(mandate),
+                    moto: Some(moto),
+                    multicapture: Some(multicapture),
+                    network: Some(network),
+                    network_token: Some(network_token),
+                    network_transaction_id: Some(network_transaction_id),
+                    overcapture: Some(overcapture),
+                    regulated_status: Some(regulated_status),
+                    setup_credential_usage: Some(setup_credential_usage),
+                    stored_credential_usage: Some(stored_credential_usage),
+                    three_d_secure: Some(three_d_secure),
+                    transaction_link_id: Some(transaction_link_id),
+                    wallet: Some(wallet),
+                } => Some(Self::Out {
+                    amount_authorized,
+                    authorization_code,
+                    brand,
+                    capture_before,
+                    checks,
+                    country,
+                    description,
+                    electronic_commerce_indicator,
+                    exp_month,
+                    exp_year,
+                    extended_authorization,
+                    fingerprint,
+                    funding,
+                    iin,
+                    incremental_authorization,
+                    installments,
+                    issuer,
+                    last4,
+                    mandate,
+                    moto,
+                    multicapture,
+                    network,
+                    network_token,
+                    network_transaction_id,
+                    overcapture,
+                    regulated_status,
+                    setup_credential_usage,
+                    stored_credential_usage,
+                    three_d_secure,
+                    transaction_link_id,
+                    wallet,
+                }),
+                builder => {
+                    *self = builder;
+                    None
+                }
+            }
+        }
+    }
+
+    impl Map for Builder<'_> {
+        fn key(&mut self, k: &str) -> Result<&mut dyn Visitor> {
+            self.builder.key(k)
+        }
+
+        fn finish(&mut self) -> Result<()> {
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
+            Ok(())
+        }
+    }
+
+    impl FromValueOpt for PaymentMethodDetailsCard {
+        fn from_value(v: Value) -> Option<Self> {
+            stripe_types::miniserde_helpers::from_value_via_deserialize(v)
+        }
+    }
+};
+/// Status of a card based on the card issuer.
+#[derive(Clone, Eq, PartialEq)]
+#[non_exhaustive]
+pub enum PaymentMethodDetailsCardRegulatedStatus {
+    Regulated,
+    Unregulated,
+    /// An unrecognized value from Stripe. Should not be used as a request parameter.
+    Unknown(String),
+}
+impl PaymentMethodDetailsCardRegulatedStatus {
+    pub fn as_str(&self) -> &str {
+        use PaymentMethodDetailsCardRegulatedStatus::*;
+        match self {
+            Regulated => "regulated",
+            Unregulated => "unregulated",
+            Unknown(v) => v,
+        }
+    }
+}
+
+impl std::str::FromStr for PaymentMethodDetailsCardRegulatedStatus {
+    type Err = std::convert::Infallible;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        use PaymentMethodDetailsCardRegulatedStatus::*;
+        match s {
+            "regulated" => Ok(Regulated),
+            "unregulated" => Ok(Unregulated),
+            v => {
+                tracing::warn!(
+                    "Unknown value '{}' for enum '{}'",
+                    v,
+                    "PaymentMethodDetailsCardRegulatedStatus"
+                );
+                Ok(Unknown(v.to_owned()))
+            }
+        }
+    }
+}
+impl std::fmt::Display for PaymentMethodDetailsCardRegulatedStatus {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+#[cfg(not(feature = "redact-generated-debug"))]
+impl std::fmt::Debug for PaymentMethodDetailsCardRegulatedStatus {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+#[cfg(feature = "redact-generated-debug")]
+impl std::fmt::Debug for PaymentMethodDetailsCardRegulatedStatus {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.debug_struct(stringify!(PaymentMethodDetailsCardRegulatedStatus)).finish_non_exhaustive()
+    }
+}
+#[cfg(feature = "serialize")]
+impl serde::Serialize for PaymentMethodDetailsCardRegulatedStatus {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        serializer.serialize_str(self.as_str())
+    }
+}
+impl miniserde::Deserialize for PaymentMethodDetailsCardRegulatedStatus {
+    fn begin(out: &mut Option<Self>) -> &mut dyn miniserde::de::Visitor {
+        crate::Place::new(out)
+    }
+}
+
+impl miniserde::de::Visitor for crate::Place<PaymentMethodDetailsCardRegulatedStatus> {
+    fn string(&mut self, s: &str) -> miniserde::Result<()> {
+        use std::str::FromStr;
+        self.out = Some(PaymentMethodDetailsCardRegulatedStatus::from_str(s).expect("infallible"));
+        Ok(())
+    }
+}
+
+stripe_types::impl_from_val_with_from_str!(PaymentMethodDetailsCardRegulatedStatus);
+#[cfg(feature = "deserialize")]
+impl<'de> serde::Deserialize<'de> for PaymentMethodDetailsCardRegulatedStatus {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        use std::str::FromStr;
+        let s: std::borrow::Cow<'de, str> = serde::Deserialize::deserialize(deserializer)?;
+        Ok(Self::from_str(&s).expect("infallible"))
+    }
+}
+/// The payment_method_options.card.setup_credential_usage value that was passed when setup_future_usage was present at confirmation, one of `recurring`, `unscheduled`, or `installment`.
+#[derive(Clone, Eq, PartialEq)]
+#[non_exhaustive]
+pub enum PaymentMethodDetailsCardSetupCredentialUsage {
+    Installment,
+    Recurring,
+    Unscheduled,
+    /// An unrecognized value from Stripe. Should not be used as a request parameter.
+    Unknown(String),
+}
+impl PaymentMethodDetailsCardSetupCredentialUsage {
+    pub fn as_str(&self) -> &str {
+        use PaymentMethodDetailsCardSetupCredentialUsage::*;
+        match self {
+            Installment => "installment",
+            Recurring => "recurring",
+            Unscheduled => "unscheduled",
+            Unknown(v) => v,
+        }
+    }
+}
+
+impl std::str::FromStr for PaymentMethodDetailsCardSetupCredentialUsage {
+    type Err = std::convert::Infallible;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        use PaymentMethodDetailsCardSetupCredentialUsage::*;
+        match s {
+            "installment" => Ok(Installment),
+            "recurring" => Ok(Recurring),
+            "unscheduled" => Ok(Unscheduled),
+            v => {
+                tracing::warn!(
+                    "Unknown value '{}' for enum '{}'",
+                    v,
+                    "PaymentMethodDetailsCardSetupCredentialUsage"
+                );
+                Ok(Unknown(v.to_owned()))
+            }
+        }
+    }
+}
+impl std::fmt::Display for PaymentMethodDetailsCardSetupCredentialUsage {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+#[cfg(not(feature = "redact-generated-debug"))]
+impl std::fmt::Debug for PaymentMethodDetailsCardSetupCredentialUsage {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+#[cfg(feature = "redact-generated-debug")]
+impl std::fmt::Debug for PaymentMethodDetailsCardSetupCredentialUsage {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.debug_struct(stringify!(PaymentMethodDetailsCardSetupCredentialUsage))
+            .finish_non_exhaustive()
+    }
+}
+#[cfg(feature = "serialize")]
+impl serde::Serialize for PaymentMethodDetailsCardSetupCredentialUsage {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        serializer.serialize_str(self.as_str())
+    }
+}
+impl miniserde::Deserialize for PaymentMethodDetailsCardSetupCredentialUsage {
+    fn begin(out: &mut Option<Self>) -> &mut dyn miniserde::de::Visitor {
+        crate::Place::new(out)
+    }
+}
+
+impl miniserde::de::Visitor for crate::Place<PaymentMethodDetailsCardSetupCredentialUsage> {
+    fn string(&mut self, s: &str) -> miniserde::Result<()> {
+        use std::str::FromStr;
+        self.out =
+            Some(PaymentMethodDetailsCardSetupCredentialUsage::from_str(s).expect("infallible"));
+        Ok(())
+    }
+}
+
+stripe_types::impl_from_val_with_from_str!(PaymentMethodDetailsCardSetupCredentialUsage);
+#[cfg(feature = "deserialize")]
+impl<'de> serde::Deserialize<'de> for PaymentMethodDetailsCardSetupCredentialUsage {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        use std::str::FromStr;
+        let s: std::borrow::Cow<'de, str> = serde::Deserialize::deserialize(deserializer)?;
+        Ok(Self::from_str(&s).expect("infallible"))
+    }
+}
+/// The payment_method_options.card.stored_credential_usage value that was passed for an off session, merchant-initiated transaction.
+#[derive(Clone, Eq, PartialEq)]
+#[non_exhaustive]
+pub enum PaymentMethodDetailsCardStoredCredentialUsage {
+    Installment,
+    Recurring,
+    Unscheduled,
+    /// An unrecognized value from Stripe. Should not be used as a request parameter.
+    Unknown(String),
+}
+impl PaymentMethodDetailsCardStoredCredentialUsage {
+    pub fn as_str(&self) -> &str {
+        use PaymentMethodDetailsCardStoredCredentialUsage::*;
+        match self {
+            Installment => "installment",
+            Recurring => "recurring",
+            Unscheduled => "unscheduled",
+            Unknown(v) => v,
+        }
+    }
+}
+
+impl std::str::FromStr for PaymentMethodDetailsCardStoredCredentialUsage {
+    type Err = std::convert::Infallible;
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        use PaymentMethodDetailsCardStoredCredentialUsage::*;
+        match s {
+            "installment" => Ok(Installment),
+            "recurring" => Ok(Recurring),
+            "unscheduled" => Ok(Unscheduled),
+            v => {
+                tracing::warn!(
+                    "Unknown value '{}' for enum '{}'",
+                    v,
+                    "PaymentMethodDetailsCardStoredCredentialUsage"
+                );
+                Ok(Unknown(v.to_owned()))
+            }
+        }
+    }
+}
+impl std::fmt::Display for PaymentMethodDetailsCardStoredCredentialUsage {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+#[cfg(not(feature = "redact-generated-debug"))]
+impl std::fmt::Debug for PaymentMethodDetailsCardStoredCredentialUsage {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+#[cfg(feature = "redact-generated-debug")]
+impl std::fmt::Debug for PaymentMethodDetailsCardStoredCredentialUsage {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.debug_struct(stringify!(PaymentMethodDetailsCardStoredCredentialUsage))
+            .finish_non_exhaustive()
+    }
+}
+#[cfg(feature = "serialize")]
+impl serde::Serialize for PaymentMethodDetailsCardStoredCredentialUsage {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        serializer.serialize_str(self.as_str())
+    }
+}
+impl miniserde::Deserialize for PaymentMethodDetailsCardStoredCredentialUsage {
+    fn begin(out: &mut Option<Self>) -> &mut dyn miniserde::de::Visitor {
+        crate::Place::new(out)
+    }
+}
+
+impl miniserde::de::Visitor for crate::Place<PaymentMethodDetailsCardStoredCredentialUsage> {
+    fn string(&mut self, s: &str) -> miniserde::Result<()> {
+        use std::str::FromStr;
+        self.out =
+            Some(PaymentMethodDetailsCardStoredCredentialUsage::from_str(s).expect("infallible"));
+        Ok(())
+    }
+}
+
+stripe_types::impl_from_val_with_from_str!(PaymentMethodDetailsCardStoredCredentialUsage);
+#[cfg(feature = "deserialize")]
+impl<'de> serde::Deserialize<'de> for PaymentMethodDetailsCardStoredCredentialUsage {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        use std::str::FromStr;
+        let s: std::borrow::Cow<'de, str> = serde::Deserialize::deserialize(deserializer)?;
+        Ok(Self::from_str(&s).expect("infallible"))
+    }
+}

@@ -6,7 +6,7 @@ pub struct ApplePayDomain {
     pub created: stripe_types::Timestamp,
     pub domain_name: String,
     /// Unique identifier for the object.
-    pub id: stripe_misc::ApplePayDomainId,
+    pub id: stripe_shared::ApplePayDomainId,
     /// If the object exists in live mode, the value is `true`.
     /// If the object exists in test mode, the value is `false`.
     pub livemode: bool,
@@ -21,7 +21,7 @@ impl std::fmt::Debug for ApplePayDomain {
 pub struct ApplePayDomainBuilder {
     created: Option<stripe_types::Timestamp>,
     domain_name: Option<String>,
-    id: Option<stripe_misc::ApplePayDomainId>,
+    id: Option<stripe_shared::ApplePayDomainId>,
     livemode: Option<bool>,
 }
 
@@ -36,8 +36,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -104,10 +104,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for ApplePayDomain {
-        type Builder = ApplePayDomainBuilder;
-    }
-
     impl FromValueOpt for ApplePayDomain {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -129,7 +125,8 @@ impl serde::Serialize for ApplePayDomain {
     }
 }
 impl stripe_types::Object for ApplePayDomain {
-    type Id = stripe_misc::ApplePayDomainId;
+    type Id = stripe_shared::ApplePayDomainId;
+    const OBJECT_TYPE: Option<&'static str> = Some("apple_pay_domain");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -138,4 +135,4 @@ impl stripe_types::Object for ApplePayDomain {
         self.id
     }
 }
-stripe_types::def_id!(ApplePayDomainId);
+impl stripe_types::ExpandsTo<ApplePayDomain> for stripe_shared::ApplePayDomainId {}

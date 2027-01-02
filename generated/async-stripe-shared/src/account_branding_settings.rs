@@ -5,10 +5,10 @@
 pub struct AccountBrandingSettings {
     /// (ID of a [file upload](https://stripe.com/docs/guides/file-upload)) An icon for the account.
     /// Must be square and at least 128px x 128px.
-    pub icon: Option<stripe_types::Expandable<stripe_shared::File>>,
+    pub icon: Option<stripe_types::Expandable<stripe_shared::FileId>>,
     /// (ID of a [file upload](https://stripe.com/docs/guides/file-upload)) A logo for the account that will be used in Checkout instead of the icon and without the account's name next to it if provided.
     /// Must be at least 128px x 128px.
-    pub logo: Option<stripe_types::Expandable<stripe_shared::File>>,
+    pub logo: Option<stripe_types::Expandable<stripe_shared::FileId>>,
     /// A CSS hex color value representing the primary branding color for this account
     pub primary_color: Option<String>,
     /// A CSS hex color value representing the secondary branding color for this account
@@ -22,8 +22,8 @@ impl std::fmt::Debug for AccountBrandingSettings {
 }
 #[doc(hidden)]
 pub struct AccountBrandingSettingsBuilder {
-    icon: Option<Option<stripe_types::Expandable<stripe_shared::File>>>,
-    logo: Option<Option<stripe_types::Expandable<stripe_shared::File>>>,
+    icon: Option<Option<stripe_types::Expandable<stripe_shared::FileId>>>,
+    logo: Option<Option<stripe_types::Expandable<stripe_shared::FileId>>>,
     primary_color: Option<Option<String>>,
     secondary_color: Option<Option<String>>,
 }
@@ -39,8 +39,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -110,10 +110,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for AccountBrandingSettings {
-        type Builder = AccountBrandingSettingsBuilder;
     }
 
     impl FromValueOpt for AccountBrandingSettings {

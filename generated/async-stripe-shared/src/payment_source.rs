@@ -1,17 +1,16 @@
 /// The resource representing a Stripe Polymorphic
 #[derive(Clone)]
 #[cfg_attr(not(feature = "redact-generated-debug"), derive(Debug))]
-#[cfg_attr(feature = "serialize", derive(serde::Serialize))]
 #[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
-#[cfg_attr(any(feature = "deserialize", feature = "serialize"), serde(tag = "object"))]
+#[cfg_attr(feature = "deserialize", serde(tag = "object"))]
 pub enum PaymentSource {
-    #[cfg_attr(any(feature = "deserialize", feature = "serialize"), serde(rename = "account"))]
+    #[cfg_attr(feature = "deserialize", serde(rename = "account"))]
     Account(stripe_shared::Account),
-    #[cfg_attr(any(feature = "deserialize", feature = "serialize"), serde(rename = "bank_account"))]
+    #[cfg_attr(feature = "deserialize", serde(rename = "bank_account"))]
     BankAccount(stripe_shared::BankAccount),
-    #[cfg_attr(any(feature = "deserialize", feature = "serialize"), serde(rename = "card"))]
+    #[cfg_attr(feature = "deserialize", serde(rename = "card"))]
     Card(stripe_shared::Card),
-    #[cfg_attr(any(feature = "deserialize", feature = "serialize"), serde(rename = "source"))]
+    #[cfg_attr(feature = "deserialize", serde(rename = "source"))]
     Source(stripe_shared::Source),
 }
 
@@ -75,9 +74,6 @@ const _: () = {
         }
     }
 
-    impl stripe_types::ObjectDeser for PaymentSource {
-        type Builder = PaymentSourceBuilder;
-    }
     impl PaymentSource {
         fn construct(key: &str, o: miniserde::json::Object) -> Option<Self> {
             Some(match key {
@@ -108,8 +104,20 @@ impl std::fmt::Debug for PaymentSource {
         f.debug_struct("PaymentSource").finish_non_exhaustive()
     }
 }
+#[cfg(feature = "serialize")]
+impl serde::Serialize for PaymentSource {
+    fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        match self {
+            Self::Account(object) => object.serialize(s),
+            Self::BankAccount(object) => object.serialize(s),
+            Self::Card(object) => object.serialize(s),
+            Self::Source(object) => object.serialize(s),
+        }
+    }
+}
 impl stripe_types::Object for PaymentSource {
     type Id = smol_str::SmolStr;
+    const OBJECT_TYPE: Option<&'static str> = None;
     fn id(&self) -> &Self::Id {
         match self {
             Self::Account(v) => v.id.inner(),
@@ -128,3 +136,4 @@ impl stripe_types::Object for PaymentSource {
         }
     }
 }
+impl stripe_types::ExpandsTo<PaymentSource> for stripe_shared::PaymentSourceId {}

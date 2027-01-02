@@ -22,7 +22,7 @@ pub struct ForwardingRequest {
     /// Time at which the object was created. Measured in seconds since the Unix epoch.
     pub created: stripe_types::Timestamp,
     /// Unique identifier for the object.
-    pub id: stripe_misc::ForwardingRequestId,
+    pub id: stripe_shared::ForwardingRequestId,
     /// If the object exists in live mode, the value is `true`.
     /// If the object exists in test mode, the value is `false`.
     pub livemode: bool,
@@ -52,7 +52,7 @@ impl std::fmt::Debug for ForwardingRequest {
 #[doc(hidden)]
 pub struct ForwardingRequestBuilder {
     created: Option<stripe_types::Timestamp>,
-    id: Option<stripe_misc::ForwardingRequestId>,
+    id: Option<stripe_shared::ForwardingRequestId>,
     livemode: Option<bool>,
     metadata: Option<Option<std::collections::HashMap<String, String>>>,
     payment_method: Option<String>,
@@ -74,8 +74,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -176,10 +176,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for ForwardingRequest {
-        type Builder = ForwardingRequestBuilder;
-    }
-
     impl FromValueOpt for ForwardingRequest {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -207,7 +203,8 @@ impl serde::Serialize for ForwardingRequest {
     }
 }
 impl stripe_types::Object for ForwardingRequest {
-    type Id = stripe_misc::ForwardingRequestId;
+    type Id = stripe_shared::ForwardingRequestId;
+    const OBJECT_TYPE: Option<&'static str> = Some("forwarding.request");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -216,7 +213,7 @@ impl stripe_types::Object for ForwardingRequest {
         self.id
     }
 }
-stripe_types::def_id!(ForwardingRequestId);
+impl stripe_types::ExpandsTo<ForwardingRequest> for stripe_shared::ForwardingRequestId {}
 #[derive(Clone, Eq, PartialEq)]
 #[non_exhaustive]
 pub enum ForwardingRequestReplacements {

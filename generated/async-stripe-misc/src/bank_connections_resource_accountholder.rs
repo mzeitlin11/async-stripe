@@ -5,10 +5,10 @@
 pub struct BankConnectionsResourceAccountholder {
     /// The ID of the Stripe account that this account belongs to.
     /// Only available when `account_holder.type` is `account`.
-    pub account: Option<stripe_types::Expandable<stripe_shared::Account>>,
+    pub account: Option<stripe_types::Expandable<stripe_shared::AccountId>>,
     /// The ID for an Account representing a customer that this account belongs to.
     /// Only available when `account_holder.type` is `customer`.
-    pub customer: Option<stripe_types::Expandable<stripe_shared::Customer>>,
+    pub customer: Option<stripe_types::Expandable<stripe_shared::CustomerId>>,
     pub customer_account: Option<String>,
     /// Type of account holder that this account belongs to.
     #[cfg_attr(any(feature = "deserialize", feature = "serialize"), serde(rename = "type"))]
@@ -22,8 +22,8 @@ impl std::fmt::Debug for BankConnectionsResourceAccountholder {
 }
 #[doc(hidden)]
 pub struct BankConnectionsResourceAccountholderBuilder {
-    account: Option<Option<stripe_types::Expandable<stripe_shared::Account>>>,
-    customer: Option<Option<stripe_types::Expandable<stripe_shared::Customer>>>,
+    account: Option<Option<stripe_types::Expandable<stripe_shared::AccountId>>>,
+    customer: Option<Option<stripe_types::Expandable<stripe_shared::CustomerId>>>,
     customer_account: Option<Option<String>>,
     type_: Option<BankConnectionsResourceAccountholderType>,
 }
@@ -39,8 +39,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -110,10 +110,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for BankConnectionsResourceAccountholder {
-        type Builder = BankConnectionsResourceAccountholderBuilder;
     }
 
     impl FromValueOpt for BankConnectionsResourceAccountholder {

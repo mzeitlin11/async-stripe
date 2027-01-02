@@ -211,7 +211,7 @@ impl RetrieveTaxRegistrationBuilder {
 #[derive(serde::Serialize)]
 pub struct RetrieveTaxRegistration {
     inner: RetrieveTaxRegistrationBuilder,
-    id: stripe_misc::TaxRegistrationId,
+    id: stripe_shared::TaxRegistrationId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for RetrieveTaxRegistration {
@@ -221,7 +221,7 @@ impl std::fmt::Debug for RetrieveTaxRegistration {
 }
 impl RetrieveTaxRegistration {
     /// Construct a new `RetrieveTaxRegistration`.
-    pub fn new(id: impl Into<stripe_misc::TaxRegistrationId>) -> Self {
+    pub fn new(id: impl Into<stripe_shared::TaxRegistrationId>) -> Self {
         Self { id: id.into(), inner: RetrieveTaxRegistrationBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.
@@ -17125,7 +17125,7 @@ impl std::fmt::Debug for UpdateTaxRegistrationExpiresAt {
 #[derive(serde::Serialize)]
 pub struct UpdateTaxRegistration {
     inner: UpdateTaxRegistrationBuilder,
-    id: stripe_misc::TaxRegistrationId,
+    id: stripe_shared::TaxRegistrationId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for UpdateTaxRegistration {
@@ -17135,7 +17135,7 @@ impl std::fmt::Debug for UpdateTaxRegistration {
 }
 impl UpdateTaxRegistration {
     /// Construct a new `UpdateTaxRegistration`.
-    pub fn new(id: impl Into<stripe_misc::TaxRegistrationId>) -> Self {
+    pub fn new(id: impl Into<stripe_shared::TaxRegistrationId>) -> Self {
         Self { id: id.into(), inner: UpdateTaxRegistrationBuilder::new() }
     }
     /// Time at which the registration becomes active.

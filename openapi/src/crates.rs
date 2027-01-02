@@ -7,13 +7,18 @@ use serde::Deserialize;
 
 use crate::component_catalog::{ComponentCatalog, ComponentId};
 
+/// Crates are ordered like in `gen_crates.toml`, where each can only depend on
+/// those before it.
 #[derive(Debug, Copy, Clone, Eq, PartialEq, Ord, PartialOrd, Hash)]
 pub struct Crate {
+    /// The position in the configuration. This comes first, so that crates are
+    /// compared by it.
+    index: usize,
     base_name: &'static str,
 }
 
 impl Crate {
-    pub const SHARED: Self = Self { base_name: "shared" };
+    pub const SHARED: Self = Self { index: 0, base_name: "shared" };
 
     pub fn base_name(self) -> &'static str {
         self.base_name
@@ -60,8 +65,8 @@ pub struct CrateInfo {
     pub crates: Vec<CrateGen>,
 }
 
-/// Owned package configuration for one generation run. Iteration retains the
-/// configuration's source order; crate identities have no ordering semantics.
+/// Owned package configuration for one generation run. Crates are kept in the
+/// order they are configured, and each can only depend on those before it.
 pub struct CrateConfig {
     crates: Vec<(Crate, CrateGen)>,
 }
@@ -90,9 +95,14 @@ impl CrateConfig {
             "crate configuration must contain exactly one `shared` crate"
         );
         // The configuration is loaded once, so its names can live as long as the process.
-        let crates = info.crates.into_iter();
-        let crates =
-            crates.map(|info| (Crate { base_name: info.name.clone().leak() }, info)).collect();
+        let crates = info.crates.into_iter().enumerate().map(|(index, info)| {
+            let krate = match info.name.as_str() {
+                "shared" => Crate::SHARED,
+                name => Crate { index: index + 1, base_name: name.to_owned().leak() },
+            };
+            (krate, info)
+        });
+        let crates = crates.collect();
         Ok(Self { crates })
     }
 
@@ -184,7 +194,11 @@ impl ResolvedCrateConfig {
 
 #[cfg(test)]
 mod tests {
-    use super::{CrateConfig, CrateGen, CrateInfo, ResolvedCrateConfig, test_crate};
+    use std::fs::read_to_string;
+
+    use super::{
+        Crate, CrateConfig, CrateGen, CrateInfo, ResolvedCrateConfig, test_config, test_crate,
+    };
     use crate::component_catalog::ComponentCatalog;
     use crate::types::ComponentName;
 
@@ -230,5 +244,29 @@ mod tests {
         let error = ResolvedCrateConfig::from_catalog(&info, &catalog()).err().unwrap().to_string();
 
         assert!(error.contains("unknown component `charg`"));
+    }
+
+    /// These lists are handwritten. Without this, users would only notice a missing
+    /// crate by its types, such as from sensitive fields in debug output.
+    #[test]
+    fn handwritten_features_include_every_crate() {
+        let config = test_config();
+        for package in ["async-stripe", "async-stripe-webhook"] {
+            let manifest = read_to_string(format!("../{package}/Cargo.toml")).unwrap();
+            let manifest: toml::Value = toml::from_str(&manifest).unwrap();
+            for feature in ["serialize", "deserialize", "redact-generated-debug"] {
+                let enabled = manifest["features"][feature].as_array().unwrap();
+                for krate in config.all() {
+                    let name = krate.crate_name();
+                    // Only the shared crate is not optional
+                    let optional = if krate == Crate::SHARED { "" } else { "?" };
+                    let expected = format!("{name}{optional}/{feature}");
+                    assert!(
+                        enabled.iter().any(|enabled| enabled.as_str() == Some(&expected)),
+                        "`{feature}` of {package} does not enable `{expected}`"
+                    );
+                }
+            }
+        }
     }
 }

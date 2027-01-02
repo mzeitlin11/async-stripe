@@ -13,14 +13,17 @@ pub struct ProductCatalogTrialOffer {
     pub end_behavior:
         stripe_product::ProductCatalogImplEndpointsTrialOfferResourceTrialOfferEndBehavior,
     /// Unique identifier for the object.
-    pub id: stripe_product::ProductCatalogTrialOfferId,
+    pub id: stripe_shared::ProductCatalogTrialOfferId,
     /// If the object exists in live mode, the value is `true`.
     /// If the object exists in test mode, the value is `false`.
     pub livemode: bool,
     /// A brief description of the trial offer, hidden from customers.
     pub nickname: Option<String>,
     /// The price during the trial offer.
-    pub price: stripe_types::Expandable<stripe_shared::Price>,
+    ///
+    /// The object may have been deleted since, and then cannot be read if expanded.
+    /// See `ExpandError::Deleted`.
+    pub price: stripe_types::Expandable<stripe_shared::PriceId>,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for ProductCatalogTrialOffer {
@@ -35,10 +38,10 @@ pub struct ProductCatalogTrialOfferBuilder {
         Option<stripe_product::ProductCatalogImplEndpointsTrialOfferResourceTrialOfferDuration>,
     end_behavior:
         Option<stripe_product::ProductCatalogImplEndpointsTrialOfferResourceTrialOfferEndBehavior>,
-    id: Option<stripe_product::ProductCatalogTrialOfferId>,
+    id: Option<stripe_shared::ProductCatalogTrialOfferId>,
     livemode: Option<bool>,
     nickname: Option<Option<String>>,
-    price: Option<stripe_types::Expandable<stripe_shared::Price>>,
+    price: Option<stripe_types::Expandable<stripe_shared::PriceId>>,
 }
 
 #[allow(
@@ -52,8 +55,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -142,10 +145,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for ProductCatalogTrialOffer {
-        type Builder = ProductCatalogTrialOfferBuilder;
-    }
-
     impl FromValueOpt for ProductCatalogTrialOffer {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -170,7 +169,8 @@ impl serde::Serialize for ProductCatalogTrialOffer {
     }
 }
 impl stripe_types::Object for ProductCatalogTrialOffer {
-    type Id = stripe_product::ProductCatalogTrialOfferId;
+    type Id = stripe_shared::ProductCatalogTrialOfferId;
+    const OBJECT_TYPE: Option<&'static str> = Some("product_catalog.trial_offer");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -179,4 +179,7 @@ impl stripe_types::Object for ProductCatalogTrialOffer {
         self.id
     }
 }
-stripe_types::def_id!(ProductCatalogTrialOfferId);
+impl stripe_types::ExpandsTo<ProductCatalogTrialOffer>
+    for stripe_shared::ProductCatalogTrialOfferId
+{
+}

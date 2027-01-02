@@ -34,7 +34,7 @@ pub struct TreasuryOutboundTransfer {
     /// A [hosted transaction receipt](https://docs.stripe.com/treasury/moving-money/regulatory-receipts) URL that is provided when money movement is considered regulated under Stripe's money transmission licenses.
     pub hosted_regulatory_receipt_url: Option<String>,
     /// Unique identifier for the object.
-    pub id: stripe_treasury::TreasuryOutboundTransferId,
+    pub id: stripe_shared::TreasuryOutboundTransferId,
     /// If the object exists in live mode, the value is `true`.
     /// If the object exists in test mode, the value is `false`.
     pub livemode: bool,
@@ -56,7 +56,7 @@ pub struct TreasuryOutboundTransfer {
         stripe_treasury::TreasuryOutboundTransfersResourceOutboundTransferResourceTrackingDetails,
     >,
     /// The Transaction associated with this object.
-    pub transaction: stripe_types::Expandable<stripe_treasury::TreasuryTransaction>,
+    pub transaction: stripe_types::Expandable<stripe_shared::TreasuryTransactionId>,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for TreasuryOutboundTransfer {
@@ -76,7 +76,7 @@ destination_payment_method_details: Option<stripe_treasury::OutboundTransfersPay
 expected_arrival_date: Option<stripe_types::Timestamp>,
 financial_account: Option<String>,
 hosted_regulatory_receipt_url: Option<Option<String>>,
-id: Option<stripe_treasury::TreasuryOutboundTransferId>,
+id: Option<stripe_shared::TreasuryOutboundTransferId>,
 livemode: Option<bool>,
 metadata: Option<std::collections::HashMap<String, String>>,
 returned_details: Option<Option<stripe_treasury::TreasuryOutboundTransfersResourceReturnedDetails>>,
@@ -84,7 +84,7 @@ statement_descriptor: Option<String>,
 status: Option<stripe_treasury::TreasuryOutboundTransferStatus>,
 status_transitions: Option<stripe_treasury::TreasuryOutboundTransfersResourceStatusTransitions>,
 tracking_details: Option<Option<stripe_treasury::TreasuryOutboundTransfersResourceOutboundTransferResourceTrackingDetails>>,
-transaction: Option<stripe_types::Expandable<stripe_treasury::TreasuryTransaction>>,
+transaction: Option<stripe_types::Expandable<stripe_shared::TreasuryTransactionId>>,
 
 }
 
@@ -99,8 +99,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -243,10 +243,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for TreasuryOutboundTransfer {
-        type Builder = TreasuryOutboundTransferBuilder;
-    }
-
     impl FromValueOpt for TreasuryOutboundTransfer {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -286,7 +282,8 @@ impl serde::Serialize for TreasuryOutboundTransfer {
     }
 }
 impl stripe_types::Object for TreasuryOutboundTransfer {
-    type Id = stripe_treasury::TreasuryOutboundTransferId;
+    type Id = stripe_shared::TreasuryOutboundTransferId;
+    const OBJECT_TYPE: Option<&'static str> = Some("treasury.outbound_transfer");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -295,7 +292,10 @@ impl stripe_types::Object for TreasuryOutboundTransfer {
         self.id
     }
 }
-stripe_types::def_id!(TreasuryOutboundTransferId);
+impl stripe_types::ExpandsTo<TreasuryOutboundTransfer>
+    for stripe_shared::TreasuryOutboundTransferId
+{
+}
 #[derive(Clone, Eq, PartialEq)]
 #[non_exhaustive]
 pub enum TreasuryOutboundTransferStatus {

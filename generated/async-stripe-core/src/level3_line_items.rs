@@ -1,0 +1,131 @@
+#[derive(Clone, Eq, PartialEq)]
+#[cfg_attr(not(feature = "redact-generated-debug"), derive(Debug))]
+#[cfg_attr(feature = "serialize", derive(serde::Serialize))]
+#[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
+pub struct Level3LineItems {
+    pub discount_amount: Option<i64>,
+    pub product_code: String,
+    pub product_description: String,
+    pub quantity: Option<u64>,
+    pub tax_amount: Option<i64>,
+    pub unit_cost: Option<i64>,
+}
+#[cfg(feature = "redact-generated-debug")]
+impl std::fmt::Debug for Level3LineItems {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.debug_struct("Level3LineItems").finish_non_exhaustive()
+    }
+}
+#[doc(hidden)]
+pub struct Level3LineItemsBuilder {
+    discount_amount: Option<Option<i64>>,
+    product_code: Option<String>,
+    product_description: Option<String>,
+    quantity: Option<Option<u64>>,
+    tax_amount: Option<Option<i64>>,
+    unit_cost: Option<Option<i64>>,
+}
+
+#[allow(
+    unused_variables,
+    irrefutable_let_patterns,
+    clippy::let_unit_value,
+    clippy::match_single_binding,
+    clippy::single_match
+)]
+const _: () = {
+    use miniserde::de::{Map, Visitor};
+    use miniserde::json::Value;
+    use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
+    use stripe_types::miniserde_helpers::FromValueOpt;
+
+    make_place!(Place);
+
+    impl Deserialize for Level3LineItems {
+        fn begin(out: &mut Option<Self>) -> &mut dyn Visitor {
+            Place::new(out)
+        }
+    }
+
+    struct Builder<'a> {
+        out: &'a mut Option<Level3LineItems>,
+        builder: Level3LineItemsBuilder,
+    }
+
+    impl Visitor for Place<Level3LineItems> {
+        fn map(&mut self) -> Result<Box<dyn Map + '_>> {
+            Ok(Box::new(Builder {
+                out: &mut self.out,
+                builder: Level3LineItemsBuilder::deser_default(),
+            }))
+        }
+    }
+
+    impl MapBuilder for Level3LineItemsBuilder {
+        type Out = Level3LineItems;
+        fn key(&mut self, k: &str) -> Result<&mut dyn Visitor> {
+            Ok(match k {
+                "discount_amount" => Deserialize::begin(&mut self.discount_amount),
+                "product_code" => Deserialize::begin(&mut self.product_code),
+                "product_description" => Deserialize::begin(&mut self.product_description),
+                "quantity" => Deserialize::begin(&mut self.quantity),
+                "tax_amount" => Deserialize::begin(&mut self.tax_amount),
+                "unit_cost" => Deserialize::begin(&mut self.unit_cost),
+                _ => <dyn Visitor>::ignore(),
+            })
+        }
+
+        fn deser_default() -> Self {
+            Self {
+                discount_amount: Some(None),
+                product_code: None,
+                product_description: None,
+                quantity: Some(None),
+                tax_amount: Some(None),
+                unit_cost: Some(None),
+            }
+        }
+
+        fn take_out(&mut self) -> Option<Self::Out> {
+            match core::mem::replace(self, Self::deser_default()) {
+                Self {
+                    discount_amount: Some(discount_amount),
+                    product_code: Some(product_code),
+                    product_description: Some(product_description),
+                    quantity: Some(quantity),
+                    tax_amount: Some(tax_amount),
+                    unit_cost: Some(unit_cost),
+                } => Some(Self::Out {
+                    discount_amount,
+                    product_code,
+                    product_description,
+                    quantity,
+                    tax_amount,
+                    unit_cost,
+                }),
+                builder => {
+                    *self = builder;
+                    None
+                }
+            }
+        }
+    }
+
+    impl Map for Builder<'_> {
+        fn key(&mut self, k: &str) -> Result<&mut dyn Visitor> {
+            self.builder.key(k)
+        }
+
+        fn finish(&mut self) -> Result<()> {
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
+            Ok(())
+        }
+    }
+
+    impl FromValueOpt for Level3LineItems {
+        fn from_value(v: Value) -> Option<Self> {
+            stripe_types::miniserde_helpers::from_value_via_deserialize(v)
+        }
+    }
+};

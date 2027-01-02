@@ -19,7 +19,7 @@ pub struct CustomerSession {
     /// Time at which the object was created. Measured in seconds since the Unix epoch.
     pub created: stripe_types::Timestamp,
     /// The Customer the Customer Session was created for.
-    pub customer: stripe_types::Expandable<stripe_shared::Customer>,
+    pub customer: stripe_types::Expandable<stripe_shared::CustomerId>,
     /// The Account that the Customer Session was created for.
     pub customer_account: Option<String>,
     /// The timestamp at which this Customer Session will expire.
@@ -39,7 +39,7 @@ pub struct CustomerSessionBuilder {
     client_secret: Option<String>,
     components: Option<Option<stripe_core::CustomerSessionResourceComponents>>,
     created: Option<stripe_types::Timestamp>,
-    customer: Option<stripe_types::Expandable<stripe_shared::Customer>>,
+    customer: Option<stripe_types::Expandable<stripe_shared::CustomerId>>,
     customer_account: Option<Option<String>>,
     expires_at: Option<stripe_types::Timestamp>,
     livemode: Option<bool>,
@@ -56,8 +56,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -144,10 +144,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for CustomerSession {
-        type Builder = CustomerSessionBuilder;
     }
 
     impl FromValueOpt for CustomerSession {

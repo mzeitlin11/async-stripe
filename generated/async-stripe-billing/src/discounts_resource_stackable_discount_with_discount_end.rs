@@ -1,0 +1,108 @@
+#[derive(Clone)]
+#[cfg_attr(not(feature = "redact-generated-debug"), derive(Debug))]
+#[cfg_attr(feature = "serialize", derive(serde::Serialize))]
+#[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
+pub struct DiscountsResourceStackableDiscountWithDiscountEnd {
+    /// ID of the coupon to create a new discount for.
+    pub coupon: Option<stripe_types::Expandable<stripe_shared::CouponId>>,
+    /// ID of an existing discount on the object (or one of its ancestors) to reuse.
+    pub discount: Option<stripe_types::Expandable<stripe_shared::DiscountId>>,
+    /// ID of the promotion code to create a new discount for.
+    pub promotion_code: Option<stripe_types::Expandable<stripe_shared::PromotionCodeId>>,
+}
+#[cfg(feature = "redact-generated-debug")]
+impl std::fmt::Debug for DiscountsResourceStackableDiscountWithDiscountEnd {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.debug_struct("DiscountsResourceStackableDiscountWithDiscountEnd").finish_non_exhaustive()
+    }
+}
+#[doc(hidden)]
+pub struct DiscountsResourceStackableDiscountWithDiscountEndBuilder {
+    coupon: Option<Option<stripe_types::Expandable<stripe_shared::CouponId>>>,
+    discount: Option<Option<stripe_types::Expandable<stripe_shared::DiscountId>>>,
+    promotion_code: Option<Option<stripe_types::Expandable<stripe_shared::PromotionCodeId>>>,
+}
+
+#[allow(
+    unused_variables,
+    irrefutable_let_patterns,
+    clippy::let_unit_value,
+    clippy::match_single_binding,
+    clippy::single_match
+)]
+const _: () = {
+    use miniserde::de::{Map, Visitor};
+    use miniserde::json::Value;
+    use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
+    use stripe_types::miniserde_helpers::FromValueOpt;
+
+    make_place!(Place);
+
+    impl Deserialize for DiscountsResourceStackableDiscountWithDiscountEnd {
+        fn begin(out: &mut Option<Self>) -> &mut dyn Visitor {
+            Place::new(out)
+        }
+    }
+
+    struct Builder<'a> {
+        out: &'a mut Option<DiscountsResourceStackableDiscountWithDiscountEnd>,
+        builder: DiscountsResourceStackableDiscountWithDiscountEndBuilder,
+    }
+
+    impl Visitor for Place<DiscountsResourceStackableDiscountWithDiscountEnd> {
+        fn map(&mut self) -> Result<Box<dyn Map + '_>> {
+            Ok(Box::new(Builder {
+                out: &mut self.out,
+                builder: DiscountsResourceStackableDiscountWithDiscountEndBuilder::deser_default(),
+            }))
+        }
+    }
+
+    impl MapBuilder for DiscountsResourceStackableDiscountWithDiscountEndBuilder {
+        type Out = DiscountsResourceStackableDiscountWithDiscountEnd;
+        fn key(&mut self, k: &str) -> Result<&mut dyn Visitor> {
+            Ok(match k {
+                "coupon" => Deserialize::begin(&mut self.coupon),
+                "discount" => Deserialize::begin(&mut self.discount),
+                "promotion_code" => Deserialize::begin(&mut self.promotion_code),
+                _ => <dyn Visitor>::ignore(),
+            })
+        }
+
+        fn deser_default() -> Self {
+            Self { coupon: Some(None), discount: Some(None), promotion_code: Some(None) }
+        }
+
+        fn take_out(&mut self) -> Option<Self::Out> {
+            match core::mem::replace(self, Self::deser_default()) {
+                Self {
+                    coupon: Some(coupon),
+                    discount: Some(discount),
+                    promotion_code: Some(promotion_code),
+                } => Some(Self::Out { coupon, discount, promotion_code }),
+                builder => {
+                    *self = builder;
+                    None
+                }
+            }
+        }
+    }
+
+    impl Map for Builder<'_> {
+        fn key(&mut self, k: &str) -> Result<&mut dyn Visitor> {
+            self.builder.key(k)
+        }
+
+        fn finish(&mut self) -> Result<()> {
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
+            Ok(())
+        }
+    }
+
+    impl FromValueOpt for DiscountsResourceStackableDiscountWithDiscountEnd {
+        fn from_value(v: Value) -> Option<Self> {
+            stripe_types::miniserde_helpers::from_value_via_deserialize(v)
+        }
+    }
+};

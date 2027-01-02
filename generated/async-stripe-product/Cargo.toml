@@ -31,17 +31,59 @@ async-stripe-shared = {path = "../../generated/async-stripe-shared", version = "
 serialize = ["async-stripe-types/serialize","async-stripe-shared/serialize"]
 deserialize = ["async-stripe-types/deserialize","async-stripe-shared/deserialize", "dep:serde_json"]
 redact-generated-debug = ["async-stripe-types/redact-generated-debug","async-stripe-shared/redact-generated-debug"]
-coupon = []
-price = []
-product = []
-product_catalog_trial_offer = []
-product_feature = []
-promotion_code = []
-shipping_rate = []
-tax_code = []
-tax_rate = []
+__checkout_session_types = ["async-stripe-shared/__checkout_session_types"]
+__coupon_types = []
+__credit_note_line_item_types = ["async-stripe-shared/__credit_note_line_item_types"]
+__credit_note_types = ["async-stripe-shared/__credit_note_types"]
+__customer_types = ["async-stripe-shared/__customer_types"]
+__invoice_item_types = ["async-stripe-shared/__invoice_item_types"]
+__invoice_types = ["async-stripe-shared/__invoice_types"]
+__payment_link_types = ["async-stripe-shared/__payment_link_types"]
+__price_types = ["async-stripe-shared/__price_types"]
+__product_catalog_trial_offer_types = []
+__product_feature_types = ["async-stripe-shared/__product_feature_types"]
+__product_types = []
+__promotion_code_types = []
+__quote_types = ["async-stripe-shared/__quote_types"]
+__shipping_rate_types = []
+__subscription_item_types = ["async-stripe-shared/__subscription_item_types"]
+__subscription_schedule_types = ["async-stripe-shared/__subscription_schedule_types"]
+__subscription_types = ["async-stripe-shared/__subscription_types"]
+__tax_calculation_types = ["async-stripe-shared/__tax_calculation_types"]
+__tax_code_types = []
+__tax_rate_types = ["async-stripe-shared/__tax_rate_types"]
+coupon = ["__coupon_types"]
+price = ["__price_types"]
+product = ["__product_types"]
+product_catalog_trial_offer = ["__product_catalog_trial_offer_types"]
+product_feature = ["__product_feature_types"]
+promotion_code = ["__promotion_code_types"]
+shipping_rate = ["__shipping_rate_types"]
+tax_code = ["__tax_code_types"]
+tax_rate = ["__tax_rate_types"]
 
-full = ["coupon",
+full = ["__checkout_session_types",
+"__coupon_types",
+"__credit_note_line_item_types",
+"__credit_note_types",
+"__customer_types",
+"__invoice_item_types",
+"__invoice_types",
+"__payment_link_types",
+"__price_types",
+"__product_catalog_trial_offer_types",
+"__product_feature_types",
+"__product_types",
+"__promotion_code_types",
+"__quote_types",
+"__shipping_rate_types",
+"__subscription_item_types",
+"__subscription_schedule_types",
+"__subscription_types",
+"__tax_calculation_types",
+"__tax_code_types",
+"__tax_rate_types",
+"coupon",
 "price",
 "product",
 "product_catalog_trial_offer",
@@ -50,7 +92,6 @@ full = ["coupon",
 "shipping_rate",
 "tax_code",
 "tax_rate"]
-
 
 [package.metadata.docs.rs]
 features = ["full"]

@@ -145,7 +145,7 @@ impl RetrieveInvoiceRenderingTemplateBuilder {
 #[derive(serde::Serialize)]
 pub struct RetrieveInvoiceRenderingTemplate {
     inner: RetrieveInvoiceRenderingTemplateBuilder,
-    template: stripe_billing::InvoiceRenderingTemplateId,
+    template: stripe_shared::InvoiceRenderingTemplateId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for RetrieveInvoiceRenderingTemplate {
@@ -155,7 +155,7 @@ impl std::fmt::Debug for RetrieveInvoiceRenderingTemplate {
 }
 impl RetrieveInvoiceRenderingTemplate {
     /// Construct a new `RetrieveInvoiceRenderingTemplate`.
-    pub fn new(template: impl Into<stripe_billing::InvoiceRenderingTemplateId>) -> Self {
+    pub fn new(template: impl Into<stripe_shared::InvoiceRenderingTemplateId>) -> Self {
         Self { template: template.into(), inner: RetrieveInvoiceRenderingTemplateBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.
@@ -221,7 +221,7 @@ impl ArchiveInvoiceRenderingTemplateBuilder {
 #[derive(serde::Serialize)]
 pub struct ArchiveInvoiceRenderingTemplate {
     inner: ArchiveInvoiceRenderingTemplateBuilder,
-    template: stripe_billing::InvoiceRenderingTemplateId,
+    template: stripe_shared::InvoiceRenderingTemplateId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for ArchiveInvoiceRenderingTemplate {
@@ -231,7 +231,7 @@ impl std::fmt::Debug for ArchiveInvoiceRenderingTemplate {
 }
 impl ArchiveInvoiceRenderingTemplate {
     /// Construct a new `ArchiveInvoiceRenderingTemplate`.
-    pub fn new(template: impl Into<stripe_billing::InvoiceRenderingTemplateId>) -> Self {
+    pub fn new(template: impl Into<stripe_shared::InvoiceRenderingTemplateId>) -> Self {
         Self { template: template.into(), inner: ArchiveInvoiceRenderingTemplateBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.
@@ -294,7 +294,7 @@ impl UnarchiveInvoiceRenderingTemplateBuilder {
 #[derive(serde::Serialize)]
 pub struct UnarchiveInvoiceRenderingTemplate {
     inner: UnarchiveInvoiceRenderingTemplateBuilder,
-    template: stripe_billing::InvoiceRenderingTemplateId,
+    template: stripe_shared::InvoiceRenderingTemplateId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for UnarchiveInvoiceRenderingTemplate {
@@ -304,7 +304,7 @@ impl std::fmt::Debug for UnarchiveInvoiceRenderingTemplate {
 }
 impl UnarchiveInvoiceRenderingTemplate {
     /// Construct a new `UnarchiveInvoiceRenderingTemplate`.
-    pub fn new(template: impl Into<stripe_billing::InvoiceRenderingTemplateId>) -> Self {
+    pub fn new(template: impl Into<stripe_shared::InvoiceRenderingTemplateId>) -> Self {
         Self { template: template.into(), inner: UnarchiveInvoiceRenderingTemplateBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.

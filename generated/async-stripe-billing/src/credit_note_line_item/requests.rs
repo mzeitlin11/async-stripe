@@ -94,7 +94,7 @@ impl ListCreditNoteCreditNoteLineItem {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_shared::CreditNoteLineItem>>
+    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_billing::CreditNoteLineItem>>
     {
         let credit_note = &self.credit_note;
 
@@ -106,7 +106,7 @@ impl ListCreditNoteCreditNoteLineItem {
 }
 
 impl StripeRequest for ListCreditNoteCreditNoteLineItem {
-    type Output = stripe_types::List<stripe_shared::CreditNoteLineItem>;
+    type Output = stripe_types::List<stripe_billing::CreditNoteLineItem>;
 
     fn build(&self) -> RequestBuilder {
         let credit_note = &self.credit_note;

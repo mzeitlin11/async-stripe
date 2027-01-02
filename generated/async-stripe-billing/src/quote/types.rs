@@ -11,7 +11,10 @@ pub struct Quote {
     /// Total after discounts and taxes are applied.
     pub amount_total: i64,
     /// ID of the Connect Application that created the quote.
-    pub application: Option<stripe_types::Expandable<stripe_shared::Application>>,
+    ///
+    /// The object may have been deleted since, and then cannot be read if expanded.
+    /// See `ExpandError::Deleted`.
+    pub application: Option<stripe_types::Expandable<stripe_shared::ApplicationId>>,
     /// The amount of the application fee (if any) that will be requested to be applied to the payment and transferred to the application owner's Stripe account.
     /// Only applicable if there are no line items with recurring prices on the quote.
     pub application_fee_amount: Option<i64>,
@@ -34,17 +37,20 @@ pub struct Quote {
     /// The customer who received this quote.
     /// A customer is required to finalize the quote.
     /// Once specified, you can't change it.
-    pub customer: Option<stripe_types::Expandable<stripe_shared::Customer>>,
+    ///
+    /// The object may have been deleted since, and then cannot be read if expanded.
+    /// See `ExpandError::Deleted`.
+    pub customer: Option<stripe_types::Expandable<stripe_shared::CustomerId>>,
     /// The account representing the customer who received this quote.
     /// A customer or account is required to finalize the quote.
     /// Once specified, you can't change it.
     pub customer_account: Option<String>,
     /// The tax rates applied to this quote.
-    pub default_tax_rates: Option<Vec<stripe_types::Expandable<stripe_shared::TaxRate>>>,
+    pub default_tax_rates: Option<Vec<stripe_types::Expandable<stripe_shared::TaxRateId>>>,
     /// A description that will be displayed on the quote PDF.
     pub description: Option<String>,
     /// The discounts applied to this quote.
-    pub discounts: Vec<stripe_types::Expandable<stripe_shared::Discount>>,
+    pub discounts: Vec<stripe_types::Expandable<stripe_shared::DiscountId>>,
     /// The date on which the quote will be canceled if in `open` or `draft` status.
     /// Measured in seconds since the Unix epoch.
     pub expires_at: stripe_types::Timestamp,
@@ -56,9 +62,12 @@ pub struct Quote {
     /// A header that will be displayed on the quote PDF.
     pub header: Option<String>,
     /// Unique identifier for the object.
-    pub id: stripe_billing::QuoteId,
+    pub id: stripe_shared::QuoteId,
     /// The invoice that was created from this quote.
-    pub invoice: Option<stripe_types::Expandable<stripe_shared::Invoice>>,
+    ///
+    /// The object may have been deleted since, and then cannot be read if expanded.
+    /// See `ExpandError::Deleted`.
+    pub invoice: Option<stripe_types::Expandable<stripe_shared::InvoiceId>>,
     pub invoice_settings: stripe_billing::InvoiceSettingQuoteSetting,
     /// A list of items the customer is being quoted for.
     pub line_items: Option<stripe_types::List<stripe_shared::CheckoutSessionItem>>,
@@ -73,18 +82,18 @@ pub struct Quote {
     pub number: Option<String>,
     /// The account on behalf of which to charge.
     /// See the [Connect documentation](https://support.stripe.com/questions/sending-invoices-on-behalf-of-connected-accounts) for details.
-    pub on_behalf_of: Option<stripe_types::Expandable<stripe_shared::Account>>,
+    pub on_behalf_of: Option<stripe_types::Expandable<stripe_shared::AccountId>>,
     /// The status of the quote.
     pub status: stripe_billing::QuoteStatus,
     pub status_transitions: stripe_billing::QuotesResourceStatusTransitions,
     /// The subscription that was created or updated from this quote.
-    pub subscription: Option<stripe_types::Expandable<stripe_shared::Subscription>>,
+    pub subscription: Option<stripe_types::Expandable<stripe_shared::SubscriptionId>>,
     pub subscription_data: stripe_billing::QuotesResourceSubscriptionDataSubscriptionData,
     /// The subscription schedule that was created or updated from this quote.
     pub subscription_schedule:
-        Option<stripe_types::Expandable<stripe_shared::SubscriptionSchedule>>,
+        Option<stripe_types::Expandable<stripe_shared::SubscriptionScheduleId>>,
     /// ID of the test clock this quote belongs to.
-    pub test_clock: Option<stripe_types::Expandable<stripe_shared::TestHelpersTestClock>>,
+    pub test_clock: Option<stripe_types::Expandable<stripe_shared::TestHelpersTestClockId>>,
     pub total_details: stripe_billing::QuotesResourceTotalDetails,
     /// The account (if any) the payments will be attributed to for tax reporting, and where funds from each payment will be transferred to for each of the invoices.
     pub transfer_data: Option<stripe_billing::QuotesResourceTransferData>,
@@ -99,7 +108,7 @@ impl std::fmt::Debug for Quote {
 pub struct QuoteBuilder {
     amount_subtotal: Option<i64>,
     amount_total: Option<i64>,
-    application: Option<Option<stripe_types::Expandable<stripe_shared::Application>>>,
+    application: Option<Option<stripe_types::Expandable<stripe_shared::ApplicationId>>>,
     application_fee_amount: Option<Option<i64>>,
     application_fee_percent: Option<Option<f64>>,
     automatic_tax: Option<stripe_billing::QuotesResourceAutomaticTax>,
@@ -107,30 +116,30 @@ pub struct QuoteBuilder {
     computed: Option<stripe_billing::QuotesResourceComputed>,
     created: Option<stripe_types::Timestamp>,
     currency: Option<Option<stripe_types::Currency>>,
-    customer: Option<Option<stripe_types::Expandable<stripe_shared::Customer>>>,
+    customer: Option<Option<stripe_types::Expandable<stripe_shared::CustomerId>>>,
     customer_account: Option<Option<String>>,
-    default_tax_rates: Option<Option<Vec<stripe_types::Expandable<stripe_shared::TaxRate>>>>,
+    default_tax_rates: Option<Option<Vec<stripe_types::Expandable<stripe_shared::TaxRateId>>>>,
     description: Option<Option<String>>,
-    discounts: Option<Vec<stripe_types::Expandable<stripe_shared::Discount>>>,
+    discounts: Option<Vec<stripe_types::Expandable<stripe_shared::DiscountId>>>,
     expires_at: Option<stripe_types::Timestamp>,
     footer: Option<Option<String>>,
     from_quote: Option<Option<stripe_billing::QuotesResourceFromQuote>>,
     header: Option<Option<String>>,
-    id: Option<stripe_billing::QuoteId>,
-    invoice: Option<Option<stripe_types::Expandable<stripe_shared::Invoice>>>,
+    id: Option<stripe_shared::QuoteId>,
+    invoice: Option<Option<stripe_types::Expandable<stripe_shared::InvoiceId>>>,
     invoice_settings: Option<stripe_billing::InvoiceSettingQuoteSetting>,
     line_items: Option<Option<stripe_types::List<stripe_shared::CheckoutSessionItem>>>,
     livemode: Option<bool>,
     metadata: Option<std::collections::HashMap<String, String>>,
     number: Option<Option<String>>,
-    on_behalf_of: Option<Option<stripe_types::Expandable<stripe_shared::Account>>>,
+    on_behalf_of: Option<Option<stripe_types::Expandable<stripe_shared::AccountId>>>,
     status: Option<stripe_billing::QuoteStatus>,
     status_transitions: Option<stripe_billing::QuotesResourceStatusTransitions>,
-    subscription: Option<Option<stripe_types::Expandable<stripe_shared::Subscription>>>,
+    subscription: Option<Option<stripe_types::Expandable<stripe_shared::SubscriptionId>>>,
     subscription_data: Option<stripe_billing::QuotesResourceSubscriptionDataSubscriptionData>,
     subscription_schedule:
-        Option<Option<stripe_types::Expandable<stripe_shared::SubscriptionSchedule>>>,
-    test_clock: Option<Option<stripe_types::Expandable<stripe_shared::TestHelpersTestClock>>>,
+        Option<Option<stripe_types::Expandable<stripe_shared::SubscriptionScheduleId>>>,
+    test_clock: Option<Option<stripe_types::Expandable<stripe_shared::TestHelpersTestClockId>>>,
     total_details: Option<stripe_billing::QuotesResourceTotalDetails>,
     transfer_data: Option<Option<stripe_billing::QuotesResourceTransferData>>,
 }
@@ -146,8 +155,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -345,10 +354,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for Quote {
-        type Builder = QuoteBuilder;
-    }
-
     impl FromValueOpt for Quote {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -401,7 +406,8 @@ impl serde::Serialize for Quote {
     }
 }
 impl stripe_types::Object for Quote {
-    type Id = stripe_billing::QuoteId;
+    type Id = stripe_shared::QuoteId;
+    const OBJECT_TYPE: Option<&'static str> = Some("quote");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -410,7 +416,7 @@ impl stripe_types::Object for Quote {
         self.id
     }
 }
-stripe_types::def_id!(QuoteId);
+impl stripe_types::ExpandsTo<Quote> for stripe_shared::QuoteId {}
 #[derive(Clone, Eq, PartialEq)]
 #[non_exhaustive]
 pub enum QuoteCollectionMethod {

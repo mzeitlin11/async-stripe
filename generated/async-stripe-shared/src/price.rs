@@ -44,7 +44,10 @@ pub struct Price {
     /// A brief description of the price, hidden from customers.
     pub nickname: Option<String>,
     /// The ID of the product this price is associated with.
-    pub product: stripe_types::Expandable<stripe_shared::Product>,
+    ///
+    /// The object may have been deleted since, and then cannot be read if expanded.
+    /// See `ExpandError::Deleted`.
+    pub product: stripe_types::Expandable<stripe_shared::ProductId>,
     /// The recurring components of a price such as `interval` and `usage_type`.
     pub recurring: Option<stripe_shared::Recurring>,
     /// Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings.
@@ -94,7 +97,7 @@ pub struct PriceBuilder {
     lookup_key: Option<Option<String>>,
     metadata: Option<std::collections::HashMap<String, String>>,
     nickname: Option<Option<String>>,
-    product: Option<stripe_types::Expandable<stripe_shared::Product>>,
+    product: Option<stripe_types::Expandable<stripe_shared::ProductId>>,
     recurring: Option<Option<stripe_shared::Recurring>>,
     tax_behavior: Option<Option<stripe_shared::PriceTaxBehavior>>,
     tiers: Option<Option<Vec<stripe_shared::PriceTier>>>,
@@ -116,8 +119,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -255,10 +258,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for Price {
-        type Builder = PriceBuilder;
-    }
-
     impl FromValueOpt for Price {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -297,6 +296,7 @@ impl serde::Serialize for Price {
 }
 impl stripe_types::Object for Price {
     type Id = stripe_shared::PriceId;
+    const OBJECT_TYPE: Option<&'static str> = Some("price");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -305,7 +305,7 @@ impl stripe_types::Object for Price {
         self.id
     }
 }
-stripe_types::def_id!(PriceId);
+impl stripe_types::ExpandsTo<Price> for stripe_shared::PriceId {}
 #[derive(Clone, Eq, PartialEq)]
 #[non_exhaustive]
 pub enum PriceBillingScheme {

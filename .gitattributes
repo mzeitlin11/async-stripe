@@ -1,4 +1,6 @@
 /generated/*/src/** linguist-generated=true
 /async-stripe-webhook/src/generated/** linguist-generated=true
 /tests/tests/it/generated/** linguist-generated=true
+/async-stripe/src/generated/** linguist-generated=true
 /crate_info.md linguist-generated=true
+/webhook_events.md linguist-generated=true

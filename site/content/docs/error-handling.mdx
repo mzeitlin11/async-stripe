@@ -18,8 +18,8 @@ The `StripeError` enum has several variants:
   file="async-stripe/src/error.rs"
   href={{base: "https://github.com/arlyon/async-stripe/blob/master/"}}
   lang="rust"
-  startLine={7}
-  endLine={25}
+  startLine={8}
+  endLine={30}
   dedent
 />
 
@@ -97,15 +97,9 @@ This typically means the JSON response from Stripe doesn't match the expected st
 
 ### Getting Better Error Messages
 
-For detailed diagnostics about which field failed and why, enable the `deserialize` feature to use `serde` instead:
+Responses are always read with `miniserde`, which does not say which field failed. To find out, read the JSON yourself with the `deserialize` feature, which implements `serde::Deserialize` for every type, and a crate such as `serde_path_to_error`. For webhook events, the `detailed-errors` feature does this for you when you deserialize an `Event` with `serde`.
 
-```toml
-[dependencies]
-stripe-core = { version = "1.0.0-rc.0", features = ["customer", "deserialize"] }
-```
-
-This provides comprehensive error context with `serde_path_to_error`, showing exactly where in the JSON structure the error occurred
- _at the cost of significantly increased compile times, link times, and binary size_. For context, the parser below needs 14MB just
+This comes _at the cost of significantly increased compile times, link times, and binary size_. For context, the parser below needs 14MB just
  to parse webhook data.
 
 <Callout type="warn" title="Why Not serde_json?">

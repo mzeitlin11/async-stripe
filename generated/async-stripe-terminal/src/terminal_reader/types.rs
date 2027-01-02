@@ -14,7 +14,7 @@ pub struct TerminalReader {
     /// Device type of the reader.
     pub device_type: stripe_terminal::TerminalReaderDeviceType,
     /// Unique identifier for the object.
-    pub id: stripe_terminal::TerminalReaderId,
+    pub id: stripe_shared::TerminalReaderId,
     /// The local IP address of the reader.
     pub ip_address: Option<String>,
     /// Custom label given to the reader for easier identification.
@@ -27,7 +27,7 @@ pub struct TerminalReader {
     /// If the object exists in test mode, the value is `false`.
     pub livemode: bool,
     /// The location identifier of the reader.
-    pub location: Option<stripe_types::Expandable<stripe_terminal::TerminalLocation>>,
+    pub location: Option<stripe_types::Expandable<stripe_shared::TerminalLocationId>>,
     /// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object.
     /// This can be useful for storing additional information about the object in a structured format.
     pub metadata: std::collections::HashMap<String, String>,
@@ -49,12 +49,12 @@ pub struct TerminalReaderBuilder {
     action: Option<Option<stripe_terminal::TerminalReaderReaderResourceReaderAction>>,
     device_sw_version: Option<Option<String>>,
     device_type: Option<stripe_terminal::TerminalReaderDeviceType>,
-    id: Option<stripe_terminal::TerminalReaderId>,
+    id: Option<stripe_shared::TerminalReaderId>,
     ip_address: Option<Option<String>>,
     label: Option<String>,
     last_seen_at: Option<Option<stripe_types::Timestamp>>,
     livemode: Option<bool>,
-    location: Option<Option<stripe_types::Expandable<stripe_terminal::TerminalLocation>>>,
+    location: Option<Option<stripe_types::Expandable<stripe_shared::TerminalLocationId>>>,
     metadata: Option<std::collections::HashMap<String, String>>,
     serial_number: Option<String>,
     status: Option<Option<stripe_terminal::TerminalReaderStatus>>,
@@ -71,8 +71,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -181,10 +181,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for TerminalReader {
-        type Builder = TerminalReaderBuilder;
-    }
-
     impl FromValueOpt for TerminalReader {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -214,7 +210,8 @@ impl serde::Serialize for TerminalReader {
     }
 }
 impl stripe_types::Object for TerminalReader {
-    type Id = stripe_terminal::TerminalReaderId;
+    type Id = stripe_shared::TerminalReaderId;
+    const OBJECT_TYPE: Option<&'static str> = Some("terminal.reader");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -223,7 +220,7 @@ impl stripe_types::Object for TerminalReader {
         self.id
     }
 }
-stripe_types::def_id!(TerminalReaderId);
+impl stripe_types::ExpandsTo<TerminalReader> for stripe_shared::TerminalReaderId {}
 #[derive(Clone, Eq, PartialEq)]
 #[non_exhaustive]
 pub enum TerminalReaderDeviceType {

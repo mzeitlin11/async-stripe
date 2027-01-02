@@ -4,8 +4,8 @@
 //! This example demonstrates how to use the built-in retry strategies for handling
 //! transient errors like network issues and server errors.
 
+use stripe::customer::{RetrieveCustomer, RetrieveCustomerReturned};
 use stripe::{ClientBuilder, RequestStrategy};
-use stripe_core::customer::{RetrieveCustomer, RetrieveCustomerReturned};
 use tracing::{error, info};
 
 #[tokio::main]

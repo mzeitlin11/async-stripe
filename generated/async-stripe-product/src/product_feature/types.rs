@@ -6,7 +6,7 @@
 pub struct ProductFeature {
     pub entitlement_feature: stripe_shared::EntitlementsFeature,
     /// Unique identifier for the object.
-    pub id: stripe_product::ProductFeatureId,
+    pub id: stripe_shared::ProductFeatureId,
     /// If the object exists in live mode, the value is `true`.
     /// If the object exists in test mode, the value is `false`.
     pub livemode: bool,
@@ -20,7 +20,7 @@ impl std::fmt::Debug for ProductFeature {
 #[doc(hidden)]
 pub struct ProductFeatureBuilder {
     entitlement_feature: Option<stripe_shared::EntitlementsFeature>,
-    id: Option<stripe_product::ProductFeatureId>,
+    id: Option<stripe_shared::ProductFeatureId>,
     livemode: Option<bool>,
 }
 
@@ -35,8 +35,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -101,10 +101,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for ProductFeature {
-        type Builder = ProductFeatureBuilder;
-    }
-
     impl FromValueOpt for ProductFeature {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -125,7 +121,8 @@ impl serde::Serialize for ProductFeature {
     }
 }
 impl stripe_types::Object for ProductFeature {
-    type Id = stripe_product::ProductFeatureId;
+    type Id = stripe_shared::ProductFeatureId;
+    const OBJECT_TYPE: Option<&'static str> = Some("product_feature");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -134,4 +131,4 @@ impl stripe_types::Object for ProductFeature {
         self.id
     }
 }
-stripe_types::def_id!(ProductFeatureId);
+impl stripe_types::ExpandsTo<ProductFeature> for stripe_shared::ProductFeatureId {}

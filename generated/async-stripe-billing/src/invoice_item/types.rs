@@ -23,7 +23,10 @@ pub struct InvoiceItem {
     /// Must be a [supported currency](https://stripe.com/docs/currencies).
     pub currency: stripe_types::Currency,
     /// The ID of the customer to bill for this invoice item.
-    pub customer: stripe_types::Expandable<stripe_shared::Customer>,
+    ///
+    /// The object may have been deleted since, and then cannot be read if expanded.
+    /// See `ExpandError::Deleted`.
+    pub customer: stripe_types::Expandable<stripe_shared::CustomerId>,
     /// The ID of the account to bill for this invoice item.
     pub customer_account: Option<String>,
     /// Time at which the object was created. Measured in seconds since the Unix epoch.
@@ -35,13 +38,13 @@ pub struct InvoiceItem {
     /// The discounts which apply to the invoice item.
     /// Item discounts are applied before invoice discounts.
     /// Use `expand[]=discounts` to expand each discount.
-    pub discounts: Option<Vec<stripe_types::Expandable<stripe_shared::Discount>>>,
+    pub discounts: Option<Vec<stripe_types::Expandable<stripe_shared::DiscountId>>>,
     /// Array of field names that can't be modified. Attempting to update a frozen field returns an error.
     pub frozen_fields: Option<Vec<InvoiceItemFrozenFields>>,
     /// Unique identifier for the object.
-    pub id: stripe_billing::InvoiceItemId,
+    pub id: stripe_shared::InvoiceItemId,
     /// The ID of the invoice this invoice item belongs to.
-    pub invoice: Option<stripe_types::Expandable<stripe_shared::Invoice>>,
+    pub invoice: Option<stripe_types::Expandable<stripe_shared::InvoiceId>>,
     /// The rules that control when this invoice item is eligible for invoicing.
     /// All rules must be satisfied for the item to be invoiced.
     pub invoicing_rules: Option<Vec<stripe_billing::InvoicingRule>>,
@@ -56,9 +59,9 @@ pub struct InvoiceItem {
     pub net_amount: Option<i64>,
     /// The parent that generated this invoice item.
     pub parent: Option<stripe_billing::BillingBillResourceInvoiceItemParentsInvoiceItemParent>,
-    pub period: stripe_shared::InvoiceLineItemPeriod,
+    pub period: stripe_billing::InvoiceLineItemPeriod,
     /// The pricing information of the invoice item.
-    pub pricing: Option<stripe_shared::BillingBillResourceInvoicingPricingPricing>,
+    pub pricing: Option<stripe_billing::BillingBillResourceInvoicingPricingPricing>,
     /// Whether the invoice item was created automatically as a proration adjustment when the customer switched plans.
     pub proration: bool,
     pub proration_details: Option<stripe_billing::ProrationDetails>,
@@ -73,7 +76,7 @@ pub struct InvoiceItem {
     /// When set, the `default_tax_rates` on the invoice do not apply to this invoice item.
     pub tax_rates: Option<Vec<stripe_shared::TaxRate>>,
     /// ID of the test clock this invoice item belongs to.
-    pub test_clock: Option<stripe_types::Expandable<stripe_shared::TestHelpersTestClock>>,
+    pub test_clock: Option<stripe_types::Expandable<stripe_shared::TestHelpersTestClockId>>,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for InvoiceItem {
@@ -85,28 +88,28 @@ impl std::fmt::Debug for InvoiceItem {
 pub struct InvoiceItemBuilder {
     amount: Option<i64>,
     currency: Option<stripe_types::Currency>,
-    customer: Option<stripe_types::Expandable<stripe_shared::Customer>>,
+    customer: Option<stripe_types::Expandable<stripe_shared::CustomerId>>,
     customer_account: Option<Option<String>>,
     date: Option<stripe_types::Timestamp>,
     description: Option<Option<String>>,
     discountable: Option<bool>,
-    discounts: Option<Option<Vec<stripe_types::Expandable<stripe_shared::Discount>>>>,
+    discounts: Option<Option<Vec<stripe_types::Expandable<stripe_shared::DiscountId>>>>,
     frozen_fields: Option<Option<Vec<InvoiceItemFrozenFields>>>,
-    id: Option<stripe_billing::InvoiceItemId>,
-    invoice: Option<Option<stripe_types::Expandable<stripe_shared::Invoice>>>,
+    id: Option<stripe_shared::InvoiceItemId>,
+    invoice: Option<Option<stripe_types::Expandable<stripe_shared::InvoiceId>>>,
     invoicing_rules: Option<Option<Vec<stripe_billing::InvoicingRule>>>,
     livemode: Option<bool>,
     metadata: Option<Option<std::collections::HashMap<String, String>>>,
     net_amount: Option<Option<i64>>,
     parent: Option<Option<stripe_billing::BillingBillResourceInvoiceItemParentsInvoiceItemParent>>,
-    period: Option<stripe_shared::InvoiceLineItemPeriod>,
-    pricing: Option<Option<stripe_shared::BillingBillResourceInvoicingPricingPricing>>,
+    period: Option<stripe_billing::InvoiceLineItemPeriod>,
+    pricing: Option<Option<stripe_billing::BillingBillResourceInvoicingPricingPricing>>,
     proration: Option<bool>,
     proration_details: Option<Option<stripe_billing::ProrationDetails>>,
     quantity: Option<u64>,
     quantity_decimal: Option<String>,
     tax_rates: Option<Option<Vec<stripe_shared::TaxRate>>>,
-    test_clock: Option<Option<stripe_types::Expandable<stripe_shared::TestHelpersTestClock>>>,
+    test_clock: Option<Option<stripe_types::Expandable<stripe_shared::TestHelpersTestClockId>>>,
 }
 
 #[allow(
@@ -120,8 +123,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -278,10 +281,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for InvoiceItem {
-        type Builder = InvoiceItemBuilder;
-    }
-
     impl FromValueOpt for InvoiceItem {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -410,7 +409,8 @@ impl<'de> serde::Deserialize<'de> for InvoiceItemFrozenFields {
     }
 }
 impl stripe_types::Object for InvoiceItem {
-    type Id = stripe_billing::InvoiceItemId;
+    type Id = stripe_shared::InvoiceItemId;
+    const OBJECT_TYPE: Option<&'static str> = Some("invoiceitem");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -419,4 +419,4 @@ impl stripe_types::Object for InvoiceItem {
         self.id
     }
 }
-stripe_types::def_id!(InvoiceItemId);
+impl stripe_types::ExpandsTo<InvoiceItem> for stripe_shared::InvoiceItemId {}

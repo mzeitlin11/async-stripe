@@ -5,7 +5,7 @@ pub struct DeletedTerminalLocation {
     #[allow(dead_code)]
     deleted: stripe_types::AlwaysTrue,
     /// Unique identifier for the object.
-    pub id: stripe_terminal::TerminalLocationId,
+    pub id: stripe_shared::TerminalLocationId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for DeletedTerminalLocation {
@@ -16,7 +16,7 @@ impl std::fmt::Debug for DeletedTerminalLocation {
 #[doc(hidden)]
 pub struct DeletedTerminalLocationBuilder {
     deleted: Option<stripe_types::AlwaysTrue>,
-    id: Option<stripe_terminal::TerminalLocationId>,
+    id: Option<stripe_shared::TerminalLocationId>,
 }
 
 #[allow(
@@ -30,8 +30,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -91,10 +91,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for DeletedTerminalLocation {
-        type Builder = DeletedTerminalLocationBuilder;
-    }
-
     impl FromValueOpt for DeletedTerminalLocation {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -114,7 +110,8 @@ impl serde::Serialize for DeletedTerminalLocation {
     }
 }
 impl stripe_types::Object for DeletedTerminalLocation {
-    type Id = stripe_terminal::TerminalLocationId;
+    type Id = stripe_shared::TerminalLocationId;
+    const OBJECT_TYPE: Option<&'static str> = Some("terminal.location");
     fn id(&self) -> &Self::Id {
         &self.id
     }

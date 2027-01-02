@@ -9,7 +9,7 @@ pub struct TreasuryOutboundTransfersResourceReturnedDetails {
     pub network_details:
         Option<stripe_treasury::TreasurySharedResourceFailureDetailsNetworkDetails>,
     /// The Transaction associated with this object.
-    pub transaction: stripe_types::Expandable<stripe_treasury::TreasuryTransaction>,
+    pub transaction: stripe_types::Expandable<stripe_shared::TreasuryTransactionId>,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for TreasuryOutboundTransfersResourceReturnedDetails {
@@ -22,7 +22,7 @@ pub struct TreasuryOutboundTransfersResourceReturnedDetailsBuilder {
     code: Option<TreasuryOutboundTransfersResourceReturnedDetailsCode>,
     network_details:
         Option<Option<stripe_treasury::TreasurySharedResourceFailureDetailsNetworkDetails>>,
-    transaction: Option<stripe_types::Expandable<stripe_treasury::TreasuryTransaction>>,
+    transaction: Option<stripe_types::Expandable<stripe_shared::TreasuryTransactionId>>,
 }
 
 #[allow(
@@ -36,8 +36,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -100,10 +100,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for TreasuryOutboundTransfersResourceReturnedDetails {
-        type Builder = TreasuryOutboundTransfersResourceReturnedDetailsBuilder;
     }
 
     impl FromValueOpt for TreasuryOutboundTransfersResourceReturnedDetails {

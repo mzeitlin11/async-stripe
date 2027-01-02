@@ -13,7 +13,7 @@ pub struct RadarPaymentEvaluation {
     /// Event information associated with the payment evaluation, such as refunds, dispute, early fraud warnings, or user interventions.
     pub events: Option<Vec<stripe_fraud::InsightsResourcesPaymentEvaluationEvent>>,
     /// Unique identifier for the object.
-    pub id: stripe_fraud::RadarPaymentEvaluationId,
+    pub id: stripe_shared::RadarPaymentEvaluationId,
     /// If the object exists in live mode, the value is `true`.
     /// If the object exists in test mode, the value is `false`.
     pub livemode: bool,
@@ -41,7 +41,7 @@ pub struct RadarPaymentEvaluationBuilder {
     customer_details:
         Option<Option<stripe_fraud::InsightsResourcesPaymentEvaluationCustomerDetails>>,
     events: Option<Option<Vec<stripe_fraud::InsightsResourcesPaymentEvaluationEvent>>>,
-    id: Option<stripe_fraud::RadarPaymentEvaluationId>,
+    id: Option<stripe_shared::RadarPaymentEvaluationId>,
     livemode: Option<bool>,
     metadata: Option<Option<std::collections::HashMap<String, String>>>,
     outcome: Option<Option<stripe_fraud::InsightsResourcesPaymentEvaluationOutcome>>,
@@ -61,8 +61,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -167,10 +167,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for RadarPaymentEvaluation {
-        type Builder = RadarPaymentEvaluationBuilder;
     }
 
     impl FromValueOpt for RadarPaymentEvaluation {
@@ -289,7 +285,8 @@ impl<'de> serde::Deserialize<'de> for RadarPaymentEvaluationRecommendedAction {
     }
 }
 impl stripe_types::Object for RadarPaymentEvaluation {
-    type Id = stripe_fraud::RadarPaymentEvaluationId;
+    type Id = stripe_shared::RadarPaymentEvaluationId;
+    const OBJECT_TYPE: Option<&'static str> = Some("radar.payment_evaluation");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -298,4 +295,4 @@ impl stripe_types::Object for RadarPaymentEvaluation {
         self.id
     }
 }
-stripe_types::def_id!(RadarPaymentEvaluationId);
+impl stripe_types::ExpandsTo<RadarPaymentEvaluation> for stripe_shared::RadarPaymentEvaluationId {}

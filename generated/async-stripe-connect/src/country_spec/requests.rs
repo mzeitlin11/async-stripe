@@ -130,7 +130,7 @@ impl RetrieveCountrySpecBuilder {
 #[derive(serde::Serialize)]
 pub struct RetrieveCountrySpec {
     inner: RetrieveCountrySpecBuilder,
-    country: stripe_connect::CountrySpecId,
+    country: stripe_shared::CountrySpecId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for RetrieveCountrySpec {
@@ -140,7 +140,7 @@ impl std::fmt::Debug for RetrieveCountrySpec {
 }
 impl RetrieveCountrySpec {
     /// Construct a new `RetrieveCountrySpec`.
-    pub fn new(country: impl Into<stripe_connect::CountrySpecId>) -> Self {
+    pub fn new(country: impl Into<stripe_shared::CountrySpecId>) -> Self {
         Self { country: country.into(), inner: RetrieveCountrySpecBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.

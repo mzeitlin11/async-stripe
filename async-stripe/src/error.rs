@@ -2,10 +2,12 @@ use std::fmt::Display;
 
 use stripe_client_core::StripeClientErr;
 use stripe_shared::ApiErrors;
+use stripe_types::ExpandError;
 use thiserror::Error;
 
 /// An error encountered when communicating with the Stripe API.
 #[derive(Debug, Error)]
+#[non_exhaustive]
 pub enum StripeError {
     /// Stripe returned a client error.
     #[error("error reported by stripe: {0:#?}, status code: {1}")]
@@ -22,6 +24,9 @@ pub enum StripeError {
     /// A blocking request timed out
     #[error("timeout communicating with stripe")]
     Timeout,
+    /// An expanded object in a response could not be read.
+    #[error(transparent)]
+    Expand(#[from] ExpandError),
 }
 
 impl StripeClientErr for StripeError {

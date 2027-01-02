@@ -7,7 +7,7 @@ pub struct DeletedTerminalReader {
     /// Device type of the reader.
     pub device_type: DeletedTerminalReaderDeviceType,
     /// Unique identifier for the object.
-    pub id: stripe_terminal::TerminalReaderId,
+    pub id: stripe_shared::TerminalReaderId,
     /// Serial number of the reader.
     pub serial_number: String,
 }
@@ -21,7 +21,7 @@ impl std::fmt::Debug for DeletedTerminalReader {
 pub struct DeletedTerminalReaderBuilder {
     deleted: Option<stripe_types::AlwaysTrue>,
     device_type: Option<DeletedTerminalReaderDeviceType>,
-    id: Option<stripe_terminal::TerminalReaderId>,
+    id: Option<stripe_shared::TerminalReaderId>,
     serial_number: Option<String>,
 }
 
@@ -36,8 +36,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -102,10 +102,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for DeletedTerminalReader {
-        type Builder = DeletedTerminalReaderBuilder;
     }
 
     impl FromValueOpt for DeletedTerminalReader {
@@ -289,7 +285,8 @@ impl<'de> serde::Deserialize<'de> for DeletedTerminalReaderDeviceType {
     }
 }
 impl stripe_types::Object for DeletedTerminalReader {
-    type Id = stripe_terminal::TerminalReaderId;
+    type Id = stripe_shared::TerminalReaderId;
+    const OBJECT_TYPE: Option<&'static str> = Some("terminal.reader");
     fn id(&self) -> &Self::Id {
         &self.id
     }

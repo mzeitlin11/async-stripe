@@ -157,7 +157,7 @@ impl RetrieveThreeDSecureAuthenticationBuilder {
 #[derive(serde::Serialize)]
 pub struct RetrieveThreeDSecureAuthentication {
     inner: RetrieveThreeDSecureAuthenticationBuilder,
-    authentication: stripe_payment::ThreeDSecureAuthenticationId,
+    authentication: stripe_shared::ThreeDSecureAuthenticationId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for RetrieveThreeDSecureAuthentication {
@@ -167,7 +167,7 @@ impl std::fmt::Debug for RetrieveThreeDSecureAuthentication {
 }
 impl RetrieveThreeDSecureAuthentication {
     /// Construct a new `RetrieveThreeDSecureAuthentication`.
-    pub fn new(authentication: impl Into<stripe_payment::ThreeDSecureAuthenticationId>) -> Self {
+    pub fn new(authentication: impl Into<stripe_shared::ThreeDSecureAuthenticationId>) -> Self {
         Self {
             authentication: authentication.into(),
             inner: RetrieveThreeDSecureAuthenticationBuilder::new(),
@@ -1989,7 +1989,7 @@ impl CancelThreeDSecureAuthenticationBuilder {
 #[derive(serde::Serialize)]
 pub struct CancelThreeDSecureAuthentication {
     inner: CancelThreeDSecureAuthenticationBuilder,
-    authentication: stripe_payment::ThreeDSecureAuthenticationId,
+    authentication: stripe_shared::ThreeDSecureAuthenticationId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for CancelThreeDSecureAuthentication {
@@ -1999,7 +1999,7 @@ impl std::fmt::Debug for CancelThreeDSecureAuthentication {
 }
 impl CancelThreeDSecureAuthentication {
     /// Construct a new `CancelThreeDSecureAuthentication`.
-    pub fn new(authentication: impl Into<stripe_payment::ThreeDSecureAuthenticationId>) -> Self {
+    pub fn new(authentication: impl Into<stripe_shared::ThreeDSecureAuthenticationId>) -> Self {
         Self {
             authentication: authentication.into(),
             inner: CancelThreeDSecureAuthenticationBuilder::new(),
@@ -2082,7 +2082,7 @@ impl SubmitThreeDSecureAuthenticationBuilder {
 #[derive(serde::Serialize)]
 pub struct SubmitThreeDSecureAuthentication {
     inner: SubmitThreeDSecureAuthenticationBuilder,
-    authentication: stripe_payment::ThreeDSecureAuthenticationId,
+    authentication: stripe_shared::ThreeDSecureAuthenticationId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for SubmitThreeDSecureAuthentication {
@@ -2092,7 +2092,7 @@ impl std::fmt::Debug for SubmitThreeDSecureAuthentication {
 }
 impl SubmitThreeDSecureAuthentication {
     /// Construct a new `SubmitThreeDSecureAuthentication`.
-    pub fn new(authentication: impl Into<stripe_payment::ThreeDSecureAuthenticationId>) -> Self {
+    pub fn new(authentication: impl Into<stripe_shared::ThreeDSecureAuthenticationId>) -> Self {
         Self {
             authentication: authentication.into(),
             inner: SubmitThreeDSecureAuthenticationBuilder::new(),

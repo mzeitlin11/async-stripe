@@ -1,7 +1,7 @@
 use std::fmt::Write;
 
 use indexmap::IndexMap;
-use indoc::{formatdoc, writedoc};
+use indoc::formatdoc;
 
 use super::PrintContext;
 use super::utils::write_top_level_doc_comment;
@@ -23,32 +23,41 @@ pub fn write_modules(
     for (&id, component) in &definitions.rust.components {
         let module = definitions.names.module(id);
         let placement = layout.component(id);
-        let (types_crate, request_crate) = (placement.types_crate, placement.request_crate);
         let mut folder = String::new();
-        if layout.file(SourceFile::ComponentTypes(id)).module.len() > 1 {
-            folder.push_str("pub(crate) mod types;");
-            roots[&types_crate].push_str(&format!("pub use {module}::types::*;"));
-        } else {
-            roots[&types_crate].push_str(&format!(
-                "#[doc(hidden)]\npub mod {module};#[doc(inline)]\npub use {module}::*;"
-            ));
+        if component.model.is_some() {
+            let location = layout.file(SourceFile::ComponentTypes(id));
+            let gate = context.gate(&location.gate);
+            let exports = if location.module.len() > 1 {
+                let _ = write!(folder, "{gate}pub(crate) mod types;");
+                format!("{gate}pub use {module}::types::*;")
+            } else {
+                format!(
+                    "{gate}#[doc(hidden)]\npub mod {module};\n{gate}#[doc(inline)]\npub use {module}::*;"
+                )
+            };
+            roots[&placement.types_crate].push_str(&exports);
+            // Keep the types available from the crates that the component belongs to.
+            let types_crate = placement.types_crate.lib_name();
+            for krate in placement.reexported_from() {
+                roots[&krate].push_str(&format!("{gate}pub use {types_crate}::{module}::*;"));
+            }
         }
         if !component.requests.is_empty() {
+            let request_crate = placement.request_crate();
             roots[&request_crate].push_str(&format!("pub mod {module};"));
-            let _ = writedoc! {folder, r#"
-                #[cfg(feature = "{module}")]
-                mod requests;
-                #[cfg(feature = "{module}")]
-                pub use requests::*;
-            "#};
+            let gate = context.gate(&layout.file(SourceFile::ComponentRequests(id)).gate);
+            let _ = write!(folder, "{gate}mod requests;\n{gate}pub use requests::*;\n");
             output.write(request_crate.get_path().join(&module).join("mod.rs"), folder)?;
         }
-        // Keep the types available from the crate that the component belongs to.
-        if placement.types_split_from_requests() {
-            let types_crate = types_crate.lib_name();
-            roots[&request_crate].push_str(&format!("pub use {types_crate}::{module}::*;"));
+        if let Some(id_type) = component.id_type {
+            let shared = Crate::SHARED.lib_name();
+            let ident = definitions.names.item(id_type);
+            for krate in placement.owners.iter().filter(|&&krate| krate != Crate::SHARED) {
+                roots[krate].push_str(&format!("pub use {shared}::{ident};"));
+            }
         }
     }
+    roots[&Crate::SHARED].push_str("mod ids; pub use ids::*;");
     for item in definitions.rust.overrides() {
         let module = &layout.file(SourceFile::SharedOverride(item)).module[0];
         let ident = definitions.names.item(item);
@@ -61,6 +70,13 @@ pub fn write_modules(
         Crate::SHARED.get_path().join("version.rs"),
         format!("pub const VERSION: crate::ApiVersion = crate::ApiVersion::V{version};"),
     )?;
+
+    let webhooks = layout.file(SourceFile::Webhooks).path();
+    for resource in layout.event_payloads() {
+        let module = definitions.names.module(resource);
+        let gate = context.gate(&layout.file(SourceFile::EventPayloads(resource)).gate);
+        output.append(&webhooks, format!("{gate}mod {module};\n{gate}pub use {module}::*;"));
+    }
 
     for (krate, root) in roots {
         output.write(krate.get_path_to_mod(), root)?;

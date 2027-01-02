@@ -1,0 +1,132 @@
+/// The resource representing a Stripe Polymorphic
+#[derive(Clone, Eq, PartialEq)]
+#[cfg_attr(not(feature = "redact-generated-debug"), derive(Debug))]
+#[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
+#[cfg_attr(feature = "deserialize", serde(tag = "object"))]
+pub enum DeletedPaymentSource {
+    #[cfg_attr(feature = "deserialize", serde(rename = "bank_account"))]
+    DeletedBankAccount(stripe_shared::DeletedBankAccount),
+    #[cfg_attr(feature = "deserialize", serde(rename = "card"))]
+    DeletedCard(stripe_shared::DeletedCard),
+}
+
+#[derive(Default)]
+pub struct DeletedPaymentSourceBuilder {
+    inner: stripe_types::miniserde_helpers::ObjectBuilderInner,
+}
+
+const _: () = {
+    use miniserde::de::{Map, Visitor};
+    use miniserde::json::Value;
+    use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
+    use stripe_types::miniserde_helpers::FromValueOpt;
+
+    use super::*;
+
+    make_place!(Place);
+
+    struct Builder<'a> {
+        out: &'a mut Option<DeletedPaymentSource>,
+        builder: DeletedPaymentSourceBuilder,
+    }
+
+    impl Deserialize for DeletedPaymentSource {
+        fn begin(out: &mut Option<Self>) -> &mut dyn Visitor {
+            Place::new(out)
+        }
+    }
+
+    impl Visitor for Place<DeletedPaymentSource> {
+        fn map(&mut self) -> Result<Box<dyn Map + '_>> {
+            Ok(Box::new(Builder { out: &mut self.out, builder: Default::default() }))
+        }
+    }
+
+    impl Map for Builder<'_> {
+        fn key(&mut self, k: &str) -> Result<&mut dyn Visitor> {
+            self.builder.key(k)
+        }
+
+        fn finish(&mut self) -> Result<()> {
+            *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
+            Ok(())
+        }
+    }
+
+    impl MapBuilder for DeletedPaymentSourceBuilder {
+        type Out = DeletedPaymentSource;
+        fn key(&mut self, k: &str) -> Result<&mut dyn Visitor> {
+            self.inner.key_inner(k)
+        }
+
+        fn deser_default() -> Self {
+            Self::default()
+        }
+
+        fn take_out(&mut self) -> Option<Self::Out> {
+            let (k, o) = self.inner.finish_inner()?;
+            DeletedPaymentSource::construct(&k, o)
+        }
+    }
+
+    impl DeletedPaymentSource {
+        fn construct(key: &str, o: miniserde::json::Object) -> Option<Self> {
+            Some(match key {
+                "bank_account" => {
+                    Self::DeletedBankAccount(FromValueOpt::from_value(Value::Object(o))?)
+                }
+                "card" => Self::DeletedCard(FromValueOpt::from_value(Value::Object(o))?),
+
+                _ => {
+                    tracing::warn!(
+                        "Unknown object type '{}' for enum '{}'",
+                        key,
+                        "DeletedPaymentSource"
+                    );
+                    return None;
+                }
+            })
+        }
+    }
+
+    impl FromValueOpt for DeletedPaymentSource {
+        fn from_value(v: Value) -> Option<Self> {
+            let (typ, obj) = stripe_types::miniserde_helpers::extract_object_discr(v)?;
+            Self::construct(&typ, obj)
+        }
+    }
+};
+
+#[cfg(feature = "redact-generated-debug")]
+impl std::fmt::Debug for DeletedPaymentSource {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.debug_struct("DeletedPaymentSource").finish_non_exhaustive()
+    }
+}
+#[cfg(feature = "serialize")]
+impl serde::Serialize for DeletedPaymentSource {
+    fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        match self {
+            Self::DeletedBankAccount(object) => object.serialize(s),
+            Self::DeletedCard(object) => object.serialize(s),
+        }
+    }
+}
+impl stripe_types::Object for DeletedPaymentSource {
+    type Id = smol_str::SmolStr;
+    const OBJECT_TYPE: Option<&'static str> = None;
+    fn id(&self) -> &Self::Id {
+        match self {
+            Self::DeletedBankAccount(v) => v.id.inner(),
+            Self::DeletedCard(v) => v.id.inner(),
+        }
+    }
+
+    fn into_id(self) -> Self::Id {
+        match self {
+            Self::DeletedBankAccount(v) => v.id.into_inner(),
+            Self::DeletedCard(v) => v.id.into_inner(),
+        }
+    }
+}

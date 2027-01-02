@@ -115,20 +115,22 @@ fn markdown(report: &Report) -> String {
         }
     }
     if report.options.timing_runs.is_some() {
-        out.push_str("\n## Clean-build timing (noisy)\n\n| Workload | Profile | Samples | Mean | Min–max | Maximum RSS |\n|---|---|---:|---:|---:|---:|\n");
+        out.push_str("\n## Clean-build timing (noisy)\n\n| Workload | Profile | Samples | Mean | Min–max | Maximum RSS | Stripe + consumer rebuild | Consumer rebuild |\n|---|---|---:|---:|---:|---:|---:|---:|\n");
         for row in &report.measurements {
-            if let Some(mean) = mean(row) {
+            if let Some(mean) = mean(row, |s| Some(s.wall_seconds)) {
                 let min =
                     row.timing_samples.iter().map(|s| s.wall_seconds).fold(f64::INFINITY, f64::min);
                 let max = row.timing_samples.iter().map(|s| s.wall_seconds).fold(0.0, f64::max);
                 let rss = row.timing_samples.iter().filter_map(|s| s.max_rss_bytes).max();
                 writeln!(
                     out,
-                    "| {} | {} | {} | {mean:.2}s | {min:.2}–{max:.2}s | {} |",
+                    "| {} | {} | {} | {mean:.2}s | {min:.2}–{max:.2}s | {} | {} | {} |",
                     row.case,
                     row.profile,
                     row.timing_samples.len(),
-                    optional(rss)
+                    optional(rss),
+                    seconds(self::mean(row, |s| s.stripe_rebuild_seconds)),
+                    seconds(self::mean(row, |s| s.consumer_rebuild_seconds)),
                 )
                 .unwrap();
             }
@@ -137,24 +139,22 @@ fn markdown(report: &Report) -> String {
     if report.options.llvm_lines.is_some() {
         out.push_str("\n## LLVM IR\n\n");
         writeln!(out, "Tool: `{}`.\n", report.options.llvm_lines.as_deref().unwrap()).unwrap();
-        out.push_str("| Target | Profile | Scope | Lines | Copies | Raw report |\n|---|---|---|---:|---:|---|\n");
+        out.push_str("| Workload | Profile | Crate | Lines | Copies | Raw report |\n|---|---|---|---:|---:|---|\n");
         for row in &report.measurements {
-            if let Some(ir) = &row.consumer_ir {
+            let Some(consumer) = &row.consumer_ir else { continue };
+            let libraries = row.library_ir.iter().map(|l| (l.package.as_str(), &l.totals));
+            for (name, ir) in std::iter::once(("consumer", consumer)).chain(libraries) {
                 writeln!(
                     out,
-                    "| bench-{} | {} | Consumer root | {} | {} | [IR]({}) |",
+                    "| {} | {} | {name} | {} | {} | [IR]({}) |",
                     row.case, row.profile, ir.lines, ir.copies, ir.log
                 )
                 .unwrap();
             }
-        }
-        for row in &report.library_ir {
-            writeln!(
-                out,
-                "| {} | {} | Standalone library | {} | {} | [IR]({}) |",
-                row.package, row.profile, row.totals.lines, row.totals.copies, row.totals.log
-            )
-            .unwrap();
+            if let [_, _, Some(total)] = ir_lines(row) {
+                writeln!(out, "| {} | {} | **total** | {total} | | |", row.case, row.profile)
+                    .unwrap();
+            }
         }
     }
     out.push_str("\n## Library artifacts\n");
@@ -201,11 +201,23 @@ fn markdown(report: &Report) -> String {
     out
 }
 
-fn mean(row: &Measurement) -> Option<f64> {
-    (!row.timing_samples.is_empty()).then(|| {
-        row.timing_samples.iter().map(|s| s.wall_seconds).sum::<f64>()
-            / row.timing_samples.len() as f64
-    })
+/// Unless every sample has the value, there is no mean to compare.
+fn mean(row: &Measurement, value: impl Fn(&TimingSample) -> Option<f64>) -> Option<f64> {
+    let values: Vec<f64> = row.timing_samples.iter().map(value).collect::<Option<_>>()?;
+    (!values.is_empty()).then(|| values.iter().sum::<f64>() / values.len() as f64)
+}
+
+fn seconds(seconds: Option<f64>) -> String {
+    seconds.map_or_else(|| "—".into(), |s| format!("{s:.2}s"))
+}
+
+/// Lines of the consumer, of all Stripe libraries, and of both.
+fn ir_lines(row: &Measurement) -> [Option<u64>; 3] {
+    let consumer = row.consumer_ir.as_ref().map(|ir| ir.lines);
+    // Reports from older collectors have no per-workload library totals.
+    let libraries =
+        (!row.library_ir.is_empty()).then(|| row.library_ir.iter().map(|l| l.totals.lines).sum());
+    [consumer, libraries, consumer.zip(libraries).map(|(a, b): (u64, u64)| a + b)]
 }
 
 pub fn compare_files(baseline: &Path, current: &Path, allow_mismatch: bool) -> Result<String> {
@@ -390,20 +402,47 @@ fn compare(baseline: &Report, current: &Report, allow_mismatch: bool) -> Result<
         out.push_str("\n## Incremental caches\n\n| Workload | Profile | Consumer Δ | Stripe libraries Δ |\n|---|---|---:|---:|\n");
         out.push_str(&cache_table);
     }
-    let timed: Vec<_> = keys
-        .iter()
-        .filter_map(|key| {
-            let a = mean(before.get(key)?)?;
-            let b = mean(after.get(key)?)?;
-            Some((key, a, b))
-        })
-        .collect();
-    if !timed.is_empty() {
-        out.push_str("\n## Optional wall-time comparison (noisy)\n\n| Workload | Profile | Baseline mean | Current mean | Δ |\n|---|---|---:|---:|---:|\n");
-        for (key, a, b) in timed {
-            writeln!(out, "| {} | {} | {a:.2}s | {b:.2}s | {:+.2}s |", key.0, key.1, b - a)
-                .unwrap();
+    let mut ir_table = String::new();
+    let mut time_table = String::new();
+    for key in &keys {
+        let (Some(a), Some(b)) = (before.get(key), after.get(key)) else { continue };
+        let (lines_a, lines_b) = (ir_lines(a), ir_lines(b));
+        if lines_a[0].is_some() && lines_b[0].is_some() {
+            let columns = lines_a
+                .into_iter()
+                .zip(lines_b)
+                .map(|(a, b)| change(a.map(|n| n as f64), b.map(|n| n as f64), 0, ""))
+                .collect::<Vec<_>>()
+                .join(" | ");
+            writeln!(ir_table, "| {} | {} | {columns} |", key.0, key.1).unwrap();
         }
+        if !a.timing_samples.is_empty() && !b.timing_samples.is_empty() {
+            let values: [fn(&TimingSample) -> Option<f64>; 3] = [
+                |s| Some(s.wall_seconds),
+                |s| s.stripe_rebuild_seconds,
+                |s| s.consumer_rebuild_seconds,
+            ];
+            let columns = values.map(|v| change(mean(a, v), mean(b, v), 2, "s")).join(" | ");
+            let rss =
+                [a, b].map(|row| row.timing_samples.iter().filter_map(|s| s.max_rss_bytes).max());
+            writeln!(
+                time_table,
+                "| {} | {} | {columns} | {} → {} |",
+                key.0,
+                key.1,
+                optional(rss[0]),
+                optional(rss[1])
+            )
+            .unwrap();
+        }
+    }
+    if !ir_table.is_empty() {
+        out.push_str("\n## LLVM IR lines\n\n| Workload | Profile | Consumer | Stripe libraries | Total |\n|---|---|---:|---:|---:|\n");
+        out.push_str(&ir_table);
+    }
+    if !time_table.is_empty() {
+        out.push_str("\n## Mean build time (noisy)\n\n| Workload | Profile | Clean build | Stripe + consumer rebuild | Consumer rebuild | Maximum RSS |\n|---|---|---:|---:|---:|---:|\n");
+        out.push_str(&time_table);
     }
     Ok(out)
 }
@@ -421,6 +460,16 @@ fn delta(before: Option<u64>, after: Option<u64>) -> String {
     };
     let sign = if difference < 0 { "-" } else { "+" };
     format!("{sign}{}{percent}", bytes(before.abs_diff(after)))
+}
+
+fn change(before: Option<f64>, after: Option<f64>, decimals: usize, unit: &str) -> String {
+    let (Some(before), Some(after)) = (before, after) else { return "—".into() };
+    let percent = if before == 0.0 {
+        String::new()
+    } else {
+        format!(" ({:+.1}%)", (after - before) / before * 100.0)
+    };
+    format!("{before:.decimals$}{unit} → {after:.decimals$}{unit}{percent}")
 }
 
 #[cfg(test)]
@@ -465,10 +514,10 @@ mod tests {
                 sizes: None,
                 timing_samples: vec![],
                 consumer_ir: None,
+                library_ir: vec![],
                 warnings: vec![],
                 retained_artifacts: vec![],
             }],
-            library_ir: vec![],
             errors: vec![],
         }
     }
@@ -507,6 +556,7 @@ mod tests {
                 sizes: None,
                 timing_samples: vec![],
                 consumer_ir: None,
+                library_ir: vec![],
                 warnings: vec![RSS_UNAVAILABLE_WARNING.into()],
                 retained_artifacts: vec![],
             });
@@ -548,6 +598,35 @@ mod tests {
         let output = compare(&before, &after, false)?;
         assert!(output.contains("minimal/dev: removed measurement"));
         assert!(output.contains("webhook/dev: added measurement"));
+        Ok(())
+    }
+
+    #[test]
+    fn comparisons_total_ir_and_tolerate_missing_rebuild_times() -> Result<()> {
+        fn report(consumer: u64, library: u64, rebuild: Option<f64>) -> Report {
+            let ir = |lines| Ir { lines, copies: 1, log: "ir.txt".into() };
+            let mut report = sample();
+            let row = &mut report.measurements[0];
+            row.consumer_ir = Some(ir(consumer));
+            row.library_ir =
+                vec![LibraryIr { package: "async-stripe-core".into(), totals: ir(library) }];
+            row.timing_samples = vec![TimingSample {
+                wall_seconds: 10.0,
+                max_rss_bytes: None,
+                stripe_rebuild_seconds: rebuild,
+                consumer_rebuild_seconds: rebuild,
+            }];
+            report
+        }
+        let output = compare(&report(100, 900, Some(4.0)), &report(50, 200, Some(1.0)), false)?;
+        assert!(output.contains(
+            "| minimal | dev | 100 → 50 (-50.0%) | 900 → 200 (-77.8%) | 1000 → 250 (-75.0%) |"
+        ));
+        assert!(output.contains(
+            "| 10.00s → 10.00s (+0.0%) | 4.00s → 1.00s (-75.0%) | 4.00s → 1.00s (-75.0%) |"
+        ));
+        let output = compare(&report(100, 900, None), &report(50, 200, Some(1.0)), false)?;
+        assert!(output.contains("| 10.00s → 10.00s (+0.0%) | — | — |"));
         Ok(())
     }
 

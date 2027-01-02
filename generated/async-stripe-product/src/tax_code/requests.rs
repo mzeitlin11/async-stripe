@@ -94,13 +94,13 @@ impl ListTaxCode {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_shared::TaxCode>> {
+    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_product::TaxCode>> {
         stripe_client_core::ListPaginator::new_list("/tax_codes", &self.inner)
     }
 }
 
 impl StripeRequest for ListTaxCode {
-    type Output = stripe_types::List<stripe_shared::TaxCode>;
+    type Output = stripe_types::List<stripe_product::TaxCode>;
 
     fn build(&self) -> RequestBuilder {
         RequestBuilder::new(StripeMethod::Get, "/tax_codes").query(&self.inner)
@@ -169,7 +169,7 @@ impl RetrieveTaxCode {
 }
 
 impl StripeRequest for RetrieveTaxCode {
-    type Output = stripe_shared::TaxCode;
+    type Output = stripe_product::TaxCode;
 
     fn build(&self) -> RequestBuilder {
         let id = &self.id;

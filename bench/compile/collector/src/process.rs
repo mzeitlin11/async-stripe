@@ -49,7 +49,8 @@ pub fn run(command: &mut Command, label: &str, stdout: &Path, stderr: &Path) -> 
             info!("{label}: still running ({:.0}s)", started.elapsed().as_secs_f64());
             heartbeat = Instant::now();
         }
-        std::thread::sleep(Duration::from_millis(100));
+        // Short enough not to matter for rebuilds of well under a second.
+        std::thread::sleep(Duration::from_millis(5));
     };
     let elapsed = started.elapsed().as_secs_f64();
     if !status.success() {

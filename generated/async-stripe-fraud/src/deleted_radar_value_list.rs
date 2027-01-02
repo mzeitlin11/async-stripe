@@ -5,7 +5,7 @@ pub struct DeletedRadarValueList {
     #[allow(dead_code)]
     deleted: stripe_types::AlwaysTrue,
     /// Unique identifier for the object.
-    pub id: stripe_fraud::RadarValueListId,
+    pub id: stripe_shared::RadarValueListId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for DeletedRadarValueList {
@@ -16,7 +16,7 @@ impl std::fmt::Debug for DeletedRadarValueList {
 #[doc(hidden)]
 pub struct DeletedRadarValueListBuilder {
     deleted: Option<stripe_types::AlwaysTrue>,
-    id: Option<stripe_fraud::RadarValueListId>,
+    id: Option<stripe_shared::RadarValueListId>,
 }
 
 #[allow(
@@ -30,8 +30,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -91,10 +91,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for DeletedRadarValueList {
-        type Builder = DeletedRadarValueListBuilder;
-    }
-
     impl FromValueOpt for DeletedRadarValueList {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -114,7 +110,8 @@ impl serde::Serialize for DeletedRadarValueList {
     }
 }
 impl stripe_types::Object for DeletedRadarValueList {
-    type Id = stripe_fraud::RadarValueListId;
+    type Id = stripe_shared::RadarValueListId;
+    const OBJECT_TYPE: Option<&'static str> = Some("radar.value_list");
     fn id(&self) -> &Self::Id {
         &self.id
     }

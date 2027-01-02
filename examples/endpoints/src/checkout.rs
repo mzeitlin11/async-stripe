@@ -7,15 +7,15 @@
 //! a particular product and price. Creating a checkout
 //! session generates a URL that the user can use to pay.
 //! Notice you have to define the customer ahead of time.
-//! If you'd rather avoid this, you can use a [stripe_types::PaymentLink].
+//! If you'd rather avoid this, you can use a [stripe::PaymentLink].
 
+use stripe::CheckoutSessionMode;
+use stripe::Currency;
 use stripe::StripeError;
-use stripe_checkout::CheckoutSessionMode;
-use stripe_checkout::checkout_session::{CreateCheckoutSession, CreateCheckoutSessionLineItems};
-use stripe_core::customer::CreateCustomer;
-use stripe_product::price::CreatePrice;
-use stripe_product::product::CreateProduct;
-use stripe_types::{Currency, Expandable};
+use stripe::checkout_session::{CreateCheckoutSession, CreateCheckoutSessionLineItems};
+use stripe::customer::CreateCustomer;
+use stripe::price::CreatePrice;
+use stripe::product::CreateProduct;
 
 pub async fn run_checkout_session_example(client: &stripe::Client) -> Result<(), StripeError> {
     let customer = CreateCustomer::new()
@@ -70,10 +70,7 @@ pub async fn run_checkout_session_example(client: &stripe::Client) -> Result<(),
         "created a {} checkout session for {} {:?} for {} {} at {}",
         checkout_session.payment_status,
         created_item.quantity.unwrap(),
-        match &created_item.price.as_ref().unwrap().product {
-            Expandable::Object(p) => &p.name,
-            _ => panic!("product not found"),
-        },
+        created_item.price.as_ref().unwrap().product.object().expect("product was expanded")?.name,
         checkout_session.amount_subtotal.unwrap() / 100,
         created_item.price.as_ref().unwrap().currency,
         checkout_session.url.unwrap()

@@ -4,7 +4,7 @@
 #[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
 pub struct ConnectAccountReference {
     /// The connected account being referenced when `type` is `account`.
-    pub account: Option<stripe_types::Expandable<stripe_shared::Account>>,
+    pub account: Option<stripe_types::Expandable<stripe_shared::AccountId>>,
     /// Type of the account referenced.
     #[cfg_attr(any(feature = "deserialize", feature = "serialize"), serde(rename = "type"))]
     pub type_: ConnectAccountReferenceType,
@@ -17,7 +17,7 @@ impl std::fmt::Debug for ConnectAccountReference {
 }
 #[doc(hidden)]
 pub struct ConnectAccountReferenceBuilder {
-    account: Option<Option<stripe_types::Expandable<stripe_shared::Account>>>,
+    account: Option<Option<stripe_types::Expandable<stripe_shared::AccountId>>>,
     type_: Option<ConnectAccountReferenceType>,
 }
 
@@ -32,8 +32,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -93,10 +93,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for ConnectAccountReference {
-        type Builder = ConnectAccountReferenceBuilder;
     }
 
     impl FromValueOpt for ConnectAccountReference {

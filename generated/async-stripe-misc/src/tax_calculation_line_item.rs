@@ -10,7 +10,7 @@ pub struct TaxCalculationLineItem {
     /// The amount of tax calculated for this line item, in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).
     pub amount_tax: i64,
     /// Unique identifier for the object.
-    pub id: stripe_misc::TaxCalculationLineItemId,
+    pub id: stripe_shared::TaxCalculationLineItemId,
     /// If the object exists in live mode, the value is `true`.
     /// If the object exists in test mode, the value is `false`.
     pub livemode: bool,
@@ -45,7 +45,7 @@ impl std::fmt::Debug for TaxCalculationLineItem {
 pub struct TaxCalculationLineItemBuilder {
     amount: Option<i64>,
     amount_tax: Option<i64>,
-    id: Option<stripe_misc::TaxCalculationLineItemId>,
+    id: Option<stripe_shared::TaxCalculationLineItemId>,
     livemode: Option<bool>,
     metadata: Option<Option<std::collections::HashMap<String, String>>>,
     performance_location: Option<Option<String>>,
@@ -68,8 +68,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -176,10 +176,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for TaxCalculationLineItem {
-        type Builder = TaxCalculationLineItemBuilder;
     }
 
     impl FromValueOpt for TaxCalculationLineItem {
@@ -300,7 +296,8 @@ impl<'de> serde::Deserialize<'de> for TaxCalculationLineItemTaxBehavior {
     }
 }
 impl stripe_types::Object for TaxCalculationLineItem {
-    type Id = stripe_misc::TaxCalculationLineItemId;
+    type Id = stripe_shared::TaxCalculationLineItemId;
+    const OBJECT_TYPE: Option<&'static str> = Some("tax.calculation_line_item");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -309,4 +306,4 @@ impl stripe_types::Object for TaxCalculationLineItem {
         self.id
     }
 }
-stripe_types::def_id!(TaxCalculationLineItemId);
+impl stripe_types::ExpandsTo<TaxCalculationLineItem> for stripe_shared::TaxCalculationLineItemId {}

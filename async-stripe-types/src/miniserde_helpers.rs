@@ -214,24 +214,27 @@ impl<V: FromValueOpt> FromValueOpt for HashMap<Currency, V> {
 /// Lets types build `FromValueOpt` on top of their `miniserde::Deserialize` impl instead of a
 /// second, generated field-by-field parser. Not generic, so it is compiled once. Fails for arrays
 /// and objects nested deeper than `MAX_DEPTH`, so the recursion cannot overflow the stack.
-pub fn visit_value(value: Value, visitor: &mut dyn Visitor) -> miniserde::Result<()> {
+///
+/// The value is only read: a visitor is given borrowed strings and keys either way, so a value
+/// that is kept can be read any number of times without copying it first.
+pub fn visit_value(value: &Value, visitor: &mut dyn Visitor) -> miniserde::Result<()> {
     visit_value_at(value, visitor, 0)
 }
 
-fn visit_value_at(value: Value, visitor: &mut dyn Visitor, depth: usize) -> miniserde::Result<()> {
+fn visit_value_at(value: &Value, visitor: &mut dyn Visitor, depth: usize) -> miniserde::Result<()> {
     if matches!(value, Value::Array(_) | Value::Object(_)) && depth >= MAX_DEPTH {
         return Err(miniserde::Error);
     }
     match value {
         Value::Null => visitor.null(),
-        Value::Bool(b) => visitor.boolean(b),
-        Value::Number(Number::U64(n)) => visitor.nonnegative(n),
-        Value::Number(Number::I64(n)) => match u64::try_from(n) {
+        Value::Bool(b) => visitor.boolean(*b),
+        Value::Number(Number::U64(n)) => visitor.nonnegative(*n),
+        Value::Number(Number::I64(n)) => match u64::try_from(*n) {
             Ok(n) => visitor.nonnegative(n),
-            Err(_) => visitor.negative(n),
+            Err(_) => visitor.negative(*n),
         },
-        Value::Number(Number::F64(n)) => visitor.float(n),
-        Value::String(s) => visitor.string(&s),
+        Value::Number(Number::F64(n)) => visitor.float(*n),
+        Value::String(s) => visitor.string(s),
         Value::Array(items) => {
             let mut seq = visitor.seq()?;
             for item in items {
@@ -242,7 +245,7 @@ fn visit_value_at(value: Value, visitor: &mut dyn Visitor, depth: usize) -> mini
         Value::Object(obj) => {
             let mut map = visitor.map()?;
             for (k, v) in obj {
-                visit_value_at(v, map.key(&k)?, depth + 1)?;
+                visit_value_at(v, map.key(k)?, depth + 1)?;
             }
             map.finish()
         }
@@ -251,6 +254,11 @@ fn visit_value_at(value: Value, visitor: &mut dyn Visitor, depth: usize) -> mini
 
 /// `FromValueOpt::from_value` for any type that implements `miniserde::Deserialize`.
 pub fn from_value_via_deserialize<T: Deserialize>(value: Value) -> Option<T> {
+    read_value(&value)
+}
+
+/// Read a `T` from a value that stays where it is.
+pub fn read_value<T: Deserialize>(value: &Value) -> Option<T> {
     let mut out = None;
     match visit_value(value, T::begin(&mut out)) {
         Ok(()) => out,

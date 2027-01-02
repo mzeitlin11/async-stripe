@@ -19,7 +19,7 @@ pub struct PaymentMethodDomain {
     pub enabled: bool,
     pub google_pay: stripe_payment::PaymentMethodDomainResourcePaymentMethodStatus,
     /// Unique identifier for the object.
-    pub id: stripe_payment::PaymentMethodDomainId,
+    pub id: stripe_shared::PaymentMethodDomainId,
     pub klarna: stripe_payment::PaymentMethodDomainResourcePaymentMethodStatus,
     pub link: stripe_payment::PaymentMethodDomainResourcePaymentMethodStatus,
     /// If the object exists in live mode, the value is `true`.
@@ -41,7 +41,7 @@ pub struct PaymentMethodDomainBuilder {
     domain_name: Option<String>,
     enabled: Option<bool>,
     google_pay: Option<stripe_payment::PaymentMethodDomainResourcePaymentMethodStatus>,
-    id: Option<stripe_payment::PaymentMethodDomainId>,
+    id: Option<stripe_shared::PaymentMethodDomainId>,
     klarna: Option<stripe_payment::PaymentMethodDomainResourcePaymentMethodStatus>,
     link: Option<stripe_payment::PaymentMethodDomainResourcePaymentMethodStatus>,
     livemode: Option<bool>,
@@ -59,8 +59,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -165,10 +165,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for PaymentMethodDomain {
-        type Builder = PaymentMethodDomainBuilder;
-    }
-
     impl FromValueOpt for PaymentMethodDomain {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -197,7 +193,8 @@ impl serde::Serialize for PaymentMethodDomain {
     }
 }
 impl stripe_types::Object for PaymentMethodDomain {
-    type Id = stripe_payment::PaymentMethodDomainId;
+    type Id = stripe_shared::PaymentMethodDomainId;
+    const OBJECT_TYPE: Option<&'static str> = Some("payment_method_domain");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -206,4 +203,4 @@ impl stripe_types::Object for PaymentMethodDomain {
         self.id
     }
 }
-stripe_types::def_id!(PaymentMethodDomainId);
+impl stripe_types::ExpandsTo<PaymentMethodDomain> for stripe_shared::PaymentMethodDomainId {}

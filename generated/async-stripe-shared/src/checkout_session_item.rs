@@ -67,8 +67,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -181,10 +181,6 @@ const _: () = {
         }
     }
 
-    impl ObjectDeser for CheckoutSessionItem {
-        type Builder = CheckoutSessionItemBuilder;
-    }
-
     impl FromValueOpt for CheckoutSessionItem {
         fn from_value(v: Value) -> Option<Self> {
             stripe_types::miniserde_helpers::from_value_via_deserialize(v)
@@ -216,6 +212,7 @@ impl serde::Serialize for CheckoutSessionItem {
 }
 impl stripe_types::Object for CheckoutSessionItem {
     type Id = stripe_shared::CheckoutSessionItemId;
+    const OBJECT_TYPE: Option<&'static str> = Some("item");
     fn id(&self) -> &Self::Id {
         &self.id
     }
@@ -224,4 +221,4 @@ impl stripe_types::Object for CheckoutSessionItem {
         self.id
     }
 }
-stripe_types::def_id!(CheckoutSessionItemId);
+impl stripe_types::ExpandsTo<CheckoutSessionItem> for stripe_shared::CheckoutSessionItemId {}

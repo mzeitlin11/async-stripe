@@ -91,7 +91,8 @@ impl ListInvoiceInvoiceLineItem {
 
     pub fn paginate(
         &self,
-    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_shared::InvoiceLineItem>> {
+    ) -> stripe_client_core::ListPaginator<stripe_types::List<stripe_billing::InvoiceLineItem>>
+    {
         let invoice = &self.invoice;
 
         stripe_client_core::ListPaginator::new_list(
@@ -102,7 +103,7 @@ impl ListInvoiceInvoiceLineItem {
 }
 
 impl StripeRequest for ListInvoiceInvoiceLineItem {
-    type Output = stripe_types::List<stripe_shared::InvoiceLineItem>;
+    type Output = stripe_types::List<stripe_billing::InvoiceLineItem>;
 
     fn build(&self) -> RequestBuilder {
         let invoice = &self.invoice;
@@ -1060,7 +1061,7 @@ impl UpdateInvoiceLineItem {
 }
 
 impl StripeRequest for UpdateInvoiceLineItem {
-    type Output = stripe_shared::InvoiceLineItem;
+    type Output = stripe_billing::InvoiceLineItem;
 
     fn build(&self) -> RequestBuilder {
         let invoice = &self.invoice;

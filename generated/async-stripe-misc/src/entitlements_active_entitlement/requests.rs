@@ -138,7 +138,7 @@ impl RetrieveEntitlementsActiveEntitlementBuilder {
 #[derive(serde::Serialize)]
 pub struct RetrieveEntitlementsActiveEntitlement {
     inner: RetrieveEntitlementsActiveEntitlementBuilder,
-    id: stripe_misc::EntitlementsActiveEntitlementId,
+    id: stripe_shared::EntitlementsActiveEntitlementId,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for RetrieveEntitlementsActiveEntitlement {
@@ -148,7 +148,7 @@ impl std::fmt::Debug for RetrieveEntitlementsActiveEntitlement {
 }
 impl RetrieveEntitlementsActiveEntitlement {
     /// Construct a new `RetrieveEntitlementsActiveEntitlement`.
-    pub fn new(id: impl Into<stripe_misc::EntitlementsActiveEntitlementId>) -> Self {
+    pub fn new(id: impl Into<stripe_shared::EntitlementsActiveEntitlementId>) -> Self {
         Self { id: id.into(), inner: RetrieveEntitlementsActiveEntitlementBuilder::new() }
     }
     /// Specifies which fields in the response should be expanded.

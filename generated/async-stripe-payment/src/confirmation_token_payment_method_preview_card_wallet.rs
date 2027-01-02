@@ -3,20 +3,20 @@
 #[cfg_attr(feature = "serialize", derive(serde::Serialize))]
 #[cfg_attr(feature = "deserialize", derive(serde::Deserialize))]
 pub struct ConfirmationTokenPaymentMethodPreviewCardWallet {
-    pub amex_express_checkout: Option<stripe_shared::PaymentMethodCardWalletAmexExpressCheckout>,
-    pub apple_pay: Option<stripe_shared::PaymentMethodCardWalletApplePay>,
+    pub amex_express_checkout: Option<stripe_payment::PaymentMethodCardWalletAmexExpressCheckout>,
+    pub apple_pay: Option<stripe_payment::PaymentMethodCardWalletApplePay>,
     /// (For tokenized numbers only.) The last four digits of the device account number.
     pub dynamic_last4: Option<String>,
-    pub google_pay: Option<stripe_shared::PaymentMethodCardWalletGooglePay>,
+    pub google_pay: Option<stripe_payment::PaymentMethodCardWalletGooglePay>,
     pub link: Option<stripe_payment::ConfirmationTokenPaymentMethodPreviewCardWalletLink>,
-    pub masterpass: Option<stripe_shared::PaymentMethodCardWalletMasterpass>,
-    pub samsung_pay: Option<stripe_shared::PaymentMethodCardWalletSamsungPay>,
+    pub masterpass: Option<stripe_payment::PaymentMethodCardWalletMasterpass>,
+    pub samsung_pay: Option<stripe_payment::PaymentMethodCardWalletSamsungPay>,
     /// The type of the card wallet, one of `amex_express_checkout`, `apple_pay`, `google_pay`, `masterpass`, `samsung_pay`, `visa_checkout`, or `link`.
     /// An additional hash is included on the Wallet subhash with a name matching this value.
     /// It contains additional information specific to the card wallet type.
     #[cfg_attr(any(feature = "deserialize", feature = "serialize"), serde(rename = "type"))]
     pub type_: ConfirmationTokenPaymentMethodPreviewCardWalletType,
-    pub visa_checkout: Option<stripe_shared::PaymentMethodCardWalletVisaCheckout>,
+    pub visa_checkout: Option<stripe_payment::PaymentMethodCardWalletVisaCheckout>,
 }
 #[cfg(feature = "redact-generated-debug")]
 impl std::fmt::Debug for ConfirmationTokenPaymentMethodPreviewCardWallet {
@@ -27,15 +27,15 @@ impl std::fmt::Debug for ConfirmationTokenPaymentMethodPreviewCardWallet {
 #[doc(hidden)]
 pub struct ConfirmationTokenPaymentMethodPreviewCardWalletBuilder {
     amex_express_checkout:
-        Option<Option<stripe_shared::PaymentMethodCardWalletAmexExpressCheckout>>,
-    apple_pay: Option<Option<stripe_shared::PaymentMethodCardWalletApplePay>>,
+        Option<Option<stripe_payment::PaymentMethodCardWalletAmexExpressCheckout>>,
+    apple_pay: Option<Option<stripe_payment::PaymentMethodCardWalletApplePay>>,
     dynamic_last4: Option<Option<String>>,
-    google_pay: Option<Option<stripe_shared::PaymentMethodCardWalletGooglePay>>,
+    google_pay: Option<Option<stripe_payment::PaymentMethodCardWalletGooglePay>>,
     link: Option<Option<stripe_payment::ConfirmationTokenPaymentMethodPreviewCardWalletLink>>,
-    masterpass: Option<Option<stripe_shared::PaymentMethodCardWalletMasterpass>>,
-    samsung_pay: Option<Option<stripe_shared::PaymentMethodCardWalletSamsungPay>>,
+    masterpass: Option<Option<stripe_payment::PaymentMethodCardWalletMasterpass>>,
+    samsung_pay: Option<Option<stripe_payment::PaymentMethodCardWalletSamsungPay>>,
     type_: Option<ConfirmationTokenPaymentMethodPreviewCardWalletType>,
-    visa_checkout: Option<Option<stripe_shared::PaymentMethodCardWalletVisaCheckout>>,
+    visa_checkout: Option<Option<stripe_payment::PaymentMethodCardWalletVisaCheckout>>,
 }
 
 #[allow(
@@ -49,8 +49,8 @@ const _: () = {
     use miniserde::de::{Map, Visitor};
     use miniserde::json::Value;
     use miniserde::{Deserialize, Result, make_place};
+    use stripe_types::MapBuilder;
     use stripe_types::miniserde_helpers::FromValueOpt;
-    use stripe_types::{MapBuilder, ObjectDeser};
 
     make_place!(Place);
 
@@ -145,10 +145,6 @@ const _: () = {
             *self.out = Some(self.builder.take_out().ok_or(miniserde::Error)?);
             Ok(())
         }
-    }
-
-    impl ObjectDeser for ConfirmationTokenPaymentMethodPreviewCardWallet {
-        type Builder = ConfirmationTokenPaymentMethodPreviewCardWalletBuilder;
     }
 
     impl FromValueOpt for ConfirmationTokenPaymentMethodPreviewCardWallet {

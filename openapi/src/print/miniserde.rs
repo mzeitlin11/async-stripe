@@ -2,8 +2,8 @@ use std::fmt::Write;
 
 use indoc::{formatdoc, writedoc};
 
+use crate::print::ObjectWriter;
 use crate::rust_object::{EnumOfObjects, StructField};
-use crate::templates::ObjectWriter;
 use crate::types::RustIdent;
 
 pub fn gen_enum_of_objects_miniserde(ident: &RustIdent, objects: &EnumOfObjects) -> String {

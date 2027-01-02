@@ -6,10 +6,11 @@ use indexmap::{IndexMap, IndexSet};
 use petgraph::Direction;
 use tracing::{debug, info};
 
-use crate::crate_inference::validate_crate_info;
 use crate::crates::{Crate, get_crate_for_package, maybe_use_hardcoded_crate_assignment};
 use crate::deduplication::{DeduppedObject, deduplicate_types};
 use crate::overrides::Overrides;
+use crate::place::crate_inference::validate_crate_info;
+use crate::print::webhook::WebhookObject;
 use crate::printable::{PrintableContainer, PrintableType};
 use crate::requests::parse_requests;
 use crate::rust_object::{ObjectKind, ObjectUsage, RustObject};
@@ -21,7 +22,6 @@ use crate::stripe_object::{
 };
 use crate::types::{ComponentPath, RustIdent};
 use crate::visitor::Visit;
-use crate::webhook::WebhookObject;
 
 #[derive(Clone, Debug)]
 pub struct TypeSpec {
@@ -260,7 +260,7 @@ impl Components {
 #[tracing::instrument(skip_all)]
 pub fn get_components(
     spec: &Spec,
-) -> anyhow::Result<(Components, Vec<crate::crate_inference::CrateInferenceWarning>)> {
+) -> anyhow::Result<(Components, Vec<crate::place::crate_inference::CrateInferenceWarning>)> {
     let mut webhook_objs = vec![];
     let mut components = IndexMap::with_capacity(spec.component_schemas().len());
 

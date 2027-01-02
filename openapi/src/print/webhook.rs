@@ -7,13 +7,13 @@ use openapiv3::Schema;
 
 use crate::components::Components;
 use crate::crates::Crate;
+use crate::print::ObjectWriter;
+use crate::print::object_writer::{write_derives_line, write_redacted_debug_impl};
+use crate::print::utils::write_doc_comment;
 use crate::printable::PrintableType;
 use crate::rust_object::{ObjectUsage, RustObject, as_enum_of_objects};
 use crate::rust_type::RustType;
 use crate::spec_inference::Inference;
-use crate::templates::ObjectWriter;
-use crate::templates::object_writer::{write_derives_line, write_redacted_debug_impl};
-use crate::templates::utils::write_doc_comment;
 use crate::types::RustIdent;
 use crate::utils::append_to_file;
 

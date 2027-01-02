@@ -3,12 +3,12 @@ use std::fmt::Write;
 use indoc::{formatdoc, writedoc};
 
 use crate::components::Components;
+use crate::print::ObjectWriter;
+use crate::print::utils::{write_default_impl, write_doc_comment};
 use crate::printable::{Lifetime, PrintableType, PrintableWithLifetime};
 use crate::rust_object::{ObjectUsage, Struct, StructField, Visibility};
 use crate::rust_type::{Container, RustType};
 use crate::stripe_object::{OperationType, RequestSpec};
-use crate::templates::ObjectWriter;
-use crate::templates::utils::{write_default_impl, write_doc_comment};
 
 impl RequestSpec {
     fn gen_path_arg(&self) -> String {

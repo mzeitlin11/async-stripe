@@ -5,19 +5,19 @@ use anyhow::Context;
 use indoc::formatdoc;
 
 use crate::components::{Components, get_components};
-use crate::crate_inference::CrateInferenceWarning;
-use crate::crate_table::write_crate_table;
 use crate::crates::{ALL_CRATES, Crate, get_crate_doc_comment};
 use crate::object_writing::{gen_obj, gen_requests};
+use crate::place::crate_inference::CrateInferenceWarning;
+use crate::print::cargo_toml::gen_crate_toml;
+use crate::print::crate_table::write_crate_table;
+use crate::print::utils::write_top_level_doc_comment;
+use crate::print::webhook::write_generated_for_webhooks;
 use crate::rust_object::{ObjectKind, ObjectMetadata};
 use crate::spec::Spec;
 use crate::spec_inference::infer_doc_comment;
 use crate::stripe_object::StripeObject;
-use crate::templates::cargo_toml::gen_crate_toml;
-use crate::templates::utils::write_top_level_doc_comment;
 use crate::url_finder::UrlFinder;
 use crate::utils::{append_to_file, write_to_file};
-use crate::webhook::write_generated_for_webhooks;
 
 pub struct CodeGen {
     pub components: Components,

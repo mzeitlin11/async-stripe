@@ -2,14 +2,12 @@ use std::fmt::Write;
 
 use indoc::{formatdoc, writedoc};
 
+use crate::print::ObjectWriter;
+use crate::print::object_writer::{write_derives_line, write_redacted_debug_impl};
+use crate::print::utils::{SerdeDeriveState, ShouldDerive, write_default_impl, write_doc_comment};
 use crate::printable::PrintableWithLifetime;
 use crate::rust_object::{ObjectKind, Struct, StructField};
 use crate::rust_type::{ExtType, RustType, SimpleType};
-use crate::templates::ObjectWriter;
-use crate::templates::object_writer::{write_derives_line, write_redacted_debug_impl};
-use crate::templates::utils::{
-    SerdeDeriveState, ShouldDerive, write_default_impl, write_doc_comment,
-};
 
 impl ObjectWriter<'_> {
     pub fn write_struct_definition(&self, out: &mut String, struct_: &Struct) {

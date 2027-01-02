@@ -2,14 +2,14 @@ use std::fmt::Write;
 
 use crate::STRIPE_TYPES;
 use crate::components::Components;
+use crate::print::ObjectWriter;
+use crate::print::object_trait::{write_object_trait, write_object_trait_for_enum};
+use crate::print::utils::write_doc_comment;
 use crate::printable::Lifetime;
 use crate::rust_object::EnumOfObjects::ObjectUnion;
 use crate::rust_object::{ObjectMetadata, ObjectUsage, RustObject, as_enum_of_objects};
 use crate::rust_type::RustType;
 use crate::stripe_object::{RequestSpec, StripeObject};
-use crate::templates::ObjectWriter;
-use crate::templates::object_trait::{write_object_trait, write_object_trait_for_enum};
-use crate::templates::utils::write_doc_comment;
 
 impl Components {
     fn write_rust_type_objs(&self, typ: &RustType, out: &mut String, usage: ObjectUsage) {

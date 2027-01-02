@@ -2,13 +2,11 @@ use std::fmt::Write as _;
 
 use indoc::writedoc;
 
+use crate::print::miniserde::gen_enum_of_objects_miniserde;
+use crate::print::object_writer::{ObjectWriter, write_derives_line, write_redacted_debug_impl};
+use crate::print::utils::{SerdeDeriveState, ShouldDerive};
 use crate::printable::PrintableWithLifetime;
 use crate::rust_object::{EnumOfObjects, EnumVariant, FieldlessVariant};
-use crate::templates::miniserde::gen_enum_of_objects_miniserde;
-use crate::templates::object_writer::{
-    ObjectWriter, write_derives_line, write_redacted_debug_impl,
-};
-use crate::templates::utils::{SerdeDeriveState, ShouldDerive};
 
 impl ObjectWriter<'_> {
     /// Fallback case if no more specific structure inferred
